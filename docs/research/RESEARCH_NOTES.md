@@ -58,6 +58,11 @@ Checked **2026-12-20**. Four research passes (parts A–D below) used live web s
   - "Broken" means શ્રી renders as શ્‌રી with a visible halant, and ક્ષ, જ્ઞ, દ્ર, ત્ર, પ્ર and સ્ટોક break the same way. Simple letters and matras are fine.
   - Every renderer breaks it the same way, so **the fault is in the Mukta Vaani font file itself** (Google Fonts build, version 2.538). It is not WeasyPrint.
   - **Correction:** an earlier note said this font shaped correctly in Chromium. That was wrong. I missed the broken conjuncts at mockup scale and caught them with a zoomed comparison.
+- **Phase 1 re-run with the app's own files (2026-12-20):** `po-test-anek-families.html` → `po-test-anek-families-linux.pdf`, rendered in the dev image (WeasyPrint 70.0, Linux) from `static/fonts/*.woff2`.
+  - First attempt, with the browser CSS (one `"Anek"` family split by `unicode-range`): Gujarati was right, but Latin and Hindi printed wrong glyphs, with digits shifted by one glyph (0713 printed as 1824). WeasyPrint embedded one file for the three faces of the same family and weight.
+  - With one family name per script, glyphs were right, but every space inside Gujarati or Hindi text printed as a box (WeasyPrint log: `.notdef glyph rendered ... " " (U+0020)`). WeasyPrint shapes the whole run, spaces included, with the script's own file, and the subset held only that script.
+  - Both fixed: separate family names in PDF CSS, and space, digits, punctuation and ₹ added to the Indic files (not to their CSS `unicode-range`). The PDF is correct: conjuncts, ₹, Indian grouping, `tnum`. Details in D-022; a test guards it.
+  - Note: copying Hindi conjunct text out of the PDF gives garbled characters (the PDF's text layer), as in Phase 0. The printed page is correct. Worth checking whether this matters to pilots (search in PDF readers).
   - The mockups now use Anek Gujarati for Gujarati (restricted with `unicode-range` to U+0A80–0AFF), so the design directions show correct text.
 - **Everything else in the PDF is correct** on Linux, as it was on Windows:
   - Hindi (श्री गणेश ट्रेडर्स, क्ष, त्र, श्र, ज्ञ, द्ध, क्ष्म, सरसों)

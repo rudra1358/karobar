@@ -26,7 +26,8 @@ TARGET = ROOT / "static" / "fonts"
 WEIGHTS = (400, 600, 700)
 
 # Unicode ranges per file. Keep in sync with static/css/fonts.css.
-# The rupee sign lives only in the Latin file so the faces never overlap on it.
+# These are the CSS ranges: the rupee sign is listed only for Latin, so the faces
+# never overlap on it in browsers (see INDIC_EXTRAS for what the Indic files also hold).
 RANGES = {
     "latin": [
         (0x0000, 0x00FF),  # Basic Latin + Latin-1 (digits, punctuation, multiply/divide signs)
@@ -60,6 +61,24 @@ RANGES = {
     ],
 }
 
+# Extra characters stored in the Devanagari and Gujarati files but NOT listed in their
+# CSS unicode-range. Browsers take these from the Latin file (per character), so
+# English pages never download the Indic files. WeasyPrint (PDFs) shapes a whole
+# Gujarati or Hindi run, spaces and commas included, with one file: without these,
+# every space in a Gujarati PDF line printed as a missing-glyph box (found in the
+# Phase 1 re-run of docs/research/weasyprint-test/po-test-anek-families.html).
+INDIC_EXTRAS = [
+    (0x0020, 0x0040),  # space, punctuation, digits
+    (0x005B, 0x0060),
+    (0x007B, 0x007E),
+    (0x00A0, 0x00A0),  # no-break space
+    (0x00B7, 0x00B7),  # middle dot
+    (0x2013, 0x2014),  # dashes
+    (0x2018, 0x201D),  # quotes
+    (0x2026, 0x2026),  # ellipsis
+    (0x20B9, 0x20B9),  # ₹
+]
+
 SOURCES = {
     "latin": "AnekLatin-VF.ttf",
     "devanagari": "AnekDevanagari-VF.ttf",
@@ -68,7 +87,8 @@ SOURCES = {
 
 
 def codepoints(script: str) -> list[int]:
-    return [cp for start, end in RANGES[script] for cp in range(start, end + 1)]
+    ranges = RANGES[script] + (INDIC_EXTRAS if script != "latin" else [])
+    return [cp for start, end in ranges for cp in range(start, end + 1)]
 
 
 def build_one(script: str, weight: int) -> Path:
