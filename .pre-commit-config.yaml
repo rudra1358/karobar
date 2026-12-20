@@ -31,13 +31,13 @@ repos:
         entry: uv run --frozen trailing-whitespace-fixer
         language: system
         types: [text]
-        exclude: ^docs/(design/mockups|research)/|OFL.*\.txt$
+        exclude: ^docs/(design/mockups|research)/|OFL.*\.txt$|^static/(vendor|icons)/
       - id: end-of-file
         name: file ends with a newline
         entry: uv run --frozen end-of-file-fixer
         language: system
         types: [text]
-        exclude: ^docs/(design/mockups|research)/|OFL.*\.txt$
+        exclude: ^docs/(design/mockups|research)/|OFL.*\.txt$|^static/(vendor|icons)/
       - id: merge-conflict
         name: no merge-conflict markers
         entry: uv run --frozen check-merge-conflict

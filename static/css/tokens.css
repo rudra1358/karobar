@@ -1,0 +1,73 @@
+/* Design tokens: every colour, size and space in the app comes from here.
+   Source and reasons: docs/DESIGN.md (Direction B "Counter", D-020).
+   Change a value here, not in component CSS. */
+
+:root {
+  /* Colour */
+  --page: #F1F3F5;          /* page background */
+  --surface: #FFFFFF;       /* panels, tables, inputs */
+  --ink: #0F1B27;           /* body text, input borders, strong rules: 15.65:1 on page */
+  --ink-2: #3C4855;         /* secondary text, small-button borders: 9.33:1 on surface */
+  --muted: #56626E;         /* hints and meta text: 6.24:1 on surface */
+  --border: #C3CBD3;        /* decorative dividers only (1.64:1: never a control's edge) */
+  --primary: #1D4E89;       /* primary buttons, links, header bar, current nav */
+  --primary-hover: #163D6C;
+  --on-primary: #FFFFFF;    /* 8.39:1 on primary */
+  --focus: #FFBF47;         /* focus ring, with an ink outer ring */
+  --danger: #B0261C;
+  --danger-bg: #FCE9E7;     /* danger on danger-bg 5.72:1 */
+  --warn: #6E4A00;
+  --warn-bg: #FFF1C7;       /* 7.06:1 */
+  --ok: #1E6B34;
+  --ok-bg: #E2F2E5;         /* 5.63:1 */
+  --row-hover: #F6F8FA;
+
+  /* Type: Anek, five sizes only */
+  --font: "Anek", system-ui, sans-serif;
+  --fs-xl: 2rem;            /* 32px: page title, desktop */
+  --fs-l: 1.625rem;         /* 26px: page title on mobile, big counts */
+  --fs-m: 1.25rem;          /* 20px: section headings */
+  --fs-base: 1.0625rem;     /* 17px: body, inputs, buttons */
+  --fs-s: 0.9375rem;        /* 15px: hints, meta, secondary table lines */
+  --lh-latin: 1.55;
+  --lh-indic: 1.7;          /* matras and conjuncts need vertical room */
+  --fw-regular: 400;
+  --fw-label: 600;
+  --fw-heading: 700;
+
+  /* Space: 4 8 12 16 24 32 */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+
+  /* Shape */
+  --r: 6px;
+  --r-tag: 4px;
+  --rule: 1px;              /* dividers */
+  --edge: 2px;              /* inputs and secondary buttons */
+
+  /* Controls */
+  --control-h: 3rem;        /* 48px */
+  --control-h-small: 2.5rem;/* 40px, desktop only */
+  --touch-min: 2.75rem;     /* 44px: every tap target at least this */
+  --row-h: 3.125rem;        /* table rows, comfortable (~50px) */
+  --row-h-compact: 2.5rem;  /* compact rows on desktop (~40px) */
+
+  /* Layout */
+  --content-max: 72rem;
+  --header-h: 3.5rem;
+  --bottom-bar-h: 4rem;
+
+  /* Motion */
+  --t-fast: 120ms;
+
+  /* Overlays only: dialogs and menus. Nothing else casts a shadow. */
+  --shadow-overlay: 0 8px 24px rgb(15 27 39 / 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; }
+}

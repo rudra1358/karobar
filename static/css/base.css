@@ -1,0 +1,113 @@
+/* Element defaults and small utilities. Layout is in layout.css, components in components.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-latin);
+  overflow-wrap: break-word; /* long words and item codes wrap instead of widening the page */
+}
+
+/* Gujarati and Hindi need more line height, and never letter-spacing or text-transform:
+   both break joined letters. */
+:lang(gu), :lang(hi) {
+  line-height: var(--lh-indic);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+h1, h2, h3 {
+  margin: 0 0 var(--s-3);
+  font-weight: var(--fw-heading);
+  line-height: 1.25;
+}
+:lang(gu) :is(h1, h2, h3), :lang(hi) :is(h1, h2, h3) { line-height: 1.45; }
+h1 { font-size: var(--fs-l); }
+h2 { font-size: var(--fs-m); }
+h3 { font-size: var(--fs-base); }
+@media (min-width: 48rem) {
+  h1 { font-size: var(--fs-xl); }
+}
+
+p { margin: 0 0 var(--s-4); }
+small, .meta { font-size: var(--fs-s); color: var(--muted); }
+
+a { color: var(--primary); text-underline-offset: 0.15em; }
+a:hover { color: var(--primary-hover); text-decoration-thickness: 2px; }
+
+/* GOV.UK-style focus: yellow fill-ring plus a dark outer ring, visible on any background. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--ink);
+}
+a:focus-visible {
+  outline: none;
+  background: var(--focus);
+  color: var(--ink);
+  box-shadow: 0 -2px var(--focus), 0 4px var(--ink);
+  text-decoration: none;
+}
+
+img, svg { max-width: 100%; }
+
+/* Numbers that line up: every amount, quantity and count column. */
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* Icons from the Lucide sprite: <svg class="icon"><use href="...#i-name"></use></svg> */
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.25em;
+}
+
+/* Text for screen readers only. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--s-2);
+  top: -100px;
+  z-index: 100;
+  padding: var(--s-2) var(--s-3);
+  background: var(--focus);
+  color: var(--ink);
+  font-weight: var(--fw-label);
+}
+.skip-link:focus { top: var(--s-2); }
+
+/* htmx adds .htmx-request while waiting; we turned off its injected styles (D-010). */
+.htmx-indicator { opacity: 0; transition: opacity var(--t-fast); }
+.htmx-request .htmx-indicator, .htmx-request.htmx-indicator { opacity: 1; }
+
+[hidden] { display: none !important; }

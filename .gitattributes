@@ -15,3 +15,6 @@
 *.jpg binary
 *.ico binary
 *.mo binary
+
+# Vendored files must stay byte-for-byte identical to upstream (checksums in VENDORED.md).
+static/vendor/*.js -text -diff

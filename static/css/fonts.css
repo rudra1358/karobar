@@ -1,0 +1,76 @@
+/* One family, "Anek", built from three files per weight (D-022).
+   unicode-range tells the browser which file covers which characters, so a page in
+   English downloads only the Latin file, and a Gujarati page adds only the Gujarati one.
+   Files are made by tools/build_fonts.py; keep the ranges in step with that script. */
+
+/* Latin, including ₹ (U+20B9) */
+@font-face {
+  font-family: "Anek";
+  src: url("../fonts/anek-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20B9, U+2122, U+2190-2193, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Anek";
+  src: url("../fonts/anek-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20B9, U+2122, U+2190-2193, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Anek";
+  src: url("../fonts/anek-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20B9, U+2122, U+2190-2193, U+2212, U+FEFF, U+FFFD;
+}
+
+/* Devanagari (Hindi) */
+@font-face {
+  font-family: "Anek";
+  src: url("../fonts/anek-devanagari-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: "Anek";
+  src: url("../fonts/anek-devanagari-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: "Anek";
+  src: url("../fonts/anek-devanagari-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+/* Gujarati */
+@font-face {
+  font-family: "Anek";
+  src: url("../fonts/anek-gujarati-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0A80-0AFF, U+200C-200D, U+25CC, U+A830-A839;
+}
+@font-face {
+  font-family: "Anek";
+  src: url("../fonts/anek-gujarati-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0A80-0AFF, U+200C-200D, U+25CC, U+A830-A839;
+}
+@font-face {
+  font-family: "Anek";
+  src: url("../fonts/anek-gujarati-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0A80-0AFF, U+200C-200D, U+25CC, U+A830-A839;
+}
