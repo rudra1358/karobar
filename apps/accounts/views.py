@@ -20,6 +20,7 @@ from django.contrib.auth.views import redirect_to_login
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render, resolve_url
 from django.urls import reverse, reverse_lazy
+from django.utils import translation
 from django.utils.decorators import method_decorator
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
@@ -253,7 +254,8 @@ class NewPasswordView(auth_views.PasswordResetConfirmView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, _("Your new password is saved."))
+        with translation.override(form.user.preferred_language):
+            messages.success(self.request, _("Your new password is saved."))
         services.apply_language(response, form.user.preferred_language)
         return response
 
@@ -274,7 +276,9 @@ def account(request: HttpRequest) -> HttpResponse:
             email=data["email"],
             preferred_language=data["preferred_language"],
         )
-        messages.success(request, _("Your details are saved."))
+        # The next page is in the language just chosen, so the message is too.
+        with translation.override(data["preferred_language"]):
+            messages.success(request, _("Your details are saved."))
         response = redirect("accounts:account")
         services.apply_language(response, data["preferred_language"])
         return response

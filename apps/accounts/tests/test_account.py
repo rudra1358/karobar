@@ -4,6 +4,7 @@ import pytest
 from django.conf import settings
 from django.test import Client
 from django.urls import reverse
+from django.utils import translation
 
 from apps.accounts import two_factor
 from apps.accounts.models import User
@@ -32,6 +33,11 @@ def test_save_your_details(user_client, user):
         "gu",
     )
     assert response.cookies[settings.LANGUAGE_COOKIE_NAME].value == "gu"
+    # The "saved" message is in the language just chosen, like the page after it.
+    with translation.override("gu"):
+        saved = translation.gettext("Your details are saved.")
+    assert saved != "Your details are saved."
+    assert saved in user_client.get(ACCOUNT).content.decode()
 
 
 def test_an_email_can_only_be_used_once(user_client):

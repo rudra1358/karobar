@@ -146,9 +146,10 @@ def invite(request: HttpRequest, token: str) -> HttpResponse:
 
 def _joined(request: HttpRequest, found) -> HttpResponse:
     request.session[SESSION_KEY] = str(found.business.public_id)
-    messages.success(
-        request, _("You have joined %(business)s.") % {"business": found.business.name}
-    )
+    # Written in the person's own language: the next page will be in it.
+    with translation.override(request.user.preferred_language):
+        text = _("You have joined %(business)s.") % {"business": found.business.name}
+    messages.success(request, text)
     return redirect("core:home")
 
 
