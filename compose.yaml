@@ -1,0 +1,68 @@
+# Local development stack. Start it with:  docker compose up --build
+#
+#   db       PostgreSQL 18. Data lives in the named volume `pgdata`, so it survives restarts.
+#   migrate  Runs `manage.py migrate` as the owner role, then exits.
+#   web      Django's development server on http://localhost:8000, as the app role.
+#            Your source folder is bind-mounted at /app, so edits show up without rebuilding.
+#
+# Values like ${DB_APP_PASSWORD} come from the git-ignored .env file (copy .env.example).
+name: karobar
+
+x-app: &app
+  build:
+    context: .
+    target: dev
+  image: karobar-dev
+  volumes:
+    - .:/app
+  environment: &app-env
+    DJANGO_SETTINGS_MODULE: config.settings.dev
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
+    DATABASE_URL: postgres://karobar_app:${DB_APP_PASSWORD}@db:5432/karobar
+    DATABASE_OWNER_URL: postgres://karobar_owner:${DB_OWNER_PASSWORD}@db:5432/karobar
+
+services:
+  db:
+    image: postgres:18-trixie
+    environment:
+      POSTGRES_DB: karobar
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD}
+      # Read by docker/postgres/init/01-roles.sh on the very first start only.
+      KAROBAR_OWNER_PASSWORD: ${DB_OWNER_PASSWORD}
+      KAROBAR_APP_PASSWORD: ${DB_APP_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:5432:5432"  # this computer only, never the local network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d karobar"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *app
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    environment:
+      <<: *app-env
+      # Migrations change tables, so they run as the owner role.
+      DATABASE_URL: postgres://karobar_owner:${DB_OWNER_PASSWORD}@db:5432/karobar
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    <<: *app
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:

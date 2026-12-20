@@ -1,0 +1,16 @@
+# Keep the build context small and secret-free.
+.env
+.env.*
+!.env.example
+.git/
+.venv/
+.claude/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+staticfiles/
+media/
+test-results/
+playwright-report/
+tools/.cache/
+docs/
