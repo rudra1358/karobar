@@ -12,3 +12,7 @@ DATABASES = {"default": env.dj_db_url("DATABASE_OWNER_URL")}
 
 # Argon2 is slow on purpose; tests create many users. Never use MD5 outside tests.
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+
+# WhiteNoise serves files straight from static/ and picks up edits; no collectstatic needed.
+WHITENOISE_USE_FINDERS = True
+WHITENOISE_AUTOREFRESH = True

@@ -9,3 +9,7 @@ DEBUG = True
 SECRET_KEY = env.str("DJANGO_SECRET_KEY", default="django-insecure-dev-only-not-for-production")
 
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
+
+# WhiteNoise serves files straight from static/ and picks up edits; no collectstatic needed.
+WHITENOISE_USE_FINDERS = True
+WHITENOISE_AUTOREFRESH = True

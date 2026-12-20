@@ -64,10 +64,20 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "apps.core.context_processors.app",
             ],
         },
     },
 ]
+
+# Django's message levels mapped to our toast kinds (components/toast.html).
+MESSAGE_TAGS = {
+    10: "info",  # DEBUG
+    20: "info",  # INFO
+    25: "ok",  # SUCCESS
+    30: "warn",  # WARNING
+    40: "danger",  # ERROR
+}
 
 # --- Database ----------------------------------------------------------------
 # DATABASE_URL looks like postgres://user:password@host:5432/name

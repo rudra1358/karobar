@@ -1,0 +1,65 @@
+{% load static i18n core %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · {{ PRODUCT_NAME }}</title>
+  {# The Latin regular face is needed on every page, so it starts downloading at once. #}
+  <link rel="preload" href="{% static 'fonts/anek-latin-400.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/layout.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  {# htmx settings that keep it compatible with a strict Content Security Policy (D-010). #}
+  <meta name="htmx-config" content='{"allowEval": false, "allowScriptTags": false, "includeIndicatorStyles": false, "selfRequestsOnly": true}'>
+  <script src="{% static 'vendor/htmx-2.0.11.min.js' %}" defer></script>
+  <script type="module" src="{% static 'js/app.js' %}"></script>
+</head>
+{# htmx sends this header with every request, so Django's CSRF check passes. #}
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <a class="skip-link" href="#main">{% translate "Skip to main content" %}</a>
+
+  <header class="app-header">
+    <a class="app-header__brand" href="{% url 'core:home' %}">{% block business_name %}{{ PRODUCT_NAME }}{% endblock %}</a>
+    {% if nav_primary %}
+    <nav class="top-nav" aria-label="{% translate 'Main' %}">
+      {% for link in nav_primary %}
+      <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{% icon link.icon %}<span>{{ link.label }}</span></a>
+      {% endfor %}
+    </nav>
+    {% endif %}
+    <div class="app-header__tools">{% block header_tools %}{% endblock %}</div>
+  </header>
+
+  {% block sub_nav %}{% endblock %}
+
+  <main id="main" class="page" tabindex="-1">
+    {% block breadcrumbs %}{% endblock %}
+    {% block page_header %}
+    <div class="page-header">
+      <h1>{% block heading %}{% endblock %}</h1>
+      {% block primary_action %}{% endblock %}
+    </div>
+    {% endblock %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% if nav_bottom %}
+  <nav class="bottom-bar" aria-label="{% translate 'Main' %}">
+    {% for link in nav_bottom %}
+    <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{% icon link.icon %}<span>{{ link.label }}</span></a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
+  {# Toasts appear here; aria-live makes screen readers read them out. #}
+  <div id="toasts" class="toasts" role="status" aria-live="polite">
+    {% for message in messages %}
+    {% include "components/toast.html" with message=message.message kind=message.tags %}
+    {% endfor %}
+  </div>
+  <template id="toast-template">{% include "components/toast.html" with message="" kind="ok" %}</template>
+</body>
+</html>

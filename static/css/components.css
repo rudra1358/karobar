@@ -1,0 +1,76 @@
+/* Components: buttons, fields, tables, badges, dialogs, toasts, lists...
+   Each one is shown on /styleguide/. Add a component there when you add it here. */
+
+/* ---- Icon-only button (close, search): always has an aria-label ---------------- */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.icon-button:hover { background: rgb(15 27 39 / 0.06); }
+
+/* ---- List of links (More page, settings menus) --------------------------------- */
+.link-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: var(--rule) solid var(--border);
+  border-radius: var(--r);
+}
+.link-list li + li { border-top: var(--rule) solid var(--border); }
+.link-list a {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--control-h);
+  padding: var(--s-2) var(--s-4);
+  color: var(--ink);
+  font-weight: var(--fw-label);
+  text-decoration: none;
+}
+.link-list a span { flex: 1; }
+.link-list a:hover { background: var(--row-hover); }
+
+/* ---- Toasts ----------------------------------------------------------------------- */
+.toasts {
+  position: fixed;
+  inset-inline: var(--s-3);
+  bottom: calc(var(--bottom-bar-h) + var(--s-3) + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: grid;
+  gap: var(--s-2);
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  max-width: 32rem;
+  margin-inline: auto;
+  width: 100%;
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
+  border: var(--rule) solid currentColor;
+  border-radius: var(--r);
+  background: var(--surface);
+  box-shadow: var(--shadow-overlay);
+  font-weight: var(--fw-label);
+  pointer-events: auto;
+}
+.toast__message { flex: 1; margin: 0; color: var(--ink); }
+.toast--ok { color: var(--ok); background: var(--ok-bg); }
+.toast--info { color: var(--primary); background: var(--surface); }
+.toast--warn { color: var(--warn); background: var(--warn-bg); }
+.toast--danger { color: var(--danger); background: var(--danger-bg); }
+.toast .icon-button { color: var(--ink); }
+
+@media (min-width: 64rem) {
+  .toasts { inset-inline: auto var(--s-5); bottom: var(--s-5); width: 26rem; }
+}

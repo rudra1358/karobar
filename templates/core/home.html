@@ -1,12 +1,7 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home · Karobar</title>
-</head>
-<body>
-  <h1>Karobar</h1>
-  <p>The app is running.</p>
-</body>
-</html>
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Home" %}{% endblock %}
+{% block heading %}{% translate "Home" %}{% endblock %}
+{% block content %}
+<p>{% blocktranslate %}{{ PRODUCT_NAME }} is being built. Stock, purchase orders and tasks will appear here as each part is finished.{% endblocktranslate %}</p>
+{% endblock %}

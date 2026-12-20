@@ -1,0 +1,6 @@
+{% load i18n core %}{# A toast: message + close button. kind is ok, info, warn or danger. #}
+<div class="toast toast--{{ kind|default:'ok' }}" data-kind="{{ kind|default:'ok' }}">
+  {% if kind == "danger" %}{% icon "circle-x" %}{% elif kind == "warn" %}{% icon "triangle-alert" %}{% elif kind == "info" %}{% icon "info" %}{% else %}{% icon "circle-check" %}{% endif %}
+  <p class="toast__message" data-toast-message>{{ message }}</p>
+  <button type="button" class="icon-button" data-toast-close>{% icon "x" _("Close message") %}</button>
+</div>

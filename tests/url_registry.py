@@ -18,6 +18,7 @@ TENANT_OBJECT = "tenant_object"
 
 URLS: dict[str, str] = {
     "core:home": PUBLIC,
+    "core:more": PUBLIC,
 }
 
 # Whole namespaces we don't list one by one.

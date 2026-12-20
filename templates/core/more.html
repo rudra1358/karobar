@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "More" %}{% endblock %}
+{% block heading %}{% translate "More" %}{% endblock %}
+{% block content %}
+{% if more_links %}
+<ul class="link-list">
+  {% for link in more_links %}
+  <li><a href="{{ link.url }}">{% icon link.icon %}<span>{{ link.label }}</span>{% icon "chevron-right" %}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% block more_extra %}{% endblock %}
+{% endblock %}

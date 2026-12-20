@@ -1,0 +1,167 @@
+/* Page frame: header, navigation, main area (DESIGN.md, D-023).
+   Mobile first. Desktop layout starts at 64rem (1024px): below that, seven sections in
+   Gujarati or Hindi don't fit in one row, so tablets get the mobile bottom bar too. */
+
+/* ---- Header --------------------------------------------------------------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--header-h);
+  padding: var(--s-2) var(--s-4);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  color: var(--on-primary);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-heading);
+  text-decoration: none;
+}
+.app-header__brand:hover { color: var(--on-primary); text-decoration: underline; }
+
+.app-header__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-inline-start: auto;
+}
+
+/* Desktop top navigation: hidden on small screens, where the bottom bar takes over. */
+.top-nav { display: none; }
+
+/* ---- Main area ---------------------------------------------------------------- */
+.page {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--s-4) var(--s-4) calc(var(--bottom-bar-h) + var(--s-6) + env(safe-area-inset-bottom));
+}
+.page:focus { outline: none; }
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+.page-header h1 { margin: 0; }
+
+/* Back link (mobile) and breadcrumbs (desktop) sit above the page title. */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: var(--touch-min);
+  font-weight: var(--fw-label);
+}
+.breadcrumbs { display: none; }
+
+/* ---- Sub-navigation (sections within Stock, Purchases, ...) ------------------- */
+.sub-nav {
+  display: flex;
+  gap: var(--s-5);
+  padding: 0 var(--s-4);
+  overflow-x: auto;
+  background: var(--surface);
+  border-bottom: var(--rule) solid var(--border);
+}
+.sub-nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: var(--fw-label);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.sub-nav a[aria-current] { color: var(--primary); border-bottom-color: var(--primary); }
+
+/* ---- Mobile bottom bar ---------------------------------------------------------- */
+.bottom-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: var(--edge) solid var(--ink);
+}
+.bottom-bar a {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--bottom-bar-h);
+  padding: var(--s-1);
+  color: var(--ink-2);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-label);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+.bottom-bar a .icon { width: 1.5rem; height: 1.5rem; }
+/* The current item is underlined, not shown by colour alone (WCAG 1.4.1). */
+.bottom-bar a[aria-current] {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+/* ---- Desktop -------------------------------------------------------------------------- */
+@media (min-width: 64rem) {
+  .app-header {
+    flex-wrap: nowrap;
+    gap: var(--s-5);
+    min-height: 3.75rem;
+    padding: 0 var(--s-6);
+  }
+  .app-header__brand { font-size: 1.125rem; }
+
+  .top-nav {
+    display: flex;
+    align-self: stretch;
+    gap: var(--s-1);
+  }
+  .top-nav a {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: 0 var(--s-3);
+    color: var(--on-primary);
+    font-weight: var(--fw-label);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 4px solid transparent;
+  }
+  .top-nav a:hover { background: rgb(255 255 255 / 0.1); }
+  .top-nav a[aria-current] {
+    border-bottom-color: var(--on-primary);
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .sub-nav { padding: 0 var(--s-6); }
+
+  .page { padding: var(--s-5) var(--s-6) var(--s-6); }
+
+  .bottom-bar { display: none; }
+  .back-link { display: none; }
+  .breadcrumbs { display: block; margin-bottom: var(--s-2); font-size: var(--fs-s); }
+}
