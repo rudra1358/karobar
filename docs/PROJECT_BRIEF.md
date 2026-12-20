@@ -223,6 +223,7 @@ Every module has a list page, a detail page and create/edit pages, all using the
 - Password reset by email for owners. For staff, the owner resets the password from the Team page, which generates a one-time setup link to share on WhatsApp. **No SMS OTP in v1:** commercial SMS in India needs DLT registration and costs money. Note it as a later option.
 - Optional TOTP two-factor authentication for owners; **required** for Rudra's platform admin.
 - **First-login setup**, with every step skippable and progress saved: (1) business details and "Are you GST registered?"; (2) language and units; (3) add items: import Excel/CSV, add a few by hand, or skip; (4) invite the team with a link shared on WhatsApp. Afterwards, Home shows a setup checklist until it's completed or dismissed.
+  - Built in two parts (D-027): Phase 2 has steps 1, 2 (language only) and 4. Phase 3 adds units to step 2 and the "add items" step, because units and items arrive then. Owners who finished setup before Phase 3 see the new steps on the Home checklist.
 
 ### 8.2 Team and roles
 
@@ -470,7 +471,7 @@ Login/logout/password reset, invites, Business/Membership/Role, tenant middlewar
 
 ### Phase 3: Items and stock
 
-Units, categories, locations, items, stock in/out/correct/transfer, the ledger, low stock, import/export.
+Units, categories, locations, items, stock in/out/correct/transfer, the ledger, low stock, import/export. First-login setup gains units (in the language step) and "add items" (D-027).
 **Exit:** stock tests pass, including concurrency; import reports bad rows clearly.
 
 ### Phase 4: Suppliers and purchasing

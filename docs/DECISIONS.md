@@ -264,11 +264,11 @@ Everything else stays as in the brief.
 - **Decision: operator invites only** (Rudra, 2026-12-20, Phase 2 plan). A request-access form can come later if pilots need it; `Business.status` already has `pending` for it.
 - **Status:** Accepted (Rudra, 2026-12-20)
 
-## D-027 · First-login setup: "units" and "add items" join in Phase 3 ⚠ differs from the brief
+## D-027 · First-login setup: "units" and "add items" join in Phase 3 ⚠ changes the brief
 - The brief's setup (8.1) has four steps: details + GST, language **and units**, **add items**, invite the team. Units and items don't exist until Phase 3.
-- **Phase 2 builds three steps:** details + GST, language, invite the team. The step list lives in one place (`apps/businesses/setup.py`, `STEPS`), so Phase 3 adds "units" to the language step and an "add items" step before the team step. Phase 3 also decides how owners who finished setup earlier see the new steps (probably on the Home checklist).
-- **Brief:** not changed yet. Proposed: note in 8.1 that the units and items steps arrive with Phase 3. Needs Rudra's approval.
-- **Status:** Assumption, inside the approved Phase 2 plan (Claude, 2026-12-20). Rudra to confirm.
+- **Phase 2 builds three steps:** details + GST, language, invite the team. The step list lives in one place (`apps/businesses/setup.py`, `STEPS`), so Phase 3 adds "units" to the language step and an "add items" step before the team step. Owners who finished setup before Phase 3 see the new steps on the Home checklist.
+- **Brief changed:** Section 8.1 (first-login setup) and the Phase 3 line in Section 16, on 2026-12-21, with Rudra's approval.
+- **Status:** Accepted (Rudra, 2026-12-21)
 
 ## D-028 · Security numbers
 | What | Value | Where |

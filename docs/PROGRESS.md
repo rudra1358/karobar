@@ -50,7 +50,7 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
 - After pulling changes that add a package, rebuild: `docker compose up --build`.
 
 ## Next steps
-1. Rudra reviews Phase 2: run the demo, read the learning doc, and check D-026 to D-036, especially **D-027** (setup steps for units and items wait for Phase 3; it changes the brief's 8.1 and needs your OK) and **D-033** (who can get a sign-in link).
+1. Rudra reviews Phase 2: run the demo, read the learning doc, and check D-026 to D-036, especially **D-033** (who can get a sign-in link). D-027 is approved: the brief now says units and "add items" join setup in Phase 3.
 2. Optional exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 3. Start Phase 3 with `/plan`.
 
