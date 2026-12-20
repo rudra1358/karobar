@@ -1,0 +1,90 @@
+[project]
+name = "karobar"
+version = "0.1.0"
+description = "Stock, purchase orders and team tasks for small Indian businesses."
+readme = "CLAUDE.md"
+requires-python = ">=3.14,<3.15"
+# Exact pins, checked 2026-12-20 (docs/DECISIONS.md D-004). uv.lock pins every
+# sub-dependency too. Change a pin only with a reason in the commit message.
+dependencies = [
+    "django==6.1.4",
+    "psycopg[binary]==3.3.10",
+    "environs[django]==15.3.0",
+    "argon2-cffi==25.1.0",
+    "whitenoise==6.12.0",
+    "phonenumbers==9.0.45",
+    "django-phonenumber-field==9.1.0",
+    "gunicorn==27.0.1",
+    "weasyprint==70.0",
+    "pillow==13.0.0",
+    "openpyxl==3.1.5",
+    # Used from Phase 2 onwards; pinned now so the lock file is one reviewed set.
+    "django-axes==9.1.0",
+    "django-otp==1.8.1",
+    "django-scopes==2.2.0",
+    "django-storages==1.14.6",
+    "boto3==1.45.5",
+    "sentry-sdk==2.78.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-django==4.14.0",
+    "factory-boy==3.3.3",
+    "playwright==1.66.1",
+    "pytest-playwright==0.10.0",
+    "axe-playwright-python==0.1.10",
+    "ruff==0.17.8",
+    "pre-commit==4.7.0",
+    "pre-commit-hooks==6.0.0",
+    "pip-audit==2.10.1",
+    "django-debug-toolbar==9.0.0",
+    # tools/build_fonts.py: static instances, subsetting and woff2 output
+    "fonttools==4.69.1",
+    "brotli==1.2.1",
+]
+
+[tool.uv]
+# This is an application, not a library: don't build or install it as a package.
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-exclude = ["docs/design/mockups", "docs/research", "*/migrations/*"]
+# Apply the excludes even when pre-commit passes file names explicitly.
+force-exclude = true
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # import order
+    "B",        # bugbear: likely bugs
+    "UP",       # pyupgrade: modern syntax
+    "DJ",       # Django-specific checks
+    "S",        # bandit: security smells
+    "SIM",      # simplifications
+    "RUF",      # ruff's own rules
+]
+ignore = [
+    "RUF012",   # Django's Meta/admin class attributes are fine as plain lists
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106"]   # assert and fake passwords are fine in tests
+"tests/**" = ["S101", "S105", "S106"]
+"config/settings/*.py" = ["F405", "F403"]   # settings files use `from .base import *`
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config", "tests"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+testpaths = ["apps", "tests"]
+addopts = "--strict-markers -ra"
+markers = [
+    "e2e: browser tests with Playwright (slower; need a running live server)",
+]
