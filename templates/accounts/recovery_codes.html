@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Save your recovery codes" %}{% endblock %}
+{% block heading %}{% translate "Save your recovery codes" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>{% translate "Two-step sign-in is on. If you lose your phone, each of these codes lets you sign in once. Write them down or take a photo, and keep them somewhere safe. You won't see them again." %}</p>
+  <ul class="recovery-codes" translate="no">
+    {% for code in codes %}<li>{{ code }}</li>{% endfor %}
+  </ul>
+  <p><a class="button button--primary" href="{{ next }}">{% translate "I have saved the codes" %}</a></p>
+</div>
+{% endblock %}

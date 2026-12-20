@@ -112,6 +112,28 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* Small phones: the account button shows initials; the name stays for screen readers. */
+.header-menu__initials {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.18);
+  font-size: var(--fs-s);
+}
+@media (max-width: 47.99rem) {
+  .header-menu__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (min-width: 48rem) {
+  .header-menu__initials { display: none; }
+}
 .header-menu__item {
   display: flex;
   align-items: center;
@@ -436,3 +458,12 @@ a.list-row:hover { background: var(--row-hover); color: var(--ink); }
   .filters__fields .field { margin-bottom: var(--s-3); }
 }
 .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+
+/* ---- Two-step sign-in set-up ----------------------------------------------------------- */
+.steps { padding-inline-start: 1.25rem; }
+.steps > li { margin-bottom: var(--s-4); }
+.qr { margin-top: var(--s-3); }
+.qr svg { display: block; }  /* drawn at its own size: segno adds no viewBox */
+.disclosure > summary { min-height: var(--touch-min); display: flex; align-items: center; color: var(--primary); cursor: pointer; text-decoration: underline; }
+.setup-key, .recovery-codes { font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace; font-size: var(--fs-m); letter-spacing: 0.05em; }
+.recovery-codes { display: grid; grid-template-columns: repeat(2, max-content); gap: var(--s-2) var(--s-6); padding: var(--s-4); list-style: none; background: var(--surface); border: var(--rule) solid var(--border); border-radius: var(--r); }

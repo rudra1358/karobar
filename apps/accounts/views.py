@@ -6,18 +6,26 @@ browser a brand-new session key, so a key planted before sign-in is useless), th
 redirects to `?next=` if it points at this site, or to LOGIN_REDIRECT_URL.
 """
 
+from urllib.parse import urlencode
+
 from django.conf import settings
 from django.contrib.auth import views as auth_views
-from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import redirect_to_login
+from django.http import Http404, HttpRequest, HttpResponse
+from django.shortcuts import redirect, render, resolve_url
+from django.urls import reverse
 from django.utils.decorators import method_decorator
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 from django.views.i18n import set_language as django_set_language
 
 from apps.core.ratelimit import ratelimit
 
-from . import services
-from .forms import SignInForm
+from . import services, two_factor
+from .forms import CodeForm, SignInForm
+from .middleware import otp_exempt
 
 LOCKOUT_MINUTES = int(settings.AXES_COOLOFF_TIME.total_seconds() // 60)
 
@@ -40,11 +48,20 @@ class SignInView(auth_views.LoginView):
         services.apply_language(response, self.request.user.preferred_language)
         return response
 
+    def get_success_url(self):
+        url = super().get_success_url()
+        if self.request.user.two_factor_enabled:
+            # Password is right; now the code (TwoFactorMiddleware would send them anyway).
+            return f"{reverse('accounts:verify')}?{urlencode({'next': url})}"
+        return url
 
+
+@method_decorator(otp_exempt, name="dispatch")
 class SignOutView(auth_views.LogoutView):
     """POST only (a link could be triggered by another site); then back to sign-in."""
 
 
+@otp_exempt
 @require_POST
 def set_language(request: HttpRequest) -> HttpResponse:
     """Django's language switcher, plus: remember the choice on the person's account."""
@@ -57,3 +74,107 @@ def set_language(request: HttpRequest) -> HttpResponse:
 def locked_out(request: HttpRequest, original_response=None, credentials=None) -> HttpResponse:
     """Shown by django-axes (settings.AXES_LOCKOUT_CALLABLE) after too many wrong passwords."""
     return render(request, "accounts/locked_out.html", {"minutes": LOCKOUT_MINUTES}, status=429)
+
+
+# --- Two-factor sign-in ----------------------------------------------------------------
+
+
+def _user_key(request: HttpRequest) -> str:
+    return f"user:{request.user.pk}"
+
+
+@otp_exempt
+@login_required
+@ratelimit("2fa-verify", limit=10, window=15 * 60, key=_user_key)
+def verify(request: HttpRequest) -> HttpResponse:
+    """The second sign-in step: the code from the app, or a recovery code."""
+    next_url = _safe_next(request) or resolve_url(settings.LOGIN_REDIRECT_URL)
+    if not request.user.two_factor_enabled or request.user.is_verified():
+        return redirect(next_url)
+    form = CodeForm(
+        request.POST or None,
+        check=lambda code: two_factor.verify(request, code),
+        wrong_message=_(
+            "That code didn't work. Codes change every 30 seconds: use the newest one."
+        ),
+    )
+    if request.method == "POST" and form.is_valid():
+        return redirect(next_url)
+    return render(request, "accounts/verify.html", {"form": form, "next": next_url})
+
+
+@login_required
+def two_factor_setup(request: HttpRequest) -> HttpResponse:
+    """Turn on two-factor sign-in: scan the QR code, type the first code, save the
+    recovery codes. Required for operator staff.
+
+    Someone who already has 2FA and hasn't typed a code this session never gets here:
+    TwoFactorMiddleware sends them to the code page first. So a stolen password alone
+    can't replace their authenticator app.
+    """
+    user = request.user
+    if request.method == "POST":
+        device = two_factor.pending_device(user)
+        if device is None:  # set-up was restarted in another tab: show a fresh QR code
+            return redirect(request.get_full_path())
+        codes: list[str] = []
+
+        def check(code: str) -> bool:
+            codes.extend(two_factor.confirm_setup(request, device, code) or [])
+            return bool(codes)
+
+        form = CodeForm(
+            request.POST,
+            check=check,
+            wrong_message=_(
+                "That code didn't work. Check the app shows %(product)s, then type the newest code."
+            )
+            % {"product": settings.PRODUCT_NAME},
+        )
+        if form.is_valid():
+            next_url = _safe_next(request) or resolve_url(settings.LOGIN_REDIRECT_URL)
+            return render(
+                request, "accounts/recovery_codes.html", {"codes": codes, "next": next_url}
+            )
+    else:
+        if user.two_factor_enabled and "again" not in request.GET:
+            return render(
+                request,
+                "accounts/two_factor_on.html",
+                {"codes_left": two_factor.recovery_codes_left(user)},
+            )
+        device = two_factor.start_setup(user)
+        form = CodeForm()
+    return render(
+        request,
+        "accounts/two_factor_setup.html",
+        {
+            "form": form,
+            "qr": two_factor.qr_svg(device, _("QR code for your authenticator app")),
+            "key": two_factor.setup_key(device),
+            "next": _safe_next(request),
+        },
+    )
+
+
+def _safe_next(request: HttpRequest) -> str:
+    """?next= or POSTed next, only if it points at this site."""
+    candidate = request.POST.get("next") or request.GET.get("next") or ""
+    if candidate and url_has_allowed_host_and_scheme(
+        candidate, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+    ):
+        return candidate
+    return ""
+
+
+def admin_login(request: HttpRequest) -> HttpResponse:
+    """The Django admin's own login page, replaced: everyone signs in on our page, and
+    staff must have two-factor sign-in before the admin opens."""
+    if not request.user.is_authenticated:
+        return redirect_to_login(request.get_full_path())
+    if not request.user.is_staff:
+        raise Http404
+    query = urlencode({"next": request.GET.get("next", "/")})
+    if not request.user.two_factor_enabled:
+        return redirect(f"{reverse('accounts:two_factor')}?{query}")
+    return redirect(f"{reverse('accounts:verify')}?{query}")

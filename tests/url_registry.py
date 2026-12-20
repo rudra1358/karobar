@@ -66,6 +66,9 @@ URLS: dict[str, Spec] = {
     "accounts:login": Public(methods=("GET", "POST")),
     # POST only; signing out when not signed in is harmless.
     "accounts:logout": Public(methods=("POST",), ok_status=302),
+    # Without 2FA turned on, the code page just sends you on.
+    "accounts:verify": SignedIn(methods=("GET", "POST"), ok_status=302),
+    "accounts:two_factor": SignedIn(methods=("GET", "POST")),
     "set_language": Public(methods=("POST",), ok_status=302),
     "businesses:switch": SignedIn(methods=("POST",), ok_status=404),  # 404: no business sent
     "businesses:activity": Tenant(perm="audit.view"),

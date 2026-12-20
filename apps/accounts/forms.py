@@ -49,3 +49,33 @@ class SignInForm(AuthenticationForm):
         password.widget = forms.PasswordInput(
             attrs={"class": "input", "autocomplete": "current-password"}
         )
+
+
+class CodeForm(forms.Form):
+    """One code: 6 digits from the authenticator app, or a recovery code."""
+
+    code = forms.CharField(
+        label=_("Code"),
+        max_length=20,
+        error_messages={"required": _("Enter the code")},
+        widget=forms.TextInput(
+            attrs={
+                "class": "input input--short",
+                "autocomplete": "one-time-code",
+                "autocapitalize": "none",
+                "spellcheck": "false",
+                "autofocus": True,
+            }
+        ),
+    )
+
+    def __init__(self, *args, check=None, wrong_message="", **kwargs):
+        super().__init__(*args, **kwargs)
+        self._check = check
+        self._wrong = wrong_message
+
+    def clean_code(self):
+        code = self.cleaned_data["code"]
+        if self._check is not None and not self._check(code):
+            raise forms.ValidationError(self._wrong)
+        return code

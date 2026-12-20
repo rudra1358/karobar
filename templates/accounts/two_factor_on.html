@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Two-step sign-in" %}{% endblock %}
+{% block heading %}{% translate "Two-step sign-in" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p><span class="tag tag--ok">{% icon "circle-check" %}{% translate "On" %}</span></p>
+  <p>{% blocktranslate count left=codes_left %}You have {{ left }} recovery code left.{% plural %}You have {{ left }} recovery codes left.{% endblocktranslate %}</p>
+  <p><a class="button" href="?again=1">{% translate "Move to a new phone" %}</a></p>
+</div>
+{% endblock %}

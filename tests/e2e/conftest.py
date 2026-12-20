@@ -13,7 +13,7 @@ import pytest
 from django.conf import settings
 from django.test import Client
 
-from apps.accounts.tests.factories import UserFactory
+from apps.accounts.tests.factories import UserFactory, sign_in_verified
 
 # Playwright's sync API runs an event loop in this thread; Django refuses database
 # calls from such a thread unless told it is safe. In tests it is.
@@ -37,8 +37,7 @@ class OpenedPage:
 @pytest.fixture
 def staff_cookies(live_server):
     """A signed-in operator, without typing a password: copy the session cookie."""
-    client = Client()
-    client.force_login(UserFactory(is_staff=True))
+    client = sign_in_verified(Client(), UserFactory(is_staff=True))
     session = client.cookies[settings.SESSION_COOKIE_NAME].value
     return [{"name": settings.SESSION_COOKIE_NAME, "value": session, "url": live_server.url}]
 

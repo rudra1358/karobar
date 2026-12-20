@@ -37,6 +37,9 @@ INSTALLED_APPS = [
     "phonenumber_field",
     "django_scopes",
     "axes",
+    "django_otp",
+    "django_otp.plugins.otp_totp",  # authenticator apps
+    "django_otp.plugins.otp_static",  # recovery codes
     "apps.core",
     "apps.accounts",
     "apps.gst",
@@ -62,6 +65,10 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    # Adds request.user.is_verified(): has a 2FA code been typed in this session?
+    "django_otp.middleware.OTPMiddleware",
+    # With 2FA on and no code typed yet, every page sends you to the code page.
+    "apps.accounts.middleware.TwoFactorMiddleware",
     # Sets request.business and request.membership, and limits every tenant query in
     # the view to that business (apps/businesses/middleware.py).
     "apps.businesses.middleware.TenantMiddleware",
@@ -143,6 +150,9 @@ AXES_LOCKOUT_CALLABLE = "apps.accounts.views.locked_out"
 AXES_DISABLE_ACCESS_LOG = True
 AXES_VERBOSE = False
 AXES_CLIENT_STR_CALLABLE = "apps.accounts.axes.client_str"
+
+# Two-factor sign-in (apps/accounts/two_factor.py): the name the authenticator app shows.
+OTP_TOTP_ISSUER = PRODUCT_NAME
 
 # --- Cache (used by the rate limiter) ---------------------------------------------------
 # The database, so every gunicorn worker shares the same counts. The table is made by

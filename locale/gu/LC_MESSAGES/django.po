@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 23:07+0530\n"
+"POT-Creation-Date: 2026-12-20 23:26+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -58,6 +58,14 @@ msgstr "પાસવર્ડ"
 msgid "Enter your password"
 msgstr "તમારો પાસવર્ડ લખો"
 
+#: apps/accounts/forms.py:58
+msgid "Code"
+msgstr "કોડ"
+
+#: apps/accounts/forms.py:60
+msgid "Enter the code"
+msgstr "કોડ લખો"
+
 #: apps/accounts/models.py:64
 msgid "mobile number"
 msgstr "મોબાઇલ નંબર"
@@ -98,17 +106,38 @@ msgstr ""
 msgid "joined"
 msgstr "જોડાયા"
 
-#: apps/accounts/models.py:99
+#: apps/accounts/models.py:93
+msgid "two-factor sign-in"
+msgstr "બે-પગલાં સાઇન ઇન"
+
+#: apps/accounts/models.py:102
 msgid "user"
 msgstr "યુઝર"
 
-#: apps/accounts/models.py:100
+#: apps/accounts/models.py:103
 msgid "users"
 msgstr "યુઝર્સ"
 
-#: apps/accounts/models.py:106
+#: apps/accounts/models.py:109
 msgid "Someone already uses this email address."
 msgstr "આ ઇમેઇલ સરનામું કોઈ બીજું વાપરે છે."
+
+#: apps/accounts/views.py:97
+msgid ""
+"That code didn't work. Codes change every 30 seconds: use the newest one."
+msgstr "આ કોડ ચાલ્યો નહીં. કોડ દર 30 સેકન્ડે બદલાય છે: સૌથી નવો કોડ વાપરો."
+
+#: apps/accounts/views.py:128
+#, python-format
+msgid ""
+"That code didn't work. Check the app shows %(product)s, then type the newest "
+"code."
+msgstr ""
+"આ કોડ ચાલ્યો નહીં. ઍપમાં %(product)s દેખાય છે તે તપાસો, પછી સૌથી નવો કોડ લખો."
+
+#: apps/accounts/views.py:152
+msgid "QR code for your authenticator app"
+msgstr "તમારી ઑથેન્ટિકેટર ઍપ માટે QR કોડ"
 
 #: apps/businesses/audit.py:21
 msgid "Created the business"
@@ -858,6 +887,25 @@ msgstr ""
 msgid "Back to sign in"
 msgstr "સાઇન ઇન પર પાછા જાઓ"
 
+#: templates/accounts/recovery_codes.html:3
+#: templates/accounts/recovery_codes.html:4
+msgid "Save your recovery codes"
+msgstr "તમારા રિકવરી કોડ સાચવો"
+
+#: templates/accounts/recovery_codes.html:7
+msgid ""
+"Two-step sign-in is on. If you lose your phone, each of these codes lets you "
+"sign in once. Write them down or take a photo, and keep them somewhere safe. "
+"You won't see them again."
+msgstr ""
+"બે-પગલાં સાઇન ઇન ચાલુ છે. ફોન ખોવાઈ જાય તો આમાંનો દરેક કોડ એક વાર સાઇન ઇન "
+"કરવા દે છે. તેને લખી લો અથવા ફોટો પાડી લો, અને સલામત જગ્યાએ રાખો. આ કોડ ફરી "
+"નહીં દેખાય."
+
+#: templates/accounts/recovery_codes.html:11
+msgid "I have saved the codes"
+msgstr "મેં કોડ સાચવી લીધા"
+
 #: templates/accounts/sign_in.html:3 templates/accounts/sign_in.html:4
 #: templates/accounts/sign_in.html:14
 msgid "Sign in"
@@ -870,6 +918,80 @@ msgstr "પાસવર્ડ ભૂલી ગયા? તમારા વ્ય�
 #: templates/accounts/sign_in.html:18 templates/core/more.html:20
 msgid "Language"
 msgstr "ભાષા"
+
+#: templates/accounts/two_factor_on.html:3
+#: templates/accounts/two_factor_on.html:4
+msgid "Two-step sign-in"
+msgstr "બે-પગલાં સાઇન ઇન"
+
+#: templates/accounts/two_factor_on.html:7
+msgid "On"
+msgstr "ચાલુ"
+
+#: templates/accounts/two_factor_on.html:8
+#, python-format
+msgid "You have %(left)s recovery code left."
+msgid_plural "You have %(left)s recovery codes left."
+msgstr[0] "તમારી પાસે %(left)s રિકવરી કોડ બાકી છે."
+msgstr[1] "તમારી પાસે %(left)s રિકવરી કોડ બાકી છે."
+
+#: templates/accounts/two_factor_on.html:9
+msgid "Move to a new phone"
+msgstr "નવા ફોન પર લઈ જાઓ"
+
+#: templates/accounts/two_factor_setup.html:3
+#: templates/accounts/two_factor_setup.html:4
+#: templates/accounts/two_factor_setup.html:25
+msgid "Turn on two-step sign-in"
+msgstr "બે-પગલાં સાઇન ઇન ચાલુ કરો"
+
+#: templates/accounts/two_factor_setup.html:7
+msgid ""
+"After your password, you will also type a code from an app on your phone. "
+"Someone who learns your password still can't sign in."
+msgstr ""
+"પાસવર્ડ પછી તમે ફોનની એક ઍપમાંથી કોડ પણ લખશો. કોઈને તમારો પાસવર્ડ ખબર પડી જાય"
+" તો પણ તે સાઇન ઇન નહીં કરી શકે."
+
+#: templates/accounts/two_factor_setup.html:9
+msgid ""
+"Install an authenticator app on your phone, such as Google Authenticator or "
+"Microsoft Authenticator."
+msgstr ""
+"ફોનમાં ઑથેન્ટિકેટર ઍપ ઇન્સ્ટોલ કરો, જેમ કે Google Authenticator અથવા "
+"Microsoft Authenticator."
+
+#: templates/accounts/two_factor_setup.html:11
+msgid "In the app, add an account and scan this QR code."
+msgstr "ઍપમાં એકાઉન્ટ ઉમેરો અને આ QR કોડ સ્કેન કરો."
+
+#: templates/accounts/two_factor_setup.html:14
+msgid "Can't scan it? Type this key instead"
+msgstr "સ્કેન નથી થતો? તેના બદલે આ કી લખો"
+
+#: templates/accounts/two_factor_setup.html:18
+msgid "Type the 6-digit code the app shows."
+msgstr "ઍપમાં દેખાતો 6 અંકનો કોડ લખો."
+
+#: templates/accounts/verify.html:3 templates/accounts/verify.html:4
+msgid "Enter your code"
+msgstr "તમારો કોડ લખો"
+
+#: templates/accounts/verify.html:7
+msgid ""
+"Open your authenticator app and type the 6-digit code it shows. Lost your "
+"phone? Type one of your recovery codes instead."
+msgstr ""
+"તમારી ઑથેન્ટિકેટર ઍપ ખોલો અને તેમાં દેખાતો 6 અંકનો કોડ લખો. ફોન ખોવાઈ ગયો? "
+"તેના બદલે તમારો કોઈ એક રિકવરી કોડ લખો."
+
+#: templates/accounts/verify.html:14
+msgid "Continue"
+msgstr "આગળ વધો"
+
+#: templates/accounts/verify.html:19 templates/base.html:49
+msgid "Sign out"
+msgstr "સાઇન આઉટ કરો"
 
 #: templates/base.html:23
 msgid "Skip to main content"
@@ -886,10 +1008,6 @@ msgstr "ભાષા:"
 #: templates/base.html:44
 msgid "Account:"
 msgstr "એકાઉન્ટ:"
-
-#: templates/base.html:49
-msgid "Sign out"
-msgstr "સાઇન આઉટ કરો"
 
 #: templates/businesses/activity.html:3 templates/businesses/activity.html:4
 #: templates/core/more.html:16

@@ -7,7 +7,14 @@ Every new URL must also be registered in tests/url_registry.py (the test fails o
 from django.contrib import admin
 from django.urls import include, path
 
-from apps.accounts.views import set_language
+from apps.accounts.views import admin_login, set_language
+
+# The Django admin: operator staff with two-factor sign-in only. Its own login page is
+# replaced by ours (apps/accounts/views.py:admin_login).
+admin.site.login = admin_login
+admin.site.has_permission = lambda request: (
+    request.user.is_active and request.user.is_staff and request.user.is_verified()
+)
 
 urlpatterns = [
     path("admin/", admin.site.urls),

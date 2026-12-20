@@ -74,3 +74,10 @@ def field_widget(field):
     if field.errors:
         attrs["aria-invalid"] = "true"
     return field.as_widget(attrs=attrs)
+
+
+@register.filter
+def initials(name: str) -> str:
+    """{{ "Meena Shah"|initials }} -> "MS": the account button on small phones."""
+    words = (name or "").split()
+    return "".join(word[0] for word in words[:2]).upper()

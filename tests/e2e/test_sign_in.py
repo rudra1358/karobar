@@ -71,3 +71,25 @@ def test_lockout_page_in_hindi(open_page):
         page.locator("form:has(#id_password) button[type=submit]").click()
     expect(page.get_by_role("heading", level=1)).to_have_text(t("hi", "Signing in is paused"))
     assert accessibility_violations(page) == []
+
+
+def test_two_step_sign_in_set_up_and_use(open_page, owner_cookies):
+    from apps.accounts import two_factor
+    from apps.accounts.models import User
+    from apps.accounts.tests.factories import current_code
+
+    opened = open_page("/account/two-factor/", lang="gu", cookies=owner_cookies)
+    page = opened.page
+    SCREENSHOTS.mkdir(parents=True, exist_ok=True)
+    page.screenshot(path=SCREENSHOTS / "two-factor-setup-gu-phone.png", full_page=True)
+    assert horizontal_overflow(page) == 0
+    assert small_tap_targets(page) == []
+    assert accessibility_violations(page) == []
+
+    owner = User.objects.get(two_factor_enabled=False, memberships__isnull=False)
+    page.locator("#id_code").fill(current_code(two_factor.pending_device(owner)))
+    page.locator("form:has(#id_code) button[type=submit]").click()
+    expect(page.locator(".recovery-codes li")).to_have_count(10)
+    page.screenshot(path=SCREENSHOTS / "recovery-codes-gu-phone.png", full_page=True)
+    assert accessibility_violations(page) == []
+    assert opened.problems == []

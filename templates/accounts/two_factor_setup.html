@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Turn on two-step sign-in" %}{% endblock %}
+{% block heading %}{% translate "Turn on two-step sign-in" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>{% translate "After your password, you will also type a code from an app on your phone. Someone who learns your password still can't sign in." %}</p>
+  <ol class="steps">
+    <li>{% translate "Install an authenticator app on your phone, such as Google Authenticator or Microsoft Authenticator." %}</li>
+    <li>
+      {% translate "In the app, add an account and scan this QR code." %}
+      <div class="qr">{{ qr|safe }}</div>
+      <details class="disclosure">
+        <summary>{% translate "Can't scan it? Type this key instead" %}</summary>
+        <p class="setup-key" translate="no">{{ key }}</p>
+      </details>
+    </li>
+    <li>{% translate "Type the 6-digit code the app shows." %}</li>
+  </ol>
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.code %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="button button--primary" type="submit">{% translate "Turn on two-step sign-in" %}</button>
+  </form>
+</div>
+{% endblock %}

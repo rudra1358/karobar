@@ -20,6 +20,7 @@
 .app-header__brand {
   display: flex;
   align-items: center;
+  min-width: 0;  /* lets a long business name shrink and end in "…" */
   min-height: var(--touch-min);
   color: var(--on-primary);
   font-size: var(--fs-base);
@@ -27,6 +28,11 @@
   text-decoration: none;
 }
 .app-header__brand:hover { color: var(--on-primary); text-decoration: underline; }
+.app-header__brand > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 47.99rem) {
+  .app-header { flex-wrap: nowrap; gap: var(--s-2); }
+  .app-header__tools { flex: none; gap: var(--s-1); }
+}
 
 .app-header__tools {
   display: flex;

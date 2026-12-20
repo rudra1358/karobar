@@ -88,6 +88,9 @@ class User(AbstractBaseUser, PermissionsMixin):
     # Part of every session's fingerprint (see get_session_auth_hash). Adding 1 signs this
     # person out everywhere else: "Log out on all other devices".
     session_version = models.PositiveIntegerField(default=0, editable=False)
+    # Kept in step with the person's django-otp devices by apps/accounts/two_factor.py, so
+    # checking "does this person use 2FA?" costs no extra query on every page.
+    two_factor_enabled = models.BooleanField(_("two-factor sign-in"), default=False, editable=False)
 
     objects = UserManager()
 

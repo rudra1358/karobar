@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Enter your code" %}{% endblock %}
+{% block heading %}{% translate "Enter your code" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>{% translate "Open your authenticator app and type the 6-digit code it shows. Lost your phone? Type one of your recovery codes instead." %}</p>
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.code %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="button-row">
+      <button class="button button--primary" type="submit">{% translate "Continue" %}</button>
+    </div>
+  </form>
+  <form class="section" method="post" action="{% url 'accounts:logout' %}">
+    {% csrf_token %}
+    <button class="button button--link" type="submit">{% translate "Sign out" %}</button>
+  </form>
+</div>
+{% endblock %}

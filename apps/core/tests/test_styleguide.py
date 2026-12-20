@@ -4,7 +4,7 @@ import pytest
 from django.conf import settings
 from django.urls import reverse
 
-from apps.accounts.tests.factories import UserFactory
+from apps.accounts.tests.factories import UserFactory, sign_in_verified
 
 pytestmark = pytest.mark.django_db
 
@@ -13,8 +13,7 @@ STYLEGUIDE = "/styleguide/"
 
 @pytest.fixture
 def staff_client(client):
-    client.force_login(UserFactory(is_staff=True))
-    return client
+    return sign_in_verified(client, UserFactory(is_staff=True))
 
 
 def test_anonymous_visitor_is_sent_to_login(client):

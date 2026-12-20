@@ -8,7 +8,8 @@ must NOT get in, and checks they are refused in the right way:
                          the permission -> 403; role with it -> allowed.
     TenantObject pages   signed in to business B, asking for business A's object by GET and
                          POST -> 404, and A's row is unchanged.
-    Operator pages       anonymous -> sign-in; anyone who isn't operator staff -> 404.
+    Operator pages       anonymous -> sign-in; anyone who isn't operator staff -> 404;
+                         staff without two-step sign-in -> sent to set it up.
     Signed-in pages      anonymous -> sign-in.
 
 It also checks each view is decorated with exactly what the registry says, so the
@@ -24,7 +25,7 @@ from django_scopes import scope
 from django_scopes.exceptions import ScopeError
 
 from apps.accounts.decorators import OPERATOR
-from apps.accounts.tests.factories import UserFactory
+from apps.accounts.tests.factories import UserFactory, sign_in_verified
 from apps.businesses import permissions, services
 from apps.businesses.models import Business, Role
 from apps.businesses.permissions import SystemRole
@@ -236,7 +237,11 @@ def test_operator_page_is_hidden_from_everyone_else(name, spec):
     assert send(signed_in(UserFactory()), spec, url).status_code == 404
     owner = make_member(make_business(), SystemRole.OWNER).user
     assert send(signed_in(owner), spec, url).status_code == 404
-    assert send(signed_in(UserFactory(is_staff=True)), spec, url).status_code == spec.ok_status
+    staff = UserFactory(is_staff=True)
+    response = send(signed_in(staff), spec, url)
+    assert response.status_code == 302
+    assert response["Location"].startswith(reverse("accounts:two_factor"))
+    assert send(sign_in_verified(Client(), staff), spec, url).status_code == spec.ok_status
 
 
 @pytest.mark.parametrize(("name", "spec"), entries(SignedIn))
