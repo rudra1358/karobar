@@ -1,0 +1,113 @@
+"""Settings shared by every environment.
+
+Values that differ between machines (secrets, database address, hosts) come from
+environment variables, read with `environs`. In Docker they come from `.env`
+through compose.yaml; `.env` is git-ignored, `.env.example` shows the names.
+"""
+
+from pathlib import Path
+
+from environs import Env
+
+env = Env()
+env.read_env()  # load .env if it exists; real environment variables win
+
+# karobar/ (the folder that holds manage.py)
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+PRODUCT_NAME = "Karobar"  # working name until the product name is decided
+
+DEBUG = False
+ALLOWED_HOSTS: list[str] = env.list("DJANGO_ALLOWED_HOSTS", default=[])
+
+# --- Apps --------------------------------------------------------------------
+# An "app" is a Python package with models, views and templates for one area.
+# Django's own apps come first, then libraries, then ours (apps/...).
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "phonenumber_field",
+    "apps.core",
+]
+
+# --- Middleware ----------------------------------------------------------------
+# Each request passes through these top to bottom; the response goes back up.
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+
+ROOT_URLCONF = "config.urls"
+WSGI_APPLICATION = "config.wsgi.application"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ],
+        },
+    },
+]
+
+# --- Database ----------------------------------------------------------------
+# DATABASE_URL looks like postgres://user:password@host:5432/name
+# At runtime the app connects as `karobar_app`, a role that can read and write
+# rows but cannot change tables. Migrations run as `karobar_owner` (D-007).
+DATABASES = {"default": env.dj_db_url("DATABASE_URL")}
+DATABASES["default"]["CONN_MAX_AGE"] = 60
+DATABASES["default"]["CONN_HEALTH_CHECKS"] = True
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# --- Passwords -----------------------------------------------------------------
+# Argon2 first: new passwords are hashed with it. The others only verify old hashes.
+PASSWORD_HASHERS = [
+    "django.contrib.auth.hashers.Argon2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    "django.contrib.auth.hashers.ScryptPasswordHasher",
+]
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {"min_length": 8},
+    },
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+
+# --- Language, time and numbers ------------------------------------------------------
+LANGUAGE_CODE = "en"
+USE_I18N = True
+TIME_ZONE = "Asia/Kolkata"  # display zone; the database stores UTC
+USE_TZ = True
+# Off on purpose: it would also put commas in years and IDs ("2,026"). Money uses
+# our own `inr` filter with Indian grouping instead (D-012).
+USE_THOUSAND_SEPARATOR = False
+
+PHONENUMBER_DEFAULT_REGION = "IN"  # "98765 43210" is read as +91 98765 43210
+
+# --- Static files (CSS, JS, fonts, icons) -----------------------------------------
+STATIC_URL = "/static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
+STATIC_ROOT = BASE_DIR / "staticfiles"  # `collectstatic` copies everything here
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}

@@ -1,0 +1,14 @@
+"""Settings for pytest."""
+
+from .base import *
+
+SECRET_KEY = "test-only-secret-key-not-used-anywhere-else"  # noqa: S105
+DEBUG = False
+ALLOWED_HOSTS = ["testserver", "localhost", "127.0.0.1"]
+
+# The test runner creates and drops its own database (test_<name>), so it
+# connects as the owner role, which may create databases. The app role may not.
+DATABASES = {"default": env.dj_db_url("DATABASE_OWNER_URL")}
+
+# Argon2 is slow on purpose; tests create many users. Never use MD5 outside tests.
+PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
