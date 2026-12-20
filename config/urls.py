@@ -7,10 +7,14 @@ Every new URL must also be registered in tests/url_registry.py (the test fails o
 from django.contrib import admin
 from django.urls import include, path
 
+from apps.accounts.views import set_language
+
 urlpatterns = [
     path("admin/", admin.site.urls),
-    # Django's language switcher view: POST a language code, it sets the cookie.
-    path("i18n/", include("django.conf.urls.i18n")),
+    # The language switcher: POST a language code, it sets the cookie (and, when signed
+    # in, saves the choice on the account).
+    path("i18n/setlang/", set_language, name="set_language"),
+    path("", include("apps.accounts.urls")),
     path("", include("apps.core.urls")),
 ]
 

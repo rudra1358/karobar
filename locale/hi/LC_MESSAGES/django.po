@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 22:34+0530\n"
+"POT-Creation-Date: 2026-12-20 22:49+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -27,37 +27,68 @@ msgstr "अनुमतियाँ"
 msgid "Record"
 msgstr "रिकॉर्ड"
 
-#: apps/accounts/models.py:62
+#: apps/accounts/forms.py:19
+msgid ""
+"The mobile number or email, or the password, is not right. Check both and try"
+" again."
+msgstr ""
+"मोबाइल नंबर या ईमेल, या पासवर्ड सही नहीं है। दोनों जाँचकर फिर कोशिश करें।"
+
+#: apps/accounts/forms.py:21
+msgid "This account is turned off. Ask your business owner to turn it on."
+msgstr "यह अकाउंट बंद है। इसे चालू करने के लिए अपने व्यवसाय के मालिक से कहें।"
+
+#: apps/accounts/forms.py:25
+msgid "Remember this device for 30 days"
+msgstr "इस डिवाइस को 30 दिन याद रखें"
+
+#: apps/accounts/forms.py:33
+msgid "Mobile number or email"
+msgstr "मोबाइल नंबर या ईमेल"
+
+#: apps/accounts/forms.py:35
+msgid "Enter your mobile number or email"
+msgstr "अपना मोबाइल नंबर या ईमेल लिखें"
+
+#: apps/accounts/forms.py:47
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: apps/accounts/forms.py:48
+msgid "Enter your password"
+msgstr "अपना पासवर्ड लिखें"
+
+#: apps/accounts/models.py:64
 msgid "mobile number"
 msgstr "मोबाइल नंबर"
 
-#: apps/accounts/models.py:64
+#: apps/accounts/models.py:66
 msgid "email address"
 msgstr "ईमेल पता"
 
-#: apps/accounts/models.py:65
+#: apps/accounts/models.py:67
 msgid "full name"
 msgstr "पूरा नाम"
 
-#: apps/accounts/models.py:67
+#: apps/accounts/models.py:69
 msgid "language"
 msgstr "भाषा"
 
-#: apps/accounts/models.py:73
+#: apps/accounts/models.py:75
 msgid "active"
 msgstr "सक्रिय"
 
-#: apps/accounts/models.py:75
+#: apps/accounts/models.py:77
 msgid "Turn off instead of deleting, so past records keep their author."
 msgstr ""
 "डिलीट करने के बजाय बंद करें, ताकि पुराने रिकॉर्ड में लिखने वाले का नाम बना "
 "रहे।"
 
-#: apps/accounts/models.py:78
+#: apps/accounts/models.py:80
 msgid "operator staff"
 msgstr "ऑपरेटर स्टाफ"
 
-#: apps/accounts/models.py:81
+#: apps/accounts/models.py:83
 msgid ""
 "Can open the Django admin and the styleguide. Only for the people who run the"
 " app, never for business owners or their staff."
@@ -65,19 +96,19 @@ msgstr ""
 "Django admin और स्टाइलगाइड खोल सकते हैं। सिर्फ़ ऐप चलाने वालों के लिए, "
 "बिज़नेस मालिकों या उनके स्टाफ के लिए कभी नहीं।"
 
-#: apps/accounts/models.py:85
+#: apps/accounts/models.py:87
 msgid "joined"
 msgstr "जुड़े"
 
-#: apps/accounts/models.py:94
+#: apps/accounts/models.py:99
 msgid "user"
 msgstr "यूज़र"
 
-#: apps/accounts/models.py:95
+#: apps/accounts/models.py:100
 msgid "users"
 msgstr "यूज़र्स"
 
-#: apps/accounts/models.py:101
+#: apps/accounts/models.py:106
 msgid "Someone already uses this email address."
 msgstr "यह ईमेल पता कोई और इस्तेमाल कर रहा है।"
 
@@ -419,11 +450,11 @@ msgid "Out of stock"
 msgstr "स्टॉक खत्म"
 
 #: apps/core/tests/test_errors.py:84 templates/404.html:2 templates/404.html:3
-#: tests/e2e/test_pages.py:91
+#: tests/e2e/test_pages.py:92
 msgid "Page not found"
 msgstr "पेज नहीं मिला"
 
-#: apps/core/views.py:52 templates/core/styleguide.html:202
+#: apps/core/views.py:56 templates/core/styleguide.html:202
 msgid "Order saved as draft."
 msgstr "ऑर्डर ड्राफ्ट के रूप में सेव हो गया।"
 
@@ -649,6 +680,16 @@ msgstr ""
 "लिंक पुराना हो सकता है, या पते में टाइपिंग की गलती हो सकती है। पता जाँचें, या"
 " होम से फिर से शुरू करें।"
 
+#: templates/429.html:2 templates/429.html:3
+msgid "Too many tries"
+msgstr "बहुत ज़्यादा कोशिशें"
+
+#: templates/429.html:4
+msgid "For your safety, this page is paused. Wait 15 minutes, then try again."
+msgstr ""
+"आपकी सुरक्षा के लिए यह पेज कुछ देर के लिए रोका गया है। 15 मिनट रुकें, फिर "
+"कोशिश करें।"
+
 #: templates/500.html:2 templates/500.html:3
 msgid "Something went wrong on our side"
 msgstr "हमारी तरफ़ कुछ गड़बड़ हो गई"
@@ -661,11 +702,54 @@ msgstr ""
 "आपका पिछला बदलाव शायद सेव नहीं हुआ। उसे जाँचें, और कुछ मिनट बाद फिर से कोशिश "
 "करें।"
 
+#: templates/accounts/locked_out.html:3 templates/accounts/locked_out.html:4
+msgid "Signing in is paused"
+msgstr "साइन इन कुछ देर के लिए बंद है"
+
+#: templates/accounts/locked_out.html:7
+#, python-format
+msgid ""
+"The password was wrong too many times. For your safety, signing in with this "
+"number is paused. Wait %(minutes)s minute, then try again."
+msgid_plural ""
+"The password was wrong too many times. For your safety, signing in with this "
+"number is paused. Wait %(minutes)s minutes, then try again."
+msgstr[0] ""
+"पासवर्ड कई बार गलत लिखा गया। आपकी सुरक्षा के लिए इस नंबर से साइन इन कुछ देर "
+"के लिए बंद है। %(minutes)s मिनट रुकें, फिर कोशिश करें।"
+msgstr[1] ""
+"पासवर्ड कई बार गलत लिखा गया। आपकी सुरक्षा के लिए इस नंबर से साइन इन कुछ देर "
+"के लिए बंद है। %(minutes)s मिनट रुकें, फिर कोशिश करें।"
+
+#: templates/accounts/locked_out.html:8
+msgid ""
+"If you have forgotten your password, ask your business owner for a new sign-"
+"in link."
+msgstr ""
+"पासवर्ड भूल गए हों, तो अपने व्यवसाय के मालिक से नई साइन-इन लिंक माँगें।"
+
+#: templates/accounts/locked_out.html:9
+msgid "Back to sign in"
+msgstr "साइन इन पर वापस जाएँ"
+
+#: templates/accounts/sign_in.html:3 templates/accounts/sign_in.html:4
+#: templates/accounts/sign_in.html:14
+msgid "Sign in"
+msgstr "साइन इन करें"
+
+#: templates/accounts/sign_in.html:16
+msgid "Forgot your password? Ask your business owner for a new sign-in link."
+msgstr "पासवर्ड भूल गए? अपने व्यवसाय के मालिक से नई साइन-इन लिंक माँगें।"
+
+#: templates/accounts/sign_in.html:18 templates/core/more.html:14
+msgid "Language"
+msgstr "भाषा"
+
 #: templates/base.html:23
 msgid "Skip to main content"
 msgstr "मुख्य हिस्से पर जाएँ"
 
-#: templates/base.html:28 templates/base.html:60
+#: templates/base.html:28 templates/base.html:71
 msgid "Main"
 msgstr "मुख्य"
 
@@ -673,17 +757,33 @@ msgstr "मुख्य"
 msgid "Language:"
 msgstr "भाषा:"
 
+#: templates/base.html:44
+msgid "Account:"
+msgstr "अकाउंट:"
+
+#: templates/base.html:48
+msgid "Sign out"
+msgstr "साइन आउट करें"
+
 #: templates/components/error_summary.html:7
 msgid "There is a problem"
 msgstr "कुछ गड़बड़ है"
 
-#: templates/components/field.html:8 templates/components/field.html:18
+#: templates/components/field.html:9 templates/components/field.html:19
 msgid "Error:"
 msgstr "गलती:"
 
-#: templates/components/field.html:16
+#: templates/components/field.html:17
 msgid "(optional)"
 msgstr "(ज़रूरी नहीं)"
+
+#: templates/components/field.html:20
+msgid "Show"
+msgstr "दिखाएँ"
+
+#: templates/components/field.html:20
+msgid "Hide"
+msgstr "छिपाएँ"
 
 #: templates/components/toast.html:5
 msgid "Close message"
@@ -697,10 +797,6 @@ msgid ""
 msgstr ""
 "%(PRODUCT_NAME)s अभी बन रहा है। हर हिस्सा तैयार होने पर स्टॉक, खरीद ऑर्डर और "
 "काम यहाँ दिखेंगे।"
-
-#: templates/core/more.html:14
-msgid "Language"
-msgstr "भाषा"
 
 #: templates/core/styleguide.html:12
 msgid "Breadcrumb"

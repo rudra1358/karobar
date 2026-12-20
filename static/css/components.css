@@ -106,6 +106,30 @@
   box-shadow: var(--shadow-overlay);
 }
 
+.header-menu__name {
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.header-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--fw-label);
+  text-align: start;
+  cursor: pointer;
+}
+.header-menu__item:hover { background: var(--row-hover); }
+
 /* ---- Language switcher ----------------------------------------------------------------- */
 .language-switcher ul { margin: 0; padding: 0; list-style: none; }
 .language-switcher button {
@@ -243,6 +267,10 @@
   font-weight: var(--fw-label);
 }
 .input-affix .input { border-radius: 0 var(--r) var(--r) 0; }
+/* Password box with a "Show" button beside it. */
+.input-reveal { display: flex; gap: var(--s-2); }
+.input-reveal .input { flex: 1; min-width: 0; }
+.input-reveal .button { flex: none; }
 
 .checkbox { display: flex; align-items: flex-start; gap: var(--s-3); min-height: var(--touch-min); }
 .checkbox input { flex: none; width: 1.75rem; height: 1.75rem; margin: 0.25rem 0 0; accent-color: var(--primary); }

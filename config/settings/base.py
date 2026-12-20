@@ -5,6 +5,7 @@ environment variables, read with `environs`. In Docker they come from `.env`
 through compose.yaml; `.env` is git-ignored, `.env.example` shows the names.
 """
 
+from datetime import timedelta
 from pathlib import Path
 
 from django.conf.locale import LANG_INFO
@@ -35,6 +36,7 @@ INSTALLED_APPS = [
     "django.contrib.postgres",
     "phonenumber_field",
     "django_scopes",
+    "axes",
     "apps.core",
     "apps.accounts",
     "apps.gst",
@@ -62,6 +64,8 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # Last: turns a sign-in that django-axes refused into the "too many attempts" page.
+    "axes.middleware.AxesMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -105,6 +109,48 @@ DATABASES["default"]["CONN_HEALTH_CHECKS"] = True
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# --- Signing in -------------------------------------------------------------------
+# Asked in order by django.contrib.auth.authenticate() (see apps/accounts/backends.py).
+AUTHENTICATION_BACKENDS = [
+    "axes.backends.AxesStandaloneBackend",  # refuses while locked out
+    "apps.accounts.backends.PhoneOrEmailBackend",  # mobile number or email + password
+]
+LOGIN_URL = "accounts:login"  # where @login_required sends people who aren't signed in
+LOGIN_REDIRECT_URL = "core:home"
+LOGOUT_REDIRECT_URL = "accounts:login"
+
+# Sessions live in the database. "Remember this device" keeps one for 30 days;
+# otherwise it ends when the browser closes (apps/accounts/views.py).
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 30
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+
+# django-axes: 5 wrong passwords for the same number from the same IP -> that pair is
+# locked for 15 minutes. A right password resets the count. (D-008)
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = timedelta(minutes=15)
+AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]
+AXES_RESET_ON_SUCCESS = True
+# Trying again while locked doesn't restart the 15 minutes, so the page's promise holds.
+AXES_RESET_COOL_OFF_ON_FAILURE_DURING_LOCKOUT = False
+AXES_USERNAME_CALLABLE = "apps.accounts.axes.username"  # "98765 43210" == "+919876543210"
+AXES_CLIENT_IP_CALLABLE = "apps.core.ratelimit.client_ip"
+AXES_LOCKOUT_CALLABLE = "apps.accounts.views.locked_out"
+# Privacy: no table of every sign-in with IP and browser, and no numbers or IPs in logs.
+AXES_DISABLE_ACCESS_LOG = True
+AXES_VERBOSE = False
+AXES_CLIENT_STR_CALLABLE = "apps.accounts.axes.client_str"
+
+# --- Cache (used by the rate limiter) ---------------------------------------------------
+# The database, so every gunicorn worker shares the same counts. The table is made by
+# `manage.py createcachetable` (the migrate service runs it).
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "django_cache",
+    }
+}
+
 # --- Passwords -----------------------------------------------------------------
 # Argon2 first: new passwords are hashed with it. The others only verify old hashes.
 PASSWORD_HASHERS = [
@@ -136,6 +182,8 @@ LANGUAGES = [
 LANG_INFO.setdefault(
     "gu", {"bidi": False, "code": "gu", "name": "Gujarati", "name_local": "ગુજરાતી"}
 )
+# Django spells Hindi "हिंदी"; we use "हिन्दी" everywhere (LANGUAGES, the User choices).
+LANG_INFO["hi"] = {**LANG_INFO["hi"], "name_local": "हिन्दी"}
 LOCALE_PATHS = [BASE_DIR / "locale"]  # our .po/.mo files: locale/gu/, locale/hi/
 # The language choice is kept in a cookie for a year (no /gu/ prefixes in URLs, so the
 # same link works for everyone). From Phase 2 it is also saved on the User.
@@ -206,5 +254,7 @@ LOGGING = {
         # Replaces Django's default handlers, which would also e-mail errors to ADMINS.
         "django": {"handlers": ["console"], "level": "INFO", "propagate": False},
         "django.db.backends": {"level": "WARNING"},
+        # django-axes would log numbers and IP addresses; keep only its real errors.
+        "axes": {"level": "ERROR"},
     },
 }

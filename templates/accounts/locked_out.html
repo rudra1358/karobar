@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Signing in is paused" %}{% endblock %}
+{% block heading %}{% translate "Signing in is paused" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>{% blocktranslate count minutes=minutes %}The password was wrong too many times. For your safety, signing in with this number is paused. Wait {{ minutes }} minute, then try again.{% plural %}The password was wrong too many times. For your safety, signing in with this number is paused. Wait {{ minutes }} minutes, then try again.{% endblocktranslate %}</p>
+  <p>{% translate "If you have forgotten your password, ask your business owner for a new sign-in link." %}</p>
+  <p><a class="button" href="{% url 'accounts:login' %}">{% translate "Back to sign in" %}</a></p>
+</div>
+{% endblock %}

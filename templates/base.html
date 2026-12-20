@@ -39,6 +39,17 @@
         <summary>{% icon "languages" %}<span class="visually-hidden">{% translate "Language:" %} </span><span lang="{{ current_language }}">{{ current_info.name_local }}</span>{% icon "chevron-down" %}</summary>
         <div class="header-menu__panel">{% include "components/language_switcher.html" %}</div>
       </details>
+      {% if user.is_authenticated %}
+      <details class="header-menu">
+        <summary><span class="visually-hidden">{% translate "Account:" %} </span><span class="header-menu__name">{{ user.full_name }}</span>{% icon "chevron-down" %}</summary>
+        <div class="header-menu__panel">
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button class="header-menu__item" type="submit">{% icon "log-out" %}<span>{% translate "Sign out" %}</span></button>
+          </form>
+        </div>
+      </details>
+      {% endif %}
       {% endblock %}
     </div>
   </header>

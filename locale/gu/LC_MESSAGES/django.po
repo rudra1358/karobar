@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 22:34+0530\n"
+"POT-Creation-Date: 2026-12-20 22:49+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -27,35 +27,66 @@ msgstr "પરવાનગીઓ"
 msgid "Record"
 msgstr "રેકોર્ડ"
 
-#: apps/accounts/models.py:62
+#: apps/accounts/forms.py:19
+msgid ""
+"The mobile number or email, or the password, is not right. Check both and try"
+" again."
+msgstr ""
+"મોબાઇલ નંબર અથવા ઈમેલ, અથવા પાસવર્ડ ખોટો છે. બંને તપાસીને ફરી પ્રયત્ન કરો."
+
+#: apps/accounts/forms.py:21
+msgid "This account is turned off. Ask your business owner to turn it on."
+msgstr "આ એકાઉન્ટ બંધ છે. તેને ચાલુ કરવા તમારા વ્યવસાયના માલિકને કહો."
+
+#: apps/accounts/forms.py:25
+msgid "Remember this device for 30 days"
+msgstr "આ ડિવાઇસને 30 દિવસ યાદ રાખો"
+
+#: apps/accounts/forms.py:33
+msgid "Mobile number or email"
+msgstr "મોબાઇલ નંબર અથવા ઈમેલ"
+
+#: apps/accounts/forms.py:35
+msgid "Enter your mobile number or email"
+msgstr "તમારો મોબાઇલ નંબર અથવા ઈમેલ લખો"
+
+#: apps/accounts/forms.py:47
+msgid "Password"
+msgstr "પાસવર્ડ"
+
+#: apps/accounts/forms.py:48
+msgid "Enter your password"
+msgstr "તમારો પાસવર્ડ લખો"
+
+#: apps/accounts/models.py:64
 msgid "mobile number"
 msgstr "મોબાઇલ નંબર"
 
-#: apps/accounts/models.py:64
+#: apps/accounts/models.py:66
 msgid "email address"
 msgstr "ઇમેઇલ સરનામું"
 
-#: apps/accounts/models.py:65
+#: apps/accounts/models.py:67
 msgid "full name"
 msgstr "પૂરું નામ"
 
-#: apps/accounts/models.py:67
+#: apps/accounts/models.py:69
 msgid "language"
 msgstr "ભાષા"
 
-#: apps/accounts/models.py:73
+#: apps/accounts/models.py:75
 msgid "active"
 msgstr "સક્રિય"
 
-#: apps/accounts/models.py:75
+#: apps/accounts/models.py:77
 msgid "Turn off instead of deleting, so past records keep their author."
 msgstr "ડિલીટ કરવાને બદલે બંધ કરો, જેથી જૂના રેકોર્ડમાં લખનારનું નામ રહે."
 
-#: apps/accounts/models.py:78
+#: apps/accounts/models.py:80
 msgid "operator staff"
 msgstr "ઓપરેટર સ્ટાફ"
 
-#: apps/accounts/models.py:81
+#: apps/accounts/models.py:83
 msgid ""
 "Can open the Django admin and the styleguide. Only for the people who run the"
 " app, never for business owners or their staff."
@@ -63,19 +94,19 @@ msgstr ""
 "Django admin અને સ્ટાઇલગાઇડ ખોલી શકે. ફક્ત એપ ચલાવનાર લોકો માટે, બિઝનેસ "
 "માલિકો કે તેમના સ્ટાફ માટે ક્યારેય નહીં."
 
-#: apps/accounts/models.py:85
+#: apps/accounts/models.py:87
 msgid "joined"
 msgstr "જોડાયા"
 
-#: apps/accounts/models.py:94
+#: apps/accounts/models.py:99
 msgid "user"
 msgstr "યુઝર"
 
-#: apps/accounts/models.py:95
+#: apps/accounts/models.py:100
 msgid "users"
 msgstr "યુઝર્સ"
 
-#: apps/accounts/models.py:101
+#: apps/accounts/models.py:106
 msgid "Someone already uses this email address."
 msgstr "આ ઇમેઇલ સરનામું કોઈ બીજું વાપરે છે."
 
@@ -417,11 +448,11 @@ msgid "Out of stock"
 msgstr "સ્ટોક ખતમ"
 
 #: apps/core/tests/test_errors.py:84 templates/404.html:2 templates/404.html:3
-#: tests/e2e/test_pages.py:91
+#: tests/e2e/test_pages.py:92
 msgid "Page not found"
 msgstr "પેજ મળ્યું નથી"
 
-#: apps/core/views.py:52 templates/core/styleguide.html:202
+#: apps/core/views.py:56 templates/core/styleguide.html:202
 msgid "Order saved as draft."
 msgstr "ઓર્ડર ડ્રાફ્ટ તરીકે સચવાયો."
 
@@ -646,6 +677,16 @@ msgstr ""
 "લિંક જૂની હોઈ શકે, અથવા સરનામામાં ટાઇપિંગની ભૂલ હોઈ શકે. સરનામું તપાસો, અથવા "
 "હોમથી ફરી શરૂ કરો."
 
+#: templates/429.html:2 templates/429.html:3
+msgid "Too many tries"
+msgstr "ઘણા બધા પ્રયત્નો"
+
+#: templates/429.html:4
+msgid "For your safety, this page is paused. Wait 15 minutes, then try again."
+msgstr ""
+"તમારી સલામતી માટે આ પાનું થોડી વાર માટે રોક્યું છે. 15 મિનિટ રાહ જુઓ, પછી ફરી"
+" પ્રયત્ન કરો."
+
 #: templates/500.html:2 templates/500.html:3
 msgid "Something went wrong on our side"
 msgstr "અમારી બાજુએ કંઈક ખોટું થયું"
@@ -658,11 +699,54 @@ msgstr ""
 "તમારો છેલ્લો ફેરફાર કદાચ સેવ થયો નથી. તેને તપાસો, અને થોડી મિનિટ પછી ફરી "
 "પ્રયત્ન કરો."
 
+#: templates/accounts/locked_out.html:3 templates/accounts/locked_out.html:4
+msgid "Signing in is paused"
+msgstr "સાઇન ઇન થોડી વાર માટે બંધ છે"
+
+#: templates/accounts/locked_out.html:7
+#, python-format
+msgid ""
+"The password was wrong too many times. For your safety, signing in with this "
+"number is paused. Wait %(minutes)s minute, then try again."
+msgid_plural ""
+"The password was wrong too many times. For your safety, signing in with this "
+"number is paused. Wait %(minutes)s minutes, then try again."
+msgstr[0] ""
+"પાસવર્ડ ઘણી વાર ખોટો લખાયો. તમારી સલામતી માટે આ નંબરથી સાઇન ઇન થોડી વાર માટે "
+"બંધ છે. %(minutes)s મિનિટ રાહ જુઓ, પછી ફરી પ્રયત્ન કરો."
+msgstr[1] ""
+"પાસવર્ડ ઘણી વાર ખોટો લખાયો. તમારી સલામતી માટે આ નંબરથી સાઇન ઇન થોડી વાર માટે "
+"બંધ છે. %(minutes)s મિનિટ રાહ જુઓ, પછી ફરી પ્રયત્ન કરો."
+
+#: templates/accounts/locked_out.html:8
+msgid ""
+"If you have forgotten your password, ask your business owner for a new sign-"
+"in link."
+msgstr ""
+"પાસવર્ડ ભૂલી ગયા હો, તો તમારા વ્યવસાયના માલિક પાસે નવી સાઇન-ઇન લિંક માગો."
+
+#: templates/accounts/locked_out.html:9
+msgid "Back to sign in"
+msgstr "સાઇન ઇન પર પાછા જાઓ"
+
+#: templates/accounts/sign_in.html:3 templates/accounts/sign_in.html:4
+#: templates/accounts/sign_in.html:14
+msgid "Sign in"
+msgstr "સાઇન ઇન કરો"
+
+#: templates/accounts/sign_in.html:16
+msgid "Forgot your password? Ask your business owner for a new sign-in link."
+msgstr "પાસવર્ડ ભૂલી ગયા? તમારા વ્યવસાયના માલિક પાસે નવી સાઇન-ઇન લિંક માગો."
+
+#: templates/accounts/sign_in.html:18 templates/core/more.html:14
+msgid "Language"
+msgstr "ભાષા"
+
 #: templates/base.html:23
 msgid "Skip to main content"
 msgstr "મુખ્ય ભાગ પર જાઓ"
 
-#: templates/base.html:28 templates/base.html:60
+#: templates/base.html:28 templates/base.html:71
 msgid "Main"
 msgstr "મુખ્ય"
 
@@ -670,17 +754,33 @@ msgstr "મુખ્ય"
 msgid "Language:"
 msgstr "ભાષા:"
 
+#: templates/base.html:44
+msgid "Account:"
+msgstr "એકાઉન્ટ:"
+
+#: templates/base.html:48
+msgid "Sign out"
+msgstr "સાઇન આઉટ કરો"
+
 #: templates/components/error_summary.html:7
 msgid "There is a problem"
 msgstr "કંઈક ભૂલ છે"
 
-#: templates/components/field.html:8 templates/components/field.html:18
+#: templates/components/field.html:9 templates/components/field.html:19
 msgid "Error:"
 msgstr "ભૂલ:"
 
-#: templates/components/field.html:16
+#: templates/components/field.html:17
 msgid "(optional)"
 msgstr "(જરૂરી નથી)"
+
+#: templates/components/field.html:20
+msgid "Show"
+msgstr "બતાવો"
+
+#: templates/components/field.html:20
+msgid "Hide"
+msgstr "છુપાવો"
 
 #: templates/components/toast.html:5
 msgid "Close message"
@@ -694,10 +794,6 @@ msgid ""
 msgstr ""
 "%(PRODUCT_NAME)s હજી બની રહ્યું છે. દરેક ભાગ તૈયાર થાય તેમ સ્ટોક, ખરીદીના "
 "ઓર્ડર અને કામ અહીં દેખાશે."
-
-#: templates/core/more.html:14
-msgid "Language"
-msgstr "ભાષા"
 
 #: templates/core/styleguide.html:12
 msgid "Breadcrumb"

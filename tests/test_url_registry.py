@@ -52,6 +52,7 @@ def test_registry_has_no_stale_entries():
 def test_registry_uses_known_categories():
     known = {
         url_registry.PUBLIC,
+        url_registry.SIGNED_IN,
         url_registry.STAFF_ONLY,
         url_registry.TENANT,
         url_registry.TENANT_OBJECT,

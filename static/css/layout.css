@@ -171,3 +171,6 @@
 .error-page h1 { margin-top: var(--s-5); }
 .error-page__reference { color: var(--muted); }
 .error-page__code { color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: 0.05em; white-space: nowrap; }
+
+/* A single narrow column, for short forms such as sign-in. */
+.narrow { max-width: 30rem; }

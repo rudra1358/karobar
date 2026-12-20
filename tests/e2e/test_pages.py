@@ -31,8 +31,9 @@ def test_styleguide(open_page, staff_cookies, lang, viewport):
 @pytest.mark.parametrize("viewport", VIEWPORTS)
 def test_language_switcher_keeps_you_on_the_same_page(open_page, staff_cookies, viewport):
     page = open_page("/styleguide/", viewport=viewport, cookies=staff_cookies).page
-    page.locator(".header-menu summary").click()
-    page.locator(".header-menu").get_by_role("button", name="ગુજરાતી").click()
+    language_menu = page.locator(".header-menu").first
+    language_menu.locator("summary").click()
+    language_menu.get_by_role("button", name="ગુજરાતી").click()
     expect(page.locator("html")).to_have_attribute("lang", "gu")
     assert page.url.endswith("/styleguide/")
 

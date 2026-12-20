@@ -40,8 +40,8 @@ def test_bottom_bar_items_exist_in_primary_or_are_more():
     assert {item.key for item in navigation.BOTTOM} <= primary_keys | {"more"}
 
 
-def test_home_page_renders_the_layout(client):
-    response = client.get(reverse("core:home"))
+def test_home_page_renders_the_layout(user_client):
+    response = user_client.get(reverse("core:home"))
     assert response.status_code == 200
     html = response.content.decode()
     assert '<html lang="en"' in html
@@ -51,14 +51,17 @@ def test_home_page_renders_the_layout(client):
     assert settings.PRODUCT_NAME in html
 
 
-def test_more_page_renders(client):
-    response = client.get(reverse("core:more"))
+def test_more_page_renders(user_client):
+    response = user_client.get(reverse("core:more"))
     assert response.status_code == 200
 
 
-def test_pages_have_no_inline_scripts_or_handlers(client):
+@pytest.mark.parametrize("url_name", ["core:home", "accounts:login"])
+def test_pages_have_no_inline_scripts_or_handlers(client, user, url_name):
     """A strict Content Security Policy blocks inline JS, so there must be none."""
-    html = client.get(reverse("core:home")).content.decode()
+    if url_name != "accounts:login":
+        client.force_login(user)
+    html = client.get(reverse(url_name)).content.decode()
     assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html), "inline <script> found"
     assert not re.search(r"\son[a-z]+=", html), "inline event handler (onclick=...) found"
 

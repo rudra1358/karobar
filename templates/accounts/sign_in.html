@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Sign in" %}{% endblock %}
+{% block heading %}{% translate "Sign in" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.username %}
+    {% include "components/field.html" with field=form.password reveal=True %}
+    {% include "components/field.html" with field=form.remember %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="button button--primary" type="submit">{% translate "Sign in" %}</button>
+  </form>
+  <p class="meta section">{% translate "Forgot your password? Ask your business owner for a new sign-in link." %}</p>
+  <section class="section" aria-labelledby="language-heading">
+    <h2 id="language-heading">{% translate "Language" %}</h2>
+    {% include "components/language_switcher.html" with variant="list" %}
+  </section>
+</div>
+{% endblock %}

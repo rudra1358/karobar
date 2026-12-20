@@ -20,13 +20,13 @@ def staff_client(client):
 def test_anonymous_visitor_is_sent_to_login(client):
     response = client.get(STYLEGUIDE)
     assert response.status_code == 302
-    assert response["Location"].startswith(reverse("admin:login"))
+    assert response["Location"].startswith(reverse("accounts:login"))
 
 
 def test_logged_in_non_staff_cannot_open_it(client):
     client.force_login(UserFactory(is_staff=False))
     response = client.get(STYLEGUIDE)
-    assert response.status_code == 302  # back to the staff login, never the page
+    assert response.status_code == 404  # owners and staff don't learn the page exists
 
 
 @pytest.mark.parametrize("language", ["en", "gu", "hi"])

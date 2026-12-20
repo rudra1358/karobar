@@ -1,8 +1,8 @@
 # Local development stack. Start it with:  docker compose up --build
 #
 #   db       PostgreSQL 18. Data lives in the named volume `pgdata`, so it survives restarts.
-#   migrate  Compiles translations (.po -> .mo), runs `manage.py migrate` as the owner
-#            role, then exits. Runs on every `up`, so the app always matches the code.
+#   migrate  Compiles translations (.po -> .mo), runs `manage.py migrate` and
+#            `createcachetable` (the rate limiter's table) as the owner role, then exits. Runs on every `up`, so the app always matches the code.
 #   web      Django's development server on http://localhost:8000, as the app role.
 #            Your source folder is bind-mounted at /app, so edits show up without rebuilding.
 #
@@ -49,7 +49,10 @@ services:
     command:
       - sh
       - -c
-      - python manage.py compilemessages --ignore=.venv --ignore=docs && python manage.py migrate --noinput
+      - >-
+        python manage.py compilemessages --ignore=.venv --ignore=docs
+        && python manage.py migrate --noinput
+        && python manage.py createcachetable
     environment:
       <<: *app-env
       # Migrations change tables, so they run as the owner role.

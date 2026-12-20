@@ -5,27 +5,31 @@ Views stay thin: check permission, read input, call a service, render a template
 
 import json
 
-from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
+from apps.accounts.decorators import staff_required
+
 from . import navigation, styleguide_data
 from .forms import StyleguideDemoForm
 
 
+@login_required
 def home(request: HttpRequest) -> HttpResponse:
     """Home page. The real "Today" page arrives in Phase 6."""
     return render(request, "core/home.html")
 
 
+@login_required
 def more(request: HttpRequest) -> HttpResponse:
     """Mobile "More" page: the sections that don't fit in the bottom bar, and the language."""
     return render(request, "core/more.html", {"more_links": navigation.more_links(request)})
 
 
-@staff_member_required
+@staff_required
 def styleguide(request: HttpRequest) -> HttpResponse:
     """Every design token and component, in the active language. Operator staff only.
 
@@ -43,7 +47,7 @@ def styleguide(request: HttpRequest) -> HttpResponse:
     return render(request, "core/styleguide.html", ctx)
 
 
-@staff_member_required
+@staff_required
 @require_POST
 def styleguide_toast(request: HttpRequest) -> HttpResponse:
     """htmx demo: no page change, just a toast. The HX-Trigger header tells htmx to fire a

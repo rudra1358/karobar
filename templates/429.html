@@ -1,0 +1,4 @@
+{% extends "errors/layout.html" %}{% load i18n %}
+{% block title %}{% translate "Too many tries" %}{% endblock %}
+{% block heading %}{% translate "Too many tries" %}{% endblock %}
+{% block message %}<p>{% translate "For your safety, this page is paused. Wait 15 minutes, then try again." %}</p>{% endblock %}

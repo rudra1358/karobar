@@ -37,15 +37,17 @@ def test_language_switch_sets_cookie_and_returns_to_the_page(client):
     assert response.cookies[settings.LANGUAGE_COOKIE_NAME].value == "gu"
 
 
-def test_page_renders_in_the_chosen_language(client):
-    client.cookies[settings.LANGUAGE_COOKIE_NAME] = "hi"
-    html = client.get(reverse("core:home")).content.decode()
+def test_page_renders_in_the_chosen_language(user_client):
+    user_client.cookies[settings.LANGUAGE_COOKIE_NAME] = "hi"
+    html = user_client.get(reverse("core:home")).content.decode()
     assert '<html lang="hi"' in html
     assert "होम" in html
 
 
 def test_browser_language_is_used_when_no_choice_was_made(client):
-    html = client.get(reverse("core:home"), HTTP_ACCEPT_LANGUAGE="gu-IN,gu;q=0.9").content.decode()
+    html = client.get(
+        reverse("accounts:login"), HTTP_ACCEPT_LANGUAGE="gu-IN,gu;q=0.9"
+    ).content.decode()
     assert '<html lang="gu"' in html
 
 
@@ -56,10 +58,14 @@ def test_switch_rejects_unsafe_next_url(client):
     assert response["Location"] == "/"
 
 
-def test_language_names_are_shown_in_their_own_script(client):
-    html = client.get(reverse("core:more")).content.decode()
-    for name in ("English", "ગુજરાતી", "हिन्दी"):
-        assert name in html
+@pytest.mark.parametrize("page_language", ["en", "gu", "hi"])
+def test_language_names_are_shown_in_their_own_script(user_client, page_language):
+    user_client.cookies[settings.LANGUAGE_COOKIE_NAME] = page_language
+    html = user_client.get(reverse("core:more")).content.decode()
+    for code, name in settings.LANGUAGES:
+        assert f'lang="{code}"' in html
+        assert f"<span>{name}</span>" in html
+    assert "अंग्रेज़ी" not in html
 
 
 def test_export_translation_review_writes_a_csv(tmp_path):

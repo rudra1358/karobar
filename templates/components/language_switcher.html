@@ -1,16 +1,18 @@
 {% load i18n core %}{% comment %}
 Language switcher. Posts to Django's set_language view, which sets a cookie and
-returns to the same page. Each language is named in its own script.
+returns to the same page. Each language is named in its own script, whatever the page's
+language (get_available_languages would translate the names: "English" became
+"अंग्रेज़ी" on Hindi pages).
 {% endcomment %}
-{% get_current_language as current %}{% get_available_languages as languages %}
+{% get_current_language as current %}{% get_available_languages as available %}{% get_language_info_list for available as languages %}
 <form class="language-switcher{% if variant %} language-switcher--{{ variant }}{% endif %}" method="post" action="{% url 'set_language' %}">
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path }}">
   <ul>
-    {% for code, name in languages %}
+    {% for language in languages %}
     <li>
-      <button type="submit" name="language" value="{{ code }}" lang="{{ code }}"{% if code == current %} aria-current="true"{% endif %}>
-        {% if code == current %}{% icon "check" %}{% endif %}<span>{{ name }}</span>
+      <button type="submit" name="language" value="{{ language.code }}" lang="{{ language.code }}"{% if language.code == current %} aria-current="true"{% endif %}>
+        {% if language.code == current %}{% icon "check" %}{% endif %}<span>{{ language.name_local }}</span>
       </button>
     </li>
     {% endfor %}

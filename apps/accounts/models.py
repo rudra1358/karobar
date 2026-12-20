@@ -12,10 +12,12 @@ applies them to the database.
 
 import uuid
 
+from django.conf import settings
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
 from django.db.models.functions import Lower
 from django.utils import timezone
+from django.utils.crypto import salted_hmac
 from django.utils.translation import gettext_lazy as _
 from phonenumber_field.modelfields import PhoneNumberField
 from phonenumber_field.phonenumber import to_python
@@ -83,6 +85,9 @@ class User(AbstractBaseUser, PermissionsMixin):
         ),
     )
     date_joined = models.DateTimeField(_("joined"), default=timezone.now)
+    # Part of every session's fingerprint (see get_session_auth_hash). Adding 1 signs this
+    # person out everywhere else: "Log out on all other devices".
+    session_version = models.PositiveIntegerField(default=0, editable=False)
 
     objects = UserManager()
 
@@ -108,3 +113,26 @@ class User(AbstractBaseUser, PermissionsMixin):
     def clean(self) -> None:
         super().clean()
         self.email = self.__class__.objects.normalize_email(self.email).lower()
+
+    # --- Session fingerprint -----------------------------------------------------------
+    # At sign-in Django stores get_session_auth_hash() in the session. On every request
+    # it compares the stored value with a fresh one and signs the session out if they
+    # differ. Django's own hash covers only the password hash, so changing the password
+    # ends other sessions. Ours also covers session_version, so "log out all devices"
+    # works without changing the password.
+
+    def _session_hash(self, secret=None) -> str:
+        return salted_hmac(
+            "karobar.accounts.User.session_hash",
+            f"{self.password}:{self.session_version}",
+            secret=secret,
+            algorithm="sha256",
+        ).hexdigest()
+
+    def get_session_auth_hash(self) -> str:
+        return self._session_hash()
+
+    def get_session_auth_fallback_hash(self):
+        # While the secret key is being rotated, sessions signed with an old key stay valid.
+        for fallback_secret in settings.SECRET_KEY_FALLBACKS:
+            yield self._session_hash(secret=fallback_secret)
