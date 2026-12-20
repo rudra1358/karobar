@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 23:26+0530\n"
+"POT-Creation-Date: 2026-12-20 23:36+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -66,7 +66,7 @@ msgstr "कोड"
 msgid "Enter the code"
 msgstr "कोड लिखें"
 
-#: apps/accounts/models.py:64
+#: apps/accounts/models.py:64 apps/businesses/models.py:259
 msgid "mobile number"
 msgstr "मोबाइल नंबर"
 
@@ -124,13 +124,13 @@ msgstr "यूज़र्स"
 msgid "Someone already uses this email address."
 msgstr "यह ईमेल पता कोई और इस्तेमाल कर रहा है।"
 
-#: apps/accounts/views.py:97
+#: apps/accounts/views.py:98
 msgid ""
 "That code didn't work. Codes change every 30 seconds: use the newest one."
 msgstr ""
 "यह कोड नहीं चला। कोड हर 30 सेकंड में बदलता है: सबसे नया कोड इस्तेमाल करें।"
 
-#: apps/accounts/views.py:128
+#: apps/accounts/views.py:130
 #, python-format
 msgid ""
 "That code didn't work. Check the app shows %(product)s, then type the newest "
@@ -139,7 +139,7 @@ msgstr ""
 "यह कोड नहीं चला। जाँचें कि ऐप में %(product)s दिख रहा है, फिर सबसे नया कोड "
 "लिखें।"
 
-#: apps/accounts/views.py:152
+#: apps/accounts/views.py:153
 msgid "QR code for your authenticator app"
 msgstr "आपके ऑथेंटिकेटर ऐप के लिए QR कोड"
 
@@ -228,53 +228,100 @@ msgstr "%(target)s भूमिका वापस लाई"
 msgid "Role"
 msgstr "भूमिका"
 
-#: apps/businesses/forms.py:10
+#: apps/businesses/forms.py:13
 msgid "Everything"
 msgstr "सब कुछ"
 
-#: apps/businesses/forms.py:11 apps/core/navigation.py:47
+#: apps/businesses/forms.py:14 apps/core/navigation.py:47
 msgid "Team"
 msgstr "टीम"
 
-#: apps/businesses/forms.py:12
+#: apps/businesses/forms.py:15
 msgid "Invites"
 msgstr "न्योते"
 
-#: apps/businesses/forms.py:13
+#: apps/businesses/forms.py:16
 msgid "Roles"
 msgstr "भूमिकाएँ"
 
-#: apps/businesses/forms.py:14
+#: apps/businesses/forms.py:17
 msgid "Business details"
 msgstr "व्यवसाय की जानकारी"
 
-#: apps/businesses/forms.py:22
+#: apps/businesses/forms.py:25
 msgid "Person"
 msgstr "व्यक्ति"
 
-#: apps/businesses/forms.py:25
+#: apps/businesses/forms.py:28
 msgid "What changed"
 msgstr "क्या बदला"
 
-#: apps/businesses/forms.py:31
+#: apps/businesses/forms.py:34
 msgid "From"
 msgstr "से"
 
-#: apps/businesses/forms.py:34 apps/businesses/forms.py:40
+#: apps/businesses/forms.py:37 apps/businesses/forms.py:43
 msgid "Enter a date, like 31/03/2026"
 msgstr "तारीख लिखें, जैसे 31/03/2026"
 
-#: apps/businesses/forms.py:37
+#: apps/businesses/forms.py:40
 msgid "To"
 msgstr "तक"
 
-#: apps/businesses/forms.py:52
+#: apps/businesses/forms.py:55
 msgid "Everyone"
 msgstr "सभी"
 
-#: apps/businesses/forms.py:58
+#: apps/businesses/forms.py:61
 msgid "The end date must be on or after the start date"
 msgstr "आखिरी तारीख शुरू की तारीख के बाद की या वही होनी चाहिए"
+
+#: apps/businesses/forms.py:69
+msgid "Your full name"
+msgstr "आपका पूरा नाम"
+
+#: apps/businesses/forms.py:71
+msgid "Enter your name"
+msgstr "अपना नाम लिखें"
+
+#: apps/businesses/forms.py:75 apps/businesses/forms.py:78
+msgid "Choose a password"
+msgstr "पासवर्ड चुनें"
+
+#: apps/businesses/forms.py:76
+msgid "At least 8 characters. Not just numbers, and not easy to guess."
+msgstr "कम से कम 8 अक्षर। सिर्फ़ अंक नहीं, और आसानी से अंदाज़ा न लगे ऐसा।"
+
+#: apps/businesses/forms.py:82 templates/accounts/sign_in.html:18
+#: templates/core/more.html:20
+msgid "Language"
+msgstr "भाषा"
+
+#: apps/businesses/invites.py:51
+#, python-format
+msgid ""
+"This business can have %(limit)s people, counting invites not yet used. "
+"Cancel an invite or turn someone off first."
+msgstr ""
+"इस व्यवसाय में %(limit)s लोग हो सकते हैं, बिना इस्तेमाल हुए न्योतों समेत। "
+"पहले कोई न्योता रद्द करें या किसी को बंद करें।"
+
+#: apps/businesses/invites.py:91
+msgid "This invite link can't be used any more."
+msgstr "यह न्योते की लिंक अब इस्तेमाल नहीं हो सकती।"
+
+#: apps/businesses/invites.py:93
+msgid "This invite is for a different mobile number."
+msgstr "यह न्योता किसी दूसरे मोबाइल नंबर के लिए है।"
+
+#: apps/businesses/invites.py:125
+#, python-format
+msgid ""
+"Hello %(name)s, you are invited to join %(business)s on %(product)s. Open "
+"this link within 7 days to join: %(url)s"
+msgstr ""
+"नमस्ते %(name)s, आपको %(product)s पर %(business)s में जुड़ने का न्योता है। "
+"जुड़ने के लिए 7 दिन के अंदर यह लिंक खोलें: %(url)s"
 
 #: apps/businesses/models.py:37
 msgid "A PIN code has 6 digits and doesn't start with 0."
@@ -284,11 +331,11 @@ msgstr "पिन कोड में 6 अंक होते हैं और 
 msgid "Waiting for approval"
 msgstr "मंज़ूरी का इंतज़ार"
 
-#: apps/businesses/models.py:46
+#: apps/businesses/models.py:46 templates/operator/status_tag.html:1
 msgid "Active"
 msgstr "चालू"
 
-#: apps/businesses/models.py:47
+#: apps/businesses/models.py:47 templates/operator/status_tag.html:1
 msgid "Paused"
 msgstr "रोका गया"
 
@@ -367,6 +414,26 @@ msgstr "इस नाम की भूमिका पहले से है।
 #: apps/businesses/models.py:161
 msgid "Only the Owner role can manage the team."
 msgstr "सिर्फ़ मालिक की भूमिका टीम संभाल सकती है।"
+
+#: apps/businesses/models.py:252
+msgid "Waiting"
+msgstr "इंतज़ार में"
+
+#: apps/businesses/models.py:253
+msgid "Joined"
+msgstr "जुड़ गए"
+
+#: apps/businesses/models.py:254
+msgid "Cancelled"
+msgstr "रद्द"
+
+#: apps/businesses/models.py:255
+msgid "Expired"
+msgstr "समय खत्म"
+
+#: apps/businesses/models.py:258
+msgid "name"
+msgstr "नाम"
 
 #: apps/businesses/permissions.py:33
 msgid "Items and stock"
@@ -476,7 +543,7 @@ msgstr "व्यवसाय की सेटिंग्स बदलें"
 msgid "See the activity log"
 msgstr "गतिविधि लॉग देखें"
 
-#: apps/businesses/permissions.py:80
+#: apps/businesses/permissions.py:80 templates/operator/business_create.html:15
 msgid "Owner"
 msgstr "मालिक"
 
@@ -520,6 +587,18 @@ msgstr "इस व्यवसाय की कोई एक भूमिका 
 #: apps/businesses/services.py:150
 msgid "A business needs at least one Owner. Make someone else an Owner first."
 msgstr "व्यवसाय में कम से कम एक मालिक चाहिए। पहले किसी और को मालिक बनाएँ।"
+
+#: apps/businesses/services.py:176
+#, python-format
+msgid ""
+"This business already has %(count)s active people. The limit can't be lower."
+msgstr ""
+"इस व्यवसाय में पहले से %(count)s चालू लोग हैं। सीमा इससे कम नहीं हो सकती।"
+
+#: apps/businesses/views.py:136
+#, python-format
+msgid "You have joined %(business)s."
+msgstr "आप %(business)s में जुड़ गए।"
 
 #: apps/core/forms.py:27
 msgid "Supplier"
@@ -803,6 +882,70 @@ msgstr "लद्दाख"
 msgid "Other Territory"
 msgstr "अन्य क्षेत्र"
 
+#: apps/operator/forms.py:14
+msgid "Business name"
+msgstr "व्यवसाय का नाम"
+
+#: apps/operator/forms.py:17
+msgid "Enter the business name"
+msgstr "व्यवसाय का नाम लिखें"
+
+#: apps/operator/forms.py:20
+msgid "City or town"
+msgstr "शहर या कस्बा"
+
+#: apps/operator/forms.py:26
+msgid "State"
+msgstr "राज्य"
+
+#: apps/operator/forms.py:31
+msgid "Language of the business"
+msgstr "व्यवसाय की भाषा"
+
+#: apps/operator/forms.py:37
+msgid "Owner's name"
+msgstr "मालिक का नाम"
+
+#: apps/operator/forms.py:40
+msgid "Enter the owner's name"
+msgstr "मालिक का नाम लिखें"
+
+#: apps/operator/forms.py:43
+msgid "Owner's mobile number"
+msgstr "मालिक का मोबाइल नंबर"
+
+#: apps/operator/forms.py:47
+msgid "Enter the owner's mobile number"
+msgstr "मालिक का मोबाइल नंबर लिखें"
+
+#: apps/operator/forms.py:48
+msgid "Enter a 10-digit mobile number, like 98765 43210"
+msgstr "10 अंकों का मोबाइल नंबर लिखें, जैसे 98765 43210"
+
+#: apps/operator/forms.py:54
+msgid "Choose a state"
+msgstr "राज्य चुनें"
+
+#: apps/operator/forms.py:59
+msgid "Most people in this business"
+msgstr "इस व्यवसाय में ज़्यादा से ज़्यादा लोग"
+
+#: apps/operator/forms.py:64
+msgid "Enter a number"
+msgstr "संख्या लिखें"
+
+#: apps/operator/forms.py:65
+msgid "Enter a whole number, like 10"
+msgstr "पूरी संख्या लिखें, जैसे 10"
+
+#: apps/operator/forms.py:66
+msgid "Enter 1 or more"
+msgstr "1 या ज़्यादा लिखें"
+
+#: apps/operator/forms.py:67
+msgid "Enter 500 or less"
+msgstr "500 या कम लिखें"
+
 #: templates/400.html:2 templates/400.html:3
 msgid "We couldn't read that request"
 msgstr "हम यह अनुरोध समझ नहीं पाए"
@@ -912,17 +1055,14 @@ msgid "I have saved the codes"
 msgstr "मैंने कोड सहेज लिए"
 
 #: templates/accounts/sign_in.html:3 templates/accounts/sign_in.html:4
-#: templates/accounts/sign_in.html:14
+#: templates/accounts/sign_in.html:14 templates/businesses/invite.html:29
+#: templates/businesses/invite_unusable.html:14
 msgid "Sign in"
 msgstr "साइन इन करें"
 
 #: templates/accounts/sign_in.html:16
 msgid "Forgot your password? Ask your business owner for a new sign-in link."
 msgstr "पासवर्ड भूल गए? अपने व्यवसाय के मालिक से नई साइन-इन लिंक माँगें।"
-
-#: templates/accounts/sign_in.html:18 templates/core/more.html:20
-msgid "Language"
-msgstr "भाषा"
 
 #: templates/accounts/two_factor_on.html:3
 #: templates/accounts/two_factor_on.html:4
@@ -994,7 +1134,8 @@ msgstr ""
 msgid "Continue"
 msgstr "आगे बढ़ें"
 
-#: templates/accounts/verify.html:19 templates/base.html:49
+#: templates/accounts/verify.html:19 templates/base.html:50
+#: templates/businesses/invite.html:36
 msgid "Sign out"
 msgstr "साइन आउट करें"
 
@@ -1002,7 +1143,7 @@ msgstr "साइन आउट करें"
 msgid "Skip to main content"
 msgstr "मुख्य हिस्से पर जाएँ"
 
-#: templates/base.html:28 templates/base.html:72
+#: templates/base.html:28 templates/base.html:73
 msgid "Main"
 msgstr "मुख्य"
 
@@ -1014,6 +1155,10 @@ msgstr "भाषा:"
 msgid "Account:"
 msgstr "अकाउंट:"
 
+#: templates/base.html:47 templates/businesses/no_business.html:8
+msgid "Operator area"
+msgstr "ऑपरेटर सेक्शन"
+
 #: templates/businesses/activity.html:3 templates/businesses/activity.html:4
 #: templates/core/more.html:16
 msgid "Activity log"
@@ -1023,7 +1168,7 @@ msgstr "गतिविधि लॉग"
 msgid "Who changed what in this business. Only owners can see this page."
 msgstr "इस व्यवसाय में किसने क्या बदला। यह पेज सिर्फ़ मालिक देख सकते हैं।"
 
-#: templates/businesses/activity.html:17 templates/components/field.html:20
+#: templates/businesses/activity.html:17 templates/components/field.html:32
 msgid "Show"
 msgstr "दिखाएँ"
 
@@ -1031,6 +1176,11 @@ msgstr "दिखाएँ"
 #: templates/core/styleguide.html:109
 msgid "Clear filters"
 msgstr "फ़िल्टर हटाएँ"
+
+#: templates/businesses/activity.html:30
+#, python-format
+msgid "%(product)s support"
+msgstr "%(product)s सपोर्ट"
 
 #: templates/businesses/activity.html:30
 msgid "Automatic"
@@ -1066,6 +1216,101 @@ msgstr "इन फ़िल्टर से कुछ नहीं मिला�
 msgid "Changes to the team, roles and business details will be listed here."
 msgstr "टीम, भूमिकाओं और व्यवसाय की जानकारी में हुए बदलाव यहाँ दिखेंगे।"
 
+#: templates/businesses/invite.html:3 templates/businesses/invite.html:4
+#, python-format
+msgid "Join %(business)s"
+msgstr "%(business)s में जुड़ें"
+
+#: templates/businesses/invite.html:7
+#, python-format
+msgid "You are invited to join as %(role)s."
+msgstr "आपको %(role)s के रूप में जुड़ने का न्योता है।"
+
+#: templates/businesses/invite.html:10
+msgid "Mobile number"
+msgstr "मोबाइल नंबर"
+
+#: templates/businesses/invite.html:11
+msgid "You will sign in with this number and the password you choose."
+msgstr "आप इस नंबर और अपने चुने पासवर्ड से साइन इन करेंगे।"
+
+#: templates/businesses/invite.html:18 templates/businesses/invite.html:24
+msgid "Join"
+msgstr "जुड़ें"
+
+#: templates/businesses/invite.html:28
+msgid ""
+"You already have an account with this mobile number. Sign in, and you will "
+"come back here to join."
+msgstr ""
+"इस मोबाइल नंबर से आपका अकाउंट पहले से है। साइन इन करें, फिर जुड़ने के लिए "
+"यहाँ वापस आएँगे।"
+
+#: templates/businesses/invite.html:32
+#, python-format
+msgid ""
+"This invite is for the mobile number %(number)s, but you are signed in with "
+"another number. Sign out, then open the link again."
+msgstr ""
+"यह न्योता %(number)s मोबाइल नंबर के लिए है, पर आप दूसरे नंबर से साइन इन हैं। "
+"साइन आउट करें, फिर लिंक दोबारा खोलें।"
+
+#: templates/businesses/invite_share.html:6
+#, python-format
+msgid ""
+"Send this link to %(name)s. It works once, for 7 days, and only with their "
+"mobile number."
+msgstr ""
+"यह लिंक %(name)s को भेजें। यह एक ही बार, 7 दिन तक, और सिर्फ़ उनके मोबाइल नंबर"
+" के साथ चलती है।"
+
+#: templates/businesses/invite_share.html:7
+msgid "Invite link"
+msgstr "न्योते की लिंक"
+
+#: templates/businesses/invite_share.html:10
+msgid "Share on WhatsApp"
+msgstr "WhatsApp पर भेजें"
+
+#: templates/businesses/invite_share.html:11
+msgid "Copied"
+msgstr "कॉपी हो गई"
+
+#: templates/businesses/invite_share.html:11
+msgid "Copy link"
+msgstr "लिंक कॉपी करें"
+
+#: templates/businesses/invite_share.html:13
+msgid ""
+"You won't see this link again. If it's lost, cancel the invite and make a new"
+" one."
+msgstr "यह लिंक फिर नहीं दिखेगी। खो जाए तो न्योता रद्द करके नया बनाएँ।"
+
+#: templates/businesses/invite_unusable.html:3
+#: templates/businesses/invite_unusable.html:4
+msgid "This invite link doesn't work"
+msgstr "यह न्योते की लिंक नहीं चल रही"
+
+#: templates/businesses/invite_unusable.html:8
+msgid "It has already been used. If that was you, sign in."
+msgstr "यह पहले ही इस्तेमाल हो चुकी है। अगर आपने ही की थी, तो साइन इन करें।"
+
+#: templates/businesses/invite_unusable.html:9
+msgid "It has expired: invite links work for 7 days."
+msgstr "इसका समय खत्म हो गया: न्योते की लिंक 7 दिन चलती है।"
+
+#: templates/businesses/invite_unusable.html:10
+msgid "It has been cancelled."
+msgstr "इसे रद्द कर दिया गया है।"
+
+#: templates/businesses/invite_unusable.html:11
+msgid "Check that the whole link was copied."
+msgstr "जाँचें कि पूरी लिंक कॉपी हुई है।"
+
+#: templates/businesses/invite_unusable.html:13
+msgid "Ask the business owner to send you a new invite link."
+msgstr "व्यवसाय के मालिक से नई न्योते की लिंक भेजने को कहें।"
+
 #: templates/businesses/no_business.html:3
 #: templates/businesses/no_business.html:4
 msgid "You're not part of a business yet"
@@ -1100,15 +1345,16 @@ msgstr "दूसरा व्यवसाय खोलें"
 msgid "There is a problem"
 msgstr "कुछ गड़बड़ है"
 
-#: templates/components/field.html:9 templates/components/field.html:19
+#: templates/components/field.html:11 templates/components/field.html:21
+#: templates/components/field.html:31
 msgid "Error:"
 msgstr "गलती:"
 
-#: templates/components/field.html:17
+#: templates/components/field.html:29
 msgid "(optional)"
 msgstr "(ज़रूरी नहीं)"
 
-#: templates/components/field.html:20
+#: templates/components/field.html:32
 msgid "Hide"
 msgstr "छिपाएँ"
 
@@ -1285,3 +1531,103 @@ msgstr "होम पर जाएँ"
 #: templates/errors/reference.html:2
 msgid "If this keeps happening, send us this reference:"
 msgstr "ऐसा बार-बार हो, तो हमें यह रेफ़रेंस भेजें:"
+
+#: templates/operator/business_create.html:3
+#: templates/operator/business_create.html:5
+#: templates/operator/business_list.html:5
+msgid "New business"
+msgstr "नया व्यवसाय"
+
+#: templates/operator/business_create.html:4
+#: templates/operator/business_detail.html:4
+#: templates/operator/business_list.html:3
+#: templates/operator/business_list.html:4
+msgid "Businesses"
+msgstr "व्यवसाय"
+
+#: templates/operator/business_create.html:16
+msgid "They get an invite link to set their own password."
+msgstr "उन्हें अपना पासवर्ड रखने के लिए न्योते की लिंक मिलेगी।"
+
+#: templates/operator/business_create.html:19
+msgid "Create business and invite link"
+msgstr "व्यवसाय और न्योते की लिंक बनाएँ"
+
+#: templates/operator/business_detail.html:8
+#, python-format
+msgid "Created %(date)s"
+msgstr "%(date)s को बनाया"
+
+#: templates/operator/business_detail.html:12
+msgid "Usage"
+msgstr "इस्तेमाल"
+
+#: templates/operator/business_detail.html:14
+msgid "Active people"
+msgstr "चालू लोग"
+
+#: templates/operator/business_detail.html:15
+msgid "Invites waiting"
+msgstr "बाकी न्योते"
+
+#: templates/operator/business_detail.html:16
+msgid "Activity log entries"
+msgstr "गतिविधि लॉग की एंट्री"
+
+#: templates/operator/business_detail.html:22
+msgid "Team size"
+msgstr "टीम का आकार"
+
+#: templates/operator/business_detail.html:26
+msgid "Save limit"
+msgstr "सीमा सहेजें"
+
+#: templates/operator/business_detail.html:32
+msgid "Owner invites"
+msgstr "मालिक के न्योते"
+
+#: templates/operator/business_detail.html:40
+msgid "Make a new owner invite link"
+msgstr "मालिक के लिए नई न्योते की लिंक बनाएँ"
+
+#: templates/operator/business_detail.html:46
+msgid "Pause this business"
+msgstr "यह व्यवसाय रोकें"
+
+#: templates/operator/business_detail.html:46
+msgid "Turn this business back on"
+msgstr "यह व्यवसाय फिर से चालू करें"
+
+#: templates/operator/business_detail.html:50
+msgid ""
+"Nobody in the business can open it while it is paused. Nothing is deleted."
+msgstr ""
+"रुका रहने तक व्यवसाय का कोई भी इसे खोल नहीं पाएगा। कुछ भी मिटाया नहीं जाता।"
+
+#: templates/operator/business_detail.html:51
+msgid "Pause business"
+msgstr "व्यवसाय रोकें"
+
+#: templates/operator/business_detail.html:53
+msgid "Turn back on"
+msgstr "फिर से चालू करें"
+
+#: templates/operator/business_list.html:14
+#, python-format
+msgid "%(members)s person"
+msgid_plural "%(members)s people"
+msgstr[0] "%(members)s व्यक्ति"
+msgstr[1] "%(members)s लोग"
+
+#: templates/operator/business_list.html:24
+msgid "No businesses yet"
+msgstr "अभी कोई व्यवसाय नहीं"
+
+#: templates/operator/business_list.html:25
+msgid "Create a business, then send its owner the invite link."
+msgstr "व्यवसाय बनाएँ, फिर उसके मालिक को न्योते की लिंक भेजें।"
+
+#: templates/operator/owner_invite.html:3
+#: templates/operator/owner_invite.html:5
+msgid "Owner invite"
+msgstr "मालिक के लिए न्योता"

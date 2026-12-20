@@ -4,6 +4,7 @@ Each app keeps its own `urls.py`; this file only includes them.
 Every new URL must also be registered in tests/url_registry.py (the test fails otherwise).
 """
 
+from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
@@ -17,7 +18,8 @@ admin.site.has_permission = lambda request: (
 )
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
+    path(settings.ADMIN_URL, admin.site.urls),
+    path("operator/", include("apps.operator.urls")),
     # The language switcher: POST a language code, it sets the cookie (and, when signed
     # in, saves the choice on the account).
     path("i18n/setlang/", set_language, name="set_language"),

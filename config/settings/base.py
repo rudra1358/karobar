@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.gst",
     "apps.businesses",
+    "apps.operator",
 ]
 
 # Our own User model (apps/accounts/models.py). Must be set before the first migration.
@@ -79,6 +80,9 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = "config.urls"
+# Where the Django admin lives. Production sets an unguessable path (prod.py); bots that
+# try /admin/ find nothing.
+ADMIN_URL = env.str("DJANGO_ADMIN_URL", default="admin/")
 # Our page for a failed CSRF check (a form left open too long), instead of Django's.
 CSRF_FAILURE_VIEW = "apps.core.errors.csrf_failure"
 WSGI_APPLICATION = "config.wsgi.application"

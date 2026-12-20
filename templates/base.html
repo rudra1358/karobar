@@ -44,6 +44,7 @@
         <summary><span class="visually-hidden">{% translate "Account:" %} </span><span class="header-menu__initials" aria-hidden="true">{{ user.full_name|initials }}</span><span class="header-menu__name">{{ user.full_name }}</span>{% icon "chevron-down" %}</summary>
         <div class="header-menu__panel">
           {% include "businesses/switcher.html" %}
+          {% if user.is_staff %}<a class="header-menu__item" href="{% url 'operator:business_list' %}">{% icon "settings" %}<span>{% translate "Operator area" %}</span></a>{% endif %}
           <form method="post" action="{% url 'accounts:logout' %}">
             {% csrf_token %}
             <button class="header-menu__item" type="submit">{% icon "log-out" %}<span>{% translate "Sign out" %}</span></button>

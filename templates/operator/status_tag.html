@@ -1,0 +1,1 @@
+{% load i18n core %}{% if business.is_active %}<span class="tag tag--ok">{% icon "circle-check" %}{% translate "Active" %}</span>{% else %}<span class="tag tag--warn">{% icon "clock" %}{% translate "Paused" %}</span>{% endif %}

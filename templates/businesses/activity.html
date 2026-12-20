@@ -27,7 +27,7 @@
     <div class="list-row">
       <span class="list-row__main">
         <span class="list-row__title">{{ row.text }}</span>
-        <span class="list-row__meta">{% if row.event.created_by %}{{ row.event.created_by.full_name }}{% else %}{% translate "Automatic" %}{% endif %} · <time datetime="{{ row.event.created_at|date:'c' }}">{{ row.event.created_at|date:"d/m/Y, g:i A" }}</time></span>
+        <span class="list-row__meta">{% if row.event.created_by.is_staff %}{% blocktranslate with product=PRODUCT_NAME %}{{ product }} support{% endblocktranslate %}{% elif row.event.created_by %}{{ row.event.created_by.full_name }}{% else %}{% translate "Automatic" %}{% endif %} · <time datetime="{{ row.event.created_at|date:'c' }}">{{ row.event.created_at|date:"d/m/Y, g:i A" }}</time></span>
         {% for line in row.changes %}<span class="list-row__meta">{{ line }}</span>{% endfor %}
       </span>
     </div>

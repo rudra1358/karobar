@@ -4,7 +4,19 @@ Usage: {% include "components/field.html" with field=form.quantity %}
 Optional: prefix="₹" shows a fixed text before the input.
 Optional: reveal=True adds a "Show" button to a password box (static/js/password-toggle.js).
 {% endcomment %}
-{% if field.widget_type == "checkbox" %}
+{% if field.widget_type == "radioselect" %}
+<fieldset class="field{% if field.errors %} field--error{% endif %}">
+  <legend class="field__label">{{ field.label }}</legend>
+  {% if field.help_text %}<span class="field__hint">{{ field.help_text }}</span>{% endif %}
+  {% if field.errors %}<p class="field__error">{% icon "circle-x" %}<span><span class="visually-hidden">{% translate "Error:" %} </span>{{ field.errors.0 }}</span></p>{% endif %}
+  {% for radio in field %}
+  <div class="checkbox">
+    {{ radio.tag }}
+    <label for="{{ radio.id_for_label }}"{% if lang_options %} lang="{{ radio.data.value }}"{% endif %}>{{ radio.choice_label }}</label>
+  </div>
+  {% endfor %}
+</fieldset>
+{% elif field.widget_type == "checkbox" %}
 <div class="field{% if field.errors %} field--error{% endif %}">
   {% if field.errors %}<p class="field__error" id="{{ field.auto_id }}-error">{% icon "circle-x" %}<span><span class="visually-hidden">{% translate "Error:" %} </span>{{ field.errors.0 }}</span></p>{% endif %}
   <div class="checkbox">

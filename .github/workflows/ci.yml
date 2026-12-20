@@ -81,6 +81,7 @@ jobs:
           docker compose run --rm
           -e DJANGO_SETTINGS_MODULE=config.settings.prod
           -e DJANGO_ALLOWED_HOSTS=karobar.example
+          -e DJANGO_ADMIN_URL=ops-ci-check/
           web python manage.py check --deploy --fail-level WARNING
 
       - name: Keep the browser-test screenshots

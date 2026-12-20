@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "New business" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'operator:business_list' %}">{% icon "arrow-left" %}<span>{% translate "Businesses" %}</span></a>{% endblock %}
+{% block heading %}{% translate "New business" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.name %}
+    {% include "components/field.html" with field=form.city %}
+    {% include "components/field.html" with field=form.state %}
+    {% include "components/field.html" with field=form.default_language %}
+    <h2 class="section">{% translate "Owner" %}</h2>
+    <p class="meta">{% translate "They get an invite link to set their own password." %}</p>
+    {% include "components/field.html" with field=form.owner_name %}
+    {% include "components/field.html" with field=form.owner_phone %}
+    <button class="button button--primary" type="submit">{% translate "Create business and invite link" %}</button>
+  </form>
+</div>
+{% endblock %}

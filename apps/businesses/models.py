@@ -238,3 +238,57 @@ class Membership(TenantModel):
     @property
     def is_owner(self) -> bool:
         return self.role.is_owner
+
+
+class Invite(TenantModel):
+    """A one-time link that lets one person join a business with a role (D-009).
+
+    The link holds a random token. Only its SHA-256 hash is stored, so a copy of the
+    database can't be turned into working links. The link works once, for 7 days, and
+    only for the mobile number it was made for.
+    """
+
+    class Status(models.TextChoices):
+        PENDING = "pending", _("Waiting")
+        ACCEPTED = "accepted", _("Joined")
+        REVOKED = "revoked", _("Cancelled")
+        EXPIRED = "expired", _("Expired")
+
+    role = models.ForeignKey(Role, on_delete=models.PROTECT, related_name="invites")
+    name = models.CharField(_("name"), max_length=150)
+    phone = PhoneNumberField(_("mobile number"))
+    token_hash = models.CharField(max_length=64, unique=True, editable=False)
+    expires_at = models.DateTimeField()
+    accepted_at = models.DateTimeField(null=True, blank=True)
+    accepted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["business", "-created_at"], name="invite_business_time")]
+
+    def __str__(self) -> str:
+        return self.name
+
+    @property
+    def status(self) -> str:
+        if self.accepted_at:
+            return self.Status.ACCEPTED
+        if self.revoked_at:
+            return self.Status.REVOKED
+        if self.expires_at <= timezone.now():
+            return self.Status.EXPIRED
+        return self.Status.PENDING
+
+    @property
+    def status_label(self) -> str:
+        return self.Status(self.status).label
+
+    @property
+    def is_usable(self) -> bool:
+        return self.status == self.Status.PENDING

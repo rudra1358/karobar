@@ -21,6 +21,8 @@ class Spec:
     methods: tuple[str, ...] = ("GET",)
     # Status for someone who IS allowed (a POST that works usually redirects: 302).
     ok_status: int = 200
+    # Arguments for reverse(), for URLs that take some (not TenantObject: see `make`).
+    url_kwargs: dict = field(default_factory=dict)
 
     @property
     def method(self) -> str:
@@ -39,7 +41,11 @@ class SignedIn(Spec):
 
 @dataclass(frozen=True)
 class Operator(Spec):
-    """Operator staff only (User.is_staff). Everyone else: 404, as if it didn't exist."""
+    """Operator staff only (User.is_staff) with two-step sign-in. Everyone else: 404, as
+    if it didn't exist. `make(business)` gives the URL's arguments for pages about one
+    business, e.g. lambda b: {"public_id": b.public_id}."""
+
+    make: Callable | None = None
 
 
 @dataclass(frozen=True)
@@ -72,9 +78,25 @@ URLS: dict[str, Spec] = {
     "set_language": Public(methods=("POST",), ok_status=302),
     "businesses:switch": SignedIn(methods=("POST",), ok_status=404),  # 404: no business sent
     "businesses:activity": Tenant(perm="audit.view"),
+    # A made-up token: "This invite link doesn't work" (404).
+    "businesses:invite": Public(
+        methods=("GET", "POST"), ok_status=404, url_kwargs={"token": "not-a-real-token"}
+    ),
     "core:home": Tenant(perm=MEMBER),
     "core:more": Tenant(perm=MEMBER),
     "core:styleguide": Operator(),
+    "operator:business_list": Operator(),
+    "operator:business_create": Operator(methods=("GET", "POST")),
+    "operator:business_detail": Operator(make=lambda b: {"public_id": b.public_id}),
+    "operator:business_status": Operator(
+        methods=("POST",), ok_status=302, make=lambda b: {"public_id": b.public_id}
+    ),
+    "operator:business_limit": Operator(
+        methods=("POST",), ok_status=400, make=lambda b: {"public_id": b.public_id}
+    ),
+    "operator:owner_invite": Operator(
+        methods=("POST",), ok_status=302, make=lambda b: {"public_id": b.public_id}
+    ),
     "core:styleguide_toast": Operator(methods=("POST",), ok_status=204),
 }
 

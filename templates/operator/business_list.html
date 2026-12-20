@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Businesses" %}{% endblock %}
+{% block heading %}{% translate "Businesses" %}{% endblock %}
+{% block primary_action %}<a class="button button--primary" href="{% url 'operator:business_create' %}">{% icon "plus" %}<span>{% translate "New business" %}</span></a>{% endblock %}
+{% block content %}
+{% if businesses %}
+<ul class="list-rows">
+  {% for b in businesses %}
+  <li>
+    <a class="list-row" href="{% url 'operator:business_detail' b.public_id %}">
+      <span class="list-row__main">
+        <span class="list-row__title">{{ b.name }}</span>
+        <span class="list-row__meta">{% if b.city %}{{ b.city }} · {% endif %}{% blocktranslate count members=b.members|default:0 %}{{ members }} person{% plural %}{{ members }} people{% endblocktranslate %} · {{ b.created_at|date:"d/m/Y" }}</span>
+      </span>
+      <span class="list-row__end">{% include "operator/status_tag.html" with business=b %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state">
+  {% icon "inbox" %}
+  <h2>{% translate "No businesses yet" %}</h2>
+  <p>{% translate "Create a business, then send its owner the invite link." %}</p>
+</div>
+{% endif %}
+{% endblock %}

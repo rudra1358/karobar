@@ -86,7 +86,7 @@ def url_in(business, name, spec):
     if isinstance(spec, TenantObject):
         obj = spec.make(business)
         return reverse(name, kwargs=spec.kwargs(obj)), obj
-    return reverse(name), None
+    return reverse(name, kwargs=spec.url_kwargs), None
 
 
 def callback_for(name: str, resolver=None, namespace=None):
@@ -232,7 +232,8 @@ def test_the_harness_catches_a_leaky_view():
 def test_operator_page_is_hidden_from_everyone_else(name, spec):
     if name is None:
         return
-    url = reverse(name)
+    kwargs = spec.make(make_business()) if spec.make else spec.url_kwargs
+    url = reverse(name, kwargs=kwargs)
     assert_sent_to_sign_in(send(Client(), spec, url))
     assert send(signed_in(UserFactory()), spec, url).status_code == 404
     owner = make_member(make_business(), SystemRole.OWNER).user
@@ -248,7 +249,7 @@ def test_operator_page_is_hidden_from_everyone_else(name, spec):
 def test_signed_in_page_needs_sign_in(name, spec):
     if name is None:
         return
-    url = reverse(name)
+    url = reverse(name, kwargs=spec.url_kwargs)
     assert_sent_to_sign_in(send(Client(), spec, url))
     assert send(signed_in(UserFactory()), spec, url).status_code == spec.ok_status
 
@@ -257,7 +258,7 @@ def test_signed_in_page_needs_sign_in(name, spec):
 def test_public_page_opens_for_anyone(name, spec):
     if name is None:
         return
-    assert send(Client(), spec, reverse(name)).status_code == spec.ok_status
+    assert send(Client(), spec, reverse(name, kwargs=spec.url_kwargs)).status_code == spec.ok_status
 
 
 # --- Models -----------------------------------------------------------------------------------

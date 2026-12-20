@@ -1,0 +1,14 @@
+{% load i18n core %}{% comment %}
+A new invite link, shown once: copy it, or send it on WhatsApp with a ready message.
+Usage: {% include "businesses/invite_share.html" with invite=invite link=link whatsapp=whatsapp %}
+{% endcomment %}
+<div class="panel share">
+  <p>{% blocktranslate with name=invite.name %}Send this link to {{ name }}. It works once, for 7 days, and only with their mobile number.{% endblocktranslate %}</p>
+  <label class="field__label" for="invite-link">{% translate "Invite link" %}</label>
+  <input class="input" id="invite-link" type="text" value="{{ link }}" readonly translate="no">
+  <div class="button-row section-tight">
+    <a class="button button--primary" href="{{ whatsapp }}" target="_blank" rel="noopener">{% translate "Share on WhatsApp" %}</a>
+    <button class="button" type="button" data-copy="invite-link" data-copied-label="{% translate 'Copied' %}" hidden>{% translate "Copy link" %}</button>
+  </div>
+  <p class="meta">{% translate "You won't see this link again. If it's lost, cancel the invite and make a new one." %}</p>
+</div>

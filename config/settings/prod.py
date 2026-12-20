@@ -7,6 +7,10 @@ DEBUG = False
 SECRET_KEY = env.str("DJANGO_SECRET_KEY")  # required: no default on purpose
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS")  # required
 CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])
+# Required, and never the default "admin/": something like "ops-7f3k9qx2/".
+ADMIN_URL = env.str("DJANGO_ADMIN_URL")
+if ADMIN_URL.strip("/") == "admin" or not ADMIN_URL.endswith("/"):
+    raise ValueError('DJANGO_ADMIN_URL must end with "/" and must not be "admin/".')
 
 # --- HTTPS ---------------------------------------------------------------------
 # The host (Render) ends HTTPS at its proxy and passes this header on.

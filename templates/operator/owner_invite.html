@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Owner invite" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'operator:business_detail' business.public_id %}">{% icon "arrow-left" %}<span>{{ business.name }}</span></a>{% endblock %}
+{% block heading %}{% translate "Owner invite" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% include "businesses/invite_share.html" %}
+</div>
+{% endblock %}

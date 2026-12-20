@@ -5,5 +5,6 @@
 {% block content %}
 <div class="narrow">
   <p>{% translate "To use this app, a business owner needs to invite you. Ask them to send you an invite link, then open it on this phone or computer." %}</p>
+  {% if user.is_staff %}<p><a class="button button--primary" href="{% url 'operator:business_list' %}">{% translate "Operator area" %}</a></p>{% endif %}
 </div>
 {% endblock %}

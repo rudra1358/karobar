@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "This invite link doesn't work" %}{% endblock %}
+{% block heading %}{% translate "This invite link doesn't work" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>
+  {% if reason == "accepted" %}{% translate "It has already been used. If that was you, sign in." %}
+  {% elif reason == "expired" %}{% translate "It has expired: invite links work for 7 days." %}
+  {% elif reason == "revoked" %}{% translate "It has been cancelled." %}
+  {% else %}{% translate "Check that the whole link was copied." %}{% endif %}
+  </p>
+  <p>{% translate "Ask the business owner to send you a new invite link." %}</p>
+  <p><a class="button" href="{% url 'accounts:login' %}">{% translate "Sign in" %}</a></p>
+</div>
+{% endblock %}

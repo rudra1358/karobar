@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{{ business.name }}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'operator:business_list' %}">{% icon "arrow-left" %}<span>{% translate "Businesses" %}</span></a>{% endblock %}
+{% block heading %}{{ business.name }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>{% include "operator/status_tag.html" %} <span class="meta">{% blocktranslate with date=business.created_at|date:"d/m/Y" %}Created {{ date }}{% endblocktranslate %}</span></p>
+
+  {% if usage %}
+  <section class="section" aria-labelledby="usage-h">
+    <h2 id="usage-h">{% translate "Usage" %}</h2>
+    <dl class="facts">
+      <dt>{% translate "Active people" %}</dt><dd class="num">{{ usage.members }} / {{ business.max_members }}</dd>
+      <dt>{% translate "Invites waiting" %}</dt><dd class="num">{{ usage.pending_invites }}</dd>
+      <dt>{% translate "Activity log entries" %}</dt><dd class="num">{{ usage.events }}</dd>
+    </dl>
+  </section>
+  {% endif %}
+
+  <section class="section" aria-labelledby="limit-h">
+    <h2 id="limit-h">{% translate "Team size" %}</h2>
+    <form method="post" action="{% url 'operator:business_limit' business.public_id %}" novalidate>
+      {% csrf_token %}
+      {% include "components/field.html" with field=limit_form.max_members %}
+      <button class="button" type="submit">{% translate "Save limit" %}</button>
+    </form>
+  </section>
+
+  {% if owner_invites %}
+  <section class="section" aria-labelledby="owner-h">
+    <h2 id="owner-h">{% translate "Owner invites" %}</h2>
+    <ul class="list-rows">
+      {% for i in owner_invites %}
+      <li><div class="list-row"><span class="list-row__main"><span class="list-row__title">{{ i.name }}</span><span class="list-row__meta" translate="no">{{ i.phone.as_national }}</span></span><span class="list-row__end"><span class="tag tag--neutral">{{ i.status_label }}</span></span></div></li>
+      {% endfor %}
+    </ul>
+    <form class="section-tight" method="post" action="{% url 'operator:owner_invite' business.public_id %}">
+      {% csrf_token %}
+      <button class="button" type="submit">{% translate "Make a new owner invite link" %}</button>
+    </form>
+  </section>
+  {% endif %}
+
+  <section class="section" aria-labelledby="status-h">
+    <h2 id="status-h">{% if business.is_active %}{% translate "Pause this business" %}{% else %}{% translate "Turn this business back on" %}{% endif %}</h2>
+    <form method="post" action="{% url 'operator:business_status' business.public_id %}">
+      {% csrf_token %}
+      {% if business.is_active %}
+      <p>{% translate "Nobody in the business can open it while it is paused. Nothing is deleted." %}</p>
+      <button class="button button--danger" type="submit" name="status" value="suspended">{% translate "Pause business" %}</button>
+      {% else %}
+      <button class="button button--primary" type="submit" name="status" value="active">{% translate "Turn back on" %}</button>
+      {% endif %}
+    </form>
+  </section>
+</div>
+{% endblock %}

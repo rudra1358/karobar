@@ -46,7 +46,7 @@ def system_role(business: Business, key: str) -> Role:
 @transaction.atomic
 def add_member(*, business: Business, user, role: Role, invited_by=None) -> Membership:
     """Add a person to a business. Reactivates them if they were deactivated before."""
-    _check_role_belongs(business, role)
+    check_role_belongs(business, role)
     with scope(business=business):
         membership = Membership.objects.for_business(business).filter(user=user).first()
         if membership:
@@ -81,7 +81,7 @@ def add_member(*, business: Business, user, role: Role, invited_by=None) -> Memb
 
 @transaction.atomic
 def change_role(*, membership: Membership, role: Role, by) -> Membership:
-    _check_role_belongs(membership.business, role)
+    check_role_belongs(membership.business, role)
     if membership.role.is_owner and not role.is_owner:
         _ensure_another_active_owner(membership)
     before = _role_ref(membership.role)
@@ -129,7 +129,7 @@ def _role_ref(role: Role) -> str:
     return role.system_key or role.name
 
 
-def _check_role_belongs(business: Business, role: Role) -> None:
+def check_role_belongs(business: Business, role: Role) -> None:
     if role.business_id != business.pk or role.is_archived:
         raise ValidationError(_("Choose one of this business's roles."), code="wrong_role")
 
@@ -150,3 +150,42 @@ def _ensure_another_active_owner(membership: Membership) -> None:
         _("A business needs at least one Owner. Make someone else an Owner first."),
         code="last_owner",
     )
+
+
+@transaction.atomic
+def set_status(*, business: Business, status: str, by) -> Business:
+    """Pause a business (nobody can open it; nothing is deleted) or turn it back on."""
+    if status not in (Business.Status.ACTIVE, Business.Status.SUSPENDED):
+        raise ValueError(f"Can't set status {status!r} here.")
+    if business.status == status:
+        return business
+    business.status = status
+    business.save(update_fields=["status"])
+    action = "business.suspended" if status == Business.Status.SUSPENDED else "business.reactivated"
+    with scope(business=business):
+        audit.record(business, by, action, target=business, label=business.name)
+    return business
+
+
+@transaction.atomic
+def set_member_limit(*, business: Business, limit: int, by) -> Business:
+    with scope(business=business):
+        active = Membership.objects.for_business(business).filter(is_active=True).count()
+        if limit < max(active, 1):
+            raise ValidationError(
+                _("This business already has %(count)s active people. The limit can't be lower.")
+                % {"count": active},
+                code="below_active",
+            )
+        before = business.max_members
+        business.max_members = limit
+        business.save(update_fields=["max_members"])
+        audit.record(
+            business,
+            by,
+            "business.member_limit",
+            target=business,
+            label=business.name,
+            changes={"max_members": [before, limit]},
+        )
+    return business
