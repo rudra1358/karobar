@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction A — Khata</title><style>
+@font-face{font-family:"Anek";src:url("../../fonts/AnekLatin-VF.ttf");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Anek";src:url("../../fonts/AnekDevanagari-VF.ttf");font-weight:100 800;font-display:swap;unicode-range:U+0900-097F,U+A8E0-A8FF,U+200C-200D,U+25CC}
+@font-face{font-family:"Anek";src:url("../../fonts/AnekGujarati-VF.ttf");font-weight:100 800;font-display:swap;unicode-range:U+0A80-0AFF,U+200C-200D,U+25CC}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.canvas{margin:0;background:#E6E3DC;color:#222;font-family:"Anek",sans-serif}
+.canvas-head{padding:28px 40px 8px;max-width:1400px}
+.canvas-head h1{font-size:26px;margin:0 0 4px;font-weight:600}
+.canvas-head p{margin:0 0 6px;max-width:80ch;line-height:1.55}
+.canvas-head a{color:#1F4A7A}
+.row{display:flex;gap:40px;padding:20px 40px 40px;align-items:flex-start;flex-wrap:wrap}
+.frame-wrap>.cap{font-size:14px;margin:0 0 8px;color:#444;font-weight:500}
+.frame{border:1px solid #9c978c;background:#fff;overflow:auto;position:relative;scrollbar-width:none}
+.frame.mobile{width:360px;height:780px}
+.frame.desktop{width:1280px;height:800px}
+.frame :focus-visible{outline-offset:2px}
+
+:root{
+ --paper:#F7F5EF;--surface:#FFFDF8;--ink:#1E2430;--ink-2:#4B5261;--muted:#6A7080;
+ --rule:#DDD8CB;--rule-strong:#B7B0A0;--primary:#1F4A7A;--primary-ink:#fff;--primary-hover:#173A61;
+ --danger:#A3311E;--danger-bg:#F8E6E1;--warn:#7A5300;--warn-bg:#FAEFD3;--ok:#2D6A3A;--ok-bg:#E3F0E2;
+ --focus:#1F4A7A;--r:4px;--fs:16px;--lh:1.55;
+}
+.a{font-family:"Anek",sans-serif;font-size:var(--fs);line-height:var(--lh);color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+.a:lang(gu),.a [lang="gu"]{font-family:"Anek",sans-serif}
+.a:lang(gu),.a:lang(hi){line-height:1.65}
+.a h1,.a h2,.a h3{margin:0;font-weight:600}
+.a a{color:var(--primary)}
+.a .ic{width:18px;height:18px;flex:none}
+.a .tn{font-variant-numeric:tabular-nums}
+.a .muted{color:var(--muted)}
+.a .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:var(--r);border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.a .btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.a .btn.small{min-height:36px;padding:0 12px;font-size:15px}
+.a .tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:0 6px;border-radius:3px;line-height:22px;white-space:nowrap}
+.a .tag .ic{width:14px;height:14px}
+.a .tag.low{color:var(--warn);background:var(--warn-bg)}
+.a .tag.out{color:var(--danger);background:var(--danger-bg)}
+.a .tag.ok{color:var(--ok);background:var(--ok-bg)}
+.a .tag.late{color:var(--danger);background:var(--danger-bg)}
+.a .tag.plain{color:var(--ink-2);background:#ECE8DD}
+/* mobile shell */
+.a.m{min-height:100%;display:flex;flex-direction:column}
+.a .m-top{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:2}
+.a .logo{width:34px;height:34px;border-radius:3px;background:#E9E2CF;color:#6B4F12;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.a .biz b{display:block;font-size:16px;line-height:1.2}
+.a .biz small{color:var(--muted);font-size:13px}
+.a .icon-btn{margin-left:auto;position:relative;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--ink);border-radius:var(--r)}
+.a .icon-btn .ic{width:22px;height:22px}
+.a .badge{position:absolute;top:6px;right:5px;background:var(--danger);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.a .m-main{flex:1;padding:0 0 12px}
+.a .dateline{display:flex;align-items:baseline;justify-content:space-between;padding:14px 14px 6px}
+.a .dateline h1{font-size:22px}
+.a .dateline span{color:var(--muted);font-size:14px}
+.a .sec{margin-top:14px}
+.a .sec>h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);padding:0 14px 6px;border-bottom:2px solid var(--ink);margin:0 14px;padding-left:0;padding-right:0;display:flex;justify-content:space-between}
+.a:lang(gu) .sec>h2,.a:lang(hi) .sec>h2{text-transform:none;letter-spacing:0;font-size:15px}
+.a .sec>h2 a{font-size:14px;text-transform:none;letter-spacing:0;font-weight:500}
+.a .ledger{list-style:none;margin:0 14px;padding:0}
+.a .ledger li{border-bottom:1px solid var(--rule)}
+.a .ledger a{display:flex;align-items:center;gap:10px;min-height:52px;color:var(--ink);text-decoration:none;padding:6px 0}
+.a .ledger .lbl{flex:1;line-height:1.3}
+.a .ledger .n{font-size:22px;font-weight:600;min-width:2ch;text-align:right}
+.a .ledger .n.bad{color:var(--danger)}
+.a .ledger .ic.chev{color:var(--muted);width:16px;height:16px}
+.a .ledger .ic.lead{color:var(--ink-2)}
+.a .rows{list-style:none;margin:0 14px;padding:0}
+.a .rows li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:flex-start}
+.a .rows .main{flex:1;min-width:0}
+.a .rows .main b{font-weight:600;display:block;line-height:1.3}
+.a .rows .main small{color:var(--muted);font-size:14px}
+.a .rows time{font-size:14px;color:var(--muted);min-width:42px}
+.a table.mini{width:calc(100% - 28px);margin:0 14px;border-collapse:collapse}
+.a table.mini td{padding:9px 0;border-bottom:1px solid var(--rule)}
+.a table.mini td.r{text-align:right}
+.a .bar{height:6px;background:#ECE8DD;border-radius:2px;margin-top:4px;overflow:hidden}
+.a .bar i{display:block;height:100%;background:var(--ok)}
+.a .m-bottom{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--rule-strong);z-index:2}
+.a .m-bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;font-size:12.5px;color:var(--ink-2);text-decoration:none;font-weight:500}
+.a .m-bottom a .ic{width:22px;height:22px}
+.a .m-bottom a[aria-current]{color:var(--primary);font-weight:700;box-shadow:inset 0 3px 0 var(--primary)}
+/* desktop shell */
+.a.d{display:grid;grid-template-columns:216px 1fr;min-height:100%}
+.a .side{background:#F0EDE4;border-right:1px solid var(--rule);padding:12px 0;display:flex;flex-direction:column}
+.a .side .biz{display:flex;gap:10px;align-items:center;padding:4px 14px 14px;border-bottom:1px solid var(--rule)}
+.a .side nav{padding:8px 0}
+.a .side nav a{display:flex;align-items:center;gap:10px;padding:0 14px;min-height:38px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15.5px}
+.a .side nav a[aria-current]{background:var(--surface);color:var(--primary);font-weight:700;box-shadow:inset 3px 0 0 var(--primary)}
+.a .side nav .sub{padding-left:42px;min-height:32px;font-weight:400;font-size:15px}
+.a .side nav .sub[aria-current]{box-shadow:none;background:none;color:var(--primary);font-weight:600}
+.a .side .foot{margin-top:auto;padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--rule)}
+.a .d-main{display:flex;flex-direction:column;min-width:0}
+.a .topbar{display:flex;align-items:center;gap:12px;padding:10px 24px;border-bottom:1px solid var(--rule);background:var(--surface)}
+.a .gsearch{display:flex;align-items:center;gap:8px;border:1px solid var(--rule-strong);border-radius:var(--r);padding:0 10px;height:38px;width:380px;color:var(--muted);background:#fff}
+.a kbd{font:inherit;font-size:12px;border:1px solid var(--rule-strong);border-bottom-width:2px;border-radius:3px;padding:0 5px;color:var(--ink-2);background:var(--surface)}
+.a .gsearch kbd{margin-left:auto}
+.a .topbar .right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.a .page{padding:16px 24px 24px}
+.a .crumb{font-size:14px;color:var(--muted);margin-bottom:2px}
+.a .crumb a{color:var(--muted)}
+.a .phead{display:flex;align-items:flex-end;gap:12px;margin-bottom:12px}
+.a .phead h1{font-size:24px;line-height:1.2}
+.a .phead .count{color:var(--muted);font-size:15px;margin-left:4px;font-weight:400}
+.a .phead .acts{margin-left:auto;display:flex;gap:8px}
+.a .purpose{color:var(--ink-2);font-size:14.5px;margin:-6px 0 12px}
+.a .filters{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:0}
+.a .field{display:flex;align-items:center;gap:6px;border:1px solid var(--rule-strong);background:#fff;border-radius:var(--r);height:38px;padding:0 10px;font-size:15px;color:var(--ink)}
+.a .field.search{width:300px;color:var(--muted)}
+.a .field select,.a select.field{border:0;font:inherit;background:none;color:inherit}
+.a label.chk{display:flex;gap:6px;align-items:center;font-size:15px;white-space:nowrap}
+.a label.chk input{width:18px;height:18px;accent-color:var(--primary)}
+.a .filters .end{margin-left:auto;color:var(--muted);font-size:14px}
+.a table.reg{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface)}
+.a table.reg th{position:sticky;top:0;background:#EFEBE1;text-align:left;font-weight:600;font-size:13.5px;color:var(--ink-2);padding:7px 10px;border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+.a table.reg td{padding:6px 10px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.35}
+.a table.reg .r{text-align:right;white-space:nowrap}
+.a table.reg tbody tr:hover{background:#F6F1E3}
+.a table.reg .it a{color:var(--ink);font-weight:600;text-decoration:none}
+.a table.reg .it a:hover{text-decoration:underline;color:var(--primary)}
+.a table.reg .it small{display:block;color:var(--muted);font-family:"Anek",sans-serif;font-size:14px}
+.a table.reg .code{color:var(--muted);font-size:14px}
+.a table.reg tfoot td{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);font-weight:600;padding:8px 10px}
+.a .pager{display:flex;align-items:center;gap:8px;justify-content:flex-end;padding:12px 0;font-size:14.5px}
+/* PO mobile */
+.a .m-head{display:flex;align-items:center;gap:4px;padding:6px 6px;background:var(--surface);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:2}
+.a .m-head h1{font-size:18px}
+.a .m-head .icon-btn{margin-left:0}
+.a .m-head .tag{margin-left:auto;margin-right:8px}
+.a .po-meta{padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--rule)}
+.a .po-meta .sup{display:flex;justify-content:space-between;align-items:flex-start}
+.a .po-meta .sup b{font-size:17px;display:block}
+.a .po-meta dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0 0;font-size:14.5px}
+.a .po-meta dt{color:var(--muted)}
+.a .po-meta dd{margin:0}
+.a .lines{margin:0;padding:0;list-style:none}
+.a .line{padding:10px 14px;border-bottom:1px solid var(--rule)}
+.a .line .top{display:flex;gap:8px}
+.a .line .sn{color:var(--muted);min-width:18px}
+.a .line .nm{flex:1;line-height:1.3}
+.a .line .nm b{font-weight:600}
+.a .line .nm small{display:block;color:var(--muted);font-size:14px}
+.a .line .hint{font-size:13.5px;color:var(--ink-2);margin:4px 0 6px 26px}
+.a .line .hint .low{color:var(--danger);font-weight:600}
+.a .calc{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:end;margin-left:26px}
+.a .calc label{font-size:13px;color:var(--ink-2);display:block}
+.a .calc input{width:100%;height:44px;border:1px solid var(--rule-strong);border-radius:var(--r);padding:0 8px;font:inherit;font-size:17px;text-align:right;background:#fff;font-variant-numeric:tabular-nums}
+.a .calc .x{padding-bottom:10px;color:var(--muted)}
+.a .line .amt{display:flex;justify-content:space-between;margin:6px 0 0 26px;font-size:14.5px}
+.a .line .amt b{font-size:16px}
+.a .add{margin:12px 14px}
+.a .add .field{height:46px;width:100%}
+.a .totals{margin:6px 14px 14px;font-size:15px}
+.a .totals div{display:flex;justify-content:space-between;padding:4px 0}
+.a .totals .gt{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700;font-size:17px;margin-top:4px;padding:6px 0}
+.a .totals small{color:var(--muted)}
+.a .sticky{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--rule-strong);padding:8px 12px;display:flex;gap:8px;align-items:center;z-index:2}
+.a .sticky .sum{flex:1;line-height:1.2}
+.a .sticky .sum small{display:block;color:var(--muted);font-size:13px}
+.a .sticky .sum b{font-size:18px}
+</style></head>
+<body class="canvas"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-stock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol><symbol id="i-orders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol><symbol id="i-tasks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></symbol><symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol><symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-5-6.7"/></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15v2M12 10v7M17 6v11"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol><symbol id="i-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol><symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></symbol><symbol id="i-receive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol><symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol><symbol id="i-dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol><symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol><symbol id="i-pay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></symbol><symbol id="i-supplier" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></symbol></svg><div class="canvas-head"><h1>Direction A — “Khata”: the register, made calm</h1>
+<p>Warm paper surface, ruled rows, totals closed with a double rule like a bound register. Dense on desktop (Tally-like: <kbd>/</kbd> to search, <kbd>N</kbd> for new), compact on mobile. Left sidebar with sub-pages on desktop. 16 px base type. Static mockup: nothing is clickable. Gujarati and Hindi strings are <b>drafts</b> for native-speaker review. Font: the <b>Anek</b> family (Latin, Devanagari, Gujarati), per DECISIONS D-022.</p>
+<p><a href="../index.html">All directions</a> · <a href="../b-counter/index.html">Direction B</a></p></div><div class="row"><div class="frame-wrap"><p class="cap">Home · mobile 360 · English</p><div class="frame mobile"><div class="a m" lang="en">
+<header class="m-top"><span class="logo">MH</span><div class="biz"><b>Mahalaxmi Hardware</b><small>Anand</small></div>
+<button class="icon-btn" aria-label="Notifications"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge">3</span></button></header>
+<main class="m-main">
+<div class="dateline"><h1>Today</h1><span>Sun, 20 Dec 2026</span></div>
+<section class="sec"><h2>Needs attention</h2><ul class="ledger"><li><a href="#"><svg class="ic lead" aria-hidden="true"><use href="#i-stock"/></svg><span class="lbl">Items low on stock</span><span class="n bad">4</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="#"><svg class="ic lead" aria-hidden="true"><use href="#i-clock"/></svg><span class="lbl">Tasks overdue</span><span class="n bad">3</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="#"><svg class="ic lead" aria-hidden="true"><use href="#i-truck"/></svg><span class="lbl">Deliveries late</span><span class="n bad">1</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="#"><svg class="ic lead" aria-hidden="true"><use href="#i-orders"/></svg><span class="lbl">Orders waiting for your approval</span><span class="n">2</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></a></li></ul></section>
+<section class="sec"><h2>Expected today</h2><ul class="rows"><li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><div class="main"><b>Navkar Cement Agency</b><small>PO/2026-27/0145 · 120 bags</small></div><span class="tag plain">Today</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><div class="main"><b>Sardar Pipe Depot</b><small>PO/2026-27/0139 · 4 items</small></div><span class="tag late"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>2 days late</span></li></ul></section>
+<section class="sec"><h2>Today's tasks<a href="#">View all</a></h2><table class="mini"><tbody><tr><td>Mahesh</td><td class="r"><span class="muted">1 of 3 done</span><div class="bar"><i style="width:33%"></i></div></td></tr><tr><td>Kiran</td><td class="r"><span class="muted">2 of 2 done</span><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td>Salim</td><td class="r"><span class="muted">0 of 4 done</span><div class="bar"><i style="width:0%"></i></div></td></tr><tr><td>Pooja</td><td class="r"><span class="muted">1 of 1 done</span><div class="bar"><i style="width:100%"></i></div></td></tr></tbody></table></section>
+<section class="sec"><h2>Recent activity</h2><ul class="rows"><li><time>10:42</time><div class="main">Kiran received 80 bags cement</div></li><li><time>09:15</time><div class="main">Mahesh finished “Arrange shelf 3 in godown”</div></li><li><time>08:50</time><div class="main">You approved order PO/2026-27/0144</div></li></ul></section>
+</main><nav class="m-bottom" aria-label="Main"><a href="#" aria-current=page><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-stock"/></svg><span>Stock</span></a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-orders"/></svg><span>Orders</span></a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-tasks"/></svg><span>Tasks</span></a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg><span>More</span></a></nav></div></div></div><div class="frame-wrap"><p class="cap">Home · ગુજરાતી (draft)</p><div class="frame mobile"><div class="a m" lang="gu">
+<header class="m-top"><span class="logo">MH</span><div class="biz"><b>Mahalaxmi Hardware</b><small>Anand</small></div>
+<button class="icon-btn" aria-label="Notifications"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge">3</span></button></header>
+<main class="m-main">
+<div class="dateline"><h1>આજે</h1><span>રવિ, 20 ડિસે 2026</span></div>
+<section class="sec"><h2>ધ્યાન આપવા જેવું</h2><ul class="ledger"><li><a href="#"><svg class="ic lead" aria-hidden="true"><use href="#i-stock"/></svg><span class="lbl">ઓછા સ્ટોકવાળી આઇટમ</span><span class="n bad">4</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="#"><svg class="ic lead" aria-hidden="true"><use href="#i-clock"/></svg><span class="lbl">મોડાં પડેલાં કામ</span><span class="n bad">3</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="#"><svg class="ic lead" aria-hidden="true"><use href="#i-truck"/></svg><span class="lbl">મોડી ડિલિવરી</span><span class="n bad">1</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="#"><svg class="ic lead" aria-hidden="true"><use href="#i-orders"/></svg><span class="lbl">તમારી મંજૂરી બાકી હોય તેવા ઓર્ડર</span><span class="n">2</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></a></li></ul></section>
+<section class="sec"><h2>આજે આવનાર માલ</h2><ul class="rows"><li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><div class="main"><b>Navkar Cement Agency</b><small>PO/2026-27/0145 · 120 બેગ</small></div><span class="tag plain">આજે</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><div class="main"><b>Sardar Pipe Depot</b><small>PO/2026-27/0139 · 4 આઇટમ</small></div><span class="tag late"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>2 દિવસ મોડું</span></li></ul></section>
+<section class="sec"><h2>આજનાં કામ<a href="#">બધું જુઓ</a></h2><table class="mini"><tbody><tr><td>મહેશ</td><td class="r"><span class="muted">3 માંથી 1 પૂરાં</span><div class="bar"><i style="width:33%"></i></div></td></tr><tr><td>કિરણ</td><td class="r"><span class="muted">2 માંથી 2 પૂરાં</span><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td>સલીમ</td><td class="r"><span class="muted">4 માંથી 0 પૂરાં</span><div class="bar"><i style="width:0%"></i></div></td></tr><tr><td>પૂજા</td><td class="r"><span class="muted">1 માંથી 1 પૂરાં</span><div class="bar"><i style="width:100%"></i></div></td></tr></tbody></table></section>
+<section class="sec"><h2>હમણાં શું થયું</h2><ul class="rows"><li><time>10:42</time><div class="main">કિરણે 80 બેગ સિમેન્ટ જમા કર્યો</div></li><li><time>09:15</time><div class="main">મહેશે “ગોડાઉનમાં શેલ્ફ 3 ગોઠવવી” પૂરું કર્યું</div></li><li><time>08:50</time><div class="main">તમે ઓર્ડર PO/2026-27/0144 મંજૂર કર્યો</div></li></ul></section>
+</main><nav class="m-bottom" aria-label="Main"><a href="#" aria-current=page><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>હોમ</span></a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-stock"/></svg><span>સ્ટોક</span></a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-orders"/></svg><span>ઓર્ડર</span></a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-tasks"/></svg><span>કામ</span></a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg><span>વધુ</span></a></nav></div></div></div><div class="frame-wrap"><p class="cap">Home · हिन्दी (draft)</p><div class="frame mobile"><div class="a m" lang="hi">
+<header class="m-top"><span class="logo">MH</span><div class="biz"><b>Mahalaxmi Hardware</b><small>Anand</small></div>
+<button class="icon-btn" aria-label="Notifications"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge">3</span></button></header>
+<main class="m-main">
+<div class="dateline"><h1>आज</h1><span>रवि, 20 दिस 2026</span></div>
+<section class="sec"><h2>इन पर ध्यान दें</h2><ul class="ledger"><li><a href="#"><svg class="ic lead" aria-hidden="true"><use href="#i-stock"/></svg><span class="lbl">कम स्टॉक वाले आइटम</span><span class="n bad">4</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="#"><svg class="ic lead" aria-hidden="true"><use href="#i-clock"/></svg><span class="lbl">देर हो चुके काम</span><span class="n bad">3</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="#"><svg class="ic lead" aria-hidden="true"><use href="#i-truck"/></svg><span class="lbl">देर से आई डिलीवरी</span><span class="n bad">1</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="#"><svg class="ic lead" aria-hidden="true"><use href="#i-orders"/></svg><span class="lbl">आपकी मंज़ूरी के लिए रुके ऑर्डर</span><span class="n">2</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></a></li></ul></section>
+<section class="sec"><h2>आज आने वाला माल</h2><ul class="rows"><li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><div class="main"><b>Navkar Cement Agency</b><small>PO/2026-27/0145 · 120 बैग</small></div><span class="tag plain">आज</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><div class="main"><b>Sardar Pipe Depot</b><small>PO/2026-27/0139 · 4 आइटम</small></div><span class="tag late"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>2 दिन देरी</span></li></ul></section>
+<section class="sec"><h2>आज के काम<a href="#">सब देखें</a></h2><table class="mini"><tbody><tr><td>महेश</td><td class="r"><span class="muted">3 में से 1 पूरे</span><div class="bar"><i style="width:33%"></i></div></td></tr><tr><td>किरण</td><td class="r"><span class="muted">2 में से 2 पूरे</span><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td>सलीम</td><td class="r"><span class="muted">4 में से 0 पूरे</span><div class="bar"><i style="width:0%"></i></div></td></tr><tr><td>पूजा</td><td class="r"><span class="muted">1 में से 1 पूरे</span><div class="bar"><i style="width:100%"></i></div></td></tr></tbody></table></section>
+<section class="sec"><h2>अभी क्या हुआ</h2><ul class="rows"><li><time>10:42</time><div class="main">किरण ने 80 बैग सीमेंट जमा किया</div></li><li><time>09:15</time><div class="main">महेश ने “गोदाम में शेल्फ 3 जमाना” पूरा किया</div></li><li><time>08:50</time><div class="main">आपने ऑर्डर PO/2026-27/0144 मंज़ूर किया</div></li></ul></section>
+</main><nav class="m-bottom" aria-label="Main"><a href="#" aria-current=page><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>होम</span></a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-stock"/></svg><span>स्टॉक</span></a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-orders"/></svg><span>ऑर्डर</span></a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-tasks"/></svg><span>काम</span></a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg><span>और</span></a></nav></div></div></div></div><div class="row"><div class="frame-wrap"><p class="cap">New purchase order · mobile 360</p><div class="frame mobile"><div class="a m" lang="en">
+<header class="m-head"><button class="icon-btn" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><h1>New order</h1><span class="tag plain">Draft</span></header>
+<main class="m-main" style="padding-bottom:0">
+<div class="po-meta"><div class="sup"><div><small class="muted">Supplier</small><b>Sardar Pipe Depot</b><small class="muted">Vadodara, Gujarat · Pays in 30 days</small></div><a href="#" style="font-size:15px">Change</a></div>
+<dl><dt>Order date</dt><dd>20/12/2026</dd><dt>Expected by</dt><dd>23/12/2026 <a href="#">Edit</a></dd><dt>Deliver to</dt><dd>Main godown, Anand</dd><dt>Tax</dt><dd>CGST + SGST (same state)</dd></dl></div>
+<ul class="lines"><li class="line"><div class="top"><span class="sn">1.</span><div class="nm"><b>PVC pipe 1 inch (6 m)</b><small lang="gu">પીવીસી પાઇપ 1 ઇંચ</small></div>
+<button class="icon-btn" style="width:36px;height:36px;margin:-6px -6px 0 0" aria-label="Remove line"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+<div class="hint">In stock <span class="low">14 pcs</span> · Last rate ₹412.00 (12 Nov)</div>
+<div class="calc"><div><label>Qty (pcs)</label><input inputmode="decimal" value="100"></div><span class="x">×</span><div><label>Rate ₹</label><input inputmode="decimal" value="410.00"></div></div>
+<div class="amt"><span class="muted">GST 18% · ₹7,380.00</span><b>₹41,000.00</b></div></li><li class="line"><div class="top"><span class="sn">2.</span><div class="nm"><b>Ball valve ½ inch, brass</b><small lang="gu">બૉલ વાલ્વ ½ ઇંચ</small></div>
+<button class="icon-btn" style="width:36px;height:36px;margin:-6px -6px 0 0" aria-label="Remove line"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+<div class="hint">In stock <span>63 pcs</span> · Last rate ₹185.00 (12 Nov)</div>
+<div class="calc"><div><label>Qty (pcs)</label><input inputmode="decimal" value="50"></div><span class="x">×</span><div><label>Rate ₹</label><input inputmode="decimal" value="185.00"></div></div>
+<div class="amt"><span class="muted">GST 18% · ₹1,665.00</span><b>₹9,250.00</b></div></li><li class="line"><div class="top"><span class="sn">3.</span><div class="nm"><b>Teflon tape 12 mm</b><small lang="gu">ટેફલોન ટેપ</small></div>
+<button class="icon-btn" style="width:36px;height:36px;margin:-6px -6px 0 0" aria-label="Remove line"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+<div class="hint">In stock <span class="low">0 roll</span> · Last rate ₹9.75 (28 Oct)</div>
+<div class="calc"><div><label>Qty (roll)</label><input inputmode="decimal" value="200"></div><span class="x">×</span><div><label>Rate ₹</label><input inputmode="decimal" value="9.75"></div></div>
+<div class="amt"><span class="muted">GST 18% · ₹351.00</span><b>₹1,950.00</b></div></li></ul>
+<div class="add"><div class="field"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="muted">Add item: type 2 letters of the name</span></div></div>
+<div class="totals"><div><span>Subtotal (3 items)</span><span>₹52,200.00</span></div><div><span>CGST 9%</span><span>₹4,698.00</span></div><div><span>SGST 9%</span><span>₹4,698.00</span></div><div><span>Round off</span><span>₹0.00</span></div>
+<div class="gt"><span>Total</span><span>₹61,596.00</span></div><small>Tax shown is an estimate; the supplier's tax invoice is final.</small></div>
+</main>
+<div class="sticky"><div class="sum"><small>Total, 3 items</small><b>₹61,596.00</b></div><button class="btn">Save draft</button><button class="btn primary">Send to supplier</button></div></div></div></div></div><div class="row"><div class="frame-wrap"><p class="cap">Items list · desktop 1280</p><div class="frame desktop"><div class="a d" lang="en">
+<aside class="side"><div class="biz"><span class="logo">MH</span><div><b>Mahalaxmi Hardware</b><small class="muted">Anand · Owner</small></div></div>
+<nav aria-label="Main"><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a><a href="#" aria-current=true><svg class="ic" aria-hidden="true"><use href="#i-stock"/></svg>Stock</a><a href="#" class="sub" aria-current="page">Items</a><a href="#" class="sub">Stock in / out</a><a href="#" class="sub">Count</a><a href="#" class="sub">Transfers</a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-orders"/></svg>Purchases</a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-tasks"/></svg>Tasks</a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Reports</a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Team</a><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg>Settings</a></nav><div class="foot"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg> Help · English ▾</div></aside>
+<div class="d-main">
+<div class="topbar"><div class="gsearch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Search items, suppliers, orders, tasks</span><kbd>/</kbd></div>
+<div class="right"><button class="btn small"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>New</button><button class="icon-btn" aria-label="Notifications" style="margin:0"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge">3</span></button><span class="muted" style="font-size:14px">Ramesh Patel</span></div></div>
+<div class="page">
+<div class="crumb"><a href="#">Stock</a> / Items</div>
+<div class="phead"><h1>Items <span class="count">412 items</span></h1><div class="acts"><button class="btn small"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Import</button><button class="btn small"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Export</button><button class="btn primary"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add item <kbd style="background:transparent;color:#fff;border-color:#ffffff88">N</kbd></button></div></div>
+<p class="purpose">Everything you keep in stock, how much you have, and what it is worth.</p>
+<div class="filters"><div class="field search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Name, Gujarati name or code</div>
+<label class="field">Category <select><option>All</option></select></label>
+<label class="field">Location <select><option>All locations</option></select></label>
+<label class="chk"><input type="checkbox"> Low stock only</label>
+<label class="chk"><input type="checkbox"> Show archived</label>
+<span class="end">Sort: Item name ▾</span></div>
+<table class="reg"><thead><tr><th>Code</th><th>Item</th><th>Category</th><th class="r">In stock</th><th></th><th class="r">Reorder at</th><th class="r">Avg cost</th><th class="r">Stock value</th></tr></thead>
+<tbody><tr><td class="code">ITM-0001</td><td class="it"><a href="#">Cement OPC 53 grade (50 kg)</a><small lang="gu">સિમેન્ટ 53 ગ્રેડ</small></td><td>Cement</td><td class="r">86 bag</td><td><span class="tag low"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Low</span></td><td class="r muted">100 bag</td><td class="r">₹372.00</td><td class="r">₹31,992.00</td></tr><tr><td class="code">ITM-0002</td><td class="it"><a href="#">Wall putty (40 kg)</a><small lang="gu">વૉલ પુટ્ટી</small></td><td>Paint</td><td class="r">42 bag</td><td></td><td class="r muted">20 bag</td><td class="r">₹690.00</td><td class="r">₹28,980.00</td></tr><tr><td class="code">ITM-0003</td><td class="it"><a href="#">PVC pipe 1 inch (6 m)</a><small lang="gu">પીવીસી પાઇપ 1 ઇંચ</small></td><td>Plumbing</td><td class="r">14 pcs</td><td><span class="tag low"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Low</span></td><td class="r muted">40 pcs</td><td class="r">₹405.50</td><td class="r">₹5,677.00</td></tr><tr><td class="code">ITM-0004</td><td class="it"><a href="#">Ball valve ½ inch, brass</a><small lang="gu">બૉલ વાલ્વ ½ ઇંચ</small></td><td>Plumbing</td><td class="r">63 pcs</td><td></td><td class="r muted">30 pcs</td><td class="r">₹182.40</td><td class="r">₹11,491.20</td></tr><tr><td class="code">ITM-0005</td><td class="it"><a href="#">Teflon tape 12 mm</a><small lang="gu">ટેફલોન ટેપ</small></td><td>Plumbing</td><td class="r">0 roll</td><td><span class="tag out"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Out of stock</span></td><td class="r muted">100 roll</td><td class="r">₹9.60</td><td class="r">₹0.00</td></tr><tr><td class="code">ITM-0006</td><td class="it"><a href="#">GI binding wire 20 gauge</a><small lang="gu">બાંધવાનો તાર</small></td><td>Hardware</td><td class="r">37.5 kg</td><td></td><td class="r muted">25 kg</td><td class="r">₹78.00</td><td class="r">₹2,925.00</td></tr><tr><td class="code">ITM-0007</td><td class="it"><a href="#">Emulsion paint, white (20 L)</a><small lang="gu">સફેદ ઇમલ્શન કલર</small></td><td>Paint</td><td class="r">9 pcs</td><td></td><td class="r muted">6 pcs</td><td class="r">₹3,240.00</td><td class="r">₹29,160.00</td></tr><tr><td class="code">ITM-0008</td><td class="it"><a href="#">Wood screw 1½ inch (box of 100)</a><small lang="gu">લાકડાના સ્ક્રૂ</small></td><td>Hardware</td><td class="r">25 box</td><td></td><td class="r muted">10 box</td><td class="r">₹118.00</td><td class="r">₹2,950.00</td></tr><tr><td class="code">ITM-0009</td><td class="it"><a href="#">Hacksaw blade 12 inch</a><small lang="gu">આરી બ્લેડ</small></td><td>Tools</td><td class="r">140 pcs</td><td></td><td class="r muted">50 pcs</td><td class="r">₹21.50</td><td class="r">₹3,010.00</td></tr><tr><td class="code">ITM-0010</td><td class="it"><a href="#">Sand paper 120 grit</a><small lang="gu">રેગમાલ 120</small></td><td>Paint</td><td class="r">18 pcs</td><td><span class="tag low"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Low</span></td><td class="r muted">50 pcs</td><td class="r">₹11.00</td><td class="r">₹198.00</td></tr><tr><td class="code">ITM-0011</td><td class="it"><a href="#">CPVC elbow ¾ inch</a><small lang="gu">સીપીવીસી એલ્બો ¾</small></td><td>Plumbing</td><td class="r">220 pcs</td><td></td><td class="r muted">100 pcs</td><td class="r">₹14.25</td><td class="r">₹3,135.00</td></tr><tr><td class="code">ITM-0012</td><td class="it"><a href="#">Cement OPC 43 grade (50 kg)</a><small lang="gu">સિમેન્ટ 43 ગ્રેડ</small></td><td>Cement</td><td class="r">120 bag</td><td></td><td class="r muted">80 bag</td><td class="r">₹355.00</td><td class="r">₹42,600.00</td></tr></tbody>
+<tfoot><tr><td colspan="7">Total for these 12 items</td><td class="r">₹1,62,118.20</td></tr></tfoot></table>
+<div class="pager"><span class="muted">1–12 of 412</span><button class="btn small" disabled><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Previous</button><button class="btn small">Next<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+</div></div></div></div></div></div></body></html>

@@ -1,0 +1,35 @@
+# i18n glossary
+
+**Status: DRAFT, written by Claude in Phase 0. Not reviewed by native speakers.** Use the words owners actually say at the shop. Business English loanwords (stock, order, bill, supplier) are usually better than formal Sanskritised terms. Confirm every row with pilot users before Phase 7.
+
+| Key | English | Gujarati (draft) | Hindi (draft) | Notes / alternatives to ask about |
+|---|---|---|---|---|
+| home | Home | હોમ | होम | Alt: મુખ્ય પાનું / मुख्य पेज (more formal) |
+| today | Today | આજે | आज | |
+| stock | Stock | સ્ટોક | स्टॉक | Loanword preferred over માલ-સામાન / भंडार |
+| item | Item | આઇટમ | आइटम | Alt: વસ્તુ / सामान. Ask which owners use. |
+| order | Order (purchase order) | ઓર્ડર | ऑर्डर | “PO” may be known to munims only |
+| supplier | Supplier | સપ્લાયર | सप्लायर | Alt: વેપારી / व्यापारी, પાર્ટી / पार्टी (“party” is common in Tally) |
+| goods_received | Goods received | માલ મળ્યો | माल मिला | Avoid “GRN” in owner/staff UI |
+| stock_in | Stock in | સ્ટોક જમા | स्टॉक जमा | Alt: માલ આવ્યો / माल आया |
+| stock_out | Stock out | સ્ટોક બહાર | स्टॉक बाहर | Alt: માલ ગયો / माल गया |
+| count | Correct count | ગણતરી સુધારો | गिनती सुधारें | |
+| low_stock | Low stock | ઓછો સ્ટોક | कम स्टॉक | |
+| out_of_stock | Out of stock | સ્ટોક ખતમ | स्टॉक खत्म | |
+| task | Task | કામ | काम | “Task” loanword may also work |
+| overdue | Overdue | મોડું | देरी / लेट | “લેટ / लेट” is very common in speech |
+| approval | Approval | મંજૂરી | मंज़ूरी | |
+| payment | Payment | પેમેન્ટ | पेमेंट | Alt: ચુકવણી / भुगतान (formal) |
+| due | Amount due | બાકી રકમ | बकाया राशि | Alt: લેણું / उधार (from whose side?) |
+| bill | Bill | બિલ | बिल | |
+| rate | Rate | ભાવ | रेट / भाव | |
+| quantity | Quantity | જથ્થો | मात्रा | Many say “Qty” or “નંગ / नग” for pieces |
+| total | Total | કુલ | कुल | |
+| godown | Godown | ગોડાઉન | गोदाम | |
+| team | Team | ટીમ | टीम | Alt: સ્ટાફ / स्टाफ |
+| settings | Settings | સેટિંગ્સ | सेटिंग्स | |
+| save_draft | Save draft | ડ્રાફ્ટ સાચવો | ड्राफ्ट सेव करें | |
+| send_to_supplier | Send to supplier | સપ્લાયરને મોકલો | सप्लायर को भेजें | |
+| more | More | વધુ | और | |
+| see_list | See list | યાદી જુઓ | सूची देखें | Alt: लिस्ट देखें |
+| done | Done | પૂરું | पूरा | Alt: થઈ ગયું / हो गया |

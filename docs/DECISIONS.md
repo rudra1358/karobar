@@ -1,0 +1,233 @@
+# Decision log
+
+Format: decision · options considered · reason · date · status.
+Status values: **Proposed** (Claude's recommendation, waiting for Rudra), **Needs Rudra** (product, money, legal or taste: Rudra decides), **Accepted**, **Superseded**.
+Evidence for each item is in `docs/research/RESEARCH_NOTES.md`.
+
+---
+
+## D-001 · Follow the brief's stack unless a decision below changes it
+- **Status:** Accepted (brief, Section 5) · 2026-12-20
+
+## D-002 · Python 3.14 instead of 3.13 ⚠ changes the brief
+- **Options:** 3.13 (brief) · 3.14 · 3.15
+- **Recommendation:** **3.14.x** (3.14.11 today).
+- **Reasons:**
+  - 3.13 went security-only in Oct 2026, and its last Windows installer was 3.13.17.
+  - 3.14 is in bugfix support until 2030-10, and every native dependency (psycopg-binary, Pillow, argon2, cffi, greenlet) ships 3.14 wheels.
+  - Django 6.1 supports 3.12–3.15.
+  - 3.15 is too new: some wheels are missing.
+- **Cost:** the brief changes (Section 5 table). Docker uses `python:3.14-slim-trixie`. Rudra already has 3.14 installed as the default `python`.
+- **Status:** Accepted (Rudra, 2026-12-20). The brief (Section 5), CLAUDE.md and the doc commands now say 3.14.
+
+## D-003 · Django 6.1.x now, 6.2 LTS after April 2027
+- 6.1.4 today. Plan the 6.2 LTS upgrade for May 2027, after its first patch release. Note: Django moves to year-based numbering after 6.2.
+- Use built-in CSP (`ContentSecurityPolicyMiddleware`, `SECURE_CSP`, nonces) and built-in template partials (`{% partialdef %}`). This means **no django-csp and no django-template-partials**.
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-004 · Pinned versions (checked 2026-12-20)
+Phase 1 pins these exactly in `pyproject.toml` + `uv.lock`. Each line notes the risk to re-check.
+
+| Package | Pin | Note |
+|---|---|---|
+| Django | 6.1.4 | |
+| psycopg[binary] | 3.3.10 | psycopg-pool 3.3.4 via `OPTIONS["pool"]` if needed |
+| PostgreSQL (server) | 18.x | 19.0 is three weeks old; 18 enables DB-side `UUID7()` |
+| WeasyPrint | 70.0 | pip install; Debian's apt version (62.3) is too old |
+| htmx | 2.0.11 (vendored, SHA-256 recorded) | stay on 2.x (D-010) |
+| argon2-cffi | 25.1.0 | |
+| django-axes | 9.1.0 | login lockout (D-008) |
+| django-otp | 1.8.1 | TOTP; Django 6.1 support **unverified**, smoke-test in Phase 1 |
+| django-scopes | latest | Django 6.1 not declared; ~80 lines, vendor it if it breaks (D-006) |
+| django-storages | 1.14.6 | no release since Apr 2025; smoke-test, or use boto3 directly |
+| boto3 | 1.45.5 | |
+| whitenoise | 6.12.0 | Django 6.1 support is still in "Unreleased"; smoke-test |
+| phonenumbers / django-phonenumber-field | 9.0.45 / 9.1.0 | |
+| openpyxl | 3.1.5 | no release since 2024; pure Python, stable |
+| Pillow | 13.0.0 | |
+| gunicorn | 27.0.1 | sync workers; no async needed |
+| sentry-sdk | 2.78.x | **not** 3.x yet (new major, 4 weeks old) |
+| environs[django] | 15.3.0 | env-var config (django-environ lags on 6.1) |
+| pytest / pytest-django / factory_boy | 9.2.0 / 4.14.0 / 3.3.3 | the last two lag on 6.1 declarations |
+| playwright / pytest-playwright / axe-playwright-python | 1.66.1 / 0.10.0 / 0.1.10 | |
+| ruff / pre-commit / pip-audit | 0.17.8 / 4.7.0 / 2.10.1 | |
+| django-debug-toolbar | 9.0.0 | dev only |
+| uv | 0.14.0 | dependency manager with a lock file |
+| Lucide | 1.94.0 (lucide-static) | **subset** sprite of only the icons we use (the full sprite is 646 KB) |
+| Fonts | Anek Latin + Anek Devanagari + Anek Gujarati (D-022), google/fonts `ofl/` (OFL 1.1) | static weight instances, subset to woff2 per script |
+
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-005 · Project layout: the brief's Section 6.1, with two changes
+1. **`apps/platform/` → `apps/operator/`.** `platform` is a Python standard-library module. Django's default app label would be `platform`, and if `apps/` ever lands on `sys.path`, our package would shadow the stdlib module. The bugs that causes are hard to trace, and renaming costs nothing now.
+2. **Add `apps/gst/` as a small pure-Python module** (no models except `GstRate`): tax mode, per-line tax, the state-code table and GSTIN validation. The brief requires all GST logic in one well-tested module, and keeping it out of `purchasing` lets suppliers and settings reuse it.
+
+Everything else stays as in the brief.
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-006 · Multi-tenancy: shared schema + scoped managers + django-scopes
+- **Options:**
+  - shared schema with a tenant FK (brief)
+  - schema-per-tenant (django-tenants)
+  - django-multitenant (Citus)
+  - PostgreSQL RLS
+- **Recommendation:** shared schema, with every tenant model inheriting a `TenantModel` base:
+  - a non-null `business` FK
+  - a `for_business()` manager
+  - composite indexes and unique constraints that start with `business`
+- **Add django-scopes:** any query on a tenant model *outside* an active business scope raises an error instead of quietly returning every business's rows. This turns a forgotten filter from a data leak into a test failure.
+- **Rejected:**
+  - schema-per-tenant: one migration run per tenant, too much ops for a solo operator
+  - django-multitenant: last release 2023, and it doesn't block unscoped queries
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-007 · PostgreSQL row-level security: not in v1, but prepared for
+- Not "cheap" in v1, because of these pitfalls:
+  - `set_config` must run inside the request's transaction
+  - an empty setting after the transaction ends needs `NULLIF` in every policy
+  - the app must not connect as the table owner or a superuser, and tests usually do, so they pass while RLS does nothing
+- **Prepare now:** separate DB roles for migrations (owner) and the app (no `BYPASSRLS`). Middleware will open the transaction and set the tenant. Revisit in v1.x.
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-008 · Auth: Django's built-in auth, plus django-axes and django-otp (not allauth)
+- **Options:** django-allauth 65.23 · built-in auth views
+- allauth *can* do phone + password without SMS, but:
+  - it has no invite flow
+  - password reset is email-only
+  - it can't require 2FA for only some users
+  - about half our requirements would be custom anyway, and we'd be fighting its flows
+- **Recommendation:** built-in auth, made of:
+  - a custom `User` with phone (E.164) as `USERNAME_FIELD`, an optional case-insensitive unique email, and preferred language
+  - a phone-or-email authentication backend
+  - django-axes for login lockout
+  - a small cache-based rate limiter for reset and invite pages
+  - a `PasswordResetTokenGenerator` subclass for owner-generated one-time staff setup links (shared on WhatsApp)
+  - django-otp TOTP: optional for owners, required for the operator area and the Django admin
+  - a 30-day "remember this device" cookie
+  - "log out all devices" via a per-user session-version counter
+- **Teaching value:** Rudra learns Django's auth system directly instead of a library's abstractions.
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-009 · IDs: bigint primary keys + `public_id` UUIDv7 + separate share tokens
+- `public_id = UUIDField(default=uuid.uuid7, unique=True)` (Python 3.14 has `uuid.uuid7`, another reason for D-002).
+- UUIDv7 reveals the creation time and has only 32 random bits. Unauthenticated links, such as the WhatsApp PDF link, therefore use a separate revocable 128-bit token (`secrets.token_urlsafe(16)`), signed and with an expiry.
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-010 · htmx 2.0.11 (not 4.x)
+- Matches the brief. CSP-safe config:
+  - `htmx.config.allowEval = false`
+  - `allowScriptTags = false`
+  - `includeIndicatorStyles = false`
+  - `selfRequestsOnly = true` (the default)
+- Send the CSRF token as `hx-headers` on `<body>`. Revisit 4.x in mid-2027, after npm makes it the default.
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-011 · Concurrency patterns
+- **Stock postings:**
+  - `transaction.atomic`
+  - `select_for_update()` on `StockLevel` rows, **locked in sorted (item, location) order** to avoid deadlocks
+  - up to 3 retries on deadlock
+- **Document numbers:** a `DocumentSequence` row locked in the same transaction, keyed by financial year computed in Asia/Kolkata.
+- **Double submit:** a hidden idempotency key per form, stored with a unique constraint and inserted in the same transaction.
+- **Tests:** concurrency tests use `TransactionTestCase` with real threads against Postgres.
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-012 · Indian number formatting: our own `inr` filter
+- Django has no `gu` or `en_IN` locale. `USE_THOUSAND_SEPARATOR` would put commas into years and IDs ("2,026").
+- Write one tested function, `format_inr(Decimal, places)`: lakh/crore grouping, round half-up, sign handling. Use it in templates, PDFs, exports and WhatsApp text.
+- Keep `USE_THOUSAND_SEPARATOR = False`.
+- Gujarati needs a custom `LANG_INFO` entry and our own translation files.
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-013 · Amount in words: our own module
+- English (Indian system) has a clear algorithm. Gujarati and Hindi numbers 1–99 are irregular, so they need 100-word lookup tables **checked by a native speaker** before the PDF ships in those languages.
+- Until then, PDFs print the amount in words in English. Rudra accepted this for the pilot (2026-12-20).
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-014 · Search with Gujarati/Hindi text
+- pg_trgm splits Indic words at the virama, nukta and (under ICU) matras, so plain trigram similarity is unreliable.
+- **Plan:**
+  - create the database with the builtin `C.UTF-8` locale
+  - keep a `search_text` column per searchable model: NFC-normalised, casefolded, with virama, nukta and ZWJ/ZWNJ removed, covering name, local name and code
+  - match with `icontains` (always correct) and rank with `word_similarity`
+  - sort with ICU collations (`gu-x-icu`, `hi-x-icu`)
+  - verify with `show_trgm()` on the real Render Postgres in Phase 3
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-015 · Hosting: Render, Singapore, Hobby workspace
+- **Recommended setup ≈ $41.80/month (≈ ₹3,850):**
+  - prod: web Starter $7, Postgres `0.5c-1g` + 5 GB $20.50, 1 cron $1
+  - staging: web Starter $7, Postgres `0.1c-256mb` + 1 GB $6.30
+- **Excludes:** possible 18% GST or forex markup on a USD card.
+- **Minimal option:** $15.50, with free staging whose DB expires every 30 days.
+- **Not chosen yet:** DigitalOcean Bangalore or Lightsail Mumbai. They're cheaper and closer, but Rudra would have to run the server himself.
+- PITR is 3 days on Hobby; Pro ($25/month) gives 7 days. Not needed at launch; the independent nightly encrypted `pg_dump` covers longer history.
+- **Status:** Needs Rudra (budget) · 2026-12-20
+
+## D-016 · Supporting services (all free at launch)
+- **Cloudflare R2** for uploads and dump copies (10 GB free, no egress fees; presigned GET links of up to 7 days).
+- **Sentry** free tier (5,000 errors/month) with PII scrubbing.
+- **UptimeRobot** free tier (5-minute checks).
+- **Email:** Brevo free (300/day) or Amazon SES Mumbai ($0.10 per 1,000).
+- A domain is needed for SPF/DKIM (≈ ₹800–1,200/year for `.in`; **UNVERIFIED**, check the registrar).
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-017 · No SMS OTP in v1
+- It would need DLT registration (≈ ₹5,900 + GST, plus company/GST documents) and ≈ ₹0.13–0.25 per SMS. Deferring it confirms the brief.
+- Phone-only staff reset their password through the owner's one-time link.
+- **Status:** Accepted (brief) · 2026-12-20
+
+## D-018 · GST rates are data, seeded from the GST 2.0 structure
+- **Seed rates:** 0, 0.1, 0.25, 1.5, 3, 5, 18, 40. The legacy 12 and 28 rows are kept but marked inactive, because old POs may reference them.
+- **Tax mode:**
+  - CGST + SGST (or UTGST in the 5 UTs) when the supplier's state equals the delivery location's state; otherwise IGST
+  - none when GST is disabled for the business, or the supplier is unregistered or composition-scheme
+- Tax is per line, rounded to 2 decimals. The optional round-off is per document.
+- **A CA must confirm** the seed list and edge cases before the pilot. The CBIC PDFs couldn't be fetched.
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-019 · Run the app in Docker Compose; WSL2 is required first
+- WeasyPrint needs Pango, and Docker is the sane way to get it on Windows.
+- Rudra installed WSL2 on 2026-12-20, and Docker Desktop now runs (29.10.2). It was proven by rendering the PDF test in `python:3.14-slim-trixie`.
+- The rest of local development (ruff, unit tests) can also run natively on Windows with uv.
+- **Status:** Accepted · 2026-12-20
+
+## D-020 · Design direction
+- **Options:** A “Khata” (register look, dense) · B “Counter” (big, clear, GOV.UK-style) · a blend of the two (Claude's suggestion).
+- **Decision: Direction B “Counter”**, chosen by Rudra.
+- **Follow-ups for Phase 1:**
+  - a compact table density option on desktop (brief 11.2)
+  - darker borders on small secondary buttons (WCAG 1.4.11)
+  - type sizes snapped to a 5-step scale
+- Tokens are in `docs/DESIGN.md`.
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-021 · Digits and fonts
+- Western digits 0–9 in all languages. The fonts' `tnum` only covers Western digits, so Gujarati and Devanagari digits wouldn't line up in tables.
+- Use `font-variant-numeric: tabular-nums` for every number column.
+- **Status:** Accepted (Rudra, 2026-12-20); still to check with pilot users
+
+## D-022 · Fonts: switch from Mukta / Mukta Vaani to Anek Gujarati + Anek Devanagari ⚠ changes the brief
+- **Problem:** **Mukta Vaani breaks Gujarati conjuncts.** શ્રી renders as શ્‌રી, and ક્ષ, જ્ઞ, દ્ર and સ્ટોક break the same way.
+  - It fails identically in WeasyPrint on Windows, WeasyPrint on Linux (the production setup) and Chromium, so the fault is the font file (Google Fonts build 2.538).
+  - Gujarati is a primary language for the pilots, so this rules it out.
+- **Options tested** (`docs/research/RESEARCH_NOTES.md` Part E):
+  1. **Anek Gujarati + Anek Devanagari** (Ek Type, the same foundry as Mukta): correct shaping, ₹, `tnum`, Latin included. Variable fonts.
+  2. Mukta for Latin and Hindi + Anek Gujarati for Gujarati only: works, but the brief's "one design family" goes away.
+  3. Hind Vadodara + Hind (Indian Type Foundry): correct shaping and static files, but **no `tnum`**.
+  4. Noto Sans Gujarati + Noto Sans Devanagari: correct and very complete coverage, but **no `tnum`**, and it is the default look of many apps.
+- **Decision: option 1, the full Anek family.** It keeps the brief's intent: one Indian-designed family across all three scripts, from the foundry the brief chose, and it has tabular numbers.
+  - **Anek Latin** (it exists separately and has ₹ and `tnum`) for Latin text.
+  - **Anek Devanagari** for Hindi.
+  - **Anek Gujarati** for Gujarati.
+  - All three are declared under one CSS family, `"Anek"`, and split by `unicode-range` (Devanagari U+0900–097F, U+A8E0–A8FF; Gujarati U+0A80–0AFF; plus ZWJ/ZWNJ and U+25CC). Each page then downloads only the scripts it uses.
+- **Cost:**
+  - The variable files are large (Latin 0.4 MB, Gujarati 1.6 MB, Devanagari 2.2 MB). Phase 1 generates static instances (400, 600) with fontTools `varLib.instancer` and subsets them to woff2.
+  - Static instances are also needed because WeasyPrint ignores `font-weight` ranges.
+  - Phase 1 re-runs `po-test.html` in Docker with the final static files.
+- **Brief changed:** Section 5 (Fonts row) and Section 11.2 (Typography), on 2026-12-20, with Rudra's approval.
+- **Files:**
+  - Fonts and licence: `docs/design/fonts/` (`OFL-anek.txt`).
+  - The Mukta files were moved to `docs/research/weasyprint-test/candidate-fonts/` (research only).
+  - The mockups use Anek throughout.
+- **Status:** Accepted (Rudra, 2026-12-20)

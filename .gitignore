@@ -1,0 +1,32 @@
+# Secrets and local settings: never commit
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Django
+staticfiles/
+media/
+*.mo
+
+# Playwright and test output
+test-results/
+playwright-report/
+
+# Build helpers (downloaded tarballs are checked, used, then thrown away)
+tools/.cache/
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

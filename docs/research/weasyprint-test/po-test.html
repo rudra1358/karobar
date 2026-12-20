@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<title>WeasyPrint Indic test</title>
+<style>
+  /* Phase 0 research artifact: checks Gujarati/Hindi shaping, tabular numerals and ₹ in WeasyPrint. Not app code. */
+  @font-face { font-family: "Mukta"; src: url("candidate-fonts/Mukta-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Mukta"; src: url("candidate-fonts/Mukta-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Mukta Vaani"; src: url("candidate-fonts/MuktaVaani-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Mukta Vaani"; src: url("candidate-fonts/MuktaVaani-SemiBold.ttf"); font-weight: 600; }
+  @page { size: A4; margin: 14mm; @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 9pt "Mukta"; } }
+  body { font-family: "Mukta Vaani", "Mukta", sans-serif; font-size: 10.5pt; line-height: 1.6; color: #1d2530; }
+  [lang="hi"] { font-family: "Mukta", sans-serif; }
+  h1 { font-size: 16pt; font-weight: 600; margin: 0 0 2mm; }
+  .big { font-size: 22pt; line-height: 1.5; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6mm; }
+  th, td { border-bottom: 0.5pt solid #b9c0c8; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+  th { font-weight: 600; border-bottom: 1pt solid #1d2530; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .prop { font-variant-numeric: proportional-nums; }
+  .note { font-size: 9pt; color: #55606d; }
+</style>
+</head>
+<body>
+  <h1>શ્રી ગણેશ ટ્રેડર્સ</h1>
+  <p class="big">ક્ષ · શ્રી · દ્ર · ત્ર · જ્ઞ · ક્ષેત્ર · પ્રશ્ન</p>
+  <p class="big" lang="hi">श्री गणेश ट्रेडर्स · क्ष · त्र · श्र · ज्ञ · द्ध · क्ष्म</p>
+  <p lang="en">Purchase Order PO/2026-27/0001 · English line for comparison · ₹1,25,000.00</p>
+
+  <table>
+    <thead><tr><th>#</th><th>Item</th><th>HSN</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>તુવેર દાળ (Toor dal)</td><td>0713</td><td class="num">250.000 kg</td><td class="num">₹118.00</td><td class="num">₹29,500.00</td></tr>
+      <tr><td>2</td><td lang="hi">सरसों का तेल (Mustard oil)</td><td>1514</td><td class="num">120.000 L</td><td class="num">₹171.50</td><td class="num">₹20,580.00</td></tr>
+      <tr><td>3</td><td>PVC પાઇપ 1 ઇંચ</td><td>3917</td><td class="num">40 pcs</td><td class="num">₹1,111.11</td><td class="num">₹44,444.40</td></tr>
+      <tr><td colspan="5" class="num">Total</td><td class="num">₹94,524.40</td></tr>
+    </tbody>
+  </table>
+  <p>In words: Rupees Ninety-Four Thousand Five Hundred Twenty-Four and Forty Paise Only</p>
+  <p class="note">Tabular: <span class="num">1111111 / 8888888</span> · Proportional: <span class="prop">1111111 / 8888888</span></p>
+  <p class="note">Tax shown is an estimate; the supplier's tax invoice is final.</p>
+</body>
+</html>

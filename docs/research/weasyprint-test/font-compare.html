@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<title>Gujarati font comparison</title>
+<style>
+  /* Phase 0 research artifact: which Gujarati fonts form conjuncts correctly in Chromium and WeasyPrint. Not app code. */
+  @font-face { font-family: "Mukta Vaani"; src: url("candidate-fonts/MuktaVaani-Regular.ttf"); }
+  @font-face { font-family: "Anek Gujarati"; src: url("candidate-fonts/AnekGujarati-VF.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "Noto Sans Gujarati"; src: url("candidate-fonts/NotoSansGujarati-VF.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "Hind Vadodara"; src: url("candidate-fonts/HindVadodara-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Anek Devanagari"; src: url("candidate-fonts/AnekDevanagari-VF.ttf"); font-weight: 100 900; }
+  @page { size: A4; margin: 12mm; }
+  body { font-family: sans-serif; color: #1d2530; margin: 16px; }
+  .row { display: flex; gap: 12px; align-items: baseline; border-bottom: 1px solid #ccc; padding: 6px 0; }
+  .lbl { width: 150px; font: 11pt sans-serif; flex: none; }
+  .s { font-size: 21pt; line-height: 1.6; }
+  .num { font-variant-numeric: tabular-nums; font-size: 14pt; }
+</style>
+</head>
+<body>
+  <div class="row"><span class="lbl" lang="en">Mukta Vaani</span><span class="s" style="font-family:'Mukta Vaani'">શ્રી ગણેશ ટ્રેડર્સ · ક્ષ · જ્ઞ · દ્ર · પ્રશ્ન · સ્ટોક</span></div>
+  <div class="row"><span class="lbl" lang="en">Anek Gujarati</span><span class="s" style="font-family:'Anek Gujarati'">શ્રી ગણેશ ટ્રેડર્સ · ક્ષ · જ્ઞ · દ્ર · પ્રશ્ન · સ્ટોક</span></div>
+  <div class="row"><span class="lbl" lang="en">Noto Sans Gujarati</span><span class="s" style="font-family:'Noto Sans Gujarati'">શ્રી ગણેશ ટ્રેડર્સ · ક્ષ · જ્ઞ · દ્ર · પ્રશ્ન · સ્ટોક</span></div>
+  <div class="row"><span class="lbl" lang="en">Hind Vadodara</span><span class="s" style="font-family:'Hind Vadodara'">શ્રી ગણેશ ટ્રેડર્સ · ક્ષ · જ્ઞ · દ્ર · પ્રશ્ન · સ્ટોક</span></div>
+  <div class="row"><span class="lbl" lang="en">Anek Devanagari</span><span class="s" lang="hi" style="font-family:'Anek Devanagari'">श्री गणेश ट्रेडर्स · क्ष · त्र · श्र · ज्ञ · द्ध</span></div>
+  <div class="row"><span class="lbl" lang="en">Digits (tnum)</span><span class="num" lang="en"><span style="font-family:'Anek Gujarati'">₹1,11,111.11 / ₹8,88,888.88</span> · <span style="font-family:'Noto Sans Gujarati'">₹1,11,111.11 / ₹8,88,888.88</span> · <span style="font-family:'Hind Vadodara'">₹1,11,111.11 / ₹8,88,888.88</span></span></div>
+</body>
+</html>
