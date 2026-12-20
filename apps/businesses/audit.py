@@ -10,7 +10,9 @@ change whose field name looks like one of those.
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
 
+from apps.accounts.models import Language
 from apps.core.request_id import current_client
+from apps.gst.states import get_state
 
 from .models import AuditEvent
 from .permissions import SystemRole
@@ -68,21 +70,43 @@ def change_lines(event: AuditEvent) -> list[str]:
     for field, (before, after) in event.changes.items():
         label = str(_FIELD_LABELS.get(field, field))
         before, after = _show(field, before), _show(field, after)
-        if before:
+        if before and after:
             lines.append(f"{label}: {before} → {after}")
+        elif before:
+            lines.append(f"{label}: {before} → —")
         else:
             lines.append(f"{label}: {after}")
     return lines
 
 
-_FIELD_LABELS = {"role": _("Role")}
+_FIELD_LABELS = {
+    "role": _("Role"),
+    "max_members": _("Team size"),
+    "name": _("Business name"),
+    "legal_name": _("Legal name"),
+    "gst_registered": _("GST registered"),
+    "gstin": _("GSTIN"),
+    "state": _("State"),
+    "city": _("City or town"),
+    "address": _("Address"),
+    "pin_code": _("PIN code"),
+    "phone": _("Phone"),
+    "email": _("Email"),
+    "default_language": _("Language of the business"),
+}
 
 
 def _show(field: str, value) -> str:
-    if value in (None, ""):
+    if value is None or value == "":
         return ""
+    if isinstance(value, bool):
+        return str(_("Yes") if value else _("No"))
     if field == "role" and value in SystemRole.LABELS:
         return str(SystemRole.LABELS[value])
+    if field == "state" and (state := get_state(value)):
+        return str(state.name)
+    if field == "default_language":
+        return str(dict(Language.choices).get(value, value))
     return str(value)
 
 

@@ -5,6 +5,7 @@ It shows counts only, never a business's records (items, orders, prices). Every 
 is written to that business's audit log, so owners can see what support did.
 """
 
+from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db.models import Count, IntegerField, OuterRef, Subquery
 from django.http import HttpRequest, HttpResponse
@@ -156,4 +157,8 @@ def owner_invite(request: HttpRequest, public_id) -> HttpResponse:
         )
     if previous is None:
         return redirect("operator:business_detail", public_id=business.public_id)
-    return _owner_invite(request, business, name or previous.name, phone or previous.phone)
+    try:
+        return _owner_invite(request, business, name or previous.name, phone or previous.phone)
+    except ValidationError as error:  # e.g. that person has joined already
+        messages.error(request, error.messages[0])
+        return redirect("operator:business_detail", public_id=business.public_id)

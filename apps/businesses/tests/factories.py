@@ -8,6 +8,9 @@ from apps.businesses.permissions import SystemRole
 
 
 def make_business(name="Shree Ganesh Traders", **fields):
+    """A business whose owner has been through first-login setup, so pages open
+    directly. Pass setup_step="details" for one that hasn't (wizard tests)."""
+    fields.setdefault("setup_step", "")
     return services.create_business(name=name, **fields)
 
 

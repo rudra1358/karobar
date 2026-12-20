@@ -1,4 +1,4 @@
-"""Business pages: switching business, the Activity log, invite links."""
+"""Business pages: switching business, the Activity log, invite links, first-login setup."""
 
 from datetime import datetime, time, timedelta
 from urllib.parse import urlencode
@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
@@ -18,11 +19,11 @@ from apps.accounts import services as account_services
 from apps.accounts.models import User
 from apps.core.ratelimit import ratelimit
 
-from . import audit, invites
+from . import audit, invites, services, setup
 from .decorators import permission_required
-from .forms import ActivityFilterForm, JoinForm
+from .forms import ActivityFilterForm, BusinessDetailsForm, InviteForm, JoinForm, LanguageForm
 from .middleware import SESSION_KEY
-from .models import AuditEvent
+from .models import AuditEvent, Business
 
 
 @require_POST
@@ -135,4 +136,96 @@ def _joined(request: HttpRequest, found) -> HttpResponse:
     messages.success(
         request, _("You have joined %(business)s.") % {"business": found.business.name}
     )
+    return redirect("core:home")
+
+
+def share_context(request: HttpRequest, invite, token: str) -> dict:
+    """What invite_share.html needs: the link and a ready WhatsApp message."""
+    url = invites.link(request, token)
+    return {"invite": invite, "link": url, "whatsapp": invites.whatsapp_url(invite, url)}
+
+
+def make_invite_from_form(request: HttpRequest, form: InviteForm) -> dict | None:
+    """Create an invite from a valid InviteForm. Returns the share context, or None after
+    putting the service's refusal (team full, already a member) on the form."""
+    data = form.cleaned_data
+    try:
+        invite, token = invites.make_invite(
+            business=request.business,
+            role=data["role"],
+            name=data["name"],
+            phone=data["phone"],
+            by=request.user,
+        )
+    except ValidationError as error:
+        form.add_error(None, error)
+        return None
+    return share_context(request, invite, token)
+
+
+# --- First-login setup ---------------------------------------------------------------------
+
+
+@permission_required("settings.manage")
+def setup_wizard(request: HttpRequest) -> HttpResponse:
+    """The owner's three setup steps. Each can be saved, skipped, or left for later."""
+    business = request.business
+    step = setup.current_step(business, request.POST.get("step") or request.GET.get("step", ""))
+    action = request.POST.get("action", "save")
+    if request.method == "POST" and action == "later":
+        setup.later(business)
+        return redirect("core:home")
+    if request.method == "POST" and action == "skip":
+        setup.skip(business, step)
+        return _after_step(business)
+
+    data = request.POST if request.method == "POST" else None
+    share = None
+    if step == setup.DETAILS:
+        # A copy, so a form that fails its checks can't change request.business.
+        form = BusinessDetailsForm(data, instance=Business.objects.get(pk=business.pk))
+        if data is not None and form.is_valid():
+            fields = {name: form.cleaned_data[name] for name in form.Meta.fields}
+            services.update_business(business=business, by=request.user, **fields)
+            setup.complete(business, step)
+            return _after_step(business)
+    elif step == setup.LANGUAGE:
+        form = LanguageForm(data, initial={"default_language": business.default_language})
+        if data is not None and form.is_valid():
+            services.update_business(
+                business=business,
+                by=request.user,
+                default_language=form.cleaned_data["default_language"],
+            )
+            setup.complete(business, step)
+            return _after_step(business)
+    else:
+        form = InviteForm(data, business=business)
+        if data is not None and form.is_valid():
+            share = make_invite_from_form(request, form)
+            if share is not None:
+                setup.complete(business, step)
+    return render(
+        request,
+        "businesses/setup.html",
+        {
+            "form": form,
+            "step": step,
+            "number": setup.step_number(step),
+            "total": len(setup.STEPS),
+            "title": setup.TITLES[step],
+            "share": share,
+        },
+    )
+
+
+def _after_step(business) -> HttpResponse:
+    return redirect("businesses:setup" if setup.wizard_due(business) else "core:home")
+
+
+@require_POST
+@permission_required("settings.manage")
+def setup_hide(request: HttpRequest) -> HttpResponse:
+    """Hide the "Finish setting up" list on Home."""
+    setup.hide_checklist(request.business)
     return redirect("core:home")

@@ -54,7 +54,8 @@ def test_create_a_business_and_its_owner_joins(operator_client):
     user = User.objects.get(phone="+919812300070")
     with scopes_disabled():
         assert Membership.objects.get(user=user).role.system_key == SystemRole.OWNER
-    assert owner.get(reverse("core:home")).status_code == 200
+    # A new owner's Home starts with first-login setup.
+    assert owner.get(reverse("core:home")).url == reverse("businesses:setup")
 
 
 def test_list_shows_businesses_with_member_counts(operator_client, business):

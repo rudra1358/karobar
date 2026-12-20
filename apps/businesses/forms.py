@@ -2,12 +2,16 @@
 
 from django import forms
 from django.contrib.auth import password_validation
+from django.db.models import Case, Value, When
 from django.utils.translation import gettext_lazy as _
 from django_scopes import scope
+from phonenumber_field.formfields import PhoneNumberField
 
 from apps.accounts.models import Language, User
+from apps.gst.states import state_choices
 
-from .models import Membership
+from . import permissions
+from .models import Business, Membership, Role
 
 AREAS = [
     ("", _("Everything")),
@@ -93,3 +97,176 @@ class JoinForm(forms.Form):
         candidate = User(phone=self._phone, full_name=self.data.get("full_name", ""))
         password_validation.validate_password(password, user=candidate)
         return password
+
+
+# --- Business details, setup wizard, invites -----------------------------------------------
+
+_YES_NO = [("True", _("Yes")), ("False", _("No"))]
+
+
+class BusinessDetailsForm(forms.ModelForm):
+    """Business details: the setup wizard's first step and, later, the Settings page.
+
+    A ModelForm builds its fields from the model. When it's checked, it also runs the
+    model's own checks (Business.clean(): the GSTIN's format, checksum and state), so
+    those errors appear next to the right box. The view still saves through
+    services.update_business(), never form.save().
+    """
+
+    gst_registered = forms.TypedChoiceField(
+        label=_("Are you GST registered?"),
+        choices=_YES_NO,
+        coerce=lambda value: value == "True",
+        widget=forms.RadioSelect(attrs={"class": "radio"}),
+        error_messages={"required": _("Choose Yes or No")},
+    )
+
+    class Meta:
+        model = Business
+        fields = (
+            "name",
+            "gst_registered",
+            "gstin",
+            "legal_name",
+            "state",
+            "city",
+            "address",
+            "pin_code",
+            "phone",
+            "email",
+        )
+        labels = {
+            "name": _("Business name"),
+            "gstin": _("GSTIN"),
+            "legal_name": _("Legal name"),
+            "state": _("State"),
+            "city": _("City or town"),
+            "address": _("Address"),
+            "pin_code": _("PIN code"),
+            "phone": _("Business phone"),
+            "email": _("Business email"),
+        }
+        help_texts = {
+            "name": _("The name your customers and suppliers know."),
+            "gstin": _(
+                "15 letters and numbers, starting with your state code. "
+                "It's on your GST certificate."
+            ),
+            "legal_name": _("As on the GST certificate, if it's different."),
+            "state": _("Where the business is registered. It decides which GST applies."),
+        }
+        error_messages = {
+            "name": {"required": _("Enter the business name")},
+            "email": {"invalid": _("Enter an email address, like name@example.com")},
+            "phone": {"invalid": _("Enter a phone number, like 98765 43210")},
+        }
+        widgets = {
+            "name": forms.TextInput(attrs={"class": "input", "autocomplete": "organization"}),
+            "gstin": forms.TextInput(
+                attrs={
+                    "class": "input",
+                    "autocapitalize": "characters",
+                    "spellcheck": "false",
+                    "translate": "no",
+                }
+            ),
+            "legal_name": forms.TextInput(attrs={"class": "input"}),
+            "state": forms.Select(attrs={"class": "select"}),
+            "city": forms.TextInput(attrs={"class": "input", "autocomplete": "address-level2"}),
+            "address": forms.Textarea(
+                attrs={"class": "textarea", "rows": 3, "autocomplete": "street-address"}
+            ),
+            "pin_code": forms.TextInput(
+                attrs={
+                    "class": "input input--short num",
+                    "inputmode": "numeric",
+                    "autocomplete": "postal-code",
+                }
+            ),
+            "phone": forms.TextInput(
+                attrs={"class": "input", "inputmode": "tel", "autocomplete": "tel"}
+            ),
+            "email": forms.EmailInput(attrs={"class": "input", "autocomplete": "email"}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["state"].choices = [("", _("Choose a state")), *state_choices()]
+        self.fields["gst_registered"].initial = str(self.instance.gst_registered)
+        self.fields["gstin"].required = False  # needed only for "Yes"; the model checks
+        self.fields["gstin"].hide_optional = True
+
+    def clean_gstin(self):
+        return self.cleaned_data["gstin"].strip().upper().replace(" ", "")
+
+
+class LanguageForm(forms.Form):
+    default_language = forms.ChoiceField(
+        label=_("Language for messages and documents"),
+        help_text=_(
+            "Used for invite messages and, later, purchase orders you send. Everyone "
+            "still chooses their own language for the app."
+        ),
+        choices=Language.choices,
+        widget=forms.RadioSelect(attrs={"class": "radio"}),
+    )
+
+
+class RoleChoiceField(forms.ModelChoiceField):
+    def label_from_instance(self, role):
+        description = permissions.SystemRole.DESCRIPTIONS.get(role.system_key)
+        return f"{role.label}: {description}" if description else role.label
+
+
+class InviteForm(forms.Form):
+    """Invite one person: their name, mobile number and role."""
+
+    name = forms.CharField(
+        label=_("Their name"),
+        max_length=150,
+        widget=forms.TextInput(attrs={"class": "input", "autocomplete": "off"}),
+        error_messages={"required": _("Enter their name")},
+    )
+    phone = PhoneNumberField(
+        label=_("Their mobile number"),
+        help_text=_("They will sign in with this number."),
+        region="IN",
+        widget=forms.TextInput(attrs={"class": "input", "inputmode": "tel", "autocomplete": "off"}),
+        error_messages={
+            "required": _("Enter their mobile number"),
+            "invalid": _("Enter a 10-digit mobile number, like 98765 43210"),
+        },
+    )
+    role = RoleChoiceField(
+        label=_("Role"),
+        queryset=Role.objects.none(),
+        empty_label=None,
+        widget=forms.RadioSelect(attrs={"class": "radio"}),
+        error_messages={"required": _("Choose a role")},
+    )
+
+    def __init__(self, *args, business, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["role"].queryset = roles_for_choosing(business)
+        self.fields["role"].to_field_name = "public_id"
+        staff = next((r for r in self.fields["role"].queryset if r.system_key == "staff"), None)
+        if staff and not self.is_bound:
+            self.initial.setdefault("role", staff.public_id)
+
+
+def roles_for_choosing(business):
+    """The business's roles that can be given to someone: system roles first, in a fixed
+    order (Owner, Manager, Staff, Accountant), then custom roles by name."""
+    order = Case(
+        *[
+            When(system_key=key, then=Value(i))
+            for i, key in enumerate(permissions.SystemRole.LABELS)
+        ],
+        default=Value(99),
+    )
+    return (
+        Role.objects.for_business(business)
+        .filter(is_archived=False)
+        .annotate(order=order)
+        .order_by("order", "name")
+    )

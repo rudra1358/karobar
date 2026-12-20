@@ -6,11 +6,12 @@ Views stay thin: check permission, read input, call a service, render a template
 import json
 
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.accounts.decorators import staff_required
+from apps.businesses import setup
 from apps.businesses.decorators import member_required
 
 from . import navigation, styleguide_data
@@ -19,8 +20,17 @@ from .forms import StyleguideDemoForm
 
 @member_required
 def home(request: HttpRequest) -> HttpResponse:
-    """Home page. The real "Today" page arrives in Phase 6."""
-    return render(request, "core/home.html")
+    """Home page. The real "Today" page arrives in Phase 6.
+
+    An owner who hasn't been through first-login setup goes there first. Afterwards Home
+    shows what's left of it, as a checklist.
+    """
+    checklist = []
+    if request.membership.has_perm("settings.manage"):
+        if setup.wizard_due(request.business):
+            return redirect("businesses:setup")
+        checklist = setup.checklist(request.business)
+    return render(request, "core/home.html", {"checklist": checklist})
 
 
 @member_required

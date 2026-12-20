@@ -70,6 +70,12 @@ class Business(models.Model):
     max_members = models.PositiveSmallIntegerField(
         default=10, help_text="Plan limit, set by the operator."
     )
+    # First-login setup (apps/businesses/setup.py). `setup_step` is the wizard's next
+    # step, or "" once the owner has been through it; `setup_done` lists the steps they
+    # completed (not skipped), for the "Finish setting up" checklist on Home.
+    setup_step = models.CharField(max_length=20, blank=True, default="details")
+    setup_done = ArrayField(models.CharField(max_length=20), default=list, blank=True)
+    setup_hidden = models.BooleanField(default=False)  # the owner dismissed the checklist
     created_at = models.DateTimeField(auto_now_add=True)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -104,8 +110,11 @@ class Business(models.Model):
     def clean(self) -> None:
         if self.gst_registered:
             if not self.gstin:
-                raise ValidationError({"gstin": _("Enter the GSTIN, or untick “GST registered”.")})
-            self.gstin = validate_gstin(self.gstin, state_code=self.state or None)
+                raise ValidationError({"gstin": _("Enter the GSTIN, or choose No")})
+            try:
+                self.gstin = validate_gstin(self.gstin, state_code=self.state or None)
+            except ValidationError as error:  # show it next to the GSTIN box
+                raise ValidationError({"gstin": error.error_list}) from error
         else:
             self.gstin = ""
 

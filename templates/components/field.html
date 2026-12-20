@@ -3,6 +3,8 @@ One form field: label, hint, error, input (GOV.UK order).
 Usage: {% include "components/field.html" with field=form.quantity %}
 Optional: prefix="₹" shows a fixed text before the input.
 Optional: reveal=True adds a "Show" button to a password box (static/js/password-toggle.js).
+A field needed only sometimes (GSTIN when GST registered) sets `hide_optional = True` on the
+form field, so it isn't labelled "(optional)".
 {% endcomment %}
 {% if field.widget_type == "radioselect" %}
 <fieldset class="field{% if field.errors %} field--error{% endif %}">
@@ -26,7 +28,7 @@ Optional: reveal=True adds a "Show" button to a password box (static/js/password
 </div>
 {% else %}
 <div class="field{% if field.errors %} field--error{% endif %}">
-  <label class="field__label" for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <span class="meta">{% translate "(optional)" %}</span>{% endif %}</label>
+  <label class="field__label" for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required and not field.field.hide_optional %} <span class="meta">{% translate "(optional)" %}</span>{% endif %}</label>
   {% if field.help_text %}<span class="field__hint" id="{{ field.auto_id }}-hint">{{ field.help_text }}</span>{% endif %}
   {% if field.errors %}<p class="field__error" id="{{ field.auto_id }}-error">{% icon "circle-x" %}<span><span class="visually-hidden">{% translate "Error:" %} </span>{{ field.errors.0 }}</span></p>{% endif %}
   {% if prefix %}<div class="input-affix"><span class="input-affix__text" aria-hidden="true">{{ prefix }}</span>{% field_widget field %}</div>{% elif reveal %}<div class="input-reveal">{% field_widget field %}<button class="button" type="button" data-password-toggle aria-controls="{{ field.id_for_label }}" aria-pressed="false" data-show-label="{% translate 'Show' %}" data-hide-label="{% translate 'Hide' %}" hidden>{% translate "Show" %}</button></div>{% else %}{% field_widget field %}{% endif %}

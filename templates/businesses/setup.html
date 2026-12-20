@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{{ title }}{% endblock %}
+{% block breadcrumbs %}<p class="step-count">{% blocktranslate %}Step {{ number }} of {{ total }}{% endblocktranslate %}</p>{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% if share %}
+    {% include "businesses/invite_share.html" with invite=share.invite link=share.link whatsapp=share.whatsapp %}
+    <div class="button-row section">
+      <a class="button" href="{% url 'businesses:setup' %}?step=team">{% translate "Invite someone else" %}</a>
+      <a class="button button--primary" href="{% url 'core:home' %}">{% translate "Go to Home" %}</a>
+    </div>
+  {% else %}
+  {% if step == "details" %}
+  <p>{% translate "Your business name and GST number go on purchase orders. You can change them later in Settings." %}</p>
+  {% elif step == "language" %}
+  <p>{% translate "Suppliers and your team get messages in this language." %}</p>
+  {% else %}
+  <p>{% translate "Each person gets their own link to join, shared on WhatsApp. Their role decides what they can see and do." %}</p>
+  {% endif %}
+
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="step" value="{{ step }}">
+    {% if step == "details" %}
+      {% include "components/field.html" with field=form.name %}
+      {% include "components/field.html" with field=form.gst_registered %}
+      <div data-show-if="gst_registered=True">
+        {% include "components/field.html" with field=form.gstin %}
+        {% include "components/field.html" with field=form.legal_name %}
+      </div>
+      {% include "components/field.html" with field=form.state %}
+      {% include "components/field.html" with field=form.city %}
+      {% include "components/field.html" with field=form.address %}
+      {% include "components/field.html" with field=form.pin_code %}
+      {% include "components/field.html" with field=form.phone %}
+      {% include "components/field.html" with field=form.email %}
+    {% elif step == "language" %}
+      {% include "components/field.html" with field=form.default_language lang_options=True %}
+    {% else %}
+      {% include "components/field.html" with field=form.name %}
+      {% include "components/field.html" with field=form.phone %}
+      {% include "components/field.html" with field=form.role %}
+    {% endif %}
+    <div class="button-row">
+      <button class="button button--primary" type="submit" name="action" value="save">{% if step == "team" %}{% translate "Make invite link" %}{% else %}{% translate "Save and continue" %}{% endif %}</button>
+      <button class="button" type="submit" name="action" value="skip" formnovalidate>{% translate "Skip this step" %}</button>
+    </div>
+  </form>
+  <form class="section" method="post">
+    {% csrf_token %}
+    <button class="button button--link" type="submit" name="action" value="later">{% translate "Do this later" %}</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

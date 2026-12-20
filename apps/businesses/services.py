@@ -152,6 +152,59 @@ def _ensure_another_active_owner(membership: Membership) -> None:
     )
 
 
+# Fields the owner may change on the Business details page (and in the setup wizard).
+DETAIL_FIELDS = (
+    "name",
+    "legal_name",
+    "gst_registered",
+    "gstin",
+    "state",
+    "city",
+    "address",
+    "pin_code",
+    "phone",
+    "email",
+    "default_language",
+)
+
+
+@transaction.atomic
+def update_business(*, business: Business, by, **fields) -> Business:
+    """Change the business's details. Checks them all (GSTIN against the state, PIN
+    code) before saving, and records what changed in the Activity log."""
+    unknown = set(fields) - set(DETAIL_FIELDS)
+    if unknown:
+        raise ValueError(f"Can't change {sorted(unknown)} here.")
+    before = {name: getattr(business, name) for name in fields}
+    for name, value in fields.items():
+        setattr(business, name, value)
+    business.full_clean()  # runs Business.clean(): GSTIN format, checksum and state
+    changes = {
+        name: [_plain(before[name]), _plain(getattr(business, name))]
+        for name in fields
+        if before[name] != getattr(business, name)
+    }
+    if changes:
+        business.save(update_fields=list(changes))
+        with scope(business=business):
+            audit.record(
+                business,
+                by,
+                "business.updated",
+                target=business,
+                label=business.name,
+                changes=changes,
+            )
+    return business
+
+
+def _plain(value):
+    """A value as the Activity log can store it (JSON): phone numbers become text."""
+    if value is None or isinstance(value, bool | int | str):
+        return value
+    return str(value)
+
+
 @transaction.atomic
 def set_status(*, business: Business, status: str, by) -> Business:
     """Pause a business (nobody can open it; nothing is deleted) or turn it back on."""

@@ -477,3 +477,11 @@ a.list-row:hover { background: var(--row-hover); color: var(--ink); }
 .facts { display: grid; grid-template-columns: 1fr auto; gap: var(--s-2) var(--s-4); margin: 0; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; font-weight: var(--fw-label); }
+
+/* ---- Setup checklist on Home, setup wizard ------------------------------------------ */
+.checklist { margin-bottom: var(--s-6); }
+.checklist h2 { margin-top: 0; }
+.checklist .link-list { margin-bottom: var(--s-3); }
+.checklist__done { display: flex; align-items: center; gap: var(--s-3); min-height: var(--control-h); padding: var(--s-2) var(--s-4); color: var(--muted); }
+.checklist__done .icon { color: var(--ok); }
+.step-count { margin: 0 0 var(--s-2); color: var(--muted); font-weight: var(--fw-label); }

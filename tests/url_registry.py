@@ -82,6 +82,8 @@ URLS: dict[str, Spec] = {
     "businesses:invite": Public(
         methods=("GET", "POST"), ok_status=404, url_kwargs={"token": "not-a-real-token"}
     ),
+    "businesses:setup": Tenant(perm="settings.manage", methods=("GET", "POST")),
+    "businesses:setup_hide": Tenant(perm="settings.manage", methods=("POST",), ok_status=302),
     "core:home": Tenant(perm=MEMBER),
     "core:more": Tenant(perm=MEMBER),
     "core:styleguide": Operator(),

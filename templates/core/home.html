@@ -1,7 +1,27 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n core %}
 {% block title %}{% translate "Home" %}{% endblock %}
 {% block heading %}{% translate "Home" %}{% endblock %}
 {% block content %}
+{% if checklist %}
+<section class="panel checklist" aria-labelledby="setup-h">
+  <h2 id="setup-h">{% translate "Finish setting up" %}</h2>
+  <ul class="link-list">
+    {% for item in checklist %}
+    <li>
+      {% if item.done %}
+      <span class="checklist__done">{% icon "circle-check" %}<span>{{ item.label }}</span><span class="visually-hidden">{% translate "(done)" %}</span></span>
+      {% else %}
+      <a href="{% url 'businesses:setup' %}?step={{ item.step }}"><span>{{ item.label }}</span>{% icon "chevron-right" %}</a>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <form method="post" action="{% url 'businesses:setup_hide' %}">
+    {% csrf_token %}
+    <button class="button button--link" type="submit">{% translate "Hide this list" %}</button>
+  </form>
+</section>
+{% endif %}
 <p>{% blocktranslate %}{{ PRODUCT_NAME }} is being built. Stock, purchase orders and tasks will appear here as each part is finished.{% endblocktranslate %}</p>
 {% endblock %}

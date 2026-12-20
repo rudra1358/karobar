@@ -162,3 +162,23 @@ def test_invites_are_audited(business, staff_invite):
         actions = list(AuditEvent.objects.for_business(business).values_list("action", flat=True))
     assert "invite.created" in actions
     assert "invite.accepted" in actions
+
+
+def test_a_new_invite_for_the_same_number_replaces_the_old_one(business, owner, staff_invite):
+    old, _old_token = staff_invite
+    role = services.system_role(business, SystemRole.MANAGER)
+    new, _new_token = invites.make_invite(
+        business=business, role=role, name="Ravi Patel", phone=PHONE, by=owner
+    )
+    old.refresh_from_db()
+    assert old.status == Invite.Status.REVOKED
+    assert new.is_usable
+    with scopes_disabled():
+        assert AuditEvent.objects.filter(business=business, action="invite.revoked").exists()
+
+
+def test_cannot_invite_someone_already_in_the_team(business, owner):
+    role = services.system_role(business, SystemRole.STAFF)
+    with pytest.raises(ValidationError) as error:
+        invites.make_invite(business=business, role=role, name="Me", phone=owner.phone, by=owner)
+    assert error.value.code == "already_member"

@@ -39,6 +39,23 @@ def make_invite(*, business, role, name: str, phone, by) -> tuple[Invite, str]:
     """Create an invite; returns it and the token (put it in the link, then forget it)."""
     services.check_role_belongs(business, role)
     with scope(business=business):
+        if (
+            Membership.objects.for_business(business)
+            .filter(user__phone=phone, is_active=True)
+            .exists()
+        ):
+            raise ValidationError(
+                _("Someone with this mobile number is already in the team."),
+                code="already_member",
+            )
+        # A new invite for the same number replaces the old one (its link was lost, or
+        # the role was wrong): the old link stops working.
+        for old in (
+            Invite.objects.for_business(business)
+            .select_for_update(of=("self",))
+            .filter(phone=phone, accepted_at=None, revoked_at=None, expires_at__gt=timezone.now())
+        ):
+            revoke(invite=old, by=by)
         taken = (
             Membership.objects.for_business(business).filter(is_active=True).count()
             + Invite.objects.for_business(business)
