@@ -320,7 +320,7 @@ Use patterns from the GOV.UK Design System and India's UX4G design system.
 
 ## 10. Navigation and page anatomy
 
-**Top-level sections (maximum 7).** Desktop: left sidebar with text labels. Mobile: bottom bar with **Home, Stock, Orders, Tasks, More**.
+**Top-level sections (maximum 7).** Desktop: top bar with text labels and a sub-nav row for a section's pages (D-023). Mobile: bottom bar with **Home, Stock, Orders, Tasks, More**.
 
 1. **Home**
 2. **Stock**: Items, Stock in/out, Count, Transfers
@@ -460,7 +460,7 @@ One phase at a time. **Wait for my go-ahead between phases.** For each phase: st
 
 ### Phase 1: Foundation
 
-Repository setup, settings split, Docker Compose (Postgres + app with WeasyPrint's system libraries), custom User, core layout (sidebar + bottom bar), design tokens and components, `/styleguide`, i18n scaffolding with a language switcher, error pages (404/403/500), CI, pre-commit.
+Repository setup, settings split, Docker Compose (Postgres + app with WeasyPrint's system libraries), custom User, core layout (top bar + bottom bar, D-023), design tokens and components, `/styleguide`, i18n scaffolding with a language switcher, error pages (404/403/500), CI, pre-commit.
 **Exit:** the styleguide works in English, Gujarati and Hindi at 360 px and on desktop; tests and CI are green; `check --deploy` passes with production settings.
 
 ### Phase 2: Accounts, businesses, team, permissions

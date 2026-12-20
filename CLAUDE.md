@@ -14,15 +14,26 @@ Python 3.14 (D-002) · Django 6.1.x · PostgreSQL (`pg_trgm`) · Django template
 
 ## Commands
 
-Not set up yet: Phase 1 creates the Docker Compose stack. Until then, view the design mockups with:
+Everything that touches Postgres or WeasyPrint runs in Docker Compose (D-024). Tooling runs natively through uv.
 
 ```powershell
-py -3.14 -m http.server 8765 --bind 127.0.0.1 --directory docs
+docker compose up --build                       # db + migrate + web on http://localhost:8000
+docker compose run --rm web pytest              # all tests (unit + Playwright browser tests)
+docker compose run --rm web pytest -m "not e2e" # skip the browser tests
+docker compose run --rm migrate                 # compile translations + migrate (owner role)
+docker compose run --rm web python manage.py makemigrations
+docker compose run --rm web python manage.py makemessages -l gu -l hi --ignore=.venv --ignore=docs --ignore=staticfiles --ignore=tools
+docker compose run --rm web python manage.py export_translation_review   # CSV for native reviewers
+docker compose run --rm web python tools/build_fonts.py                  # rebuild static/fonts/
+docker compose exec web python manage.py createsuperuser --noinput       # uses DJANGO_SUPERUSER_* from .env
+uv run --frozen pre-commit run --all-files      # ruff, format, uv.lock, whitespace, secrets
+uv run --frozen pip-audit                       # known vulnerabilities
 ```
 
-Then open <http://127.0.0.1:8765/design/mockups/>.
+Check production settings: `docker compose run --rm -e DJANGO_SETTINGS_MODULE=config.settings.prod -e DJANGO_ALLOWED_HOSTS=karobar.example web python manage.py check --deploy --fail-level WARNING`.
+Browser-test screenshots land in `test-results/screenshots/` (git-ignored). Staff pages such as `/styleguide/` need a sign-in through `/admin/` until Phase 2.
 
-<!-- Phase 1: add run, test, lint, migrate, makemessages/compilemessages for PowerShell and Docker. -->
+Design mockups (static): `py -3.14 -m http.server 8765 --bind 127.0.0.1 --directory docs`, then <http://127.0.0.1:8765/design/mockups/>.
 
 ## Folder map
 
@@ -33,9 +44,16 @@ docs/DECISIONS.md         decision log
 docs/DESIGN.md            design decisions and tokens
 docs/research/            Phase 0 research notes and the WeasyPrint test
 docs/design/              fonts and mockups
+docs/learning/            what each phase taught, with a request trace and common errors
+config/settings/          base / dev / test / prod settings
+apps/core/                layout, navigation, components, formatting, errors, request codes
+apps/accounts/            the custom User (phone login)
+templates/ static/ locale/  pages, CSS/JS/fonts/icons, gu + hi translations
+tests/                    URL registry (isolation harness), dependency smoke tests, e2e/
+tools/                    font build, vendored-asset download with hash checks
 ```
 
-The planned app layout (`config/`, `apps/<core|accounts|businesses|inventory|suppliers|purchasing|tasks|reports|platform>/`, `static/`, `templates/`, `locale/`) is in brief Section 6.1 and the Phase 0 decisions.
+Apps still to come (`businesses`, `inventory`, `suppliers`, `purchasing`, `tasks`, `reports`, `platform`) follow brief Section 6.1 and D-005.
 
 ## Conventions
 

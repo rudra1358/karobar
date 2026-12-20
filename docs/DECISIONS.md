@@ -38,7 +38,7 @@ Phase 1 pins these exactly in `pyproject.toml` + `uv.lock`. Each line notes the 
 | argon2-cffi | 25.1.0 | |
 | django-axes | 9.1.0 | login lockout (D-008) |
 | django-otp | 1.8.1 | TOTP; Django 6.1 support **unverified**, smoke-test in Phase 1 |
-| django-scopes | latest | Django 6.1 not declared; ~80 lines, vendor it if it breaks (D-006) |
+| django-scopes | 2.2.0 | Django 6.1 not declared; ~80 lines, vendor it if it breaks (D-006). Imports fine on 6.1 (smoke test) |
 | django-storages | 1.14.6 | no release since Apr 2025; smoke-test, or use boto3 directly |
 | boto3 | 1.45.5 | |
 | whitenoise | 6.12.0 | Django 6.1 support is still in "Unreleased"; smoke-test |
@@ -50,7 +50,9 @@ Phase 1 pins these exactly in `pyproject.toml` + `uv.lock`. Each line notes the 
 | environs[django] | 15.3.0 | env-var config (django-environ lags on 6.1) |
 | pytest / pytest-django / factory_boy | 9.2.0 / 4.14.0 / 3.3.3 | the last two lag on 6.1 declarations |
 | playwright / pytest-playwright / axe-playwright-python | 1.66.1 / 0.10.0 / 0.1.10 | |
-| ruff / pre-commit / pip-audit | 0.17.8 / 4.7.0 / 2.10.1 | |
+| ruff / pre-commit / pre-commit-hooks / pip-audit | 0.17.8 / 4.7.0 / 6.0.0 / 2.10.1 | pre-commit-hooks added in Phase 1: whitespace, private-key and large-file checks, run as local hooks through uv |
+| fonttools / brotli | 4.69.1 / 1.2.1 | dev only, added in Phase 1: `tools/build_fonts.py` |
+| polib | 1.2.0 | dev only, added in Phase 1: `export_translation_review` and filling draft `.po` files |
 | django-debug-toolbar | 9.0.0 | dev only |
 | uv | 0.14.0 | dependency manager with a lock file |
 | Lucide | 1.94.0 (lucide-static) | **subset** sprite of only the icons we use (the full sprite is 646 KB) |
@@ -222,12 +224,36 @@ Everything else stays as in the brief.
   - **Anek Gujarati** for Gujarati.
   - All three are declared under one CSS family, `"Anek"`, and split by `unicode-range` (Devanagari U+0900–097F, U+A8E0–A8FF; Gujarati U+0A80–0AFF; plus ZWJ/ZWNJ and U+25CC). Each page then downloads only the scripts it uses.
 - **Cost:**
-  - The variable files are large (Latin 0.4 MB, Gujarati 1.6 MB, Devanagari 2.2 MB). Phase 1 generates static instances (400, 600) with fontTools `varLib.instancer` and subsets them to woff2.
+  - The variable files are large (Latin 0.4 MB, Gujarati 1.6 MB, Devanagari 2.2 MB). Phase 1 generates static instances with fontTools `varLib.instancer` and subsets them to woff2. **Phase 1 update:** three weights, 400 / 600 / 700, not two, because `docs/DESIGN.md` uses 700 for headings (`tools/build_fonts.py`).
   - Static instances are also needed because WeasyPrint ignores `font-weight` ranges.
   - Phase 1 re-runs `po-test.html` in Docker with the final static files.
+- **Phase 1 re-run result (2026-12-20):** `docs/research/weasyprint-test/po-test-anek-families.html` → `po-test-anek-families-linux.pdf`. Correct after two fixes; both matter for the Phase 4 PDFs:
+  1. **PDF CSS needs one family name per script** (`"Anek Latin", "Anek Gujarati", "Anek Devanagari"`). With the browser setup (one `"Anek"` family split by `unicode-range`), WeasyPrint 70 embedded the wrong file and printed wrong glyphs for Latin and Hindi (digits shifted by one: 0713 printed as 1824). Browsers are fine with the single family, so `static/css/fonts.css` keeps it.
+  2. **The Indic files also hold the space, digits, basic punctuation and ₹** (`INDIC_EXTRAS` in `tools/build_fonts.py`), without adding them to the CSS `unicode-range`. WeasyPrint shapes a whole Gujarati run, spaces included, with one file; without them every space printed as a box. Cost: about +6 KB per Gujarati file and +10 KB per Devanagari file; English pages still download neither.
+  - `tests/test_dependencies.py::test_pdf_with_our_fonts_has_no_missing_glyphs` guards both.
 - **Brief changed:** Section 5 (Fonts row) and Section 11.2 (Typography), on 2026-12-20, with Rudra's approval.
 - **Files:**
   - Fonts and licence: `docs/design/fonts/` (`OFL-anek.txt`).
   - The Mukta files were moved to `docs/research/weasyprint-test/candidate-fonts/` (research only).
   - The mockups use Anek throughout.
 - **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-023 · Desktop navigation: a top bar, not a left sidebar ⚠ changes the brief
+- **Options:** the brief's left sidebar with text labels · the top bar from mockup Direction B.
+- **Decision: top bar** (Rudra, 2026-12-20). Seven sections fit in one row at 1280 px; a sub-nav row under it holds a section's own pages. Mobile keeps the bottom bar (Home, Stock, Orders, Tasks, More).
+- **Why:** it is what Rudra approved in the Direction B mockup, and it leaves the full width for tables.
+- **Brief changed:** Section 10 (navigation) and the Phase 1 line in Section 16, on 2026-12-20, with Rudra's approval.
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-024 · Development workflow: app, database and tests in Docker Compose; tooling native
+- **Docker Compose** runs Postgres 18, the one-shot `migrate` service (compiles translations, migrates as the owner role) and `web` (runserver as the app role). All tests, including Playwright, run in the `web` image, the same one CI uses.
+- **Native on Windows through uv:** ruff, pre-commit, `uv lock`, pip-audit, the font build. Fast, and nothing there needs Pango or Postgres.
+- **CI** (`.github/workflows/ci.yml`) runs the same Compose stack, plus a native lint job and a production image build. Actions are pinned to commit SHAs; Dependabot updates them weekly with uv, Docker and Compose images.
+- **Why:** one environment for everything that touches WeasyPrint or Postgres (D-019), without slowing down linting.
+- **Status:** Accepted (Claude, inside the approved Phase 1 plan, 2026-12-20)
+
+## D-025 · The language choice is a cookie, not a URL prefix
+- **Options:** `/gu/items/` style URL prefixes (`i18n_patterns`) · a cookie set by Django's `set_language` view.
+- **Decision: cookie** (one year, `SameSite=Lax`, `HttpOnly`, `Secure` in production). The same link works for everyone, which matters for links shared on WhatsApp between people who read different languages. From Phase 2 the choice is also saved on the User and applied at login.
+- **Cost:** search engines see only one language; that doesn't matter for a signed-in business app.
+- **Status:** Accepted (Claude, inside the approved Phase 1 plan, 2026-12-20)
