@@ -48,8 +48,9 @@ because that is what we check for overflow in Gujarati and Hindi.
 {# ---------------------------------------------------------------- Numbers #}
 <section class="section sg-section" id="numbers" aria-labelledby="numbers-h">
   <h2 id="numbers-h" lang="en">Numbers: Indian grouping, tabular digits</h2>
-  <div class="table-wrap">
+  <div class="table-wrap" role="region" aria-labelledby="numbers-caption" tabindex="0">
     <table class="table">
+      <caption id="numbers-caption" lang="en">Formatting examples</caption>
       <thead><tr><th lang="en">Stored value</th><th class="num">|inr</th><th class="num">|inr:0</th></tr></thead>
       <tbody>
         {% for n in number_examples %}<tr><td><code>{{ n }}</code></td><td class="num">{{ n|inr }}</td><td class="num">{{ n|inr:0 }}</td></tr>{% endfor %}
