@@ -166,6 +166,40 @@ class Role(TenantModel):
         return code in self.permissions and code not in permissions.OWNER_ONLY
 
 
+class AuditEvent(TenantModel):
+    """One thing someone did in a business: "Asha changed Ravi's role to Manager".
+
+    Written only by apps/businesses/audit.py:record(), called from services. Never
+    changed or deleted (save() and delete() refuse). `created_by` is who did it.
+    """
+
+    action = models.CharField(max_length=40)  # a key of audit.ACTIONS
+    target_type = models.CharField(max_length=40, blank=True)
+    target_id = models.UUIDField(null=True, blank=True)  # the target's public_id
+    # The target's name when it happened, so the log still reads well if it's renamed.
+    target_label = models.CharField(max_length=200, blank=True)
+    changes = models.JSONField(default=dict, blank=True)  # {"field": [before, after]}
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    user_agent = models.CharField(max_length=300, blank=True)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=["business", "-created_at"], name="audit_business_time"),
+            models.Index(fields=["business", "action"], name="audit_business_action"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.action} {self.target_label}"
+
+    def save(self, *args, **kwargs):
+        if self.pk is not None:
+            raise ValueError("Audit events are never changed.")
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValueError("Audit events are never deleted.")
+
+
 class Membership(TenantModel):
     """This person belongs to this business, with this role."""
 

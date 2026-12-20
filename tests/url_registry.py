@@ -68,6 +68,7 @@ URLS: dict[str, Spec] = {
     "accounts:logout": Public(methods=("POST",), ok_status=302),
     "set_language": Public(methods=("POST",), ok_status=302),
     "businesses:switch": SignedIn(methods=("POST",), ok_status=404),  # 404: no business sent
+    "businesses:activity": Tenant(perm="audit.view"),
     "core:home": Tenant(perm=MEMBER),
     "core:more": Tenant(perm=MEMBER),
     "core:styleguide": Operator(),

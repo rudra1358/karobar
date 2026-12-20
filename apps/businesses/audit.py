@@ -1,0 +1,94 @@
+"""The audit log: who did what in a business, and when (brief Section 8.10).
+
+Services call `record(...)` inside their transaction, so an action and its log entry are
+saved together or not at all. Views never call it directly.
+
+What is never recorded: passwords, tokens, invite links, 2FA codes. `record` refuses any
+change whose field name looks like one of those.
+"""
+
+from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
+
+from apps.core.request_id import current_client
+
+from .models import AuditEvent
+from .permissions import SystemRole
+
+# Every action, with the sentence shown in the Activity log. %(target)s is the person,
+# role or thing acted on, as it was named at the time.
+ACTIONS = {
+    "business.created": _("Created the business"),
+    "business.updated": _("Changed the business details"),
+    "business.suspended": _("Paused the business"),
+    "business.reactivated": _("Turned the business back on"),
+    "business.member_limit": _("Changed the team size limit"),
+    "member.added": _("Added %(target)s to the team"),
+    "member.reactivated": _("Turned %(target)s back on"),
+    "member.deactivated": _("Turned off %(target)s"),
+    "member.role_changed": _("Changed the role of %(target)s"),
+    "member.setup_link": _("Made a sign-in link for %(target)s"),
+    "invite.created": _("Invited %(target)s"),
+    "invite.revoked": _("Cancelled the invite for %(target)s"),
+    "invite.accepted": pgettext_lazy("audit", "%(target)s joined using an invite"),
+    "role.created": _("Created the role %(target)s"),
+    "role.updated": _("Changed the role %(target)s"),
+    "role.archived": _("Archived the role %(target)s"),
+    "role.restored": _("Restored the role %(target)s"),
+}
+
+_SECRET_WORDS = ("password", "token", "secret", "otp", "recovery")
+
+
+def record(business, actor, action: str, *, target=None, label: str = "", changes=None):
+    """Write one audit event. `target` is any model with a public_id (or None)."""
+    if action not in ACTIONS:
+        raise ValueError(f"Unknown audit action {action!r}; add it to audit.ACTIONS.")
+    changes = changes or {}
+    for field in changes:
+        if any(word in field.lower() for word in _SECRET_WORDS):
+            raise ValueError(f"Audit changes must not include secrets ({field!r}).")
+    ip, user_agent = current_client()
+    return AuditEvent.objects.create(
+        business=business,
+        created_by=actor,
+        action=action,
+        target_type=target._meta.model_name if target is not None else "",
+        target_id=getattr(target, "public_id", None),
+        target_label=label or (str(target) if target is not None else ""),
+        changes=changes,
+        ip_address=ip or None,
+        user_agent=user_agent,
+    )
+
+
+def change_lines(event: AuditEvent) -> list[str]:
+    """Changes as short sentences: "Role: Staff → Manager"."""
+    lines = []
+    for field, (before, after) in event.changes.items():
+        label = str(_FIELD_LABELS.get(field, field))
+        before, after = _show(field, before), _show(field, after)
+        if before:
+            lines.append(f"{label}: {before} → {after}")
+        else:
+            lines.append(f"{label}: {after}")
+    return lines
+
+
+_FIELD_LABELS = {"role": _("Role")}
+
+
+def _show(field: str, value) -> str:
+    if value in (None, ""):
+        return ""
+    if field == "role" and value in SystemRole.LABELS:
+        return str(SystemRole.LABELS[value])
+    return str(value)
+
+
+def describe(event: AuditEvent) -> str:
+    """The event as a sentence in the current language."""
+    text = ACTIONS.get(event.action)
+    if text is None:
+        return event.action
+    return str(text) % {"target": event.target_label}

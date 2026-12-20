@@ -19,11 +19,18 @@ import secrets
 
 from django.http import HttpRequest, HttpResponse
 
+from .ratelimit import client_ip
+
 # No 0/O, 1/I/L or U: the code is read aloud and typed from screenshots.
 _ALPHABET = "23456789ABCDEFGHJKMNPQRSTVWXYZ"
 _NO_REQUEST = "-"
 
 _current: contextvars.ContextVar[str] = contextvars.ContextVar("request_id", default=_NO_REQUEST)
+# The visitor's IP address and browser, for the audit log (apps/businesses/audit.py), so
+# services can record them without being handed the request.
+_client: contextvars.ContextVar[tuple[str, str]] = contextvars.ContextVar(
+    "request_client", default=("", "")
+)
 
 
 def new_request_id() -> str:
@@ -35,6 +42,11 @@ def new_request_id() -> str:
 def current_request_id() -> str:
     """The code of the request being handled, or "-" outside a request."""
     return _current.get()
+
+
+def current_client() -> tuple[str, str]:
+    """(IP address, browser) of the request being handled, or ("", "") outside one."""
+    return _client.get()
 
 
 class RequestIDMiddleware:
@@ -51,6 +63,7 @@ class RequestIDMiddleware:
         request_id = new_request_id()
         request.request_id = request_id
         _current.set(request_id)
+        _client.set((client_ip(request), request.headers.get("User-Agent", "")[:300]))
         # Everything after this middleware runs inside this call, including the
         # 500 error page when a view raises.
         response = self.get_response(request)
@@ -61,6 +74,7 @@ class RequestIDMiddleware:
 def clear_request_id(**kwargs) -> None:
     """Receiver for `request_finished` (connected in CoreConfig.ready)."""
     _current.set(_NO_REQUEST)
+    _client.set(("", ""))
 
 
 class RequestIDFilter(logging.Filter):

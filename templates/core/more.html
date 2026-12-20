@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n core %}
+{% load i18n core access %}
 {% block title %}{% translate "More" %}{% endblock %}
 {% block heading %}{% translate "More" %}{% endblock %}
 {% block content %}
@@ -8,6 +8,12 @@
   {% for link in more_links %}
   <li><a href="{{ link.url }}">{% icon link.icon %}<span>{{ link.label }}</span>{% icon "chevron-right" %}</a></li>
   {% endfor %}
+</ul>
+{% endif %}
+{% can "audit.view" as can_see_activity %}
+{% if can_see_activity %}
+<ul class="link-list section">
+  <li><a href="{% url 'businesses:activity' %}">{% icon "clock" %}<span>{% translate "Activity log" %}</span>{% icon "chevron-right" %}</a></li>
 </ul>
 {% endif %}
 <section class="section">

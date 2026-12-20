@@ -16,6 +16,7 @@ from django.db import transaction
 from django.utils.translation import gettext as _
 from django_scopes import scope
 
+from . import audit
 from .models import Business, Membership, Role
 from .permissions import DEFAULT_PERMISSIONS, SystemRole
 
@@ -33,6 +34,7 @@ def create_business(*, name: str, created_by=None, **fields) -> Business:
             permissions=sorted(DEFAULT_PERMISSIONS[key]),
             created_by=created_by,
         )
+    audit.record(business, created_by, "business.created", target=business, label=business.name)
     return business
 
 
@@ -52,6 +54,9 @@ def add_member(*, business: Business, user, role: Role, invited_by=None) -> Memb
             membership.is_active = True
             membership.updated_by = invited_by
             membership.save(update_fields=["role", "is_active", "updated_by", "updated_at"])
+            audit.record(
+                business, invited_by, "member.reactivated", target=membership, label=_name(user)
+            )
             return membership
         active = Membership.objects.for_business(business).filter(is_active=True).count()
         if active >= business.max_members:
@@ -60,9 +65,18 @@ def add_member(*, business: Business, user, role: Role, invited_by=None) -> Memb
                 % {"limit": business.max_members},
                 code="member_limit",
             )
-        return Membership.objects.create(
+        membership = Membership.objects.create(
             business=business, user=user, role=role, invited_by=invited_by, created_by=invited_by
         )
+        audit.record(
+            business,
+            invited_by,
+            "member.added",
+            target=membership,
+            label=_name(user),
+            changes={"role": [None, _role_ref(role)]},
+        )
+        return membership
 
 
 @transaction.atomic
@@ -70,9 +84,19 @@ def change_role(*, membership: Membership, role: Role, by) -> Membership:
     _check_role_belongs(membership.business, role)
     if membership.role.is_owner and not role.is_owner:
         _ensure_another_active_owner(membership)
+    before = _role_ref(membership.role)
     membership.role = role
     membership.updated_by = by
     membership.save(update_fields=["role", "updated_by", "updated_at"])
+    with scope(business=membership.business):
+        audit.record(
+            membership.business,
+            by,
+            "member.role_changed",
+            target=membership,
+            label=_name(membership.user),
+            changes={"role": [before, _role_ref(role)]},
+        )
     return membership
 
 
@@ -84,7 +108,25 @@ def deactivate_member(*, membership: Membership, by) -> Membership:
     membership.is_active = False
     membership.updated_by = by
     membership.save(update_fields=["is_active", "updated_by", "updated_at"])
+    with scope(business=membership.business):
+        audit.record(
+            membership.business,
+            by,
+            "member.deactivated",
+            target=membership,
+            label=_name(membership.user),
+        )
     return membership
+
+
+def _name(user) -> str:
+    return user.full_name or str(user.phone)
+
+
+def _role_ref(role: Role) -> str:
+    """How the audit log stores a role: the system key ("owner"), shown translated later,
+    or a custom role's name."""
+    return role.system_key or role.name
 
 
 def _check_role_belongs(business: Business, role: Role) -> None:

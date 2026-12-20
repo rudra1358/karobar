@@ -427,3 +427,12 @@ a.list-row:hover { background: var(--row-hover); color: var(--ink); }
 /* ---- Breadcrumbs (desktop) ------------------------------------------------------------------ */
 .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
 .breadcrumbs li:not(:last-child)::after { content: "›"; margin-inline-start: var(--s-1); color: var(--muted); }
+
+/* ---- Filters above a list, and page links below it ------------------------------------- */
+.filters { margin-bottom: var(--s-6); }
+.filters__fields { display: grid; gap: 0 var(--s-4); }
+@media (min-width: 48rem) {
+  .filters__fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .filters__fields .field { margin-bottom: var(--s-3); }
+}
+.pagination { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }

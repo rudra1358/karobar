@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n core tz %}
+{% block title %}{% translate "Activity log" %}{% endblock %}
+{% block heading %}{% translate "Activity log" %}{% endblock %}
+{% block content %}
+<p class="meta">{% translate "Who changed what in this business. Only owners can see this page." %}</p>
+
+{% include "components/error_summary.html" with form=form %}
+<form class="filters" method="get" novalidate>
+  <div class="filters__fields">
+    {% include "components/field.html" with field=form.person %}
+    {% include "components/field.html" with field=form.area %}
+    {% include "components/field.html" with field=form.since %}
+    {% include "components/field.html" with field=form.until %}
+  </div>
+  <div class="button-row">
+    <button class="button button--primary" type="submit">{% icon "list-filter" %}<span>{% translate "Show" %}</span></button>
+    {% if query %}<a class="button button--link" href="{% url 'businesses:activity' %}">{% translate "Clear filters" %}</a>{% endif %}
+  </div>
+</form>
+
+{% if rows %}
+{% timezone zone %}
+<ul class="list-rows section">
+  {% for row in rows %}
+  <li>
+    <div class="list-row">
+      <span class="list-row__main">
+        <span class="list-row__title">{{ row.text }}</span>
+        <span class="list-row__meta">{% if row.event.created_by %}{{ row.event.created_by.full_name }}{% else %}{% translate "Automatic" %}{% endif %} · <time datetime="{{ row.event.created_at|date:'c' }}">{{ row.event.created_at|date:"d/m/Y, g:i A" }}</time></span>
+        {% for line in row.changes %}<span class="list-row__meta">{{ line }}</span>{% endfor %}
+      </span>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endtimezone %}
+{% if page.has_other_pages %}
+<nav class="pagination section" aria-label="{% translate 'Pages' %}">
+  {% if page.has_previous %}<a class="button" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number }}">{% icon "arrow-left" %}<span>{% translate "Newer" %}</span></a>{% endif %}
+  <span>{% blocktranslate with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a class="button" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.next_page_number }}"><span>{% translate "Older" %}</span>{% icon "chevron-right" %}</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="empty-state section">
+  {% icon "inbox" %}
+  <h2>{% translate "Nothing to show" %}</h2>
+  <p>{% if query %}{% translate "Nothing matches these filters. Try a wider date range or clear the filters." %}{% else %}{% translate "Changes to the team, roles and business details will be listed here." %}{% endif %}</p>
+</div>
+{% endif %}
+{% endblock %}

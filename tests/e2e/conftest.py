@@ -67,3 +67,16 @@ def open_page(browser, live_server):
     yield _open
     for context in contexts:
         context.close()
+
+
+@pytest.fixture
+def owner_cookies(live_server):
+    """Signed in as the Owner of a new business, by copying the session cookie."""
+    from apps.businesses.permissions import SystemRole
+    from apps.businesses.tests.factories import make_business, make_member
+
+    membership = make_member(make_business(name="Shree Ganesh Traders"), SystemRole.OWNER)
+    client = Client()
+    client.force_login(membership.user)
+    session = client.cookies[settings.SESSION_COOKIE_NAME].value
+    return [{"name": settings.SESSION_COOKIE_NAME, "value": session, "url": live_server.url}]

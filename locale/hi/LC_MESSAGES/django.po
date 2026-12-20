@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 22:58+0530\n"
+"POT-Creation-Date: 2026-12-20 23:07+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -111,6 +111,139 @@ msgstr "यूज़र्स"
 #: apps/accounts/models.py:106
 msgid "Someone already uses this email address."
 msgstr "यह ईमेल पता कोई और इस्तेमाल कर रहा है।"
+
+#: apps/businesses/audit.py:21
+msgid "Created the business"
+msgstr "व्यवसाय बनाया"
+
+#: apps/businesses/audit.py:22
+msgid "Changed the business details"
+msgstr "व्यवसाय की जानकारी बदली"
+
+#: apps/businesses/audit.py:23
+msgid "Paused the business"
+msgstr "व्यवसाय रोका"
+
+#: apps/businesses/audit.py:24
+msgid "Turned the business back on"
+msgstr "व्यवसाय फिर से चालू किया"
+
+#: apps/businesses/audit.py:25
+msgid "Changed the team size limit"
+msgstr "टीम में कितने लोग हो सकते हैं, यह बदला"
+
+#: apps/businesses/audit.py:26
+#, python-format
+msgid "Added %(target)s to the team"
+msgstr "%(target)s को टीम में जोड़ा"
+
+#: apps/businesses/audit.py:27
+#, python-format
+msgid "Turned %(target)s back on"
+msgstr "%(target)s को फिर से चालू किया"
+
+#: apps/businesses/audit.py:28
+#, python-format
+msgid "Turned off %(target)s"
+msgstr "%(target)s को बंद किया"
+
+#: apps/businesses/audit.py:29
+#, python-format
+msgid "Changed the role of %(target)s"
+msgstr "%(target)s की भूमिका बदली"
+
+#: apps/businesses/audit.py:30
+#, python-format
+msgid "Made a sign-in link for %(target)s"
+msgstr "%(target)s के लिए साइन-इन लिंक बनाई"
+
+#: apps/businesses/audit.py:31
+#, python-format
+msgid "Invited %(target)s"
+msgstr "%(target)s को न्योता दिया"
+
+#: apps/businesses/audit.py:32
+#, python-format
+msgid "Cancelled the invite for %(target)s"
+msgstr "%(target)s का न्योता रद्द किया"
+
+#: apps/businesses/audit.py:33
+#, python-format
+msgctxt "audit"
+msgid "%(target)s joined using an invite"
+msgstr "%(target)s न्योते से जुड़े"
+
+#: apps/businesses/audit.py:34
+#, python-format
+msgid "Created the role %(target)s"
+msgstr "%(target)s भूमिका बनाई"
+
+#: apps/businesses/audit.py:35
+#, python-format
+msgid "Changed the role %(target)s"
+msgstr "%(target)s भूमिका बदली"
+
+#: apps/businesses/audit.py:36
+#, python-format
+msgid "Archived the role %(target)s"
+msgstr "%(target)s भूमिका आर्काइव की"
+
+#: apps/businesses/audit.py:37
+#, python-format
+msgid "Restored the role %(target)s"
+msgstr "%(target)s भूमिका वापस लाई"
+
+#: apps/businesses/audit.py:78
+msgid "Role"
+msgstr "भूमिका"
+
+#: apps/businesses/forms.py:10
+msgid "Everything"
+msgstr "सब कुछ"
+
+#: apps/businesses/forms.py:11 apps/core/navigation.py:47
+msgid "Team"
+msgstr "टीम"
+
+#: apps/businesses/forms.py:12
+msgid "Invites"
+msgstr "न्योते"
+
+#: apps/businesses/forms.py:13
+msgid "Roles"
+msgstr "भूमिकाएँ"
+
+#: apps/businesses/forms.py:14
+msgid "Business details"
+msgstr "व्यवसाय की जानकारी"
+
+#: apps/businesses/forms.py:22
+msgid "Person"
+msgstr "व्यक्ति"
+
+#: apps/businesses/forms.py:25
+msgid "What changed"
+msgstr "क्या बदला"
+
+#: apps/businesses/forms.py:31
+msgid "From"
+msgstr "से"
+
+#: apps/businesses/forms.py:34 apps/businesses/forms.py:40
+msgid "Enter a date, like 31/03/2026"
+msgstr "तारीख लिखें, जैसे 31/03/2026"
+
+#: apps/businesses/forms.py:37
+msgid "To"
+msgstr "तक"
+
+#: apps/businesses/forms.py:52
+msgid "Everyone"
+msgstr "सभी"
+
+#: apps/businesses/forms.py:58
+msgid "The end date must be on or after the start date"
+msgstr "आखिरी तारीख शुरू की तारीख के बाद की या वही होनी चाहिए"
 
 #: apps/businesses/models.py:37
 msgid "A PIN code has 6 digits and doesn't start with 0."
@@ -220,11 +353,11 @@ msgstr "खरीद ऑर्डर"
 msgid "Payments"
 msgstr "पेमेंट"
 
-#: apps/businesses/permissions.py:37 apps/core/navigation.py:47
+#: apps/businesses/permissions.py:37 apps/core/navigation.py:45
 msgid "Tasks"
 msgstr "काम"
 
-#: apps/businesses/permissions.py:38 apps/core/navigation.py:49
+#: apps/businesses/permissions.py:38 apps/core/navigation.py:46
 msgid "Reports"
 msgstr "रिपोर्ट"
 
@@ -344,16 +477,16 @@ msgstr "अपने काम, स्टॉक जमा और बाहर, �
 msgid "Mostly reading: prices, orders, payments and reports."
 msgstr "ज़्यादातर देखना: भाव, ऑर्डर, पेमेंट और रिपोर्ट।"
 
-#: apps/businesses/services.py:59
+#: apps/businesses/services.py:64
 #, python-format
 msgid "This business can have %(limit)s people. Deactivate someone first."
 msgstr "इस व्यवसाय में %(limit)s लोग हो सकते हैं। पहले किसी को बंद करें।"
 
-#: apps/businesses/services.py:92
+#: apps/businesses/services.py:134
 msgid "Choose one of this business's roles."
 msgstr "इस व्यवसाय की कोई एक भूमिका चुनें।"
 
-#: apps/businesses/services.py:108
+#: apps/businesses/services.py:150
 msgid "A business needs at least one Owner. Make someone else an Owner first."
 msgstr "व्यवसाय में कम से कम एक मालिक चाहिए। पहले किसी और को मालिक बनाएँ।"
 
@@ -411,27 +544,23 @@ msgstr "सेव करने के बाद ऑर्डर WhatsApp पर 
 msgid "Home"
 msgstr "होम"
 
-#: apps/core/navigation.py:37 templates/core/styleguide.html:225
+#: apps/core/navigation.py:36 templates/core/styleguide.html:225
 msgid "Stock"
 msgstr "स्टॉक"
 
-#: apps/core/navigation.py:41
+#: apps/core/navigation.py:39
 msgid "Purchases"
 msgstr "खरीद"
 
-#: apps/core/navigation.py:51
-msgid "Team"
-msgstr "टीम"
-
-#: apps/core/navigation.py:53
+#: apps/core/navigation.py:48
 msgid "Settings"
 msgstr "सेटिंग्स"
 
-#: apps/core/navigation.py:63
+#: apps/core/navigation.py:57
 msgid "Orders"
 msgstr "ऑर्डर"
 
-#: apps/core/navigation.py:70 templates/core/more.html:3
+#: apps/core/navigation.py:64 templates/core/more.html:3
 #: templates/core/more.html:4
 msgid "More"
 msgstr "और"
@@ -741,7 +870,7 @@ msgstr "साइन इन करें"
 msgid "Forgot your password? Ask your business owner for a new sign-in link."
 msgstr "पासवर्ड भूल गए? अपने व्यवसाय के मालिक से नई साइन-इन लिंक माँगें।"
 
-#: templates/accounts/sign_in.html:18 templates/core/more.html:14
+#: templates/accounts/sign_in.html:18 templates/core/more.html:20
 msgid "Language"
 msgstr "भाषा"
 
@@ -764,6 +893,58 @@ msgstr "अकाउंट:"
 #: templates/base.html:49
 msgid "Sign out"
 msgstr "साइन आउट करें"
+
+#: templates/businesses/activity.html:3 templates/businesses/activity.html:4
+#: templates/core/more.html:16
+msgid "Activity log"
+msgstr "गतिविधि लॉग"
+
+#: templates/businesses/activity.html:6
+msgid "Who changed what in this business. Only owners can see this page."
+msgstr "इस व्यवसाय में किसने क्या बदला। यह पेज सिर्फ़ मालिक देख सकते हैं।"
+
+#: templates/businesses/activity.html:17 templates/components/field.html:20
+msgid "Show"
+msgstr "दिखाएँ"
+
+#: templates/businesses/activity.html:18 templates/core/styleguide.html:70
+#: templates/core/styleguide.html:109
+msgid "Clear filters"
+msgstr "फ़िल्टर हटाएँ"
+
+#: templates/businesses/activity.html:30
+msgid "Automatic"
+msgstr "अपने आप"
+
+#: templates/businesses/activity.html:39
+msgid "Pages"
+msgstr "पेज"
+
+#: templates/businesses/activity.html:40
+msgid "Newer"
+msgstr "नए"
+
+#: templates/businesses/activity.html:41
+#, python-format
+msgid "Page %(number)s of %(total)s"
+msgstr "%(total)s में से पेज %(number)s"
+
+#: templates/businesses/activity.html:42
+msgid "Older"
+msgstr "पुराने"
+
+#: templates/businesses/activity.html:48
+msgid "Nothing to show"
+msgstr "दिखाने के लिए कुछ नहीं है"
+
+#: templates/businesses/activity.html:49
+msgid ""
+"Nothing matches these filters. Try a wider date range or clear the filters."
+msgstr "इन फ़िल्टर से कुछ नहीं मिला। ज़्यादा तारीखें चुनें या फ़िल्टर हटाएँ।"
+
+#: templates/businesses/activity.html:49
+msgid "Changes to the team, roles and business details will be listed here."
+msgstr "टीम, भूमिकाओं और व्यवसाय की जानकारी में हुए बदलाव यहाँ दिखेंगे।"
 
 #: templates/businesses/no_business.html:3
 #: templates/businesses/no_business.html:4
@@ -808,10 +989,6 @@ msgid "(optional)"
 msgstr "(ज़रूरी नहीं)"
 
 #: templates/components/field.html:20
-msgid "Show"
-msgstr "दिखाएँ"
-
-#: templates/components/field.html:20
 msgid "Hide"
 msgstr "छिपाएँ"
 
@@ -852,10 +1029,6 @@ msgstr "ड्राफ्ट सेव करें"
 #: templates/core/styleguide.html:190
 msgid "Cancel order"
 msgstr "ऑर्डर रद्द करें"
-
-#: templates/core/styleguide.html:70 templates/core/styleguide.html:109
-msgid "Clear filters"
-msgstr "फ़िल्टर हटाएँ"
 
 #: templates/core/styleguide.html:73
 msgid "Download Excel"
