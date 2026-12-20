@@ -5,12 +5,19 @@ A *tag* outputs something:   {% icon "house" %}
 """
 
 from django import template
+from django.conf import settings
 from django.templatetags.static import static
 from django.utils.html import format_html
 
 from apps.core.formatting import format_indian, format_inr
 
 register = template.Library()
+
+
+@register.simple_tag
+def product_name() -> str:
+    """The product's name from settings, for templates rendered without context processors."""
+    return settings.PRODUCT_NAME
 
 
 @register.simple_tag

@@ -1,0 +1,3 @@
+{% load i18n %}{% firstof request_id request.request_id as reference %}{% if reference %}
+<p class="error-page__reference">{% translate "If this keeps happening, send us this reference:" %} <strong lang="en" class="error-page__code">{{ reference }}</strong></p>
+{% endif %}

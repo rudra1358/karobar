@@ -8,6 +8,7 @@ through compose.yaml; `.env` is git-ignored, `.env.example` shows the names.
 from pathlib import Path
 
 from django.conf.locale import LANG_INFO
+from django.utils.csp import CSP
 from environs import Env
 
 env = Env()
@@ -42,7 +43,11 @@ AUTH_USER_MODEL = "accounts.User"
 # --- Middleware ----------------------------------------------------------------
 # Each request passes through these top to bottom; the response goes back up.
 MIDDLEWARE = [
+    # First, so every request, log line and error page has a reference code.
+    "apps.core.request_id.RequestIDMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    # Adds the Content-Security-Policy header (see SECURE_CSP below).
+    "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     # Picks the language for each request: the language cookie, then the browser's
@@ -56,6 +61,8 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = "config.urls"
+# Our page for a failed CSRF check (a form left open too long), instead of Django's.
+CSRF_FAILURE_VIEW = "apps.core.errors.csrf_failure"
 WSGI_APPLICATION = "config.wsgi.application"
 
 TEMPLATES = [
@@ -68,6 +75,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "django.template.context_processors.csp",  # {{ csp_nonce }}
                 "apps.core.context_processors.app",
             ],
         },
@@ -145,4 +153,54 @@ STATIC_ROOT = BASE_DIR / "staticfiles"  # `collectstatic` copies everything here
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+
+# --- Content Security Policy ------------------------------------------------------
+# Tells the browser where this site may load scripts, styles, fonts and images from:
+# only from itself. If someone manages to inject a <script> into a page, the browser
+# refuses to run it. So: no inline scripts, no onclick="", no style="" attributes,
+# no CDNs. The rare inline <script> that is truly needed must carry
+# nonce="{{ csp_nonce }}", a random value that changes on every response.
+SECURE_CSP = {
+    "default-src": [CSP.SELF],
+    "script-src": [CSP.SELF, CSP.NONCE],
+    "style-src": [CSP.SELF],
+    "img-src": [CSP.SELF],
+    "font-src": [CSP.SELF],
+    "connect-src": [CSP.SELF],
+    "form-action": [CSP.SELF],
+    "frame-ancestors": [CSP.NONE],  # no other site may show our pages in a frame
+    "base-uri": [CSP.NONE],
+    "object-src": [CSP.NONE],
+}
+
+# --- Logging -----------------------------------------------------------------------
+# One line per event on standard output (Docker and the host collect it), each
+# starting with the request's reference code. Rules (brief Section 19):
+# never log passwords, tokens, phone numbers, emails or form contents. Django's own
+# loggers print the path only ("Not Found: /items/x"), never the query string or
+# the request body. SQL is never logged (it would contain customer data).
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "filters": {"request_id": {"()": "apps.core.request_id.RequestIDFilter"}},
+    "formatters": {
+        "line": {
+            "format": "{asctime} {levelname} [{request_id}] {name}: {message}",
+            "style": "{",
+        },
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "filters": ["request_id"],
+            "formatter": "line",
+        },
+    },
+    "root": {"handlers": ["console"], "level": env.str("LOG_LEVEL", default="INFO")},
+    "loggers": {
+        # Replaces Django's default handlers, which would also e-mail errors to ADMINS.
+        "django": {"handlers": ["console"], "level": "INFO", "propagate": False},
+        "django.db.backends": {"level": "WARNING"},
+    },
 }

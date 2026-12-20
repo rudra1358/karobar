@@ -1,0 +1,5 @@
+{% extends "errors/layout.html" %}{% load i18n %}
+{% block title %}{% translate "Something went wrong on our side" %}{% endblock %}
+{% block heading %}{% translate "Something went wrong on our side" %}{% endblock %}
+{% block message %}<p>{% translate "Your last change may not have been saved. Check it, and try again in a few minutes." %}</p>{% endblock %}
+{% block reference %}{% include "errors/reference.html" %}{% endblock %}

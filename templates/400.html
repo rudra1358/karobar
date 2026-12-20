@@ -1,0 +1,5 @@
+{% extends "errors/layout.html" %}{% load i18n %}
+{% block title %}{% translate "We couldn't read that request" %}{% endblock %}
+{% block heading %}{% translate "We couldn't read that request" %}{% endblock %}
+{% block message %}<p>{% translate "Go back and try again. Nothing was saved." %}</p>{% endblock %}
+{% block reference %}{% include "errors/reference.html" %}{% endblock %}

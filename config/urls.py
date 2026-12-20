@@ -13,3 +13,7 @@ urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n")),
     path("", include("apps.core.urls")),
 ]
+
+# Our 500 page shows the request's reference code. 400, 403 and 404 use Django's own
+# handlers with our templates (templates/400.html and so on).
+handler500 = "apps.core.errors.server_error"

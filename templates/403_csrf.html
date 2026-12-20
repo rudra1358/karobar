@@ -1,0 +1,5 @@
+{% extends "errors/layout.html" %}{% load i18n %}
+{% block title %}{% translate "This form has expired" %}{% endblock %}
+{% block heading %}{% translate "This form has expired" %}{% endblock %}
+{% block message %}<p>{% translate "Nothing was saved. Go back, reload the page and fill in the form again." %}</p>{% endblock %}
+{% block reference %}{% include "errors/reference.html" %}{% endblock %}

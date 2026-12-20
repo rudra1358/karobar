@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:27+0530\n"
+"POT-Creation-Date: 2026-12-20 20:38+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -57,11 +57,11 @@ msgstr "ઓપરેટર સ્ટાફ"
 
 #: apps/accounts/models.py:81
 msgid ""
-"Can open the Django admin and the styleguide. Only for the people who run the app, never for "
-"business owners or their staff."
+"Can open the Django admin and the styleguide. Only for the people who run the"
+" app, never for business owners or their staff."
 msgstr ""
-"Django admin અને સ્ટાઇલગાઇડ ખોલી શકે. ફક્ત એપ ચલાવનાર લોકો માટે, બિઝનેસ માલિકો કે તેમના સ્ટાફ માટે"
-" ક્યારેય નહીં."
+"Django admin અને સ્ટાઇલગાઇડ ખોલી શકે. ફક્ત એપ ચલાવનાર લોકો માટે, બિઝનેસ "
+"માલિકો કે તેમના સ્ટાફ માટે ક્યારેય નહીં."
 
 #: apps/accounts/models.py:85
 msgid "joined"
@@ -127,8 +127,9 @@ msgstr "સપ્લાયર માટે નોંધ"
 msgid "Share the order on WhatsApp after saving"
 msgstr "સેવ કર્યા પછી ઓર્ડર WhatsApp પર મોકલો"
 
-#: apps/core/navigation.py:32 apps/core/tests/test_i18n.py:30 templates/core/home.html:3
-#: templates/core/home.html:4 templates/core/styleguide.html:13
+#: apps/core/navigation.py:32 apps/core/tests/test_i18n.py:30
+#: templates/core/home.html:3 templates/core/home.html:4
+#: templates/core/styleguide.html:13
 msgid "Home"
 msgstr "હોમ"
 
@@ -160,26 +161,79 @@ msgstr "સેટિંગ્સ"
 msgid "Orders"
 msgstr "ઓર્ડર"
 
-#: apps/core/navigation.py:59 templates/core/more.html:3 templates/core/more.html:4
+#: apps/core/navigation.py:59 templates/core/more.html:3
+#: templates/core/more.html:4
 msgid "More"
 msgstr "વધુ"
 
-#: apps/core/styleguide_data.py:51
+#: apps/core/styleguide_data.py:91
 msgid "In stock"
 msgstr "સ્ટોકમાં છે"
 
-#: apps/core/styleguide_data.py:52 templates/core/styleguide.html:106
+#: apps/core/styleguide_data.py:92 templates/core/styleguide.html:106
 #: templates/core/styleguide.html:173
 msgid "Low stock"
 msgstr "ઓછો સ્ટોક"
 
-#: apps/core/styleguide_data.py:53 templates/core/styleguide.html:174
+#: apps/core/styleguide_data.py:93 templates/core/styleguide.html:174
 msgid "Out of stock"
 msgstr "સ્ટોક ખતમ"
+
+#: apps/core/tests/test_errors.py:76 templates/404.html:2 templates/404.html:3
+msgid "Page not found"
+msgstr "પેજ મળ્યું નથી"
 
 #: apps/core/views.py:52 templates/core/styleguide.html:201
 msgid "Order saved as draft."
 msgstr "ઓર્ડર ડ્રાફ્ટ તરીકે સચવાયો."
+
+#: templates/400.html:2 templates/400.html:3
+msgid "We couldn't read that request"
+msgstr "અમે આ વિનંતી સમજી શક્યા નહીં"
+
+#: templates/400.html:4
+msgid "Go back and try again. Nothing was saved."
+msgstr "પાછા જાઓ અને ફરી પ્રયત્ન કરો. કંઈ સેવ થયું નથી."
+
+#: templates/403.html:2 templates/403.html:3
+msgid "You can't open this page"
+msgstr "તમે આ પેજ ખોલી શકતા નથી"
+
+#: templates/403.html:4
+msgid ""
+"Your account doesn't have access to it. If you need it for your work, ask the"
+" business owner to give you access."
+msgstr ""
+"તમારા એકાઉન્ટને આની પરવાનગી નથી. કામ માટે જરૂર હોય, તો બિઝનેસના માલિકને "
+"પરવાનગી આપવા કહો."
+
+#: templates/403_csrf.html:2 templates/403_csrf.html:3
+msgid "This form has expired"
+msgstr "આ ફોર્મનો સમય પૂરો થઈ ગયો"
+
+#: templates/403_csrf.html:4
+msgid "Nothing was saved. Go back, reload the page and fill in the form again."
+msgstr "કંઈ સેવ થયું નથી. પાછા જાઓ, પેજ ફરી લોડ કરો અને ફોર્મ ફરી ભરો."
+
+#: templates/404.html:4
+msgid ""
+"The link may be old, or the address may have a typing mistake. Check the "
+"address, or start again from Home."
+msgstr ""
+"લિંક જૂની હોઈ શકે, અથવા સરનામામાં ટાઇપિંગની ભૂલ હોઈ શકે. સરનામું તપાસો, અથવા "
+"હોમથી ફરી શરૂ કરો."
+
+#: templates/500.html:2 templates/500.html:3
+msgid "Something went wrong on our side"
+msgstr "અમારી બાજુએ કંઈક ખોટું થયું"
+
+#: templates/500.html:4
+msgid ""
+"Your last change may not have been saved. Check it, and try again in a few "
+"minutes."
+msgstr ""
+"તમારો છેલ્લો ફેરફાર કદાચ સેવ થયો નથી. તેને તપાસો, અને થોડી મિનિટ પછી ફરી "
+"પ્રયત્ન કરો."
 
 #: templates/base.html:23
 msgid "Skip to main content"
@@ -212,11 +266,11 @@ msgstr "સંદેશ બંધ કરો"
 #: templates/core/home.html:6
 #, python-format
 msgid ""
-"%(PRODUCT_NAME)s is being built. Stock, purchase orders and tasks will appear here as each part is"
-" finished."
+"%(PRODUCT_NAME)s is being built. Stock, purchase orders and tasks will appear"
+" here as each part is finished."
 msgstr ""
-"%(PRODUCT_NAME)s હજી બની રહ્યું છે. દરેક ભાગ તૈયાર થાય તેમ સ્ટોક, ખરીદીના ઓર્ડર અને કામ અહીં "
-"દેખાશે."
+"%(PRODUCT_NAME)s હજી બની રહ્યું છે. દરેક ભાગ તૈયાર થાય તેમ સ્ટોક, ખરીદીના "
+"ઓર્ડર અને કામ અહીં દેખાશે."
 
 #: templates/core/more.html:14
 msgid "Language"
@@ -352,8 +406,12 @@ msgid "No suppliers yet"
 msgstr "હજી કોઈ સપ્લાયર નથી"
 
 #: templates/core/styleguide.html:213
-msgid "Add the people you buy from. Then you can send them purchase orders on WhatsApp."
-msgstr "જેમની પાસેથી માલ ખરીદો છો તેમને ઉમેરો. પછી તેમને WhatsApp પર ઓર્ડર મોકલી શકશો."
+msgid ""
+"Add the people you buy from. Then you can send them purchase orders on "
+"WhatsApp."
+msgstr ""
+"જેમની પાસેથી માલ ખરીદો છો તેમને ઉમેરો. પછી તેમને WhatsApp પર ઓર્ડર મોકલી "
+"શકશો."
 
 #: templates/core/styleguide.html:215
 msgid "Add supplier"
@@ -374,3 +432,11 @@ msgstr "ગણતરી"
 #: templates/core/styleguide.html:228
 msgid "Transfers"
 msgstr "ટ્રાન્સફર"
+
+#: templates/errors/layout.html:27
+msgid "Go to Home"
+msgstr "હોમ પર જાઓ"
+
+#: templates/errors/reference.html:2
+msgid "If this keeps happening, send us this reference:"
+msgstr "આવું વારંવાર થાય, તો અમને આ રેફરન્સ મોકલો:"
