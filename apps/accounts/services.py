@@ -42,3 +42,13 @@ def apply_language(response: HttpResponse, code: str) -> None:
         httponly=settings.LANGUAGE_COOKIE_HTTPONLY,
         samesite=settings.LANGUAGE_COOKIE_SAMESITE,
     )
+
+
+def update_profile(user: User, *, full_name: str, email: str, preferred_language: str) -> User:
+    """Save the person's own details (Account page). The form has checked them."""
+    user.full_name = full_name
+    user.email = email
+    user.preferred_language = preferred_language
+    user.full_clean(exclude=["password"])
+    user.save(update_fields=["full_name", "email", "preferred_language"])
+    return user

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{{ role.label }}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'businesses:roles' %}">{% icon "arrow-left" %}<span>{% translate "Roles" %}</span></a>{% endblock %}
+{% block heading %}{{ role.label }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>{{ description }}</p>
+  <h2 class="section">{% translate "What this role can do" %}</h2>
+  {% for module, perms in groups %}
+  <h3>{{ module }}</h3>
+  <ul class="allowed-list">
+    {% for p in perms %}<li>{% icon "check" %}<span>{{ p.label }}</span></li>{% endfor %}
+  </ul>
+  {% empty %}
+  <p>{% translate "Nothing yet." %}</p>
+  {% endfor %}
+  <p class="meta section">{% translate "The standard roles can't be changed. For a different mix, make your own role." %} <a href="{% url 'businesses:role_create' %}">{% translate "New role" %}</a></p>
+</div>
+{% endblock %}

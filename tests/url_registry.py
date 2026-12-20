@@ -87,13 +87,34 @@ def _waiting_invite(business):
     return invite
 
 
+def _custom_role(business, archived=False):
+    from apps.businesses import roles
+
+    role = roles.create_role(
+        business=business, name="Counter staff", permissions=["items.view"], by=None
+    )
+    if archived:
+        roles.archive_role(role=role, by=None)
+    return role
+
+
+def _archived_role(business):
+    return _custom_role(business, archived=True)
+
+
 URLS: dict[str, Spec] = {
     "accounts:login": Public(methods=("GET", "POST")),
     # POST only; signing out when not signed in is harmless.
     "accounts:logout": Public(methods=("POST",), ok_status=302),
     # Without 2FA turned on, the code page just sends you on.
     "accounts:verify": SignedIn(methods=("GET", "POST"), ok_status=302),
+    "accounts:account": SignedIn(methods=("GET", "POST")),
+    "accounts:change_password": SignedIn(methods=("GET", "POST")),
+    "accounts:log_out_others": SignedIn(methods=("POST",), ok_status=302),
     "accounts:two_factor": SignedIn(methods=("GET", "POST")),
+    # Without two-step sign-in on, these send you to turn it on.
+    "accounts:recovery_codes": SignedIn(methods=("POST",), ok_status=302),
+    "accounts:two_factor_off": SignedIn(methods=("GET", "POST"), ok_status=302),
     "accounts:forgot_password": Public(methods=("GET", "POST")),
     # A made-up link: "This link doesn't work".
     "accounts:new_password": Public(
@@ -108,6 +129,18 @@ URLS: dict[str, Spec] = {
     ),
     "businesses:setup": Tenant(perm="settings.manage", methods=("GET", "POST")),
     "businesses:setup_hide": Tenant(perm="settings.manage", methods=("POST",), ok_status=302),
+    "businesses:roles": Tenant(perm="team.manage"),
+    "businesses:role_create": Tenant(perm="team.manage", methods=("GET", "POST")),
+    "businesses:role_detail": TenantObject(
+        perm="team.manage", methods=("GET", "POST"), make=_custom_role
+    ),
+    "businesses:role_archive": TenantObject(
+        perm="team.manage", methods=("POST",), ok_status=302, make=_custom_role
+    ),
+    "businesses:role_restore": TenantObject(
+        perm="team.manage", methods=("POST",), ok_status=302, make=_archived_role
+    ),
+    "businesses:settings": Tenant(perm="settings.manage", methods=("GET", "POST")),
     "businesses:team": Tenant(perm="team.manage"),
     "businesses:team_invite": Tenant(perm="team.manage", methods=("GET", "POST")),
     "businesses:team_member": TenantObject(perm="team.manage", make=_staff_member),

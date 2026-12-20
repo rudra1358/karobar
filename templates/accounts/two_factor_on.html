@@ -1,11 +1,32 @@
 {% extends "base.html" %}
 {% load i18n core %}
 {% block title %}{% translate "Two-step sign-in" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'accounts:account' %}">{% icon "arrow-left" %}<span>{% translate "Your account" %}</span></a>{% endblock %}
 {% block heading %}{% translate "Two-step sign-in" %}{% endblock %}
 {% block content %}
 <div class="narrow">
   <p><span class="tag tag--ok">{% icon "circle-check" %}{% translate "On" %}</span></p>
   <p>{% blocktranslate count left=codes_left %}You have {{ left }} recovery code left.{% plural %}You have {{ left }} recovery codes left.{% endblocktranslate %}</p>
-  <p><a class="button" href="?again=1">{% translate "Move to a new phone" %}</a></p>
+
+  <section class="section" aria-labelledby="codes-h">
+    <h2 id="codes-h">{% translate "Recovery codes" %}</h2>
+    <p>{% translate "Used some, or lost the list? Make 10 new codes. The old ones stop working." %}</p>
+    <form method="post" action="{% url 'accounts:recovery_codes' %}">
+      {% csrf_token %}
+      <button class="button" type="submit">{% translate "Make new recovery codes" %}</button>
+    </form>
+  </section>
+
+  <section class="section" aria-labelledby="phone-h">
+    <h2 id="phone-h">{% translate "New phone" %}</h2>
+    <p><a class="button" href="?again=1">{% translate "Move to a new phone" %}</a></p>
+  </section>
+
+  {% if not user.is_staff %}
+  <section class="section" aria-labelledby="off-h">
+    <h2 id="off-h">{% translate "Turn off" %}</h2>
+    <p><a href="{% url 'accounts:two_factor_off' %}">{% translate "Turn off two-step sign-in" %}</a></p>
+  </section>
+  {% endif %}
 </div>
 {% endblock %}

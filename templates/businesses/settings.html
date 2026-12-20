@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Settings" %}{% endblock %}
+{% block heading %}{% translate "Settings" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h2>{% translate "Business details" %}</h2>
+  <p>{% translate "Your business name and GST number go on purchase orders." %}</p>
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.name %}
+    {% include "components/field.html" with field=form.gst_registered %}
+    <div data-show-if="gst_registered=True">
+      {% include "components/field.html" with field=form.gstin %}
+      {% include "components/field.html" with field=form.legal_name %}
+    </div>
+    {% include "components/field.html" with field=form.state %}
+    {% include "components/field.html" with field=form.city %}
+    {% include "components/field.html" with field=form.address %}
+    {% include "components/field.html" with field=form.pin_code %}
+    {% include "components/field.html" with field=form.phone %}
+    {% include "components/field.html" with field=form.email %}
+    {% include "components/field.html" with field=form.default_language lang_options=True %}
+    <button class="button button--primary" type="submit">{% translate "Save details" %}</button>
+  </form>
+</div>
+{% endblock %}

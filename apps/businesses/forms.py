@@ -287,3 +287,59 @@ class RoleForm(forms.Form):
         super().__init__(*args, **kwargs)
         self.fields["role"].queryset = roles_for_choosing(business)
         self.fields["role"].to_field_name = "public_id"
+
+
+class RoleEditForm(forms.Form):
+    """A custom role: its name, and what it allows, as checkboxes grouped by module."""
+
+    name = forms.CharField(
+        label=_("Role name"),
+        max_length=60,
+        help_text=_("For example: Godown in-charge, Counter staff."),
+        error_messages={"required": _("Enter a name for the role")},
+        widget=forms.TextInput(attrs={"class": "input"}),
+    )
+    permissions = forms.MultipleChoiceField(
+        label=_("What this role can do"),
+        required=False,
+        choices=[
+            (p.code, p.label) for p in permissions.CATALOGUE if p.code in permissions.ASSIGNABLE
+        ],
+        widget=forms.CheckboxSelectMultiple(),
+    )
+
+    def groups(self):
+        """[(module label, [checkbox, ...]), ...] in catalogue order, for the template."""
+        by_code = {box.data["value"]: box for box in self["permissions"]}
+        result = []
+        for module in permissions.MODULES:
+            boxes = [
+                by_code[p.code]
+                for p in permissions.CATALOGUE
+                if p.module == module.key and p.code in by_code
+            ]
+            if boxes:
+                result.append((module.label, boxes))
+        return result
+
+
+class BusinessSettingsForm(BusinessDetailsForm):
+    """The Settings page: the business details plus its language."""
+
+    class Meta(BusinessDetailsForm.Meta):
+        fields = (*BusinessDetailsForm.Meta.fields, "default_language")
+        labels = {
+            **BusinessDetailsForm.Meta.labels,
+            "default_language": _("Language for messages and documents"),
+        }
+        help_texts = {
+            **BusinessDetailsForm.Meta.help_texts,
+            "default_language": _(
+                "Used for invite messages and, later, purchase orders you send. Everyone "
+                "still chooses their own language for the app."
+            ),
+        }
+        widgets = {
+            **BusinessDetailsForm.Meta.widgets,
+            "default_language": forms.RadioSelect(attrs={"class": "radio"}),
+        }

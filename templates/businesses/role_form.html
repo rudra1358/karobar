@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% if role %}{{ role.label }}{% else %}{% translate "New role" %}{% endif %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'businesses:roles' %}">{% icon "arrow-left" %}<span>{% translate "Roles" %}</span></a>{% endblock %}
+{% block heading %}{% if role %}{{ role.label }}{% else %}{% translate "New role" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% if role and people %}<p class="meta">{% blocktranslate count members=people %}{{ members }} person has this role. Changes apply to them at once.{% plural %}{{ members }} people have this role. Changes apply to them at once.{% endblocktranslate %}</p>{% endif %}
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.name %}
+    <h2 class="section">{{ form.permissions.label }}</h2>
+    {% for module, boxes in form.groups %}
+    <fieldset class="field permission-group">
+      <legend class="field__label">{{ module }}</legend>
+      {% for box in boxes %}
+      <div class="checkbox">{{ box.tag }}<label for="{{ box.id_for_label }}">{{ box.choice_label }}</label></div>
+      {% endfor %}
+    </fieldset>
+    {% endfor %}
+    <p class="meta">{% translate "Managing the team, roles and business settings, and seeing the Activity log, are for Owners only." %}</p>
+    <button class="button button--primary" type="submit">{% if role %}{% translate "Save role" %}{% else %}{% translate "Create role" %}{% endif %}</button>
+  </form>
+
+  {% if role %}
+  <section class="section" aria-labelledby="archive-h">
+    <h2 id="archive-h">{% translate "Archive this role" %}</h2>
+    {% if people %}
+    <p class="meta">{% translate "Give the people who have it another role first, on the Team page." %}</p>
+    {% else %}
+    <p>{% translate "Nobody can be given it after that. You can restore it later." %}</p>
+    <form method="post" action="{% url 'businesses:role_archive' role.public_id %}">
+      {% csrf_token %}
+      <button class="button button--danger" type="submit">{% translate "Archive role" %}</button>
+    </form>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

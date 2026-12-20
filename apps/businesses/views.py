@@ -29,6 +29,7 @@ from .decorators import permission_required
 from .forms import (
     ActivityFilterForm,
     BusinessDetailsForm,
+    BusinessSettingsForm,
     InviteForm,
     JoinForm,
     LanguageForm,
@@ -406,3 +407,22 @@ def team_sign_in_link(request: HttpRequest, public_id) -> HttpResponse:
         "businesses/team_sign_in_link.html",
         {"member": member, "link": url, "whatsapp": whatsapp.message_link(user.phone, text)},
     )
+
+
+# --- Settings ------------------------------------------------------------------------------
+
+
+@permission_required("settings.manage")
+def business_settings(request: HttpRequest) -> HttpResponse:
+    """The business's details and language. More settings join this page in later phases."""
+    business = request.business
+    form = BusinessSettingsForm(request.POST or None, instance=Business.objects.get(pk=business.pk))
+    if request.method == "POST" and form.is_valid():
+        fields = {name: form.cleaned_data[name] for name in form.Meta.fields}
+        services.update_business(business=business, by=request.user, **fields)
+        # The same answers as the first two setup steps: tick them off the checklist.
+        setup.complete(business, setup.DETAILS)
+        setup.complete(business, setup.LANGUAGE)
+        messages.success(request, _("The business details are saved."))
+        return redirect("businesses:settings")
+    return render(request, "businesses/settings.html", {"form": form})

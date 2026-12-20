@@ -13,6 +13,7 @@ from urllib.parse import urlencode
 
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
@@ -28,8 +29,17 @@ from django.views.i18n import set_language as django_set_language
 from apps.core.ratelimit import ratelimit
 
 from . import services, two_factor
-from .forms import CodeForm, ForgotPasswordForm, NewPasswordForm, SignInForm
+from .forms import (
+    ChangePasswordForm,
+    CodeForm,
+    ConfirmPasswordForm,
+    ForgotPasswordForm,
+    NewPasswordForm,
+    ProfileForm,
+    SignInForm,
+)
 from .middleware import otp_exempt
+from .models import User
 from .tokens import new_password_tokens
 
 logger = logging.getLogger(__name__)
@@ -246,3 +256,82 @@ class NewPasswordView(auth_views.PasswordResetConfirmView):
         messages.success(self.request, _("Your new password is saved."))
         services.apply_language(response, form.user.preferred_language)
         return response
+
+
+# --- Your account ----------------------------------------------------------------------------
+
+
+@login_required
+def account(request: HttpRequest) -> HttpResponse:
+    """Your name, email and language; links to password and two-step sign-in."""
+    user = request.user
+    form = ProfileForm(request.POST or None, instance=User.objects.get(pk=user.pk))
+    if request.method == "POST" and form.is_valid():
+        data = form.cleaned_data
+        services.update_profile(
+            user,
+            full_name=data["full_name"],
+            email=data["email"],
+            preferred_language=data["preferred_language"],
+        )
+        messages.success(request, _("Your details are saved."))
+        response = redirect("accounts:account")
+        services.apply_language(response, data["preferred_language"])
+        return response
+    return render(request, "accounts/account.html", {"form": form})
+
+
+@login_required
+@ratelimit("change-password", limit=10, window=15 * 60, key=_user_key)
+def change_password(request: HttpRequest) -> HttpResponse:
+    form = ChangePasswordForm(request.user, request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        # The session's fingerprint includes the password: store the new one, so this
+        # device stays signed in. Other devices are signed out.
+        update_session_auth_hash(request, user)
+        messages.success(
+            request, _("Your password is changed. Other devices have been signed out.")
+        )
+        return redirect("accounts:account")
+    return render(request, "accounts/change_password.html", {"form": form})
+
+
+@login_required
+@require_POST
+def log_out_others(request: HttpRequest) -> HttpResponse:
+    services.log_out_other_devices(request.user, request)
+    messages.success(request, _("You are signed out on every other phone and computer."))
+    return redirect("accounts:account")
+
+
+@login_required
+@require_POST
+def recovery_codes(request: HttpRequest) -> HttpResponse:
+    """New recovery codes; the old ones stop working. TwoFactorMiddleware has already made
+    sure this session typed a code, so a stolen password alone can't get here."""
+    if not request.user.two_factor_enabled:
+        return redirect("accounts:two_factor")
+    codes = two_factor.new_recovery_codes(request.user)
+    return render(
+        request,
+        "accounts/recovery_codes.html",
+        {"codes": codes, "next": reverse("accounts:account")},
+    )
+
+
+@login_required
+def two_factor_off(request: HttpRequest) -> HttpResponse:
+    """Turn off two-step sign-in, after typing the password. Not for operator staff, who
+    must use it."""
+    user = request.user
+    if not user.two_factor_enabled or user.is_staff:
+        return redirect("accounts:two_factor")
+    form = ConfirmPasswordForm(user, request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        two_factor.turn_off(user)  # also signs out every other device
+        user.refresh_from_db()
+        update_session_auth_hash(request, user)  # ...but not this one
+        messages.success(request, _("Two-step sign-in is off."))
+        return redirect("accounts:account")
+    return render(request, "accounts/two_factor_off.html", {"form": form})

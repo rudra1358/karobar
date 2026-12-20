@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Roles" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'businesses:team' %}">{% icon "arrow-left" %}<span>{% translate "Team" %}</span></a>{% endblock %}
+{% block heading %}{% translate "Roles" %}{% endblock %}
+{% block primary_action %}<a class="button button--primary" href="{% url 'businesses:role_create' %}">{% icon "plus" %}<span>{% translate "New role" %}</span></a>{% endblock %}
+{% block content %}
+<p>{% translate "A role decides what someone can see and do. Each person has one role in this business." %}</p>
+<ul class="list-rows section-tight">
+  {% for r in current %}
+  <li>
+    <a class="list-row" href="{% url 'businesses:role_detail' r.public_id %}">
+      <span class="list-row__main">
+        <span class="list-row__title">{{ r.label }}</span>
+        <span class="list-row__meta">{% if r.system_key %}{{ r.description }}{% else %}{% translate "Your own role" %}{% endif %}</span>
+        <span class="list-row__meta">{% blocktranslate count members=r.people %}{{ members }} person{% plural %}{{ members }} people{% endblocktranslate %}</span>
+      </span>
+      <span class="list-row__end">{% icon "chevron-right" %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+
+{% if archived %}
+<section class="section" aria-labelledby="archived-h">
+  <h2 id="archived-h">{% translate "Archived roles" %}</h2>
+  <p class="meta">{% translate "Nobody can be given these roles. The Activity log still shows them." %}</p>
+  <ul class="list-rows">
+    {% for r in archived %}
+    <li>
+      <div class="list-row">
+        <span class="list-row__main"><span class="list-row__title">{{ r.label }}</span></span>
+        <form class="list-row__end" method="post" action="{% url 'businesses:role_restore' r.public_id %}">
+          {% csrf_token %}
+          <button class="button" type="submit">{% translate "Restore" %}<span class="visually-hidden"> {{ r.label }}</span></button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

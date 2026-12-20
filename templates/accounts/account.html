@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Your account" %}{% endblock %}
+{% block heading %}{% translate "Your account" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <dl class="facts">
+    <dt>{% translate "Mobile number" %}</dt><dd translate="no">{{ user.phone|phone }}</dd>
+  </dl>
+  <p class="meta section-tight">{% translate "You sign in with this number. To change it, ask support." %}</p>
+
+  <section class="section" aria-labelledby="details-h">
+    <h2 id="details-h">{% translate "Your details" %}</h2>
+    {% include "components/error_summary.html" with form=form %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "components/field.html" with field=form.full_name %}
+      {% include "components/field.html" with field=form.email %}
+      {% include "components/field.html" with field=form.preferred_language lang_options=True %}
+      <button class="button button--primary" type="submit">{% translate "Save details" %}</button>
+    </form>
+  </section>
+
+  <section class="section" aria-labelledby="security-h">
+    <h2 id="security-h">{% translate "Signing in" %}</h2>
+    <ul class="link-list">
+      <li><a href="{% url 'accounts:change_password' %}"><span>{% translate "Change password" %}</span>{% icon "chevron-right" %}</a></li>
+      <li><a href="{% url 'accounts:two_factor' %}"><span>{% translate "Two-step sign-in" %}</span><span class="tag {% if user.two_factor_enabled %}tag--ok{% else %}tag--neutral{% endif %}">{% if user.two_factor_enabled %}{% translate "On" %}{% else %}{% translate "Off" %}{% endif %}</span>{% icon "chevron-right" %}</a></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="devices-h">
+    <h2 id="devices-h">{% translate "Other devices" %}</h2>
+    <p>{% translate "Lost a phone, or signed in on someone else's computer? Sign out everywhere except here." %}</p>
+    <form method="post" action="{% url 'accounts:log_out_others' %}">
+      {% csrf_token %}
+      <button class="button" type="submit">{% translate "Sign out on other devices" %}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

@@ -15,7 +15,7 @@ from apps.core.request_id import current_client
 from apps.gst.states import get_state
 
 from .models import AuditEvent
-from .permissions import SystemRole
+from .permissions import BY_CODE, SystemRole
 
 # Every action, with the sentence shown in the Activity log. %(target)s is the person,
 # role or thing acted on, as it was named at the time.
@@ -93,12 +93,17 @@ _FIELD_LABELS = {
     "phone": _("Phone"),
     "email": _("Email"),
     "default_language": _("Language of the business"),
+    "role_name": _("Role name"),
+    "added": _("Now allowed"),
+    "removed": _("No longer allowed"),
 }
 
 
 def _show(field: str, value) -> str:
     if value is None or value == "":
         return ""
+    if field in ("added", "removed"):  # permission codes, shown as what they allow
+        return ", ".join(str(BY_CODE[c].label) if c in BY_CODE else c for c in value)
     if isinstance(value, bool):
         return str(_("Yes") if value else _("No"))
     if field == "role" and value in SystemRole.LABELS:

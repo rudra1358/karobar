@@ -27,6 +27,8 @@ class NavItem:
     namespaces: tuple[str, ...] = ()
     # Shown only to members whose role has this permission (None: every member).
     permission: str | None = None
+    # Other pages that belong to this section, by URL name prefix ("businesses:role").
+    also: tuple[str, ...] = ()
 
 
 # Desktop top bar, in order. URL names for later phases are listed now on purpose:
@@ -44,7 +46,7 @@ PRIMARY = (
     ),
     NavItem("tasks", _("Tasks"), "square-check", "tasks:task_list", ("tasks",)),
     NavItem("reports", _("Reports"), "chart-column", "reports:index", ("reports",), "reports.view"),
-    NavItem("team", _("Team"), "users", "businesses:team", (), "team.manage"),
+    NavItem("team", _("Team"), "users", "businesses:team", (), "team.manage", ("businesses:role",)),
     NavItem("settings", _("Settings"), "settings", "businesses:settings", (), "settings.manage"),
 )
 
@@ -90,6 +92,8 @@ def _is_current(item: NavItem, request: HttpRequest) -> bool:
         return False
     # "businesses:team" is also current on "businesses:team_member" and the like.
     if match.view_name == item.url_name or match.view_name.startswith(f"{item.url_name}_"):
+        return True
+    if any(match.view_name.startswith(prefix) for prefix in item.also):
         return True
     return bool(item.namespaces) and match.namespace in item.namespaces
 

@@ -34,8 +34,8 @@ def test_no_menus_without_a_business(request_for):
 
 def test_nav_only_lists_pages_that_exist(request_for):
     links = navigation.build(navigation.PRIMARY, request_for("/"))
-    # Home and Team exist so far; Stock, Purchases, ... appear when their apps add URLs.
-    assert [link.key for link in links] == ["home", "team"]
+    # Home, Team and Settings exist so far; Stock, Purchases, ... appear when their apps add URLs.
+    assert [link.key for link in links] == ["home", "team", "settings"]
 
 
 def test_bottom_bar_has_home_and_more_in_phase_1(request_for):

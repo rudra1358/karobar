@@ -5,6 +5,7 @@
 {% block primary_action %}<a class="button button--primary" href="{% url 'businesses:team_invite' %}">{% icon "plus" %}<span>{% translate "Invite someone" %}</span></a>{% endblock %}
 {% block content %}
 <p class="meta">{% blocktranslate with counted=counted limit=request.business.max_members %}{{ counted }} of {{ limit }} places used, counting invites still waiting.{% endblocktranslate %}</p>
+<p><a href="{% url 'businesses:roles' %}">{% translate "Roles: what each person can see and do" %}</a></p>
 
 <section class="section" aria-labelledby="people-h">
   <h2 id="people-h">{% translate "People" %}</h2>

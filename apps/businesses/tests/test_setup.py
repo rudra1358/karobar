@@ -181,3 +181,20 @@ def test_a_step_can_be_redone_from_the_checklist_without_restarting(new_owner_cl
 def test_the_wizard_is_owner_only(client, new_business):
     client.force_login(make_member(new_business, SystemRole.MANAGER).user)
     assert client.get(SETUP).status_code == 403
+
+
+def test_settings_page_saves_details_and_ticks_the_checklist(client, new_business):
+    client.force_login(make_member(new_business, SystemRole.OWNER).user)
+    setup.later(new_business)
+    data = {**_details(city="Surat"), "default_language": "hi"}
+    response = client.post(reverse("businesses:settings"), data)
+    assert response.url == reverse("businesses:settings")
+    business = _reload(new_business)
+    assert business.city == "Surat"
+    assert business.default_language == "hi"
+    assert {setup.DETAILS, setup.LANGUAGE} <= set(business.setup_done)
+
+
+def test_settings_page_is_owner_only(client, new_business):
+    client.force_login(make_member(new_business, SystemRole.MANAGER).user)
+    assert client.get(reverse("businesses:settings")).status_code == 403

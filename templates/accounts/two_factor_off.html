@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Turn off two-step sign-in" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'accounts:two_factor' %}">{% icon "arrow-left" %}<span>{% translate "Two-step sign-in" %}</span></a>{% endblock %}
+{% block heading %}{% translate "Turn off two-step sign-in" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>{% translate "After this, your password alone opens your account. Your recovery codes stop working, and other devices are signed out." %}</p>
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.password reveal=True %}
+    <button class="button button--danger" type="submit">{% translate "Turn off two-step sign-in" %}</button>
+  </form>
+</div>
+{% endblock %}
