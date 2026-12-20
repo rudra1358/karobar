@@ -32,7 +32,11 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "phonenumber_field",
     "apps.core",
+    "apps.accounts",
 ]
+
+# Our own User model (apps/accounts/models.py). Must be set before the first migration.
+AUTH_USER_MODEL = "accounts.User"
 
 # --- Middleware ----------------------------------------------------------------
 # Each request passes through these top to bottom; the response goes back up.
