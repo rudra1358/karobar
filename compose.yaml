@@ -15,8 +15,9 @@ x-app: &app
   image: karobar-dev
   volumes:
     - .:/app
+  # No DJANGO_SETTINGS_MODULE here: manage.py defaults to dev settings and pytest picks
+  # test settings from pyproject.toml. An env var would override pytest's choice.
   environment: &app-env
-    DJANGO_SETTINGS_MODULE: config.settings.dev
     DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
     DATABASE_URL: postgres://karobar_app:${DB_APP_PASSWORD}@db:5432/karobar
     DATABASE_OWNER_URL: postgres://karobar_owner:${DB_OWNER_PASSWORD}@db:5432/karobar
