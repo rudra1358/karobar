@@ -44,12 +44,12 @@ jobs:
 
       - name: Throwaway secrets for this run
         run: |
-          secret() { python3 -c "import secrets; print(secrets.token_urlsafe(32))"; }
+          secret() { python3 -c "import secrets; print(secrets.token_urlsafe($1))"; }
           {
-            echo "DJANGO_SECRET_KEY=$(secret)"
-            echo "POSTGRES_SUPERUSER_PASSWORD=$(secret)"
-            echo "DB_OWNER_PASSWORD=$(secret)"
-            echo "DB_APP_PASSWORD=$(secret)"
+            echo "DJANGO_SECRET_KEY=$(secret 50)"  # check --deploy wants 50+ characters
+            echo "POSTGRES_SUPERUSER_PASSWORD=$(secret 32)"
+            echo "DB_OWNER_PASSWORD=$(secret 32)"
+            echo "DB_APP_PASSWORD=$(secret 32)"
           } > .env
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
