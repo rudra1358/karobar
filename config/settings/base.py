@@ -32,10 +32,13 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",
     "phonenumber_field",
+    "django_scopes",
     "apps.core",
     "apps.accounts",
     "apps.gst",
+    "apps.businesses",
 ]
 
 # Our own User model (apps/accounts/models.py). Must be set before the first migration.

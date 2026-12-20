@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 22:28+0530\n"
+"POT-Creation-Date: 2026-12-20 22:34+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -79,6 +79,251 @@ msgstr "યુઝર્સ"
 msgid "Someone already uses this email address."
 msgstr "આ ઇમેઇલ સરનામું કોઈ બીજું વાપરે છે."
 
+#: apps/businesses/models.py:37
+msgid "A PIN code has 6 digits and doesn't start with 0."
+msgstr "પિન કોડમાં 6 અંક હોય છે અને તે 0થી શરૂ થતો નથી."
+
+#: apps/businesses/models.py:45
+msgid "Waiting for approval"
+msgstr "મંજૂરીની રાહ"
+
+#: apps/businesses/models.py:46
+msgid "Active"
+msgstr "ચાલુ"
+
+#: apps/businesses/models.py:47
+msgid "Paused"
+msgstr "રોકેલું"
+
+#: apps/businesses/models.py:48
+msgid "Closing"
+msgstr "બંધ થઈ રહ્યું છે"
+
+#: apps/businesses/models.py:51
+msgid "business name"
+msgstr "વ્યવસાયનું નામ"
+
+#: apps/businesses/models.py:53
+msgid "legal name"
+msgstr "કાનૂની નામ"
+
+#: apps/businesses/models.py:53
+msgid "As on the GST certificate."
+msgstr "GST પ્રમાણપત્રમાં છે તે મુજબ."
+
+#: apps/businesses/models.py:55
+msgid "phone"
+msgstr "ફોન"
+
+#: apps/businesses/models.py:56
+msgid "email"
+msgstr "ઈમેલ"
+
+#: apps/businesses/models.py:57
+msgid "address"
+msgstr "સરનામું"
+
+#: apps/businesses/models.py:58
+msgid "city or town"
+msgstr "શહેર અથવા ગામ"
+
+#: apps/businesses/models.py:59
+msgid "state"
+msgstr "રાજ્ય"
+
+#: apps/businesses/models.py:60
+msgid "PIN code"
+msgstr "પિન કોડ"
+
+#: apps/businesses/models.py:61
+msgid "GST registered"
+msgstr "GST નોંધાયેલ"
+
+#: apps/businesses/models.py:62
+msgid "GSTIN"
+msgstr "GSTIN"
+
+#: apps/businesses/models.py:65
+msgid "default language"
+msgstr "મૂળ ભાષા"
+
+#: apps/businesses/models.py:83
+msgid "business"
+msgstr "વ્યવસાય"
+
+#: apps/businesses/models.py:84
+msgid "businesses"
+msgstr "વ્યવસાયો"
+
+#: apps/businesses/models.py:89 apps/businesses/models.py:107
+msgid "Enter the GSTIN, or untick “GST registered”."
+msgstr "GSTIN લખો, અથવા “GST નોંધાયેલ” પરથી ટિક કાઢો."
+
+#: apps/businesses/models.py:119
+msgid "role name"
+msgstr "ભૂમિકાનું નામ"
+
+#: apps/businesses/models.py:135
+msgid "A role with this name already exists."
+msgstr "આ નામની ભૂમિકા પહેલેથી છે."
+
+#: apps/businesses/models.py:161
+msgid "Only the Owner role can manage the team."
+msgstr "ફક્ત માલિકની ભૂમિકા ટીમ સંભાળી શકે છે."
+
+#: apps/businesses/permissions.py:33
+msgid "Items and stock"
+msgstr "આઇટમ અને સ્ટોક"
+
+#: apps/businesses/permissions.py:34
+msgid "Suppliers"
+msgstr "સપ્લાયર"
+
+#: apps/businesses/permissions.py:35
+msgid "Purchase orders"
+msgstr "ખરીદ ઓર્ડર"
+
+#: apps/businesses/permissions.py:36
+msgid "Payments"
+msgstr "પેમેન્ટ"
+
+#: apps/businesses/permissions.py:37 apps/core/navigation.py:41
+msgid "Tasks"
+msgstr "કામ"
+
+#: apps/businesses/permissions.py:38 apps/core/navigation.py:42
+msgid "Reports"
+msgstr "રિપોર્ટ"
+
+#: apps/businesses/permissions.py:39
+msgid "Owner only"
+msgstr "ફક્ત માલિક"
+
+#: apps/businesses/permissions.py:43
+msgid "See items"
+msgstr "આઇટમ જુઓ"
+
+#: apps/businesses/permissions.py:44
+msgid "Add and edit items"
+msgstr "આઇટમ ઉમેરો અને બદલો"
+
+#: apps/businesses/permissions.py:45
+msgid "See stock levels"
+msgstr "સ્ટોક કેટલો છે તે જુઓ"
+
+#: apps/businesses/permissions.py:46
+msgid "Record stock coming in and going out"
+msgstr "સ્ટોક જમા અને બહાર નોંધો"
+
+#: apps/businesses/permissions.py:47
+msgid "Correct stock after counting"
+msgstr "ગણતરી પછી સ્ટોક સુધારો"
+
+#: apps/businesses/permissions.py:48
+msgid "See purchase prices and costs"
+msgstr "ખરીદ ભાવ અને ખર્ચ જુઓ"
+
+#: apps/businesses/permissions.py:49
+msgid "See suppliers"
+msgstr "સપ્લાયર જુઓ"
+
+#: apps/businesses/permissions.py:50
+msgid "Add and edit suppliers"
+msgstr "સપ્લાયર ઉમેરો અને બદલો"
+
+#: apps/businesses/permissions.py:51
+msgid "See purchase orders"
+msgstr "ખરીદ ઓર્ડર જુઓ"
+
+#: apps/businesses/permissions.py:52
+msgid "Create and edit purchase orders"
+msgstr "ખરીદ ઓર્ડર બનાવો અને બદલો"
+
+#: apps/businesses/permissions.py:53
+msgid "Approve purchase orders"
+msgstr "ખરીદ ઓર્ડરને મંજૂરી આપો"
+
+#: apps/businesses/permissions.py:54
+msgid "Receive goods"
+msgstr "માલ લો"
+
+#: apps/businesses/permissions.py:55
+msgid "See supplier payments and dues"
+msgstr "સપ્લાયરના પેમેન્ટ અને બાકી રકમ જુઓ"
+
+#: apps/businesses/permissions.py:56
+msgid "Record supplier payments"
+msgstr "સપ્લાયરના પેમેન્ટ નોંધો"
+
+#: apps/businesses/permissions.py:57
+msgid "See everyone's tasks"
+msgstr "બધાનાં કામ જુઓ"
+
+#: apps/businesses/permissions.py:58
+msgid "Create and assign tasks"
+msgstr "કામ બનાવો અને સોંપો"
+
+#: apps/businesses/permissions.py:59
+msgid "See reports"
+msgstr "રિપોર્ટ જુઓ"
+
+#: apps/businesses/permissions.py:60
+msgid "Invite people, change roles and deactivate people"
+msgstr "લોકોને આમંત્રણ આપો, ભૂમિકા બદલો અને લોકોને બંધ કરો"
+
+#: apps/businesses/permissions.py:61
+msgid "Change business settings"
+msgstr "વ્યવસાયના સેટિંગ્સ બદલો"
+
+#: apps/businesses/permissions.py:62
+msgid "See the activity log"
+msgstr "પ્રવૃત્તિનો લોગ જુઓ"
+
+#: apps/businesses/permissions.py:80
+msgid "Owner"
+msgstr "માલિક"
+
+#: apps/businesses/permissions.py:81
+msgid "Manager"
+msgstr "મેનેજર"
+
+#: apps/businesses/permissions.py:82
+msgid "Staff"
+msgstr "સ્ટાફ"
+
+#: apps/businesses/permissions.py:83
+msgid "Accountant"
+msgstr "એકાઉન્ટન્ટ"
+
+#: apps/businesses/permissions.py:86
+msgid "Everything, including the team, roles and business settings."
+msgstr "બધું, ટીમ, ભૂમિકાઓ અને વ્યવસાયના સેટિંગ્સ સહિત."
+
+#: apps/businesses/permissions.py:87
+msgid "Everything except the team, roles and business settings."
+msgstr "ટીમ, ભૂમિકાઓ અને વ્યવસાયના સેટિંગ્સ સિવાય બધું."
+
+#: apps/businesses/permissions.py:88
+msgid "Their own tasks, stock in and out, and receiving goods. No prices."
+msgstr "પોતાનાં કામ, સ્ટોક જમા અને બહાર, અને માલ લેવો. ભાવ નહીં."
+
+#: apps/businesses/permissions.py:89
+msgid "Mostly reading: prices, orders, payments and reports."
+msgstr "મોટે ભાગે જોવાનું: ભાવ, ઓર્ડર, પેમેન્ટ અને રિપોર્ટ."
+
+#: apps/businesses/services.py:59
+#, python-format
+msgid "This business can have %(limit)s people. Deactivate someone first."
+msgstr "આ વ્યવસાયમાં %(limit)s લોકો હોઈ શકે. પહેલાં કોઈને બંધ કરો."
+
+#: apps/businesses/services.py:92
+msgid "Choose one of this business's roles."
+msgstr "આ વ્યવસાયની કોઈ એક ભૂમિકા પસંદ કરો."
+
+#: apps/businesses/services.py:108
+msgid "A business needs at least one Owner. Make someone else an Owner first."
+msgstr "વ્યવસાયમાં ઓછામાં ઓછો એક માલિક જોઈએ. પહેલાં બીજા કોઈને માલિક બનાવો."
+
 #: apps/core/forms.py:27
 msgid "Supplier"
 msgstr "સપ્લાયર"
@@ -140,14 +385,6 @@ msgstr "સ્ટોક"
 #: apps/core/navigation.py:36
 msgid "Purchases"
 msgstr "ખરીદી"
-
-#: apps/core/navigation.py:41
-msgid "Tasks"
-msgstr "કામ"
-
-#: apps/core/navigation.py:42
-msgid "Reports"
-msgstr "રિપોર્ટ"
 
 #: apps/core/navigation.py:43
 msgid "Team"
@@ -221,155 +458,155 @@ msgid ""
 "mistake."
 msgstr "છેલ્લો અક્ષર બાકીના સાથે મેળ ખાતો નથી. GSTIN માં ટાઇપિંગની ભૂલ તપાસો."
 
-#: apps/gst/states.py:29
+#: apps/gst/states.py:30
 msgid "Jammu and Kashmir"
 msgstr "જમ્મુ અને કાશ્મીર"
 
-#: apps/gst/states.py:30
+#: apps/gst/states.py:31
 msgid "Himachal Pradesh"
 msgstr "હિમાચલ પ્રદેશ"
 
-#: apps/gst/states.py:31
+#: apps/gst/states.py:32
 msgid "Punjab"
 msgstr "પંજાબ"
 
-#: apps/gst/states.py:32
+#: apps/gst/states.py:33
 msgid "Chandigarh"
 msgstr "ચંડીગઢ"
 
-#: apps/gst/states.py:33
+#: apps/gst/states.py:34
 msgid "Uttarakhand"
 msgstr "ઉત્તરાખંડ"
 
-#: apps/gst/states.py:34
+#: apps/gst/states.py:35
 msgid "Haryana"
 msgstr "હરિયાણા"
 
-#: apps/gst/states.py:35
+#: apps/gst/states.py:36
 msgid "Delhi"
 msgstr "દિલ્હી"
 
-#: apps/gst/states.py:36
+#: apps/gst/states.py:37
 msgid "Rajasthan"
 msgstr "રાજસ્થાન"
 
-#: apps/gst/states.py:37
+#: apps/gst/states.py:38
 msgid "Uttar Pradesh"
 msgstr "ઉત્તર પ્રદેશ"
 
-#: apps/gst/states.py:38
+#: apps/gst/states.py:39
 msgid "Bihar"
 msgstr "બિહાર"
 
-#: apps/gst/states.py:39
+#: apps/gst/states.py:40
 msgid "Sikkim"
 msgstr "સિક્કિમ"
 
-#: apps/gst/states.py:40
+#: apps/gst/states.py:41
 msgid "Arunachal Pradesh"
 msgstr "અરુણાચલ પ્રદેશ"
 
-#: apps/gst/states.py:41
+#: apps/gst/states.py:42
 msgid "Nagaland"
 msgstr "નાગાલેન્ડ"
 
-#: apps/gst/states.py:42
+#: apps/gst/states.py:43
 msgid "Manipur"
 msgstr "મણિપુર"
 
-#: apps/gst/states.py:43
+#: apps/gst/states.py:44
 msgid "Mizoram"
 msgstr "મિઝોરમ"
 
-#: apps/gst/states.py:44
+#: apps/gst/states.py:45
 msgid "Tripura"
 msgstr "ત્રિપુરા"
 
-#: apps/gst/states.py:45
+#: apps/gst/states.py:46
 msgid "Meghalaya"
 msgstr "મેઘાલય"
 
-#: apps/gst/states.py:46
+#: apps/gst/states.py:47
 msgid "Assam"
 msgstr "આસામ"
 
-#: apps/gst/states.py:47
+#: apps/gst/states.py:48
 msgid "West Bengal"
 msgstr "પશ્ચિમ બંગાળ"
 
-#: apps/gst/states.py:48
+#: apps/gst/states.py:49
 msgid "Jharkhand"
 msgstr "ઝારખંડ"
 
-#: apps/gst/states.py:49
+#: apps/gst/states.py:50
 msgid "Odisha"
 msgstr "ઓડિશા"
 
-#: apps/gst/states.py:50
+#: apps/gst/states.py:51
 msgid "Chhattisgarh"
 msgstr "છત્તીસગઢ"
 
-#: apps/gst/states.py:51
+#: apps/gst/states.py:52
 msgid "Madhya Pradesh"
 msgstr "મધ્ય પ્રદેશ"
 
-#: apps/gst/states.py:52
+#: apps/gst/states.py:53
 msgid "Gujarat"
 msgstr "ગુજરાત"
 
-#: apps/gst/states.py:54
+#: apps/gst/states.py:55
 msgid "Daman and Diu"
 msgstr "દમણ અને દીવ"
 
-#: apps/gst/states.py:55
+#: apps/gst/states.py:56
 msgid "Dadra and Nagar Haveli and Daman and Diu"
 msgstr "દાદરા અને નગર હવેલી અને દમણ અને દીવ"
 
-#: apps/gst/states.py:56
+#: apps/gst/states.py:57
 msgid "Maharashtra"
 msgstr "મહારાષ્ટ્ર"
 
-#: apps/gst/states.py:57
+#: apps/gst/states.py:58
 msgid "Karnataka"
 msgstr "કર્ણાટક"
 
-#: apps/gst/states.py:58
+#: apps/gst/states.py:59
 msgid "Goa"
 msgstr "ગોવા"
 
-#: apps/gst/states.py:59
+#: apps/gst/states.py:60
 msgid "Lakshadweep"
 msgstr "લક્ષદ્વીપ"
 
-#: apps/gst/states.py:60
+#: apps/gst/states.py:61
 msgid "Kerala"
 msgstr "કેરળ"
 
-#: apps/gst/states.py:61
+#: apps/gst/states.py:62
 msgid "Tamil Nadu"
 msgstr "તમિલનાડુ"
 
-#: apps/gst/states.py:62
+#: apps/gst/states.py:63
 msgid "Puducherry"
 msgstr "પુડુચેરી"
 
-#: apps/gst/states.py:63
+#: apps/gst/states.py:64
 msgid "Andaman and Nicobar Islands"
 msgstr "આંદામાન અને નિકોબાર ટાપુઓ"
 
-#: apps/gst/states.py:64
+#: apps/gst/states.py:65
 msgid "Telangana"
 msgstr "તેલંગાણા"
 
-#: apps/gst/states.py:65
+#: apps/gst/states.py:66
 msgid "Andhra Pradesh"
 msgstr "આંધ્ર પ્રદેશ"
 
-#: apps/gst/states.py:66
+#: apps/gst/states.py:67
 msgid "Ladakh"
 msgstr "લદ્દાખ"
 
-#: apps/gst/states.py:67
+#: apps/gst/states.py:69
 msgid "Other Territory"
 msgstr "અન્ય પ્રદેશ"
 

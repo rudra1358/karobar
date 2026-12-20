@@ -1,0 +1,206 @@
+"""Businesses (the tenants), their roles, and who belongs to which business.
+
+    User ──< Membership >── Business
+                 │
+                Role  (Owner, Manager, Staff, Accountant, or a custom one)
+
+A person (User) can belong to several businesses, with one role in each: an
+accountant might keep the books for three shops. The Membership row says "this
+person, in this business, with this role".
+
+Rules that involve more than one row (always one active Owner; a role must belong to
+the same business as the membership) live in services.py, not here.
+"""
+
+import re
+import uuid
+
+from django.conf import settings
+from django.contrib.postgres.fields import ArrayField
+from django.core.exceptions import ValidationError
+from django.core.validators import RegexValidator
+from django.db import models
+from django.db.models import Q
+from django.db.models.functions import Lower
+from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+from phonenumber_field.modelfields import PhoneNumberField
+
+from apps.accounts.models import Language
+from apps.gst.gstin import validate_gstin
+from apps.gst.states import state_choices
+
+from . import permissions
+from .tenancy import TenantModel
+
+PIN_CODE = RegexValidator(
+    re.compile(r"^[1-9]\d{5}$"), _("A PIN code has 6 digits and doesn't start with 0.")
+)
+
+
+class Business(models.Model):
+    """One shop, wholesaler or workshop. Every tenant row points to one of these."""
+
+    class Status(models.TextChoices):
+        PENDING = "pending", _("Waiting for approval")
+        ACTIVE = "active", _("Active")
+        SUSPENDED = "suspended", _("Paused")
+        CLOSING = "closing", _("Closing")
+
+    public_id = models.UUIDField(default=uuid.uuid7, unique=True, editable=False)
+    name = models.CharField(_("business name"), max_length=120)
+    legal_name = models.CharField(
+        _("legal name"), max_length=160, blank=True, help_text=_("As on the GST certificate.")
+    )
+    phone = PhoneNumberField(_("phone"), blank=True)
+    email = models.EmailField(_("email"), blank=True)
+    address = models.TextField(_("address"), blank=True)
+    city = models.CharField(_("city or town"), max_length=80, blank=True)
+    state = models.CharField(_("state"), max_length=2, choices=state_choices, blank=True)
+    pin_code = models.CharField(_("PIN code"), max_length=6, blank=True, validators=[PIN_CODE])
+    gst_registered = models.BooleanField(_("GST registered"), default=False)
+    gstin = models.CharField(_("GSTIN"), max_length=15, blank=True)
+    timezone = models.CharField(max_length=40, default="Asia/Kolkata")
+    default_language = models.CharField(
+        _("default language"), max_length=5, choices=Language.choices, default=Language.ENGLISH
+    )
+    # April for almost everyone (the Indian financial year), kept as a setting.
+    financial_year_start_month = models.PositiveSmallIntegerField(default=4)
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.ACTIVE)
+    max_members = models.PositiveSmallIntegerField(
+        default=10, help_text="Plan limit, set by the operator."
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+
+    class Meta:
+        verbose_name = _("business")
+        verbose_name_plural = _("businesses")
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(gst_registered=False) | ~Q(gstin=""),
+                name="business_gstin_when_registered",
+                violation_error_message=_("Enter the GSTIN, or untick “GST registered”."),
+            ),
+            models.CheckConstraint(
+                condition=Q(financial_year_start_month__gte=1, financial_year_start_month__lte=12),
+                name="business_fy_start_month_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+    @property
+    def is_active(self) -> bool:
+        return self.status == self.Status.ACTIVE
+
+    def clean(self) -> None:
+        if self.gst_registered:
+            if not self.gstin:
+                raise ValidationError({"gstin": _("Enter the GSTIN, or untick “GST registered”.")})
+            self.gstin = validate_gstin(self.gstin, state_code=self.state or None)
+        else:
+            self.gstin = ""
+
+
+class Role(TenantModel):
+    """A set of permission codes. Four system roles per business, plus custom ones."""
+
+    system_key = models.CharField(
+        max_length=20, choices=permissions.SystemRole.CHOICES, blank=True, editable=False
+    )
+    name = models.CharField(_("role name"), max_length=60, blank=True)
+    permissions = ArrayField(models.CharField(max_length=50), default=list, blank=True)
+    is_archived = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["business", "system_key"],
+                condition=~Q(system_key=""),
+                name="role_one_system_role_each",
+            ),
+            models.UniqueConstraint(
+                "business",
+                Lower("name"),
+                condition=Q(system_key=""),
+                name="role_custom_name_unique",
+                violation_error_message=_("A role with this name already exists."),
+            ),
+            models.CheckConstraint(
+                condition=~Q(system_key="") | ~Q(name=""),
+                name="role_custom_has_name",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return str(self.label)
+
+    @property
+    def label(self) -> str:
+        if self.system_key:
+            return permissions.SystemRole.LABELS[self.system_key]
+        return self.name
+
+    @property
+    def is_owner(self) -> bool:
+        return self.system_key == permissions.SystemRole.OWNER
+
+    def clean(self) -> None:
+        unknown = permissions.unknown_codes(self.permissions)
+        if unknown:
+            raise ValidationError({"permissions": f"Unknown permission codes: {sorted(unknown)}"})
+        if not self.is_owner and set(self.permissions) & permissions.OWNER_ONLY:
+            raise ValidationError({"permissions": _("Only the Owner role can manage the team.")})
+
+    def has_perm(self, code: str) -> bool:
+        if self.is_owner:
+            return code in permissions.ALL_CODES
+        return code in self.permissions and code not in permissions.OWNER_ONLY
+
+
+class Membership(TenantModel):
+    """This person belongs to this business, with this role."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="memberships"
+    )
+    role = models.ForeignKey(Role, on_delete=models.PROTECT, related_name="memberships")
+    is_active = models.BooleanField(default=True)
+    invited_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+    joined_at = models.DateTimeField(default=timezone.now)
+    # Updated by the tenant middleware at most every few minutes (Team page: "last active").
+    last_seen_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["business", "user"], name="membership_once_per_business"
+            ),
+        ]
+        indexes = [
+            models.Index(fields=["business", "is_active"], name="membership_business_active")
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user} in {self.business_id} as {self.role_id}"
+
+    def has_perm(self, code: str) -> bool:
+        return self.is_active and self.role.has_perm(code)
+
+    @property
+    def is_owner(self) -> bool:
+        return self.role.is_owner

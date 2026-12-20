@@ -1,0 +1,110 @@
+"""Business rules for businesses, roles and memberships.
+
+Views call these functions; they never change these models directly. Each function
+runs in one database transaction (`transaction.atomic`): either every change in it is
+saved, or none is.
+
+The rule that needs care: **a business always has at least one active Owner**. Two
+owners could each try to remove the other at the same moment; each check would see
+"there's another owner" and both would succeed, leaving none. So the check locks the
+business's owner rows first (`select_for_update()`): the second request waits until
+the first has finished, then sees the real count.
+"""
+
+from django.core.exceptions import ValidationError
+from django.db import transaction
+from django.utils.translation import gettext as _
+from django_scopes import scope
+
+from .models import Business, Membership, Role
+from .permissions import DEFAULT_PERMISSIONS, SystemRole
+
+
+@transaction.atomic
+def create_business(*, name: str, created_by=None, **fields) -> Business:
+    """Create a business and its four system roles."""
+    business = Business(name=name, created_by=created_by, **fields)
+    business.full_clean()
+    business.save()
+    for key in (SystemRole.OWNER, SystemRole.MANAGER, SystemRole.STAFF, SystemRole.ACCOUNTANT):
+        Role.objects.create(
+            business=business,
+            system_key=key,
+            permissions=sorted(DEFAULT_PERMISSIONS[key]),
+            created_by=created_by,
+        )
+    return business
+
+
+def system_role(business: Business, key: str) -> Role:
+    with scope(business=business):
+        return Role.objects.for_business(business).get(system_key=key)
+
+
+@transaction.atomic
+def add_member(*, business: Business, user, role: Role, invited_by=None) -> Membership:
+    """Add a person to a business. Reactivates them if they were deactivated before."""
+    _check_role_belongs(business, role)
+    with scope(business=business):
+        membership = Membership.objects.for_business(business).filter(user=user).first()
+        if membership:
+            membership.role = role
+            membership.is_active = True
+            membership.updated_by = invited_by
+            membership.save(update_fields=["role", "is_active", "updated_by", "updated_at"])
+            return membership
+        active = Membership.objects.for_business(business).filter(is_active=True).count()
+        if active >= business.max_members:
+            raise ValidationError(
+                _("This business can have %(limit)s people. Deactivate someone first.")
+                % {"limit": business.max_members},
+                code="member_limit",
+            )
+        return Membership.objects.create(
+            business=business, user=user, role=role, invited_by=invited_by, created_by=invited_by
+        )
+
+
+@transaction.atomic
+def change_role(*, membership: Membership, role: Role, by) -> Membership:
+    _check_role_belongs(membership.business, role)
+    if membership.role.is_owner and not role.is_owner:
+        _ensure_another_active_owner(membership)
+    membership.role = role
+    membership.updated_by = by
+    membership.save(update_fields=["role", "updated_by", "updated_at"])
+    return membership
+
+
+@transaction.atomic
+def deactivate_member(*, membership: Membership, by) -> Membership:
+    """Deactivate, never delete: their history (orders, stock entries) keeps their name."""
+    if membership.role.is_owner:
+        _ensure_another_active_owner(membership)
+    membership.is_active = False
+    membership.updated_by = by
+    membership.save(update_fields=["is_active", "updated_by", "updated_at"])
+    return membership
+
+
+def _check_role_belongs(business: Business, role: Role) -> None:
+    if role.business_id != business.pk or role.is_archived:
+        raise ValidationError(_("Choose one of this business's roles."), code="wrong_role")
+
+
+def _ensure_another_active_owner(membership: Membership) -> None:
+    business = membership.business
+    with scope(business=business):
+        # Lock every active owner row of this business until our transaction ends.
+        owners = list(
+            Membership.objects.for_business(business)
+            .select_for_update(of=("self",))
+            .filter(is_active=True, role__system_key=SystemRole.OWNER)
+            .values_list("pk", flat=True)
+        )
+    if [pk for pk in owners if pk != membership.pk]:
+        return
+    raise ValidationError(
+        _("A business needs at least one Owner. Make someone else an Owner first."),
+        code="last_owner",
+    )
