@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "phonenumber_field",
     "apps.core",
     "apps.accounts",
+    "apps.gst",
 ]
 
 # Our own User model (apps/accounts/models.py). Must be set before the first migration.
