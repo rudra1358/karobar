@@ -19,5 +19,5 @@ What to show, in order. Start from a fresh stack so the demo proves the setup wo
    scrolls sideways, every button is at least 44 px tall.
 6. **Error page:** open a missing page with DEBUG off (the browser tests do this; screenshots in
    `test-results/screenshots/404-*.png`).
-7. **Proof:** `docker compose run --rm web pytest` (116 tests including 14 browser tests in three
+7. **Proof:** `docker compose run --rm web pytest` (117 tests including 14 browser tests in three
    languages and two sizes), then the green CI run on GitHub.
