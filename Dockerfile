@@ -61,6 +61,7 @@ COPY . .
 RUN DJANGO_SETTINGS_MODULE=config.settings.prod \
     DJANGO_SECRET_KEY=build-only-not-secret \
     DJANGO_ALLOWED_HOSTS=localhost \
+    DJANGO_ADMIN_URL=build-only/ \
     DATABASE_URL=postgres://build@localhost/build \
     sh -c "python manage.py collectstatic --noinput && python manage.py compilemessages --ignore=.venv" \
     && chown -R app:app /app
