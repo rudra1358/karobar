@@ -33,3 +33,15 @@
 | more | More | વધુ | और | |
 | see_list | See list | યાદી જુઓ | सूची देखें | Alt: लिस्ट देखें |
 | done | Done | પૂરું | पूरा | Alt: થઈ ગયું / हो गया |
+| team | Team | ટીમ | टीम | Added in Phase 2 |
+| role | Role | ભૂમિકા | भूमिका | Alt: કામ / काम (risks clashing with "task") |
+| owner | Owner | માલિક | मालिक | |
+| manager | Manager | મેનેજર | मैनेजर | Alt: મુનીમ / मुनीम for an accounts-side manager |
+| staff | Staff | સ્ટાફ | स्टाफ | Alt: કારીગર / कर्मचारी |
+| accountant | Accountant | એકાઉન્ટન્ટ | अकाउंटेंट | Alt: મુનીમ / मुनीम (common in Gujarat) |
+| invite_link | Invite link | આમંત્રણ લિંક | न्योते की लिंक | Hindi alt: इनवाइट लिंक |
+| sign_in | Sign in | સાઇન ઇન કરો | साइन इन करें | Alt: લૉગિન / लॉगिन (very common in speech) |
+| sign_in_link | Sign-in link | સાઇન-ઇન લિંક | साइन-इन लिंक | A one-time link to choose a new password |
+| two_step | Two-step sign-in | બે-પગલાં સાઇન ઇન | दो-चरण साइन इन | Never "2FA" or "OTP" in the UI (D-036). Ask if "બે-સ્ટેપ / टू-स्टेप" reads better |
+| recovery_codes | Recovery codes | રિકવરી કોડ | रिकवरी कोड | |
+| turn_off | Turn off (a person) | બંધ કરો | बंद करें | Not "delete": their history stays |

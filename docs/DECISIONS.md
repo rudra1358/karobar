@@ -37,7 +37,8 @@ Phase 1 pins these exactly in `pyproject.toml` + `uv.lock`. Each line notes the 
 | htmx | 2.0.11 (vendored, SHA-256 recorded) | stay on 2.x (D-010) |
 | argon2-cffi | 25.1.0 | |
 | django-axes | 9.1.0 | login lockout (D-008) |
-| django-otp | 1.8.1 | TOTP; Django 6.1 support **unverified**, smoke-test in Phase 1 |
+| django-otp | 1.8.1 | TOTP + recovery codes; works on 6.1 (used and tested in Phase 2) |
+| segno | 1.6.6 | added in Phase 2: QR codes for two-step sign-in (D-030) |
 | django-scopes | 2.2.0 | Django 6.1 not declared; ~80 lines, vendor it if it breaks (D-006). Imports fine on 6.1 (smoke test) |
 | django-storages | 1.14.6 | no release since Apr 2025; smoke-test, or use boto3 directly |
 | boto3 | 1.45.5 | |
@@ -257,3 +258,69 @@ Everything else stays as in the brief.
 - **Decision: cookie** (one year, `SameSite=Lax`, `HttpOnly`, `Secure` in production). The same link works for everyone, which matters for links shared on WhatsApp between people who read different languages. From Phase 2 the choice is also saved on the User and applied at login.
 - **Cost:** search engines see only one language; that doesn't matter for a signed-in business app.
 - **Status:** Accepted (Claude, inside the approved Phase 1 plan, 2026-12-20)
+
+## D-026 · Onboarding: the operator creates businesses and owner invites (no public sign-up)
+- **Options** (brief 8.1): Rudra creates a business and an owner invite in the operator area · a public "Request access" form that creates a pending business for Rudra to approve.
+- **Decision: operator invites only** (Rudra, 2026-12-20, Phase 2 plan). A request-access form can come later if pilots need it; `Business.status` already has `pending` for it.
+- **Status:** Accepted (Rudra, 2026-12-20)
+
+## D-027 · First-login setup: "units" and "add items" join in Phase 3 ⚠ differs from the brief
+- The brief's setup (8.1) has four steps: details + GST, language **and units**, **add items**, invite the team. Units and items don't exist until Phase 3.
+- **Phase 2 builds three steps:** details + GST, language, invite the team. The step list lives in one place (`apps/businesses/setup.py`, `STEPS`), so Phase 3 adds "units" to the language step and an "add items" step before the team step. Phase 3 also decides how owners who finished setup earlier see the new steps (probably on the Home checklist).
+- **Brief:** not changed yet. Proposed: note in 8.1 that the units and items steps arrive with Phase 3. Needs Rudra's approval.
+- **Status:** Assumption, inside the approved Phase 2 plan (Claude, 2026-12-20). Rudra to confirm.
+
+## D-028 · Security numbers
+| What | Value | Where |
+|---|---|---|
+| Wrong passwords before a pause | 5 per (number, IP), then 15 minutes | `AXES_*` in `config/settings/base.py` |
+| "Remember this device" | 30 days; otherwise the session ends when the browser closes | `SESSION_COOKIE_AGE` |
+| Invite links | 7 days, one use, only for the invited mobile number | `apps/businesses/invites.py` |
+| Password links (emailed, or made on the Team page) | 72 hours, one use, dead after "log out other devices" | `PASSWORD_RESET_TIMEOUT`, `apps/accounts/tokens.py` |
+| Rate limits (per 15 minutes) | sign-in page 30 per IP; forgot password 5 per IP; password-link and invite pages 30 per IP; two-step code 10 and change password 10 per person | `@ratelimit` in the views |
+| "Last active" | updated at most every 5 minutes | `LAST_SEEN_EVERY` |
+| Recovery codes | 10, each works once | `apps/accounts/two_factor.py` |
+- All are guesses for pilots, easy to change, and each has a test.
+- **Status:** Accepted (Claude, inside the approved Phase 2 plan, 2026-12-20)
+
+## D-029 · Rate-limit counts live in Django's DatabaseCache
+- **Options:** local memory (per process) · Redis · the database.
+- **Decision: DatabaseCache** (`django_cache` table; the `migrate` service runs `createcachetable`). Every gunicorn worker sees the same counts, and there is no new service to run or pay for (D-016). Tests use local memory.
+- **Revisit** if the cache table becomes a hot spot; Redis would then be one settings change.
+- **Status:** Accepted (Claude, inside the approved Phase 2 plan, 2026-12-20)
+
+## D-030 · QR codes for two-step sign-in: segno 1.6.6
+- The setup page shows the authenticator QR code as inline SVG, made on the server. segno is pure Python with no dependencies and no network access. Added to the D-004 table.
+- **Status:** Accepted (Claude, inside the approved Phase 2 plan, 2026-12-20)
+
+## D-031 · Email: Django 6.1's `MAILERS` setting, configured from `EMAIL_*` variables
+- Django 6.1 deprecates `EMAIL_BACKEND` and `EMAIL_HOST`-style settings in favour of `MAILERS`. Development prints emails to the console (`docker compose logs web`); tests keep them in memory; production uses SMTP with `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS` and `DJANGO_DEFAULT_FROM_EMAIL` from the environment (not a single `EMAIL_URL`, which the plan named: Django 6.1's per-mailer `OPTIONS` read more clearly as separate values).
+- Until a provider is chosen (Phase 8, D-016), sending fails. "Forgot your password?" still shows its usual "if an account uses this email, we have sent a link" page, so it never reveals which emails have accounts, and the log records only the error type. The page also tells people without email to ask their owner for a sign-in link from the Team page, which needs no email.
+- Emailed links and Team page links are the same kind of link (72 hours, D-028).
+- **Status:** Accepted (Claude, inside the approved Phase 2 plan, 2026-12-20)
+
+## D-032 · Invites belong to one mobile number
+- An invite can only be accepted by the number it was sent to: a new person signs up with that number, and someone signed in with a different number is asked to sign out first. A forwarded link is useless to anyone else.
+- Inviting a number that is already an active member is refused with a message ("already in your team"). Inviting a number that has a pending invite cancels the old link and makes a new one, so there is only ever one live link per person.
+- Pending invites count toward the business's member limit.
+- **Status:** Accepted (Claude, inside the approved Phase 2 plan, 2026-12-20)
+
+## D-033 · Team page sign-in links: not for owners, operator staff, or people in another business
+- An owner can make a one-time link for a staff member to choose a new password (brief 8.1, D-017). Whoever holds that link can take over the account.
+- **Refused when the person:** is an Owner (they use email reset); is operator staff or a superuser; or **is also a member of another business**. Without the last rule, the owner of business A could take over an account that also opens business B. Those people reset their own password by email, or ask Rudra.
+- Every link made is recorded in Activity.
+- **Status:** Accepted (Claude, inside the approved Phase 2 plan, 2026-12-20). Tell Rudra.
+
+## D-034 · The Django admin moves to a secret address
+- `DJANGO_ADMIN_URL` (required in production, must end with `/`, must not be `admin/`; startup fails otherwise). Development keeps `admin/`. Only active operator staff who have passed two-step sign-in can use it, through our own sign-in page. Day-to-day operator work happens in `/operator/`, not the admin.
+- The production image build sets a throwaway value, because `collectstatic` loads the settings.
+- **Status:** Accepted (Claude, inside the approved Phase 2 plan, 2026-12-20)
+
+## D-035 · Our own `makemessages`: no fuzzy guesses
+- `apps/core/management/commands/makemessages.py` wraps Django's command. It turns off gettext's fuzzy matching (which guessed "legal name" from "full name" and "address" from "email address") and always skips `.venv`, `docs`, `staticfiles`, `tools` and `test-results`. New strings arrive empty, which is easy to find; a wrong guess isn't.
+- **Status:** Accepted (Claude, inside the approved Phase 2 plan, 2026-12-20)
+
+## D-036 · Wording and form choices for sign-in
+- **"Two-step sign-in"**, not "2FA" or "TOTP", everywhere a person reads it (glossary row `two_step`).
+- **One password field with Show**, not "type it twice": the Show button lets people check what they typed, and a second field doubles the typing on a phone.
+- **Status:** Accepted (Claude, inside the approved Phase 2 plan, 2026-12-20)

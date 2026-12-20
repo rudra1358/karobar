@@ -1,56 +1,43 @@
 # Progress
 
-_Last updated: 2026-12-20 (end of Phase 1)_
+_Last updated: 2026-12-21 (end of Phase 2, waiting for Rudra's review)_
 
 ## Current phase
 
-**Phase 1: Foundation. Done.** Next is **Phase 2**: sign-in (phone or email), businesses and memberships, tenant scoping, django-axes and OTP, and the real cross-tenant isolation checks. It starts with `/plan` and Rudra's approval.
+**Phase 2: Accounts, businesses, team and permissions. Built; waiting for Rudra's review.** Rudra chose "one review at the end", so each step was pushed with CI green, and the phase counts as done once Rudra has reviewed it (try `docs/learning/phase-2-demo.md`). Next is **Phase 3** (items, units, locations, stock), which starts with `/plan`.
 
-## Phase 1 exit check (brief Section 16)
-- **Styleguide works in English, Gujarati and Hindi at 360 px and on desktop.** Browser tests (`tests/e2e/`) cover each language at 360×800 and 1280×800:
-  - no sideways scrolling, and tap targets of 44 px (40 px small buttons on desktop only, per DESIGN.md);
-  - no axe accessibility violations, and no console or CSP errors;
-  - language switcher, Compact rows, htmx partial refresh and toast, and the keyboard dialog all work.
-  - The pages were also checked by hand in the browser pane.
-- **Tests and CI green:** 117 tests pass in Docker, none skipped. GitHub Actions runs lint, the Compose test stack and the production image build on every push.
-- **`check --deploy` passes with production settings:** "no issues (1 silenced)". The silenced check is HSTS preload, off on purpose until the domain is chosen (`config/settings/prod.py`).
+## Phase 2 exit check (brief Section 16: "isolation and permission tests cover every URL")
+- **Every URL is in the harness.** `tests/url_registry.py` lists all 41 URLs: 6 public, 8 for any signed-in person, 8 operator-only, 10 tenant pages with a permission, and 9 tenant object pages. `tests/test_url_registry.py` fails if a URL is missing, a tenant URL names no permission, or an object URL can't build its object.
+- **Generated tests for each URL** (`tests/test_isolation.py`):
+  - anonymous people are sent to sign in;
+  - people with no business, or a paused one, are stopped;
+  - a role without the permission gets 403, a role with it gets 200;
+  - business B asking for business A's object by GET and POST gets 404, and A's row is unchanged;
+  - operator pages: 404 for non-staff, two-step sign-in required for staff.
+- **A tenant query with no business scope raises** instead of leaking (django-scopes, with a test).
+- **Browser tests:** the full journey (operator → owner joins in Gujarati → setup → staff invite → staff joins in Hindi and sees only Home → 403 on Team), a cross-business 404, and every Phase 2 page in en/gu/hi at 360 and 1280 px. Each page is checked for sideways scrolling, 44 px targets, axe and console/CSP errors.
+- **Tests and checks:**
+  - 589 tests pass in Docker, including 103 browser tests; none skipped;
+  - `makemigrations --check` is clean; `check --deploy` with production settings: "no issues (1 silenced)" (HSTS preload, as in Phase 1);
+  - pre-commit and pip-audit are clean; CI is green on every Phase 2 push.
 
-## Done in Phase 1
-Commits on `main` at <https://github.com/rudra1358/karobar>:
-- **Tooling:**
-  - uv 0.14.0, exact pins in `pyproject.toml` + `uv.lock`;
-  - ruff and pre-commit;
-  - `.gitattributes` forces LF line endings.
-- **Docker Compose:**
-  - Postgres 18 with two roles: the owner runs migrations, the app role only reads and writes rows (D-007);
-  - a one-shot `migrate` service and the `web` dev server;
-  - a multi-stage Dockerfile (dev with Chromium, prod with gunicorn).
-- **Custom User:** signs in with phone (E.164); case-insensitive unique email; `public_id` is UUIDv7. Login pages come in Phase 2.
-- **Test setup and URL registry:** every URL must be registered with an access category, or the tests fail.
-- **Design system:**
-  - tokens, self-hosted Anek fonts (static 400/600/700, split by script);
-  - a 27-icon Lucide sprite and vendored htmx 2.0.11, both hash-checked;
-  - layout per D-023: desktop top bar, mobile bottom bar.
-- **i18n:**
-  - English, Gujarati and Hindi, with the choice kept in a cookie (D-025);
-  - a language switcher in the header and on the More page;
-  - draft `.po` files, and `export_translation_review` (CSV for reviewers).
-- **Components and `/styleguide/`** (staff only):
-  - buttons, fields with an error summary, ruled tables with Compact rows, list rows, status tags;
-  - dialog, htmx toasts, empty state, chips;
-  - `inr` / `indian` formatting (lakh/crore, Decimal only).
-- **Errors and security:**
-  - plain-language 400/403/404/500 and CSRF pages in three languages;
-  - request reference codes on the page, in the header and in every log line;
-  - strict CSP (self only, no inline);
-  - logs carry no query strings, SQL or IPs.
-- **WeasyPrint re-check with the app's font files:**
-  - found and fixed two PDF font problems (D-022): one family name per script in PDF CSS, and spaces added to the Indic font files;
-  - a test guards both.
+## Done in Phase 2
+Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
+1. **GST** (`apps/gst/`): states and UTs with GST codes; GSTIN format, PAN shape, checksum and state checks with plain errors. Tests use synthetic GSTINs only.
+2. **Businesses and tenancy:** `Business`, `Role`, `Membership`, `TenantModel` with `for_business()` and django-scopes. A permission catalogue with plain labels, and four default roles. "Always one active Owner" is enforced under a row lock.
+3. **Sign-in:** phone (any common format) or email, show/hide password, "Remember this device", lockout after 5 wrong passwords (django-axes), rate limits in DatabaseCache, "log out other devices".
+4. **Tenant middleware, decorators and `{% can %}`.** Navigation shows only the sections a role may open; the business switcher appears with two or more businesses; there is a "paused business" page.
+5. **The isolation harness** (see the exit check).
+6. **Activity log:** every change from services, in plain words, filterable by person, action and date.
+7. **Two-step sign-in:** authenticator app + 10 recovery codes; required for operator staff and the admin; `reset_2fa` for lost phones.
+8. **Operator area:** businesses, new business + owner invite, pause and resume, member limit, usage counts only. The admin moved to `DJANGO_ADMIN_URL`.
+9. **Invites:** one link per person, bound to their number, valid 7 days, shared on WhatsApp or copied. New people choose a name, password and language; existing users sign in and join.
+10. **First-login setup:** details + GST, language, invite the team; every step skippable; a Home checklist until it's done or hidden.
+11. **Team page:** last active, change role, turn off / on, pending invites; "Make a sign-in link" for staff without email. **Forgot password** by email for people who have one.
+12. **Roles page** (default roles read-only, custom roles with grouped checkboxes, archive not delete), **Account page** (details, password, two-step sign-in, recovery codes, log out other devices), **business Settings**.
 - **Docs:**
-  - `docs/learning/phase-1-foundation.md` (concepts, a request trace, common errors, exercises) and `docs/learning/phase-1-demo.md`;
-  - CLAUDE.md commands;
-  - D-023 to D-025.
+  - `docs/learning/phase-2-accounts.md` (concepts, a request trace, how the harness works, common errors, exercises) and `docs/learning/phase-2-demo.md`;
+  - D-026 to D-036, glossary terms for Phase 2, CLAUDE.md commands.
 
 ## Setup notes for Rudra
 - **uv is installed but not on your PATH.** Run this once in PowerShell, then open a new terminal:
@@ -59,38 +46,42 @@ Commits on `main` at <https://github.com/rudra1358/karobar>:
   [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$env:APPDATA\Python\Python314\Scripts", "User")
   ```
 - Install the git hook once, so checks run before each commit: `uv run pre-commit install`.
-- A dev operator account is created from `DJANGO_SUPERUSER_*` in your `.env`: `docker compose exec web python manage.py createsuperuser --noinput`.
+- **Operator account:** `docker compose exec web python manage.py createsuperuser --noinput` (from `DJANGO_SUPERUSER_*` in `.env`). Sign in at `/sign-in/`; `/operator/` then asks you to set up two-step sign-in. Keep the recovery codes somewhere safe.
+- After pulling changes that add a package, rebuild: `docker compose up --build`.
 
 ## Next steps
-1. Rudra reviews Phase 1 (try `docs/learning/phase-1-demo.md`) and the optional exercises in `docs/learning/phase-1-foundation.md`.
-2. Look at the Dependabot pull requests it opens (CI must pass; read changelogs for major versions).
-3. Start Phase 2 with `/plan`.
+1. Rudra reviews Phase 2: run the demo, read the learning doc, and check D-026 to D-036, especially **D-027** (setup steps for units and items wait for Phase 3; it changes the brief's 8.1 and needs your OK) and **D-033** (who can get a sign-in link).
+2. Optional exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
+3. Start Phase 3 with `/plan`.
 
 ## Open questions for Rudra
-None block Phase 2. Most matter before pilots or the first deploy.
+None block Phase 3. Most matter before pilots or the first deploy.
 
 **Product and pilots**
 1. Product name, and a domain to buy (`.in`?). The working name "Karobar" sits in the `PRODUCT_NAME` setting.
 2. Pilot businesses: how many, what type (shop, wholesaler, workshop…), and which city.
-3. Onboarding: Rudra creates businesses + owner invites from the operator area, or a public “Request access” form that Rudra approves? (**Needed for the Phase 2 plan.**)
-4. Are the pilot clients GST-registered? Any on the composition scheme?
-5. Do any pilots need more than one location (shop + godown)?
-6. Do staff have their own smartphones? Do they have email addresses (or only phone numbers)? (**Needed for the Phase 2 plan.**)
-7. Default language per pilot (Gujarati / Hindi / English)?
-8. The 3–5 must-have reports for the pilots.
-9. Date display: `20/12/2026` or `20 Dec 2026`?
+3. Are the pilot clients GST-registered? Any on the composition scheme?
+4. Do any pilots need more than one location (shop + godown)? (**Needed for the Phase 3 plan.**)
+5. Do staff have their own smartphones? Phase 2 works either way: staff without email get sign-in links from the Team page.
+6. Default language per pilot (Gujarati / Hindi / English)?
+7. The 3–5 must-have reports for the pilots.
+8. Date display: `20/12/2026` or `20 Dec 2026`? (Phase 2 shows `21/12/2026`.)
 
 **Money and operations**
-10. Hosting budget (D-015): about ₹3,850/month (recommended, with paid staging) or about ₹1,430/month (minimal, free staging that resets every 30 days)?
-11. Support WhatsApp number to show in the app (Rudra's or a separate business number)?
-12. Who is the legal operator for the privacy policy and grievance contact (Rudra as an individual, or a firm)? Is a lawyer and a CA available for review before launch?
-13. Who will review the Gujarati and Hindi translations? (`export_translation_review` makes the CSV for them.)
+9. Hosting budget (D-015): about ₹3,850/month (recommended, with paid staging) or about ₹1,430/month (minimal, free staging that resets every 30 days)?
+10. Support WhatsApp number to show in the app (Rudra's or a separate business number)? The "paused business" page says "contact us" but has no number to show yet.
+11. Who is the legal operator for the privacy policy and grievance contact (Rudra as an individual, or a firm)? Is a lawyer and a CA available for review before launch?
+12. Who will review the Gujarati and Hindi translations? (`export_translation_review` makes the CSV for them.)
+13. Email provider for password emails (D-016, D-031), needed before the first deploy.
 
 **Design**
 14. Any brand colour preference beyond ink blue `#1D4E89`?
 
 ## Known issues
-- Gujarati and Hindi UI text is an unreviewed draft (header comment in each `.po` file).
+- Gujarati and Hindi UI text is an unreviewed draft (header comment in each `.po` file). Reviewers should check names joined with a suffix, such as "Ramesh Solankiને".
+- The only Owner sees a "Turn off" button on their own page; pressing it is refused with a message. Hiding it is exercise 3.
+- The database rule behind "GST registered needs a GSTIN" still says "untick" in its message. People never see it, because the form check runs first; fix it with the next `businesses` migration.
 - Copying Hindi conjunct text out of a PDF gives garbled characters (the PDF's text layer). The printed page is correct. To check with pilots in Phase 4.
 - The styleguide's own explanatory headings are English-only on purpose (developer page).
 - HSTS preload is off until the product domain exists (Phase 8).
+- Email isn't configured for production yet (D-031): "Forgot your password?" can't deliver until a provider is chosen.
