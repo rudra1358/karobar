@@ -1,5 +1,7 @@
-{% load i18n core %}{# Language switcher. Posts to Django's set_language view, which sets a cookie and
-returns to the same page. Each language is named in its own script. #}
+{% load i18n core %}{% comment %}
+Language switcher. Posts to Django's set_language view, which sets a cookie and
+returns to the same page. Each language is named in its own script.
+{% endcomment %}
 {% get_current_language as current %}{% get_available_languages as languages %}
 <form class="language-switcher{% if variant %} language-switcher--{{ variant }}{% endif %}" method="post" action="{% url 'set_language' %}">
   {% csrf_token %}

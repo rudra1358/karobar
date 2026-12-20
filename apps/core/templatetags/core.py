@@ -8,6 +8,8 @@ from django import template
 from django.templatetags.static import static
 from django.utils.html import format_html
 
+from apps.core.formatting import format_indian, format_inr
+
 register = template.Library()
 
 
@@ -31,3 +33,37 @@ def icon(name: str, label: str = "") -> str:
         '<svg class="icon" aria-hidden="true" focusable="false"><use href="{}"></use></svg>',
         href,
     )
+
+
+@register.filter
+def inr(value, places: int = 2) -> str:
+    """{{ amount|inr }} -> ₹1,25,000.00 ; {{ amount|inr:0 }} -> ₹1,25,000. Empty for None."""
+    if value is None or value == "":
+        return ""
+    return format_inr(value, int(places))
+
+
+@register.filter
+def indian(value, places: int = 0) -> str:
+    """{{ quantity|indian:3 }} -> 1,250.500 (Indian grouping, no ₹ sign). Empty for None."""
+    if value is None or value == "":
+        return ""
+    return format_indian(value, int(places))
+
+
+@register.simple_tag
+def field_widget(field):
+    """Render a form field's input, linked to its hint and error message for screen readers.
+
+    components/field.html shows the hint with id "<id>-hint" and the error with
+    id "<id>-error"; aria-describedby makes screen readers read both with the input.
+    """
+    described_by = []
+    if field.help_text:
+        described_by.append(f"{field.auto_id}-hint")
+    if field.errors:
+        described_by.append(f"{field.auto_id}-error")
+    attrs = {"aria-describedby": " ".join(described_by)} if described_by else {}
+    if field.errors:
+        attrs["aria-invalid"] = "true"
+    return field.as_widget(attrs=attrs)

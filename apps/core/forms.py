@@ -1,0 +1,65 @@
+"""A demo form for /styleguide/: shows how every form in the app will look and behave.
+
+A Django Form is a class that lists fields. Given the submitted data (request.POST) it
+checks each value (`form.is_valid()`), turns text into Python values (`form.cleaned_data`)
+and collects error messages per field. Templates render it with components/field.html.
+
+Error messages follow GOV.UK: say what to do, in plain words ("Enter the quantity"),
+not what went wrong in computer terms ("This field is required").
+"""
+
+from decimal import Decimal
+
+from django import forms
+from django.utils.translation import gettext_lazy as _
+
+
+def number_input(extra_class: str = "") -> forms.TextInput:
+    """Text input with a number keypad on phones. type="number" is avoided on purpose:
+    it changes values on scroll and rejects "1,250" before our code can read it."""
+    return forms.TextInput(
+        attrs={"class": f"input num {extra_class}".strip(), "inputmode": "decimal"}
+    )
+
+
+class StyleguideDemoForm(forms.Form):
+    supplier = forms.CharField(
+        label=_("Supplier"),
+        max_length=100,
+        widget=forms.TextInput(attrs={"class": "input", "autocomplete": "off"}),
+        error_messages={"required": _("Enter the supplier's name")},
+    )
+    quantity = forms.DecimalField(
+        label=_("Quantity"),
+        help_text=_("In bags. You can use decimals, like 12.5"),
+        max_digits=14,
+        decimal_places=3,
+        min_value=Decimal("0.001"),
+        widget=number_input("input--short"),
+        error_messages={
+            "required": _("Enter the quantity"),
+            "invalid": _("Quantity must be a number, like 12 or 12.5"),
+            "min_value": _("Quantity must be more than 0"),
+        },
+    )
+    rate = forms.DecimalField(
+        label=_("Rate per bag"),
+        max_digits=14,
+        decimal_places=2,
+        min_value=Decimal("0"),
+        widget=number_input(),
+        error_messages={
+            "required": _("Enter the rate"),
+            "invalid": _("Rate must be an amount in rupees, like 395 or 395.50"),
+        },
+    )
+    notes = forms.CharField(
+        label=_("Note for the supplier"),
+        required=False,
+        widget=forms.Textarea(attrs={"class": "textarea", "rows": 3}),
+    )
+    share_on_whatsapp = forms.BooleanField(
+        label=_("Share the order on WhatsApp after saving"),
+        required=False,
+        widget=forms.CheckboxInput(),
+    )

@@ -138,3 +138,259 @@
 
 /* ---- Page sections -------------------------------------------------------------------- */
 .section { margin-top: var(--s-6); }
+
+/* ---- Buttons ------------------------------------------------------------------------------
+   One primary button per page. Labels say what happens ("Save order", never "Submit"). */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--control-h);
+  padding: 0 1.125rem;
+  border: var(--edge) solid var(--ink);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--fw-label);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--t-fast);
+}
+.button:hover { background: var(--row-hover); color: var(--ink); }
+.button:active { transform: translateY(1px); }
+.button--primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  /* The one non-overlay shadow: a GOV.UK-style "pressable" cue (DESIGN.md). */
+  box-shadow: 0 2px 0 #0B2A4F;
+}
+.button--primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--on-primary); }
+.button--danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--on-primary);
+  box-shadow: 0 2px 0 #6E160F;
+}
+.button--danger:hover { background: #8F1F17; color: var(--on-primary); }
+.button--link {
+  min-height: var(--touch-min);
+  padding: 0 var(--s-1);
+  border-color: transparent;
+  background: none;
+  color: var(--primary);
+  text-decoration: underline;
+}
+.button--link:hover { background: none; color: var(--primary-hover); }
+.button[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.button-row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+/* Small buttons: desktop tables only; on phones every button keeps 48px. The 1px ink-2
+   border keeps the control's edge at 9:1 contrast (WCAG 1.4.11). */
+@media (min-width: 64rem) {
+  .button--small {
+    min-height: var(--control-h-small);
+    padding: 0 var(--s-3);
+    border-width: var(--rule);
+    border-color: var(--ink-2);
+    font-size: var(--fs-s);
+  }
+}
+
+/* ---- Form fields (GOV.UK pattern: label above, hint, error, input) ----------------------- */
+.field { margin-bottom: var(--s-5); max-width: 36rem; }
+.field__label { display: block; margin-bottom: var(--s-1); font-weight: var(--fw-label); }
+.field__hint { display: block; margin-bottom: var(--s-2); color: var(--muted); font-size: var(--fs-s); }
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+  color: var(--danger);
+  font-weight: var(--fw-label);
+}
+.field--error {
+  padding-inline-start: var(--s-3);
+  border-inline-start: 4px solid var(--danger);
+}
+.input, .select, .textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--control-h);
+  padding: var(--s-2) var(--s-3);
+  border: var(--edge) solid var(--ink);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.input--short { max-width: 10rem; }
+.input.num { text-align: end; }
+.textarea { min-height: 6rem; resize: vertical; }
+.field--error :is(.input, .select, .textarea) { border-color: var(--danger); }
+.input-affix { display: flex; align-items: stretch; max-width: 14rem; }
+.input-affix__text {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--s-3);
+  border: var(--edge) solid var(--ink);
+  border-inline-end: 0;
+  border-radius: var(--r) 0 0 var(--r);
+  background: var(--page);
+  font-weight: var(--fw-label);
+}
+.input-affix .input { border-radius: 0 var(--r) var(--r) 0; }
+
+.checkbox { display: flex; align-items: flex-start; gap: var(--s-3); min-height: var(--touch-min); }
+.checkbox input { flex: none; width: 1.75rem; height: 1.75rem; margin: 0.25rem 0 0; accent-color: var(--primary); }
+.checkbox label { flex: 1; min-height: var(--touch-min); padding-top: 0.25rem; }
+
+/* Shown at the top of a form when anything is wrong; each item links to its field. */
+.error-summary {
+  max-width: 36rem;
+  margin-bottom: var(--s-5);
+  padding: var(--s-4);
+  border: 3px solid var(--danger);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+.error-summary h2 { display: flex; align-items: center; gap: var(--s-2); color: var(--danger); }
+.error-summary ul { margin: 0; padding-inline-start: var(--s-5); }
+.error-summary a { color: var(--danger); font-weight: var(--fw-label); }
+
+/* ---- Panels ---------------------------------------------------------------------------------- */
+.panel {
+  padding: var(--s-4);
+  background: var(--surface);
+  border: var(--rule) solid var(--border);
+  border-radius: var(--r);
+}
+
+/* ---- Tables: ruled like a register, amounts right-aligned with tabular digits ------------- */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: var(--rule) solid var(--border);
+  border-radius: var(--r);
+}
+.table { width: 100%; border-collapse: collapse; }
+.table caption { padding: var(--s-3) var(--s-4); text-align: start; font-weight: var(--fw-heading); }
+.table th {
+  position: sticky;
+  top: 0;
+  padding: var(--s-3) 0.875rem;
+  background: var(--surface);
+  border-bottom: var(--edge) solid var(--ink);
+  font-size: var(--fs-s);
+  text-align: start;
+  white-space: nowrap;
+}
+.table td {
+  height: var(--row-h);
+  padding: 0.6875rem 0.875rem;
+  border-bottom: var(--rule) solid var(--border);
+  vertical-align: middle;
+  line-height: 1.35;
+}
+.table th.num, .table td.num { text-align: end; }
+.table tbody tr:hover { background: var(--row-hover); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tfoot td { border-top: var(--edge) solid var(--ink); border-bottom: 0; font-weight: var(--fw-heading); }
+.table .cell-sub { display: block; color: var(--muted); font-size: var(--fs-s); }
+[data-density="compact"] .table td { height: var(--row-h-compact); padding-block: var(--s-1); }
+[data-density="compact"] .table .cell-sub { display: inline; margin-inline-start: var(--s-2); }
+
+/* ---- List rows: the mobile form of a table --------------------------------------------------- */
+.list-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: var(--rule) solid var(--border);
+  border-radius: var(--r);
+}
+.list-rows > li + li { border-top: var(--rule) solid var(--border); }
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 4rem;
+  padding: var(--s-3) var(--s-4);
+  color: var(--ink);
+  text-decoration: none;
+}
+a.list-row:hover { background: var(--row-hover); color: var(--ink); }
+.list-row__main { flex: 1; min-width: 0; }
+.list-row__title { display: block; font-weight: var(--fw-label); }
+.list-row__meta { display: block; color: var(--muted); font-size: var(--fs-s); }
+.list-row__end { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-1); }
+
+/* ---- Status tags: always text + icon + colour, never colour alone ------------------------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.0625rem var(--s-2);
+  border-radius: var(--r-tag);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-heading);
+  white-space: nowrap;
+}
+.tag .icon { width: 1em; height: 1em; vertical-align: 0; }
+.tag--ok { color: var(--ok); background: var(--ok-bg); }
+.tag--warn { color: var(--warn); background: var(--warn-bg); }
+.tag--danger { color: var(--danger); background: var(--danger-bg); }
+.tag--neutral { color: var(--ink-2); background: #E3E8ED; }
+
+/* ---- Dialog: one-line consequence, then the two choices -------------------------------------- */
+.dialog {
+  width: min(28rem, calc(100vw - 2 * var(--s-4)));
+  padding: var(--s-5);
+  border: var(--rule) solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-overlay);
+}
+.dialog::backdrop { background: rgb(15 27 39 / 0.5); }
+.dialog h2 { font-size: var(--fs-m); }
+.dialog .button-row { margin-top: var(--s-5); }
+
+/* ---- Empty state: what this page is for, and the first thing to do ----------------------------- */
+.empty-state {
+  padding: var(--s-6) var(--s-4);
+  background: var(--surface);
+  border: var(--rule) dashed var(--ink-2);
+  border-radius: var(--r);
+  text-align: center;
+}
+.empty-state > .icon { width: 2.5rem; height: 2.5rem; color: var(--muted); }
+.empty-state h2 { margin-top: var(--s-3); }
+.empty-state p { max-width: 30rem; margin-inline: auto; color: var(--ink-2); }
+.empty-state .button-row { justify-content: center; }
+
+/* ---- Filter chips ---------------------------------------------------------------------------- */
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-bottom: var(--s-3); }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: var(--touch-min);
+  padding: 0 var(--s-2) 0 var(--s-3);
+  border: var(--rule) solid var(--ink-2);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-s);
+  font-weight: var(--fw-label);
+  text-decoration: none;
+}
+.chip:hover { background: var(--row-hover); color: var(--ink); }
+
+/* ---- Breadcrumbs (desktop) ------------------------------------------------------------------ */
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+.breadcrumbs li:not(:last-child)::after { content: "›"; margin-inline-start: var(--s-1); color: var(--muted); }

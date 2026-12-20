@@ -19,6 +19,8 @@ TENANT_OBJECT = "tenant_object"
 URLS: dict[str, str] = {
     "core:home": PUBLIC,
     "core:more": PUBLIC,
+    "core:styleguide": STAFF_ONLY,
+    "core:styleguide_toast": STAFF_ONLY,
     "set_language": PUBLIC,  # Django's built-in language switcher (POST only)
 }
 

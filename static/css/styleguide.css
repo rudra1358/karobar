@@ -1,0 +1,47 @@
+/* Only for /styleguide/: swatches and layout helpers. Not used anywhere else. */
+.sg-section { scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
+.sg-gap { margin-top: var(--s-3); margin-bottom: var(--s-3); }
+
+.sg-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sg-swatches li { display: grid; grid-template-columns: 3rem 1fr; column-gap: var(--s-3); align-items: center; }
+.sg-swatches .meta { grid-column: 2; }
+.sg-swatch {
+  grid-row: span 2;
+  width: 3rem;
+  height: 3rem;
+  border: var(--rule) solid var(--ink-2);
+  border-radius: var(--r);
+}
+.sg-swatch--ink { background: var(--ink); }
+.sg-swatch--ink-2 { background: var(--ink-2); }
+.sg-swatch--muted { background: var(--muted); }
+.sg-swatch--border { background: var(--border); }
+.sg-swatch--primary { background: var(--primary); }
+.sg-swatch--focus { background: var(--focus); }
+.sg-swatch--ok { background: linear-gradient(135deg, var(--ok) 50%, var(--ok-bg) 50%); }
+.sg-swatch--warn { background: linear-gradient(135deg, var(--warn) 50%, var(--warn-bg) 50%); }
+.sg-swatch--danger { background: linear-gradient(135deg, var(--danger) 50%, var(--danger-bg) 50%); }
+.sg-swatch--page { background: var(--page); }
+.sg-swatch--surface { background: var(--surface); }
+
+.sg-type__row + .sg-type__row { margin-top: var(--s-3); padding-top: var(--s-3); border-top: var(--rule) solid var(--border); }
+.sg-type__row p { margin: 0; }
+.sg-fs-1 { font-size: var(--fs-xl); }
+.sg-fs-2 { font-size: var(--fs-l); }
+.sg-fs-3 { font-size: var(--fs-m); }
+.sg-fs-4 { font-size: var(--fs-base); }
+.sg-fs-5 { font-size: var(--fs-s); }
+
+.sg-columns { display: grid; gap: var(--s-4); }
+@media (min-width: 64rem) { .sg-columns { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+.sg-toast-examples { display: grid; gap: var(--s-2); margin-top: var(--s-4); max-width: 32rem; }
+.sg-toast-examples .toast { box-shadow: none; }
+.sg-subnav { border: var(--rule) solid var(--border); border-radius: var(--r); }

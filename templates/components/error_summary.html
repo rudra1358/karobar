@@ -1,0 +1,15 @@
+{% load i18n core %}{% comment %}
+Top-of-form summary of every error; each item jumps to its field.
+Usage: {% include "components/error_summary.html" with form=form %}
+{% endcomment %}
+{% if form.errors %}
+<div class="error-summary" role="alert" tabindex="-1" data-error-summary>
+  <h2>{% icon "triangle-alert" %}<span>{% translate "There is a problem" %}</span></h2>
+  <ul>
+    {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+    {% for field in form %}{% if field.errors %}
+    <li><a href="#{{ field.id_for_label }}">{{ field.errors.0 }}</a></li>
+    {% endif %}{% endfor %}
+  </ul>
+</div>
+{% endif %}

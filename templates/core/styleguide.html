@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% load i18n static core %}
+{% comment %}
+The styleguide: every token and component, in the active language. Operator staff only.
+Explanations are internal, in English (lang="en"); the components' own text is translated,
+because that is what we check for overflow in Gujarati and Hindi.
+{% endcomment %}
+{% block title %}Styleguide{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/styleguide.css' %}">{% endblock %}
+
+{% block breadcrumbs %}
+<nav class="breadcrumbs" aria-label="{% translate 'Breadcrumb' %}">
+  <ol><li><a href="{% url 'core:home' %}">{% translate "Home" %}</a></li><li aria-current="page" lang="en">Styleguide</li></ol>
+</nav>
+<a class="back-link" href="{% url 'core:home' %}">{% icon "arrow-left" %}<span>{% translate "Back" %}</span></a>
+{% endblock %}
+
+{% block heading %}<span lang="en">Styleguide</span>{% endblock %}
+{% block primary_action %}<a class="button button--primary" href="#buttons">{% icon "plus" %}<span>{% translate "New order" %}</span></a>{% endblock %}
+
+{% block content %}
+<p class="meta" lang="en">Tokens and components from docs/DESIGN.md (Direction B “Counter”). Switch the language in the header to check Gujarati and Hindi. Gujarati and Hindi text is a draft until a native speaker reviews it.</p>
+
+{# ---------------------------------------------------------------- Colour #}
+<section class="section sg-section" id="colour" aria-labelledby="colour-h">
+  <h2 id="colour-h" lang="en">Colour</h2>
+  <ul class="sg-swatches" lang="en">
+    {% for slug, token, value, note in swatches %}
+    <li><span class="sg-swatch sg-swatch--{{ slug }}"></span><code>{{ token }}</code><span class="meta">{{ value }} · {{ note }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+{# ---------------------------------------------------------------- Type #}
+<section class="section sg-section" id="type" aria-labelledby="type-h">
+  <h2 id="type-h" lang="en">Type: Anek, five sizes</h2>
+  <div class="panel sg-type">
+    {% for token, size, use in type_scale %}
+    <div class="sg-type__row">
+      <p class="meta" lang="en"><code>{{ token }}</code> {{ size }}: {{ use }}</p>
+      <p class="sg-fs-{{ forloop.counter }}"><span lang="en">Stock in</span> · <span lang="gu">શ્રી સ્ટોક જમા</span> · <span lang="hi">स्टॉक जमा</span> · <span class="num">₹1,25,000.00</span></p>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="meta" lang="en">Conjunct check: <span lang="gu">શ્રી ક્ષ જ્ઞ દ્ર સ્ટોક</span> · <span lang="hi">क्षत्रिय श्री द्रव्य स्टॉक</span></p>
+</section>
+
+{# ---------------------------------------------------------------- Numbers #}
+<section class="section sg-section" id="numbers" aria-labelledby="numbers-h">
+  <h2 id="numbers-h" lang="en">Numbers: Indian grouping, tabular digits</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th lang="en">Stored value</th><th class="num">|inr</th><th class="num">|inr:0</th></tr></thead>
+      <tbody>
+        {% for n in number_examples %}<tr><td><code>{{ n }}</code></td><td class="num">{{ n|inr }}</td><td class="num">{{ n|inr:0 }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{# ---------------------------------------------------------------- Buttons #}
+<section class="section sg-section" id="buttons" aria-labelledby="buttons-h">
+  <h2 id="buttons-h" lang="en">Buttons</h2>
+  <p class="meta" lang="en">One primary button per page. Labels say what happens.</p>
+  <div class="button-row">
+    <button type="button" class="button button--primary">{% translate "Send to supplier" %}</button>
+    <button type="button" class="button">{% translate "Save draft" %}</button>
+    <button type="button" class="button button--danger">{% translate "Cancel order" %}</button>
+    <button type="button" class="button button--link">{% translate "Clear filters" %}</button>
+  </div>
+  <div class="button-row sg-gap">
+    <button type="button" class="button button--small">{% icon "download" %}<span>{% translate "Download Excel" %}</span></button>
+    <button type="button" class="button button--small">{% icon "plus" %}<span>{% translate "Order more" %}</span></button>
+    <button type="button" class="icon-button">{% icon "search" _("Search") %}</button>
+  </div>
+</section>
+
+{# ---------------------------------------------------------------- Forms #}
+<section class="section sg-section" id="forms" aria-labelledby="forms-h">
+  <h2 id="forms-h" lang="en">Form fields</h2>
+  <div class="sg-columns">
+    <form class="panel" method="post" action="" novalidate>
+      <h3 lang="en">Empty</h3>
+      {% include "components/field.html" with field=empty_form.supplier %}
+      {% include "components/field.html" with field=empty_form.quantity %}
+      {% include "components/field.html" with field=empty_form.rate prefix="₹" %}
+      {% include "components/field.html" with field=empty_form.notes %}
+      {% include "components/field.html" with field=empty_form.share_on_whatsapp %}
+      <button type="button" class="button button--primary">{% translate "Save order" %}</button>
+    </form>
+    <form class="panel" method="post" action="" novalidate>
+      <h3 lang="en">With errors (typed data is kept)</h3>
+      {% include "components/error_summary.html" with form=invalid_form %}
+      {% include "components/field.html" with field=invalid_form.supplier %}
+      {% include "components/field.html" with field=invalid_form.quantity %}
+      {% include "components/field.html" with field=invalid_form.rate prefix="₹" %}
+      <button type="button" class="button button--primary">{% translate "Save order" %}</button>
+    </form>
+  </div>
+</section>
+
+{# ---------------------------------------------------------------- Tables #}
+<section class="section sg-section" id="tables" aria-labelledby="tables-h">
+  <h2 id="tables-h" lang="en">Table</h2>
+  <div class="chips" aria-label="{% translate 'Filters applied' %}">
+    <a class="chip" href="#tables">{% translate "Low stock" %} {% icon "x" _("Remove filter") %}</a>
+    <a class="chip" href="#tables">{% translate "Godown" %} {% icon "x" _("Remove filter") %}</a>
+    <a class="button button--link" href="#tables">{% translate "Clear filters" %}</a>
+  </div>
+  <div class="button-row sg-gap">
+    <button type="button" class="button button--small" data-density-toggle aria-pressed="false">{% translate "Compact rows" %}</button>
+    <button type="button" class="button button--small" hx-get="{% url 'core:styleguide' %}?partial=stock-table" hx-target="#stock-table" hx-swap="outerHTML">{% translate "Refresh" %}</button>
+  </div>
+  {% partialdef stock-table inline %}
+  <div class="table-wrap" id="stock-table" role="region" aria-labelledby="stock-caption" tabindex="0">
+    <table class="table">
+      <caption id="stock-caption">{% translate "Items" %}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Item" %}</th>
+          <th scope="col" class="num">{% translate "Quantity" %}</th>
+          <th scope="col" class="num">{% translate "Rate" %}</th>
+          <th scope="col" class="num">{% translate "Value" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in items %}
+        <tr>
+          <td><span lang="{{ row.item.lang }}">{{ row.item.name }}</span><span class="cell-sub">{{ row.item.code }}</span></td>
+          <td class="num">{{ row.item.quantity|indian:3 }} <span class="meta">{{ row.item.unit }}</span></td>
+          <td class="num">{{ row.item.rate|inr }}</td>
+          <td class="num">{{ row.item.value|inr }}</td>
+          <td><span class="tag tag--{{ row.tone }}">{% icon row.status_icon %}{{ row.status_label }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr><td colspan="3">{% translate "Total" %}</td><td class="num">{{ total_value|inr }}</td><td></td></tr>
+      </tfoot>
+    </table>
+  </div>
+  {% endpartialdef %}
+  <p><a href="#tables">{% icon "download" %} {% translate "Download this list as Excel" %}</a></p>
+</section>
+
+{# ---------------------------------------------------------------- List rows #}
+<section class="section sg-section" id="list-rows" aria-labelledby="rows-h">
+  <h2 id="rows-h" lang="en">List rows (the table on a phone)</h2>
+  <ul class="list-rows">
+    {% for row in items %}
+    <li>
+      <a class="list-row" href="#list-rows">
+        <span class="list-row__main">
+          <span class="list-row__title" lang="{{ row.item.lang }}">{{ row.item.name }}</span>
+          <span class="list-row__meta">{{ row.item.code }} · {{ row.item.rate|inr }}</span>
+        </span>
+        <span class="list-row__end">
+          <span class="num">{{ row.item.quantity|indian:3 }} {{ row.item.unit }}</span>
+          <span class="tag tag--{{ row.tone }}">{% icon row.status_icon %}{{ row.status_label }}</span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{# ---------------------------------------------------------------- Tags #}
+<section class="section sg-section" id="tags" aria-labelledby="tags-h">
+  <h2 id="tags-h" lang="en">Status: text + icon + colour</h2>
+  <div class="button-row">
+    <span class="tag tag--ok">{% icon "circle-check" %}{% translate "Received" %}</span>
+    <span class="tag tag--warn">{% icon "triangle-alert" %}{% translate "Low stock" %}</span>
+    <span class="tag tag--danger">{% icon "circle-x" %}{% translate "Out of stock" %}</span>
+    <span class="tag tag--danger">{% icon "clock" %}{% translate "2 days late" %}</span>
+    <span class="tag tag--neutral">{% icon "clock" %}{% translate "Draft" %}</span>
+  </div>
+</section>
+
+{# ---------------------------------------------------------------- Dialog #}
+<section class="section sg-section" id="dialog" aria-labelledby="dialog-h">
+  <h2 id="dialog-h" lang="en">Confirmation dialog</h2>
+  <p class="meta" lang="en">Only for actions that can't be undone; the text states the consequence in one line.</p>
+  <button type="button" class="button button--danger" data-open-dialog="sg-cancel-order">{% translate "Cancel order" %}</button>
+  <dialog class="dialog" id="sg-cancel-order" aria-labelledby="sg-cancel-order-h">
+    <h2 id="sg-cancel-order-h">{% translate "Cancel this order?" %}</h2>
+    <p>{% translate "The supplier will be told the order is cancelled. You can't undo this." %}</p>
+    <div class="button-row">
+      <button type="button" class="button button--danger" data-close-dialog>{% translate "Cancel order" %}</button>
+      <button type="button" class="button" data-close-dialog autofocus>{% translate "Keep order" %}</button>
+    </div>
+  </dialog>
+</section>
+
+{# ---------------------------------------------------------------- Toasts #}
+<section class="section sg-section" id="toasts-demo" aria-labelledby="toasts-h">
+  <h2 id="toasts-h" lang="en">Toasts</h2>
+  <p class="meta" lang="en">The button asks the server with htmx; the response header makes the toast appear.</p>
+  <button type="button" class="button" hx-post="{% url 'core:styleguide_toast' %}" hx-swap="none">{% translate "Save draft" %}</button>
+  <div class="sg-toast-examples">
+    {% translate "Order saved as draft." as toast_ok %}{% include "components/toast.html" with message=toast_ok kind="ok" %}
+    {% translate "Ambuja Cement is below its reorder level." as toast_warn %}{% include "components/toast.html" with message=toast_warn kind="warn" %}
+    {% translate "The order wasn't sent. Check your internet and try again." as toast_danger %}{% include "components/toast.html" with message=toast_danger kind="danger" %}
+  </div>
+</section>
+
+{# ---------------------------------------------------------------- Empty state #}
+<section class="section sg-section" id="empty" aria-labelledby="empty-h">
+  <h2 id="empty-h" lang="en">Empty state</h2>
+  <div class="empty-state">
+    {% icon "inbox" %}
+    <h2>{% translate "No suppliers yet" %}</h2>
+    <p>{% translate "Add the people you buy from. Then you can send them purchase orders on WhatsApp." %}</p>
+    <div class="button-row">
+      <a class="button button--primary" href="#empty">{% icon "plus" %}<span>{% translate "Add supplier" %}</span></a>
+      <a class="button" href="#empty">{% translate "Import from Excel" %}</a>
+    </div>
+  </div>
+</section>
+
+{# ---------------------------------------------------------------- Navigation #}
+<section class="section sg-section" id="navigation" aria-labelledby="nav-h">
+  <h2 id="nav-h" lang="en">Sub-navigation</h2>
+  <nav class="sub-nav sg-subnav" aria-label="{% translate 'Stock' %}">
+    <a href="#navigation" aria-current="page">{% translate "Items" %}</a>
+    <a href="#navigation">{% translate "Stock in / out" %}</a>
+    <a href="#navigation">{% translate "Count" %}</a>
+    <a href="#navigation">{% translate "Transfers" %}</a>
+  </nav>
+</section>
+{% endblock %}

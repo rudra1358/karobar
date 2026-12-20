@@ -84,3 +84,15 @@ def test_every_icon_used_in_templates_is_in_the_sprite():
     used |= {item.icon for item in (*navigation.PRIMARY, *navigation.BOTTOM)}
     missing = used - available
     assert not missing, f"Add these to ICONS in tools/vendor_assets.py and rerun it: {missing}"
+
+
+def test_no_multiline_hash_comments_in_templates():
+    """{# ... #} only works on one line. Across lines Django prints it as text, and any
+    tag inside it runs (an example {% include %} in one once included itself forever).
+    Use {% comment %} ... {% endcomment %} for longer comments."""
+    offenders = []
+    for path in Path(settings.BASE_DIR / "templates").rglob("*.html"):
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if "{#" in line and "#}" not in line.split("{#", 1)[1]:
+                offenders.append(f"{path.name}:{number}")
+    assert not offenders, f"Multi-line {{# #}} comments: {offenders}"

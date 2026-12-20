@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:18+0530\n"
+"POT-Creation-Date: 2026-12-20 20:27+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -79,11 +79,60 @@ msgstr "यूज़र्स"
 msgid "Someone already uses this email address."
 msgstr "यह ईमेल पता कोई और इस्तेमाल कर रहा है।"
 
-#: apps/core/navigation.py:32 templates/core/home.html:3 templates/core/home.html:4
+#: apps/core/forms.py:27
+msgid "Supplier"
+msgstr "सप्लायर"
+
+#: apps/core/forms.py:30
+msgid "Enter the supplier's name"
+msgstr "सप्लायर का नाम लिखें"
+
+#: apps/core/forms.py:33 templates/core/styleguide.html:121
+msgid "Quantity"
+msgstr "मात्रा"
+
+#: apps/core/forms.py:34
+msgid "In bags. You can use decimals, like 12.5"
+msgstr "बैग में. दशमलव भी चलेगा, जैसे 12.5"
+
+#: apps/core/forms.py:40
+msgid "Enter the quantity"
+msgstr "मात्रा लिखें"
+
+#: apps/core/forms.py:41
+msgid "Quantity must be a number, like 12 or 12.5"
+msgstr "मात्रा अंकों में लिखें, जैसे 12 या 12.5"
+
+#: apps/core/forms.py:42
+msgid "Quantity must be more than 0"
+msgstr "मात्रा 0 से ज़्यादा होनी चाहिए"
+
+#: apps/core/forms.py:46
+msgid "Rate per bag"
+msgstr "एक बैग का रेट"
+
+#: apps/core/forms.py:52
+msgid "Enter the rate"
+msgstr "रेट लिखें"
+
+#: apps/core/forms.py:53
+msgid "Rate must be an amount in rupees, like 395 or 395.50"
+msgstr "रेट रुपये में लिखें, जैसे 395 या 395.50"
+
+#: apps/core/forms.py:57
+msgid "Note for the supplier"
+msgstr "सप्लायर के लिए नोट"
+
+#: apps/core/forms.py:62
+msgid "Share the order on WhatsApp after saving"
+msgstr "सेव करने के बाद ऑर्डर WhatsApp पर भेजें"
+
+#: apps/core/navigation.py:32 apps/core/tests/test_i18n.py:30 templates/core/home.html:3
+#: templates/core/home.html:4 templates/core/styleguide.html:13
 msgid "Home"
 msgstr "होम"
 
-#: apps/core/navigation.py:33
+#: apps/core/navigation.py:33 templates/core/styleguide.html:224
 msgid "Stock"
 msgstr "स्टॉक"
 
@@ -115,17 +164,46 @@ msgstr "ऑर्डर"
 msgid "More"
 msgstr "और"
 
-#: templates/base.html:22
+#: apps/core/styleguide_data.py:51
+msgid "In stock"
+msgstr "स्टॉक में है"
+
+#: apps/core/styleguide_data.py:52 templates/core/styleguide.html:106
+#: templates/core/styleguide.html:173
+msgid "Low stock"
+msgstr "कम स्टॉक"
+
+#: apps/core/styleguide_data.py:53 templates/core/styleguide.html:174
+msgid "Out of stock"
+msgstr "स्टॉक खत्म"
+
+#: apps/core/views.py:52 templates/core/styleguide.html:201
+msgid "Order saved as draft."
+msgstr "ऑर्डर ड्राफ्ट के रूप में सेव हो गया।"
+
+#: templates/base.html:23
 msgid "Skip to main content"
 msgstr "मुख्य हिस्से पर जाएँ"
 
-#: templates/base.html:27 templates/base.html:59
+#: templates/base.html:28 templates/base.html:60
 msgid "Main"
 msgstr "मुख्य"
 
-#: templates/base.html:38
+#: templates/base.html:39
 msgid "Language:"
 msgstr "भाषा:"
+
+#: templates/components/error_summary.html:7
+msgid "There is a problem"
+msgstr "कुछ गड़बड़ है"
+
+#: templates/components/field.html:8 templates/components/field.html:18
+msgid "Error:"
+msgstr "गलती:"
+
+#: templates/components/field.html:16
+msgid "(optional)"
+msgstr "(ज़रूरी नहीं)"
 
 #: templates/components/toast.html:5
 msgid "Close message"
@@ -142,3 +220,156 @@ msgstr ""
 #: templates/core/more.html:14
 msgid "Language"
 msgstr "भाषा"
+
+#: templates/core/styleguide.html:12
+msgid "Breadcrumb"
+msgstr "आप यहाँ हैं"
+
+#: templates/core/styleguide.html:15
+msgid "Back"
+msgstr "वापस"
+
+#: templates/core/styleguide.html:19
+msgid "New order"
+msgstr "नया ऑर्डर"
+
+#: templates/core/styleguide.html:66
+msgid "Send to supplier"
+msgstr "सप्लायर को भेजें"
+
+#: templates/core/styleguide.html:67 templates/core/styleguide.html:199
+msgid "Save draft"
+msgstr "ड्राफ्ट सेव करें"
+
+#: templates/core/styleguide.html:68 templates/core/styleguide.html:184
+#: templates/core/styleguide.html:189
+msgid "Cancel order"
+msgstr "ऑर्डर रद्द करें"
+
+#: templates/core/styleguide.html:69 templates/core/styleguide.html:108
+msgid "Clear filters"
+msgstr "फ़िल्टर हटाएँ"
+
+#: templates/core/styleguide.html:72
+msgid "Download Excel"
+msgstr "Excel डाउनलोड करें"
+
+#: templates/core/styleguide.html:73
+msgid "Order more"
+msgstr "और मंगाएँ"
+
+#: templates/core/styleguide.html:74
+msgid "Search"
+msgstr "खोजें"
+
+#: templates/core/styleguide.html:89 templates/core/styleguide.html:97
+msgid "Save order"
+msgstr "ऑर्डर सेव करें"
+
+#: templates/core/styleguide.html:105
+msgid "Filters applied"
+msgstr "लगे हुए फ़िल्टर"
+
+#: templates/core/styleguide.html:106 templates/core/styleguide.html:107
+msgid "Remove filter"
+msgstr "फ़िल्टर हटाएँ"
+
+#: templates/core/styleguide.html:107
+msgid "Godown"
+msgstr "गोदाम"
+
+#: templates/core/styleguide.html:111
+msgid "Compact rows"
+msgstr "छोटी लाइनें"
+
+#: templates/core/styleguide.html:112
+msgid "Refresh"
+msgstr "फिर से लोड करें"
+
+#: templates/core/styleguide.html:117 templates/core/styleguide.html:225
+msgid "Items"
+msgstr "आइटम"
+
+#: templates/core/styleguide.html:120
+msgid "Item"
+msgstr "आइटम"
+
+#: templates/core/styleguide.html:122
+msgid "Rate"
+msgstr "रेट"
+
+#: templates/core/styleguide.html:123
+msgid "Value"
+msgstr "कीमत"
+
+#: templates/core/styleguide.html:124
+msgid "Status"
+msgstr "स्थिति"
+
+#: templates/core/styleguide.html:139
+msgid "Total"
+msgstr "कुल"
+
+#: templates/core/styleguide.html:144
+msgid "Download this list as Excel"
+msgstr "यह सूची Excel में डाउनलोड करें"
+
+#: templates/core/styleguide.html:172
+msgid "Received"
+msgstr "माल मिला"
+
+#: templates/core/styleguide.html:175
+msgid "2 days late"
+msgstr "2 दिन देरी"
+
+#: templates/core/styleguide.html:176
+msgid "Draft"
+msgstr "ड्राफ्ट"
+
+#: templates/core/styleguide.html:186
+msgid "Cancel this order?"
+msgstr "यह ऑर्डर रद्द करना है?"
+
+#: templates/core/styleguide.html:187
+msgid "The supplier will be told the order is cancelled. You can't undo this."
+msgstr "सप्लायर को बताया जाएगा कि ऑर्डर रद्द हो गया है। यह वापस नहीं होगा।"
+
+#: templates/core/styleguide.html:190
+msgid "Keep order"
+msgstr "ऑर्डर रखें"
+
+#: templates/core/styleguide.html:202
+msgid "Ambuja Cement is below its reorder level."
+msgstr "Ambuja Cement का स्टॉक दोबारा मंगाने की सीमा से कम है।"
+
+#: templates/core/styleguide.html:203
+msgid "The order wasn't sent. Check your internet and try again."
+msgstr "ऑर्डर नहीं भेजा गया। इंटरनेट देखें और फिर से कोशिश करें।"
+
+#: templates/core/styleguide.html:212
+msgid "No suppliers yet"
+msgstr "अभी कोई सप्लायर नहीं है"
+
+#: templates/core/styleguide.html:213
+msgid "Add the people you buy from. Then you can send them purchase orders on WhatsApp."
+msgstr "जिनसे आप माल खरीदते हैं उन्हें जोड़ें। फिर उन्हें WhatsApp पर ऑर्डर भेज सकेंगे।"
+
+#: templates/core/styleguide.html:215
+msgid "Add supplier"
+msgstr "सप्लायर जोड़ें"
+
+#: templates/core/styleguide.html:216
+msgid "Import from Excel"
+msgstr "Excel से लाएँ"
+
+#: templates/core/styleguide.html:226
+msgid "Stock in / out"
+msgstr "स्टॉक जमा / बाहर"
+
+#: templates/core/styleguide.html:227
+msgid "Count"
+msgstr "गिनती"
+
+#: templates/core/styleguide.html:228
+msgid "Transfers"
+msgstr "ट्रांसफर"
