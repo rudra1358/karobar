@@ -7,29 +7,43 @@ from django.template import Context, Template
 from django.test import RequestFactory
 from django.urls import resolve, reverse
 
+from apps.businesses.permissions import SystemRole
+from apps.businesses.tests.factories import make_member
 from apps.core import navigation
 
 pytestmark = pytest.mark.django_db
 
 
-def request_for(path: str):
-    request = RequestFactory().get(path)
-    request.resolver_match = resolve(path)
-    return request
+@pytest.fixture
+def request_for(business):
+    """A request for `path` by the business's Owner."""
+    membership = make_member(business, SystemRole.OWNER)
+
+    def _request(path: str, *, member=True):
+        request = RequestFactory().get(path)
+        request.resolver_match = resolve(path)
+        request.membership = membership if member else None
+        return request
+
+    return _request
 
 
-def test_nav_only_lists_pages_that_exist():
+def test_no_menus_without_a_business(request_for):
+    assert navigation.build(navigation.PRIMARY, request_for("/", member=False)) == []
+
+
+def test_nav_only_lists_pages_that_exist(request_for):
     links = navigation.build(navigation.PRIMARY, request_for("/"))
     # Phase 1 has only Home; Stock, Purchases, ... appear when their apps add URLs.
     assert [link.key for link in links] == ["home"]
 
 
-def test_bottom_bar_has_home_and_more_in_phase_1():
+def test_bottom_bar_has_home_and_more_in_phase_1(request_for):
     links = navigation.build(navigation.BOTTOM, request_for("/"))
     assert [link.key for link in links] == ["home", "more"]
 
 
-def test_current_page_is_marked():
+def test_current_page_is_marked(request_for):
     links = {link.key: link for link in navigation.build(navigation.BOTTOM, request_for("/more/"))}
     assert links["more"].current
     assert not links["home"].current
@@ -40,8 +54,8 @@ def test_bottom_bar_items_exist_in_primary_or_are_more():
     assert {item.key for item in navigation.BOTTOM} <= primary_keys | {"more"}
 
 
-def test_home_page_renders_the_layout(user_client):
-    response = user_client.get(reverse("core:home"))
+def test_home_page_renders_the_layout(owner_client):
+    response = owner_client.get(reverse("core:home"))
     assert response.status_code == 200
     html = response.content.decode()
     assert '<html lang="en"' in html
@@ -51,16 +65,16 @@ def test_home_page_renders_the_layout(user_client):
     assert settings.PRODUCT_NAME in html
 
 
-def test_more_page_renders(user_client):
-    response = user_client.get(reverse("core:more"))
+def test_more_page_renders(owner_client):
+    response = owner_client.get(reverse("core:more"))
     assert response.status_code == 200
 
 
 @pytest.mark.parametrize("url_name", ["core:home", "accounts:login"])
-def test_pages_have_no_inline_scripts_or_handlers(client, user, url_name):
+def test_pages_have_no_inline_scripts_or_handlers(client, owner, url_name):
     """A strict Content Security Policy blocks inline JS, so there must be none."""
     if url_name != "accounts:login":
-        client.force_login(user)
+        client.force_login(owner)
     html = client.get(reverse(url_name)).content.decode()
     assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html), "inline <script> found"
     assert not re.search(r"\son[a-z]+=", html), "inline event handler (onclick=...) found"

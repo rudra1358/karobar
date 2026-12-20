@@ -7,6 +7,8 @@ from django.utils import translation
 from playwright.sync_api import expect
 
 from apps.accounts.tests.factories import TEST_PASSWORD, UserFactory
+from apps.businesses.permissions import SystemRole
+from apps.businesses.tests.factories import make_business, make_member
 
 from .conftest import LANGUAGES, SCREENSHOTS, VIEWPORTS
 from .helpers import accessibility_violations, horizontal_overflow, small_tap_targets
@@ -37,7 +39,10 @@ def test_sign_in_page(open_page, lang, viewport):
 
 
 def test_sign_in_show_password_and_sign_out(open_page):
-    user = UserFactory(phone="+919812300002", full_name="Meena Shah")
+    business = make_business(name="Shah Kirana Stores")
+    user = make_member(
+        business, SystemRole.MANAGER, phone="+919812300002", full_name="Meena Shah"
+    ).user
     page = open_page("/sign-in/?next=/more/").page
 
     page.get_by_label("Mobile number or email").fill("98123 00002")
@@ -49,6 +54,7 @@ def test_sign_in_show_password_and_sign_out(open_page):
     page.get_by_role("button", name="Sign in").click()
 
     expect(page).to_have_url(re.compile(r"/more/$"))
+    expect(page.locator(".app-header__brand")).to_have_text("Shah Kirana Stores")
     account_menu = page.locator(".header-menu").last
     expect(account_menu).to_contain_text(user.full_name)
     account_menu.locator("summary").click()

@@ -129,6 +129,11 @@
   cursor: pointer;
 }
 .header-menu__item:hover { background: var(--row-hover); }
+.header-menu__panel > form + form {
+  margin-top: var(--s-1);
+  padding-top: var(--s-1);
+  border-top: var(--rule) solid var(--border);
+}
 
 /* ---- Language switcher ----------------------------------------------------------------- */
 .language-switcher ul { margin: 0; padding: 0; list-style: none; }

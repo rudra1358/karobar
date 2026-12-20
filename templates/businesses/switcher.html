@@ -1,0 +1,20 @@
+{% load i18n core %}{% comment %}
+The person's other businesses, as buttons (POST, so a link on another site can't switch).
+Usage: {% include "businesses/switcher.html" %} - shows nothing with only one business.
+{% endcomment %}
+{% if request.memberships|length > 1 %}
+<form class="language-switcher{% if variant %} language-switcher--{{ variant }}{% endif %}" method="post" action="{% url 'businesses:switch' %}">
+  {% csrf_token %}
+  <ul>
+    {% for m in request.memberships %}
+    {% with current=request.business|default:request.paused_business %}
+    <li>
+      <button type="submit" name="business" value="{{ m.business.public_id }}"{% if m.business == current %} aria-current="true"{% endif %}>
+        {% if m.business == current %}{% icon "check" %}{% endif %}<span>{{ m.business.name }}</span>
+      </button>
+    </li>
+    {% endwith %}
+    {% endfor %}
+  </ul>
+</form>
+{% endif %}

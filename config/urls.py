@@ -15,6 +15,7 @@ urlpatterns = [
     # in, saves the choice on the account).
     path("i18n/setlang/", set_language, name="set_language"),
     path("", include("apps.accounts.urls")),
+    path("", include("apps.businesses.urls")),
     path("", include("apps.core.urls")),
 ]
 

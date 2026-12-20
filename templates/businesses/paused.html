@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "This business is paused" %}{% endblock %}
+{% block heading %}{% translate "This business is paused" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>{% blocktranslate with name=paused.name %}{{ name }} can't be opened right now. Nothing has been deleted. The business owner can contact us to turn it back on.{% endblocktranslate %}</p>
+  {% if request.memberships|length > 1 %}
+  <section class="section" aria-labelledby="switch-heading">
+    <h2 id="switch-heading">{% translate "Open another business" %}</h2>
+    {% include "businesses/switcher.html" with variant="list" %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -5,25 +5,25 @@ Views stay thin: check permission, read input, call a service, render a template
 
 import json
 
-from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.accounts.decorators import staff_required
+from apps.businesses.decorators import member_required
 
 from . import navigation, styleguide_data
 from .forms import StyleguideDemoForm
 
 
-@login_required
+@member_required
 def home(request: HttpRequest) -> HttpResponse:
     """Home page. The real "Today" page arrives in Phase 6."""
     return render(request, "core/home.html")
 
 
-@login_required
+@member_required
 def more(request: HttpRequest) -> HttpResponse:
     """Mobile "More" page: the sections that don't fit in the bottom bar, and the language."""
     return render(request, "core/more.html", {"more_links": navigation.more_links(request)})

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "You're not part of a business yet" %}{% endblock %}
+{% block heading %}{% translate "You're not part of a business yet" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>{% translate "To use this app, a business owner needs to invite you. Ask them to send you an invite link, then open it on this phone or computer." %}</p>
+</div>
+{% endblock %}

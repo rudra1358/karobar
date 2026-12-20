@@ -23,7 +23,7 @@
   <a class="skip-link" href="#main">{% translate "Skip to main content" %}</a>
 
   <header class="app-header">
-    <a class="app-header__brand" href="{% url 'core:home' %}">{% block business_name %}{{ PRODUCT_NAME }}{% endblock %}</a>
+    <a class="app-header__brand" href="{% url 'core:home' %}">{% block business_name %}{{ request.business.name|default:PRODUCT_NAME }}{% endblock %}</a>
     {% if nav_primary %}
     <nav class="top-nav" aria-label="{% translate 'Main' %}">
       {% for link in nav_primary %}
@@ -43,6 +43,7 @@
       <details class="header-menu">
         <summary><span class="visually-hidden">{% translate "Account:" %} </span><span class="header-menu__name">{{ user.full_name }}</span>{% icon "chevron-down" %}</summary>
         <div class="header-menu__panel">
+          {% include "businesses/switcher.html" %}
           <form method="post" action="{% url 'accounts:logout' %}">
             {% csrf_token %}
             <button class="header-menu__item" type="submit">{% icon "log-out" %}<span>{% translate "Sign out" %}</span></button>

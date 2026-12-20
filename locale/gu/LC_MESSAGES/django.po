@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 22:49+0530\n"
+"POT-Creation-Date: 2026-12-20 22:58+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -218,11 +218,11 @@ msgstr "ખરીદ ઓર્ડર"
 msgid "Payments"
 msgstr "પેમેન્ટ"
 
-#: apps/businesses/permissions.py:37 apps/core/navigation.py:41
+#: apps/businesses/permissions.py:37 apps/core/navigation.py:47
 msgid "Tasks"
 msgstr "કામ"
 
-#: apps/businesses/permissions.py:38 apps/core/navigation.py:42
+#: apps/businesses/permissions.py:38 apps/core/navigation.py:49
 msgid "Reports"
 msgstr "રિપોર્ટ"
 
@@ -403,33 +403,33 @@ msgstr "સપ્લાયર માટે નોંધ"
 msgid "Share the order on WhatsApp after saving"
 msgstr "સેવ કર્યા પછી ઓર્ડર WhatsApp પર મોકલો"
 
-#: apps/core/navigation.py:32 apps/core/tests/test_i18n.py:30
+#: apps/core/navigation.py:35 apps/core/tests/test_i18n.py:30
 #: templates/core/home.html:3 templates/core/home.html:4
 #: templates/core/styleguide.html:13
 msgid "Home"
 msgstr "હોમ"
 
-#: apps/core/navigation.py:33 templates/core/styleguide.html:225
+#: apps/core/navigation.py:37 templates/core/styleguide.html:225
 msgid "Stock"
 msgstr "સ્ટોક"
 
-#: apps/core/navigation.py:36
+#: apps/core/navigation.py:41
 msgid "Purchases"
 msgstr "ખરીદી"
 
-#: apps/core/navigation.py:43
+#: apps/core/navigation.py:51
 msgid "Team"
 msgstr "ટીમ"
 
-#: apps/core/navigation.py:44
+#: apps/core/navigation.py:53
 msgid "Settings"
 msgstr "સેટિંગ્સ"
 
-#: apps/core/navigation.py:53
+#: apps/core/navigation.py:63
 msgid "Orders"
 msgstr "ઓર્ડર"
 
-#: apps/core/navigation.py:59 templates/core/more.html:3
+#: apps/core/navigation.py:70 templates/core/more.html:3
 #: templates/core/more.html:4
 msgid "More"
 msgstr "વધુ"
@@ -746,7 +746,7 @@ msgstr "ભાષા"
 msgid "Skip to main content"
 msgstr "મુખ્ય ભાગ પર જાઓ"
 
-#: templates/base.html:28 templates/base.html:71
+#: templates/base.html:28 templates/base.html:72
 msgid "Main"
 msgstr "મુખ્ય"
 
@@ -758,9 +758,39 @@ msgstr "ભાષા:"
 msgid "Account:"
 msgstr "એકાઉન્ટ:"
 
-#: templates/base.html:48
+#: templates/base.html:49
 msgid "Sign out"
 msgstr "સાઇન આઉટ કરો"
+
+#: templates/businesses/no_business.html:3
+#: templates/businesses/no_business.html:4
+msgid "You're not part of a business yet"
+msgstr "તમે હજી કોઈ વ્યવસાયમાં જોડાયા નથી"
+
+#: templates/businesses/no_business.html:7
+msgid ""
+"To use this app, a business owner needs to invite you. Ask them to send you "
+"an invite link, then open it on this phone or computer."
+msgstr ""
+"આ એપ વાપરવા માટે વ્યવસાયના માલિકે તમને આમંત્રણ આપવું પડશે. તેમને આમંત્રણ લિંક"
+" મોકલવા કહો, પછી તે આ ફોન કે કમ્પ્યુટર પર ખોલો."
+
+#: templates/businesses/paused.html:3 templates/businesses/paused.html:4
+msgid "This business is paused"
+msgstr "આ વ્યવસાય હાલ રોકેલો છે"
+
+#: templates/businesses/paused.html:7
+#, python-format
+msgid ""
+"%(name)s can't be opened right now. Nothing has been deleted. The business "
+"owner can contact us to turn it back on."
+msgstr ""
+"%(name)s હાલ ખોલી શકાતું નથી. કંઈ પણ કાઢી નાખ્યું નથી. વ્યવસાયના માલિક તેને "
+"ફરી ચાલુ કરાવવા અમારો સંપર્ક કરી શકે છે."
+
+#: templates/businesses/paused.html:10
+msgid "Open another business"
+msgstr "બીજો વ્યવસાય ખોલો"
 
 #: templates/components/error_summary.html:7
 msgid "There is a problem"

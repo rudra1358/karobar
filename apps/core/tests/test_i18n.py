@@ -37,9 +37,9 @@ def test_language_switch_sets_cookie_and_returns_to_the_page(client):
     assert response.cookies[settings.LANGUAGE_COOKIE_NAME].value == "gu"
 
 
-def test_page_renders_in_the_chosen_language(user_client):
-    user_client.cookies[settings.LANGUAGE_COOKIE_NAME] = "hi"
-    html = user_client.get(reverse("core:home")).content.decode()
+def test_page_renders_in_the_chosen_language(owner_client):
+    owner_client.cookies[settings.LANGUAGE_COOKIE_NAME] = "hi"
+    html = owner_client.get(reverse("core:home")).content.decode()
     assert '<html lang="hi"' in html
     assert "होम" in html
 
@@ -59,9 +59,9 @@ def test_switch_rejects_unsafe_next_url(client):
 
 
 @pytest.mark.parametrize("page_language", ["en", "gu", "hi"])
-def test_language_names_are_shown_in_their_own_script(user_client, page_language):
-    user_client.cookies[settings.LANGUAGE_COOKIE_NAME] = page_language
-    html = user_client.get(reverse("core:more")).content.decode()
+def test_language_names_are_shown_in_their_own_script(owner_client, page_language):
+    owner_client.cookies[settings.LANGUAGE_COOKIE_NAME] = page_language
+    html = owner_client.get(reverse("core:more")).content.decode()
     for code, name in settings.LANGUAGES:
         assert f'lang="{code}"' in html
         assert f"<span>{name}</span>" in html

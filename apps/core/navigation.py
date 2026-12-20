@@ -4,7 +4,8 @@
 - Mobile: a bottom bar with Home, Stock, Orders, Tasks and More.
 
 A section shows up only when its URL exists, so the menus grow as phases add pages,
-and there are never links to pages that aren't built yet.
+and there are never links to pages that aren't built yet. It also needs the role to
+have the section's permission: Staff never see Reports, Team or Settings.
 """
 
 from dataclasses import dataclass
@@ -24,24 +25,27 @@ class NavItem:
     url_name: str  # e.g. "inventory:item_list"
     # The item is "current" when the page's URL belongs to one of these namespaces.
     namespaces: tuple[str, ...] = ()
+    # Shown only to members whose role has this permission (None: every member).
+    permission: str | None = None
 
 
 # Desktop top bar, in order. URL names for later phases are listed now on purpose:
 # each item appears automatically once its app defines that URL.
 PRIMARY = (
     NavItem("home", _("Home"), "house", "core:home"),
-    NavItem("stock", _("Stock"), "package", "inventory:item_list", ("inventory",)),
+    NavItem("stock", _("Stock"), "package", "inventory:item_list", ("inventory",), "items.view"),
     NavItem(
         "purchases",
         _("Purchases"),
         "clipboard-list",
         "purchasing:order_list",
         ("purchasing", "suppliers"),
+        "purchasing.po.view",
     ),
     NavItem("tasks", _("Tasks"), "square-check", "tasks:task_list", ("tasks",)),
-    NavItem("reports", _("Reports"), "chart-column", "reports:index", ("reports",)),
-    NavItem("team", _("Team"), "users", "businesses:team", ("businesses",)),
-    NavItem("settings", _("Settings"), "settings", "businesses:settings"),
+    NavItem("reports", _("Reports"), "chart-column", "reports:index", ("reports",), "reports.view"),
+    NavItem("team", _("Team"), "users", "businesses:team", ("businesses",), "team.manage"),
+    NavItem("settings", _("Settings"), "settings", "businesses:settings", (), "settings.manage"),
 )
 
 # Mobile bottom bar. "Orders" is the short mobile name for Purchases.
@@ -54,6 +58,7 @@ BOTTOM = (
         "clipboard-list",
         "purchasing:order_list",
         ("purchasing", "suppliers"),
+        "purchasing.po.view",
     ),
     PRIMARY[3],
     NavItem("more", _("More"), "menu", "core:more"),
@@ -88,11 +93,18 @@ def _is_current(item: NavItem, request: HttpRequest) -> bool:
     return bool(item.namespaces) and match.namespace in item.namespaces
 
 
+def _allowed(item: NavItem, request: HttpRequest) -> bool:
+    membership = getattr(request, "membership", None)
+    if membership is None:
+        return False  # no menus without an active business
+    return item.permission is None or membership.has_perm(item.permission)
+
+
 def build(items: tuple[NavItem, ...], request: HttpRequest) -> list[NavLink]:
     links = []
     for item in items:
         url = _url_for(item.url_name)
-        if url is None:
+        if url is None or not _allowed(item, request):
             continue
         links.append(NavLink(item.key, item.label, item.icon, url, _is_current(item, request)))
     return links

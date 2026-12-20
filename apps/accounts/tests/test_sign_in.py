@@ -182,29 +182,29 @@ def test_many_tries_from_one_ip_are_rate_limited(client):
 # --- Signing out and sessions -----------------------------------------------------------------
 
 
-def test_sign_out_needs_post(user_client):
-    assert user_client.get(reverse("accounts:logout")).status_code == 405
-    response = user_client.post(reverse("accounts:logout"))
+def test_sign_out_needs_post(owner_client):
+    assert owner_client.get(reverse("accounts:logout")).status_code == 405
+    response = owner_client.post(reverse("accounts:logout"))
     assert response["Location"] == SIGN_IN
-    assert user_client.get(reverse("core:home")).status_code == 302
+    assert owner_client.get(reverse("core:home")).status_code == 302
 
 
-def test_header_has_a_sign_out_button(user_client, user):
-    html = user_client.get(reverse("core:home")).content.decode()
+def test_header_has_a_sign_out_button(owner_client, owner):
+    html = owner_client.get(reverse("core:home")).content.decode()
     assert f'action="{reverse("accounts:logout")}"' in html
-    assert user.full_name in html
+    assert owner.full_name in html
 
 
-def test_log_out_other_devices_keeps_this_one(user):
+def test_log_out_other_devices_keeps_this_one(owner):
     this_device, other_device = Client(), Client()
-    this_device.force_login(user)
-    other_device.force_login(user)
+    this_device.force_login(owner)
+    other_device.force_login(owner)
 
     store = import_module(settings.SESSION_ENGINE).SessionStore
     session = store(this_device.session.session_key)
     request = RequestFactory().get("/")
-    request.session, request.user = session, user
-    services.log_out_other_devices(user, request)
+    request.session, request.user = session, owner
+    services.log_out_other_devices(owner, request)
     session.save()
     # In a real view the response carries the new session cookie; copy it by hand here.
     this_device.cookies[settings.SESSION_COOKIE_NAME] = session.session_key
@@ -213,11 +213,11 @@ def test_log_out_other_devices_keeps_this_one(user):
     assert other_device.get(reverse("core:home")).status_code == 302
 
 
-def test_changing_the_password_signs_out_other_sessions(user):
+def test_changing_the_password_signs_out_other_sessions(owner):
     device = Client()
-    device.force_login(user)
-    user.set_password("a-new-password-99")
-    user.save()
+    device.force_login(owner)
+    owner.set_password("a-new-password-99")
+    owner.save()
     assert device.get(reverse("core:home")).status_code == 302
 
 

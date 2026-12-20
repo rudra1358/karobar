@@ -16,14 +16,15 @@ TENANT = "tenant"  # a logged-in member of the active business (Phase 2)
 # each of these with business A's IDs while logged in to business B: must be 404.
 TENANT_OBJECT = "tenant_object"
 
-# Signed in, but not tied to a business yet (step 4 turns these into TENANT pages).
+# Signed in; no business needed (switching business, the account page).
 SIGNED_IN = "signed_in"
 
 URLS: dict[str, str] = {
     "accounts:login": PUBLIC,
     "accounts:logout": PUBLIC,  # POST only; signing out when not signed in is harmless
-    "core:home": SIGNED_IN,
-    "core:more": SIGNED_IN,
+    "businesses:switch": SIGNED_IN,
+    "core:home": TENANT,
+    "core:more": TENANT,
     "core:styleguide": STAFF_ONLY,
     "core:styleguide_toast": STAFF_ONLY,
     "set_language": PUBLIC,  # Django's built-in language switcher (POST only)

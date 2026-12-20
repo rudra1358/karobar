@@ -11,10 +11,9 @@ from . import navigation
 
 
 def app(request: HttpRequest) -> dict:
-    # No menus before sign-in: the sign-in page shows only the form and the languages.
-    signed_in = request.user.is_authenticated
+    # Menus only inside a business, filtered by the person's role (navigation.py).
     return {
         "PRODUCT_NAME": settings.PRODUCT_NAME,
-        "nav_primary": navigation.build(navigation.PRIMARY, request) if signed_in else [],
-        "nav_bottom": navigation.build(navigation.BOTTOM, request) if signed_in else [],
+        "nav_primary": navigation.build(navigation.PRIMARY, request),
+        "nav_bottom": navigation.build(navigation.BOTTOM, request),
     }
