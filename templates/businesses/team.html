@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Team" %}{% endblock %}
+{% block heading %}{% translate "Team" %}{% endblock %}
+{% block primary_action %}<a class="button button--primary" href="{% url 'businesses:team_invite' %}">{% icon "plus" %}<span>{% translate "Invite someone" %}</span></a>{% endblock %}
+{% block content %}
+<p class="meta">{% blocktranslate with counted=counted limit=request.business.max_members %}{{ counted }} of {{ limit }} places used, counting invites still waiting.{% endblocktranslate %}</p>
+
+<section class="section" aria-labelledby="people-h">
+  <h2 id="people-h">{% translate "People" %}</h2>
+  <ul class="list-rows">
+    {% for m in active %}
+    <li>{% include "businesses/team_row.html" %}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% if waiting %}
+<section class="section" aria-labelledby="waiting-h">
+  <h2 id="waiting-h">{% translate "Invites waiting" %}</h2>
+  <ul class="list-rows">
+    {% for i in waiting %}
+    <li>
+      <div class="list-row">
+        <span class="list-row__main">
+          <span class="list-row__title">{{ i.name }}</span>
+          <span class="list-row__meta"><span translate="no">{{ i.phone|phone }}</span> · {{ i.role.label }}</span>
+          <span class="list-row__meta">{% blocktranslate with date=i.expires_at|date:"d/m/Y" %}Link works until {{ date }}{% endblocktranslate %}</span>
+        </span>
+        <form class="list-row__end" method="post" action="{% url 'businesses:team_invite_cancel' i.public_id %}">
+          {% csrf_token %}
+          <button class="button" type="submit">{% translate "Cancel invite" %}<span class="visually-hidden"> {{ i.name }}</span></button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if turned_off %}
+<section class="section" aria-labelledby="off-h">
+  <h2 id="off-h">{% translate "Turned off" %}</h2>
+  <p class="meta">{% translate "They can't open this business. Their name stays on what they did." %}</p>
+  <ul class="list-rows">
+    {% for m in turned_off %}
+    <li>{% include "businesses/team_row.html" %}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

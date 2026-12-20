@@ -270,3 +270,20 @@ def roles_for_choosing(business):
         .annotate(order=order)
         .order_by("order", "name")
     )
+
+
+class RoleForm(forms.Form):
+    """Change one person's role."""
+
+    role = RoleChoiceField(
+        label=_("Role"),
+        queryset=Role.objects.none(),
+        empty_label=None,
+        widget=forms.RadioSelect(attrs={"class": "radio"}),
+        error_messages={"required": _("Choose a role")},
+    )
+
+    def __init__(self, *args, business, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["role"].queryset = roles_for_choosing(business)
+        self.fields["role"].to_field_name = "public_id"

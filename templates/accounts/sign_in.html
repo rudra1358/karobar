@@ -13,7 +13,7 @@
     {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
     <button class="button button--primary" type="submit">{% translate "Sign in" %}</button>
   </form>
-  <p class="meta section">{% translate "Forgot your password? Ask your business owner for a new sign-in link." %}</p>
+  <p class="section"><a href="{% url 'accounts:forgot_password' %}">{% translate "Forgot your password?" %}</a></p>
   <section class="section" aria-labelledby="language-heading">
     <h2 id="language-heading">{% translate "Language" %}</h2>
     {% include "components/language_switcher.html" with variant="list" %}

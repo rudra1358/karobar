@@ -139,6 +139,21 @@ SESSION_COOKIE_AGE = 60 * 60 * 24 * 30
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 
+# Links to choose a new password (apps/accounts/tokens.py): emailed to owners, or made
+# by an owner on the Team page for staff. They work once, for 72 hours.
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 72
+
+# --- Email -----------------------------------------------------------------------------
+# MAILERS is Django 6.1's email setting (EMAIL_BACKEND, EMAIL_HOST... are deprecated).
+# Development prints emails in the terminal (`docker compose logs web`); the test runner
+# swaps every mailer for one that keeps emails in memory (django.core.mail.outbox);
+# production sends them over SMTP (settings/prod.py).
+MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
+DEFAULT_FROM_EMAIL = env.str(
+    "DJANGO_DEFAULT_FROM_EMAIL", default=f"{PRODUCT_NAME} <no-reply@localhost>"
+)
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+
 # django-axes: 5 wrong passwords for the same number from the same IP -> that pair is
 # locked for 15 minutes. A right password resets the count. (D-008)
 AXES_FAILURE_LIMIT = 5

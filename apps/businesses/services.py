@@ -11,13 +11,17 @@ business's owner rows first (`select_for_update()`): the second request waits un
 the first has finished, then sees the real count.
 """
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.utils import timezone
 from django.utils.translation import gettext as _
-from django_scopes import scope
+from django_scopes import scope, scopes_disabled
+
+from apps.accounts import tokens
 
 from . import audit
-from .models import Business, Membership, Role
+from .models import Business, Invite, Membership, Role
 from .permissions import DEFAULT_PERMISSIONS, SystemRole
 
 
@@ -82,6 +86,8 @@ def add_member(*, business: Business, user, role: Role, invited_by=None) -> Memb
 @transaction.atomic
 def change_role(*, membership: Membership, role: Role, by) -> Membership:
     check_role_belongs(membership.business, role)
+    if role.pk == membership.role_id:
+        return membership
     if membership.role.is_owner and not role.is_owner:
         _ensure_another_active_owner(membership)
     before = _role_ref(membership.role)
@@ -117,6 +123,94 @@ def deactivate_member(*, membership: Membership, by) -> Membership:
             label=_name(membership.user),
         )
     return membership
+
+
+@transaction.atomic
+def reactivate_member(*, membership: Membership, by) -> Membership:
+    """Turn someone back on, with the role they had. Counts against the team size, like
+    invites do."""
+    if membership.is_active:
+        return membership
+    business = membership.business
+    with scope(business=business):
+        # Lock the business row so two owners can't both use the last free place.
+        Business.objects.select_for_update().get(pk=business.pk)
+        if people_counted(business) >= business.max_members:
+            raise ValidationError(
+                _(
+                    "This business can have %(limit)s people, counting invites not yet "
+                    "used. Cancel an invite or turn someone off first."
+                )
+                % {"limit": business.max_members},
+                code="member_limit",
+            )
+        check_role_belongs(business, membership.role)
+        membership.is_active = True
+        membership.updated_by = by
+        membership.save(update_fields=["is_active", "updated_by", "updated_at"])
+        audit.record(
+            business, by, "member.reactivated", target=membership, label=_name(membership.user)
+        )
+    return membership
+
+
+def people_counted(business: Business) -> int:
+    """Active people plus invites still waiting: what the team size limit counts."""
+    with scope(business=business):
+        return (
+            Membership.objects.for_business(business).filter(is_active=True).count()
+            + Invite.objects.for_business(business)
+            .filter(accepted_at=None, revoked_at=None, expires_at__gt=timezone.now())
+            .count()
+        )
+
+
+def sign_in_link_refusal(membership: Membership) -> str | None:
+    """Why an owner may not make a new-password link for this person, or None.
+
+    The link sets the password of the person's whole account, not just their place in
+    this business. So it's only for people whose account belongs to this business
+    alone: an owner of business B must never be able to take over someone's account in
+    business A. Owners and operator staff reset their own passwords.
+    """
+    user = membership.user
+    if not membership.is_active:
+        return _("Turn them back on first.")
+    if membership.role.is_owner:
+        return _("Owners choose a new password themselves, with “Forgot your password?”.")
+    if user.is_staff or user.is_superuser:
+        return _("Only %(product)s support can reset this account.") % {
+            "product": settings.PRODUCT_NAME
+        }
+    # The one look across businesses here: is this account used anywhere else?
+    with scopes_disabled():
+        elsewhere = (
+            Membership.objects.filter(user=user).exclude(business=membership.business).exists()
+        )
+    if elsewhere:
+        return _(
+            "%(name)s also belongs to another business, so only they or %(product)s support "
+            "can change their password."
+        ) % {"name": user.full_name, "product": settings.PRODUCT_NAME}
+    return None
+
+
+@transaction.atomic
+def make_sign_in_link(*, membership: Membership, by) -> dict[str, str]:
+    """For someone who forgot their password and has no email: the owner sends them this
+    link on WhatsApp. Returns the URL arguments for accounts:new_password."""
+    refusal = sign_in_link_refusal(membership)
+    if refusal:
+        raise ValidationError(refusal, code="not_allowed")
+    with scope(business=membership.business):
+        audit.record(
+            membership.business,
+            by,
+            "member.setup_link",
+            target=membership,
+            label=_name(membership.user),
+        )
+    return tokens.link_parts(membership.user)
 
 
 def _name(user) -> str:

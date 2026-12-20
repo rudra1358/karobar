@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n core %}
 {% block title %}{% blocktranslate with business=business.name %}Join {{ business }}{% endblocktranslate %}{% endblock %}
 {% block heading %}{% blocktranslate with business=business.name %}Join {{ business }}{% endblocktranslate %}{% endblock %}
 {% block content %}
@@ -7,7 +7,7 @@
   <p>{% blocktranslate with role=invite.role.label %}You are invited to join as {{ role }}.{% endblocktranslate %}</p>
 
   {% if mode == "new" %}
-  <p>{% translate "Mobile number" %}: <strong translate="no">{{ invite.phone.as_national }}</strong></p>
+  <p>{% translate "Mobile number" %}: <strong translate="no">{{ invite.phone|phone }}</strong></p>
   <p class="meta">{% translate "You will sign in with this number and the password you choose." %}</p>
   {% include "components/error_summary.html" with form=form %}
   <form method="post" novalidate>
@@ -29,7 +29,7 @@
   <p><a class="button button--primary" href="{{ sign_in }}">{% translate "Sign in" %}</a></p>
 
   {% else %}
-  <p>{% blocktranslate with number=invite.phone.as_national %}This invite is for the mobile number {{ number }}, but you are signed in with another number. Sign out, then open the link again.{% endblocktranslate %}</p>
+  <p>{% blocktranslate with number=invite.phone|phone %}This invite is for the mobile number {{ number }}, but you are signed in with another number. Sign out, then open the link again.{% endblocktranslate %}</p>
   <form method="post" action="{% url 'accounts:logout' %}">
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ request.path }}">

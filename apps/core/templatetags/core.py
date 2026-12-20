@@ -7,9 +7,11 @@ A *tag* outputs something:   {% icon "house" %}
 from django import template
 from django.conf import settings
 from django.templatetags.static import static
+from django.utils import timezone
 from django.utils.html import format_html
+from django.utils.translation import gettext, ngettext
 
-from apps.core.formatting import format_indian, format_inr
+from apps.core.formatting import format_indian, format_inr, format_phone
 
 register = template.Library()
 
@@ -81,3 +83,33 @@ def initials(name: str) -> str:
     """{{ "Meena Shah"|initials }} -> "MS": the account button on small phones."""
     words = (name or "").split()
     return "".join(word[0] for word in words[:2]).upper()
+
+
+@register.filter
+def phone(number) -> str:
+    """{{ user.phone|phone }} -> "98123 00050". See formatting.format_phone."""
+    return format_phone(number)
+
+
+@register.filter
+def last_active(when) -> str:
+    """When someone last used the business, in plain words: "Last active today".
+
+    Not Django's |timesince: it says "0 minutes", and has no Gujarati translation.
+    `last_seen_at` is only updated every 5 minutes, so "today" is as exact as it gets.
+    """
+    if when is None:
+        return gettext("Hasn't opened the business yet")
+    now = timezone.localtime()
+    days = (now.date() - timezone.localtime(when).date()).days
+    if days <= 0:
+        return gettext("Last active today")
+    if days == 1:
+        return gettext("Last active yesterday")
+    if days < 30:
+        return ngettext("Last active %(days)s day ago", "Last active %(days)s days ago", days) % {
+            "days": days
+        }
+    return gettext("Last active on %(date)s") % {
+        "date": timezone.localtime(when).strftime("%d/%m/%Y")
+    }

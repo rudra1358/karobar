@@ -68,3 +68,16 @@ def format_inr(value: Decimal | int | str, places: int = 2) -> str:
     if text.startswith("-"):
         return f"-{RUPEE}{text[1:]}"
     return f"{RUPEE}{text}"
+
+
+def format_phone(number) -> str:
+    """A PhoneNumber as people write it: Indian numbers as "98123 00050" (no +91 or
+    leading 0), others in international form ("+44 20 7946 0000")."""
+    if not number:
+        return ""
+    if number.country_code == 91:
+        digits = str(number.national_number)
+        if len(digits) == 10:
+            return f"{digits[:5]} {digits[5:]}"
+        return digits
+    return number.as_international

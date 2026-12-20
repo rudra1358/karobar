@@ -1,4 +1,5 @@
-"""Sign in, sign out, the language switch and the "too many attempts" page.
+"""Sign in, sign out, two-step codes, forgotten passwords, the language switch and the
+"too many attempts" page.
 
 Django ships the hard parts as class-based views (a class whose `as_view()` makes a
 view function). LoginView shows the form, checks it, calls `login()` (which gives the
@@ -6,15 +7,18 @@ browser a brand-new session key, so a key planted before sign-in is useless), th
 redirects to `?next=` if it points at this site, or to LOGIN_REDIRECT_URL.
 """
 
+import logging
+from smtplib import SMTPException
 from urllib.parse import urlencode
 
 from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render, resolve_url
-from django.urls import reverse
+from django.urls import reverse, reverse_lazy
 from django.utils.decorators import method_decorator
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
@@ -24,8 +28,11 @@ from django.views.i18n import set_language as django_set_language
 from apps.core.ratelimit import ratelimit
 
 from . import services, two_factor
-from .forms import CodeForm, SignInForm
+from .forms import CodeForm, ForgotPasswordForm, NewPasswordForm, SignInForm
 from .middleware import otp_exempt
+from .tokens import new_password_tokens
+
+logger = logging.getLogger(__name__)
 
 LOCKOUT_MINUTES = int(settings.AXES_COOLOFF_TIME.total_seconds() // 60)
 
@@ -178,3 +185,64 @@ def admin_login(request: HttpRequest) -> HttpResponse:
     if not request.user.two_factor_enabled:
         return redirect(f"{reverse('accounts:two_factor')}?{query}")
     return redirect(f"{reverse('accounts:verify')}?{query}")
+
+
+# --- Forgotten password, new password -------------------------------------------------------
+
+
+@method_decorator(otp_exempt, name="dispatch")
+@method_decorator(ratelimit("forgot-password", limit=5, window=15 * 60), name="dispatch")
+class ForgotPasswordView(auth_views.PasswordResetView):
+    """ "Forgot your password?": email a link to choose a new one.
+
+    The page says the same thing whether or not an account uses the email, so it can't be
+    used to find out who has an account. Staff without an email ask their owner for a
+    sign-in link instead (Team page).
+    """
+
+    form_class = ForgotPasswordForm
+    template_name = "accounts/forgot_password.html"
+    subject_template_name = "accounts/email/new_password_subject.txt"
+    email_template_name = "accounts/email/new_password.txt"
+    token_generator = new_password_tokens
+    extra_email_context = {"PRODUCT_NAME": settings.PRODUCT_NAME}  # no request in emails
+    success_url = reverse_lazy("accounts:forgot_password")  # unused: we show "sent" here
+
+    def form_valid(self, form):
+        try:
+            super().form_valid(form)  # sends the email, if the address has an account
+        except (SMTPException, OSError) as error:
+            # Only the error's type: its text can contain the email address.
+            logger.error("Couldn't send a new-password email (%s)", type(error).__name__)
+            form.add_error(
+                None, _("The email couldn't be sent just now. Try again in a few minutes.")
+            )
+            return self.form_invalid(form)
+        return self.render_to_response(self.get_context_data(form=form, sent=True))
+
+
+@method_decorator(otp_exempt, name="dispatch")
+@method_decorator(
+    ratelimit("new-password", limit=30, window=15 * 60, methods=("GET", "POST")), name="dispatch"
+)
+class NewPasswordView(auth_views.PasswordResetConfirmView):
+    """Choose a new password from a link (email, or WhatsApp from the owner).
+
+    Django checks the token, then moves it from the URL into the session and redirects to
+    .../set-password/, so the token doesn't stay in the address bar or browser history.
+    After saving, the person is signed in; other devices are signed out, because their
+    sessions were tied to the old password.
+    """
+
+    form_class = NewPasswordForm
+    template_name = "accounts/new_password.html"
+    token_generator = new_password_tokens
+    post_reset_login = True
+    post_reset_login_backend = "apps.accounts.backends.PhoneOrEmailBackend"
+    success_url = reverse_lazy("core:home")
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        messages.success(self.request, _("Your new password is saved."))
+        services.apply_language(response, form.user.preferred_language)
+        return response

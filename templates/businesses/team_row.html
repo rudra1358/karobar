@@ -1,0 +1,9 @@
+{% load i18n core %}{% comment %}One person on the Team page. Needs `m`, a Membership.{% endcomment %}
+<a class="list-row" href="{% url 'businesses:team_member' m.public_id %}">
+  <span class="list-row__main">
+    <span class="list-row__title">{{ m.user.full_name }}{% if m.user_id == request.user.pk %} <span class="meta">{% translate "(you)" %}</span>{% endif %}</span>
+    <span class="list-row__meta">{{ m.role.label }} · <span translate="no">{{ m.user.phone|phone }}</span></span>
+    <span class="list-row__meta">{{ m.last_seen_at|last_active }}</span>
+  </span>
+  <span class="list-row__end">{% icon "chevron-right" %}</span>
+</a>

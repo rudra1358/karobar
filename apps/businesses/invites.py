@@ -14,7 +14,6 @@ know the business, so it uses scopes_disabled(); the token itself is the proof.
 import hashlib
 import secrets
 from datetime import timedelta
-from urllib.parse import quote
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
@@ -23,6 +22,8 @@ from django.urls import reverse
 from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 from django_scopes import scope, scopes_disabled
+
+from apps.core import whatsapp
 
 from . import audit, services
 from .models import Invite, Membership
@@ -56,13 +57,7 @@ def make_invite(*, business, role, name: str, phone, by) -> tuple[Invite, str]:
             .filter(phone=phone, accepted_at=None, revoked_at=None, expires_at__gt=timezone.now())
         ):
             revoke(invite=old, by=by)
-        taken = (
-            Membership.objects.for_business(business).filter(is_active=True).count()
-            + Invite.objects.for_business(business)
-            .filter(accepted_at=None, revoked_at=None, expires_at__gt=timezone.now())
-            .count()
-        )
-        if taken >= business.max_members:
+        if services.people_counted(business) >= business.max_members:
             raise ValidationError(
                 _(
                     "This business can have %(limit)s people, counting invites not yet "
@@ -147,8 +142,7 @@ def whatsapp_url(invite: Invite, url: str) -> str:
             "product": settings.PRODUCT_NAME,
             "url": url,
         }
-    digits = invite.phone.as_e164.lstrip("+")
-    return f"https://wa.me/{digits}?text={quote(text)}"
+    return whatsapp.message_link(invite.phone, text)
 
 
 @transaction.atomic

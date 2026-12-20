@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Invite someone" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'businesses:team' %}">{% icon "arrow-left" %}<span>{% translate "Team" %}</span></a>{% endblock %}
+{% block heading %}{% translate "Invite someone" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% if share %}
+    {% include "businesses/invite_share.html" with invite=share.invite link=share.link whatsapp=share.whatsapp %}
+    <div class="button-row section">
+      <a class="button" href="{% url 'businesses:team_invite' %}">{% translate "Invite someone else" %}</a>
+      <a class="button button--primary" href="{% url 'businesses:team' %}">{% translate "Back to Team" %}</a>
+    </div>
+  {% else %}
+  <p>{% translate "They get a link to join, which you share on WhatsApp. Their role decides what they can see and do." %}</p>
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.name %}
+    {% include "components/field.html" with field=form.phone %}
+    {% include "components/field.html" with field=form.role %}
+    <button class="button button--primary" type="submit">{% translate "Make invite link" %}</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

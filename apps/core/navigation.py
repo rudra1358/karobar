@@ -44,7 +44,7 @@ PRIMARY = (
     ),
     NavItem("tasks", _("Tasks"), "square-check", "tasks:task_list", ("tasks",)),
     NavItem("reports", _("Reports"), "chart-column", "reports:index", ("reports",), "reports.view"),
-    NavItem("team", _("Team"), "users", "businesses:team", ("businesses",), "team.manage"),
+    NavItem("team", _("Team"), "users", "businesses:team", (), "team.manage"),
     NavItem("settings", _("Settings"), "settings", "businesses:settings", (), "settings.manage"),
 )
 
@@ -88,7 +88,8 @@ def _is_current(item: NavItem, request: HttpRequest) -> bool:
     match = getattr(request, "resolver_match", None)
     if match is None:
         return False
-    if match.view_name == item.url_name:
+    # "businesses:team" is also current on "businesses:team_member" and the like.
+    if match.view_name == item.url_name or match.view_name.startswith(f"{item.url_name}_"):
         return True
     return bool(item.namespaces) and match.namespace in item.namespaces
 

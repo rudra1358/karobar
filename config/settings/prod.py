@@ -12,6 +12,24 @@ ADMIN_URL = env.str("DJANGO_ADMIN_URL")
 if ADMIN_URL.strip("/") == "admin" or not ADMIN_URL.endswith("/"):
     raise ValueError('DJANGO_ADMIN_URL must end with "/" and must not be "admin/".')
 
+# --- Email ----------------------------------------------------------------------
+# The provider is chosen at deploy (Phase 8, D-016). Until EMAIL_HOST is set, sending
+# fails and "Forgot your password?" says the email couldn't be sent; the sign-in links
+# owners make on the Team page don't need email.
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": env.str("EMAIL_HOST", default=""),
+            "port": env.int("EMAIL_PORT", default=587),
+            "username": env.str("EMAIL_HOST_USER", default=""),
+            "password": env.str("EMAIL_HOST_PASSWORD", default=""),
+            "use_tls": env.bool("EMAIL_USE_TLS", default=True),
+            "timeout": 10,
+        },
+    }
+}
+
 # --- HTTPS ---------------------------------------------------------------------
 # The host (Render) ends HTTPS at its proxy and passes this header on.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

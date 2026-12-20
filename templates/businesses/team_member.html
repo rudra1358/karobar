@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{{ member.user.full_name }}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'businesses:team' %}">{% icon "arrow-left" %}<span>{% translate "Team" %}</span></a>{% endblock %}
+{% block heading %}{{ member.user.full_name }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>
+    {% if member.is_active %}<span class="tag tag--ok">{% icon "circle-check" %}<span>{% translate "Active" %}</span></span>
+    {% else %}<span class="tag tag--neutral">{% icon "circle-x" %}<span>{% translate "Turned off" %}</span></span>{% endif %}
+  </p>
+  <dl class="facts">
+    <dt>{% translate "Role" %}</dt><dd>{{ member.role.label }}</dd>
+    <dt>{% translate "Mobile number" %}</dt><dd translate="no">{{ member.user.phone|phone }}</dd>
+    {% if member.user.email %}<dt>{% translate "Email" %}</dt><dd translate="no">{{ member.user.email }}</dd>{% endif %}
+    <dt>{% translate "Joined" %}</dt><dd>{{ member.joined_at|date:"d/m/Y" }}</dd>
+  </dl>
+  <p class="meta section-tight">{{ member.last_seen_at|last_active }}</p>
+  <p class="section-tight"><a href="{% url 'businesses:activity' %}?person={{ member.user.public_id }}">{% translate "See what they did" %}</a></p>
+
+  {% if member.is_active %}
+  <section class="section" aria-labelledby="role-h">
+    <h2 id="role-h">{% translate "Change role" %}</h2>
+    {% include "components/error_summary.html" with form=role_form %}
+    <form method="post" action="{% url 'businesses:team_role' member.public_id %}" novalidate>
+      {% csrf_token %}
+      {% include "components/field.html" with field=role_form.role %}
+      {% if is_me %}<p class="meta">{% translate "If you stop being an Owner, you can no longer open the Team page." %}</p>{% endif %}
+      <button class="button button--primary" type="submit">{% translate "Save role" %}</button>
+    </form>
+  </section>
+
+  {% if not is_me %}
+  <section class="section" aria-labelledby="link-h">
+    <h2 id="link-h">{% translate "Forgot their password?" %}</h2>
+    {% if link_refusal %}
+    <p class="meta">{{ link_refusal }}</p>
+    {% else %}
+    <p>{% translate "Make a link for them to choose a new password, and send it on WhatsApp. It works once, within 3 days." %}</p>
+    <form method="post" action="{% url 'businesses:team_sign_in_link' member.public_id %}">
+      {% csrf_token %}
+      <button class="button" type="submit">{% translate "Make a sign-in link" %}</button>
+    </form>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <section class="section" aria-labelledby="off-h">
+    <h2 id="off-h">{% translate "Turn off" %}</h2>
+    <p>{% blocktranslate with name=member.user.full_name %}{{ name }} will not be able to open this business. Everything they did keeps their name. You can turn them back on later.{% endblocktranslate %}</p>
+    <form method="post" action="{% url 'businesses:team_turn_off' member.public_id %}">
+      {% csrf_token %}
+      <button class="button button--danger" type="submit">{% blocktranslate with name=member.user.full_name %}Turn off {{ name }}{% endblocktranslate %}</button>
+    </form>
+  </section>
+  {% else %}
+  <section class="section" aria-labelledby="on-h">
+    <h2 id="on-h">{% translate "Turn back on" %}</h2>
+    <p>{% blocktranslate with role=member.role.label %}They can open this business again, as {{ role }}.{% endblocktranslate %}</p>
+    <form method="post" action="{% url 'businesses:team_turn_on' member.public_id %}">
+      {% csrf_token %}
+      <button class="button button--primary" type="submit">{% translate "Turn back on" %}</button>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

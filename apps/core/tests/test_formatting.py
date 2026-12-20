@@ -67,3 +67,29 @@ def test_template_filters():
     template = Template("{% load core %}{{ a|inr }} {{ a|inr:0 }} {{ q|indian:3 }} [{{ n|inr }}]")
     html = template.render(Context({"a": Decimal("125000"), "q": Decimal("12.5"), "n": None}))
     assert html == "₹1,25,000.00 ₹1,25,000 12.500 []"
+
+
+def test_phone_numbers_are_shown_the_indian_way():
+    from phonenumber_field.phonenumber import PhoneNumber
+
+    from apps.core.formatting import format_phone
+
+    assert format_phone(PhoneNumber.from_string("+919812300050")) == "98123 00050"
+    assert format_phone(PhoneNumber.from_string("+442079460000")) == "+44 20 7946 0000"
+    assert format_phone(None) == ""
+
+
+def test_last_active_in_plain_words():
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from apps.core.templatetags.core import last_active
+
+    now = timezone.localtime()
+    assert last_active(None) == "Hasn't opened the business yet"
+    assert last_active(now) == "Last active today"
+    assert last_active(now - timedelta(days=1)) == "Last active yesterday"
+    assert last_active(now - timedelta(days=3)) == "Last active 3 days ago"
+    old = now - timedelta(days=45)
+    assert last_active(old) == f"Last active on {old:%d/%m/%Y}"

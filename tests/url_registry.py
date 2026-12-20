@@ -68,6 +68,25 @@ class TenantObject(Tenant):
     kwargs: Callable = field(default=lambda obj: {"public_id": obj.public_id})
 
 
+def _staff_member(business):
+    """A Staff membership in `business` (for Team pages about one person)."""
+    from apps.businesses.permissions import SystemRole
+    from apps.businesses.tests.factories import make_member
+
+    return make_member(business, SystemRole.STAFF)
+
+
+def _waiting_invite(business):
+    from apps.businesses import invites, services
+    from apps.businesses.permissions import SystemRole
+
+    role = services.system_role(business, SystemRole.STAFF)
+    invite, _token = invites.make_invite(
+        business=business, role=role, name="Test Invitee", phone="+919800000001", by=None
+    )
+    return invite
+
+
 URLS: dict[str, Spec] = {
     "accounts:login": Public(methods=("GET", "POST")),
     # POST only; signing out when not signed in is harmless.
@@ -75,6 +94,11 @@ URLS: dict[str, Spec] = {
     # Without 2FA turned on, the code page just sends you on.
     "accounts:verify": SignedIn(methods=("GET", "POST"), ok_status=302),
     "accounts:two_factor": SignedIn(methods=("GET", "POST")),
+    "accounts:forgot_password": Public(methods=("GET", "POST")),
+    # A made-up link: "This link doesn't work".
+    "accounts:new_password": Public(
+        methods=("GET", "POST"), url_kwargs={"uidb64": "MQ", "token": "not-a-real-token"}
+    ),
     "set_language": Public(methods=("POST",), ok_status=302),
     "businesses:switch": SignedIn(methods=("POST",), ok_status=404),  # 404: no business sent
     "businesses:activity": Tenant(perm="audit.view"),
@@ -84,6 +108,25 @@ URLS: dict[str, Spec] = {
     ),
     "businesses:setup": Tenant(perm="settings.manage", methods=("GET", "POST")),
     "businesses:setup_hide": Tenant(perm="settings.manage", methods=("POST",), ok_status=302),
+    "businesses:team": Tenant(perm="team.manage"),
+    "businesses:team_invite": Tenant(perm="team.manage", methods=("GET", "POST")),
+    "businesses:team_member": TenantObject(perm="team.manage", make=_staff_member),
+    # POSTed without a role: the form says "Choose a role" (400).
+    "businesses:team_role": TenantObject(
+        perm="team.manage", methods=("POST",), ok_status=400, make=_staff_member
+    ),
+    "businesses:team_turn_off": TenantObject(
+        perm="team.manage", methods=("POST",), ok_status=302, make=_staff_member
+    ),
+    "businesses:team_turn_on": TenantObject(
+        perm="team.manage", methods=("POST",), ok_status=302, make=_staff_member
+    ),
+    "businesses:team_sign_in_link": TenantObject(
+        perm="team.manage", methods=("POST",), make=_staff_member
+    ),
+    "businesses:team_invite_cancel": TenantObject(
+        perm="team.manage", methods=("POST",), ok_status=302, make=_waiting_invite
+    ),
     "core:home": Tenant(perm=MEMBER),
     "core:more": Tenant(perm=MEMBER),
     "core:styleguide": Operator(),
