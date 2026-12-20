@@ -12,6 +12,10 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
     open-pull-requests-limit: 5
+    ignore:
+      # D-004: stay on sentry-sdk 2.x until 3.x has settled; revisit in Phase 8.
+      - dependency-name: sentry-sdk
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: docker
     directory: /
@@ -19,6 +23,10 @@ updates:
       interval: weekly
       day: monday
       timezone: Asia/Kolkata
+    ignore:
+      # D-002: Python 3.14. A new Python version is a decision, not a weekly bump.
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: docker-compose
     directory: /
@@ -26,6 +34,10 @@ updates:
       interval: weekly
       day: monday
       timezone: Asia/Kolkata
+    ignore:
+      # D-004: PostgreSQL 18. A major upgrade needs a dump and restore.
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
