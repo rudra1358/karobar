@@ -10,6 +10,8 @@ from functools import wraps
 from django.contrib.auth.decorators import login_required
 from django.http import Http404
 
+OPERATOR = "operator"  # required_permission of a @staff_required view (see the harness)
+
 
 def staff_required(view):
     @wraps(view)
@@ -19,4 +21,5 @@ def staff_required(view):
             raise Http404
         return view(request, *args, **kwargs)
 
+    wrapped.required_permission = OPERATOR
     return wrapped

@@ -2,7 +2,9 @@
 
 from django.urls import URLPattern, URLResolver, get_resolver
 
+from apps.businesses import permissions
 from tests import url_registry
+from tests.url_registry import MEMBER, Spec, Tenant, TenantObject
 
 
 def iter_url_names(resolver=None, namespace=None):
@@ -49,13 +51,20 @@ def test_registry_has_no_stale_entries():
     assert not stale, f"These URLs no longer exist; remove them from the registry: {stale}"
 
 
-def test_registry_uses_known_categories():
-    known = {
-        url_registry.PUBLIC,
-        url_registry.SIGNED_IN,
-        url_registry.STAFF_ONLY,
-        url_registry.TENANT,
-        url_registry.TENANT_OBJECT,
-    }
-    used = set(url_registry.URLS.values()) | set(url_registry.NAMESPACES.values())
-    assert used <= known
+def test_registry_entries_are_specs():
+    specs = list(url_registry.URLS.values()) + list(url_registry.NAMESPACES.values())
+    assert all(isinstance(spec, Spec) for spec in specs)
+
+
+def test_every_tenant_url_names_a_permission():
+    for name, spec in url_registry.URLS.items():
+        if isinstance(spec, Tenant):
+            assert spec.perm == MEMBER or spec.perm in permissions.ALL_CODES, (
+                f"{name}: Tenant(perm=...) must be MEMBER or a code from permissions.py"
+            )
+
+
+def test_every_object_url_can_make_an_object():
+    for name, spec in url_registry.URLS.items():
+        if isinstance(spec, TenantObject):
+            assert spec.make is not None, f"{name}: TenantObject needs make=<factory>"
