@@ -1,0 +1,144 @@
+# DRAFT translations, written by Claude. NOT reviewed by a native speaker.
+# They stay drafts until Rudra confirms a native review (CLAUDE.md, brief Section 12).
+# Terms follow docs/i18n-glossary.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Karobar\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:18+0530\n"
+"PO-Revision-Date: 2026-12-20 20:30+0530\n"
+"Last-Translator: Claude (draft)\n"
+"Language-Team: DRAFT - not native-reviewed\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/accounts/admin.py:37
+msgid "Personal details"
+msgstr "व्यक्तिगत जानकारी"
+
+#: apps/accounts/admin.py:39
+msgid "Permissions"
+msgstr "अनुमतियाँ"
+
+#: apps/accounts/admin.py:42
+msgid "Record"
+msgstr "रिकॉर्ड"
+
+#: apps/accounts/models.py:62
+msgid "mobile number"
+msgstr "मोबाइल नंबर"
+
+#: apps/accounts/models.py:64
+msgid "email address"
+msgstr "ईमेल पता"
+
+#: apps/accounts/models.py:65
+msgid "full name"
+msgstr "पूरा नाम"
+
+#: apps/accounts/models.py:67
+msgid "language"
+msgstr "भाषा"
+
+#: apps/accounts/models.py:73
+msgid "active"
+msgstr "सक्रिय"
+
+#: apps/accounts/models.py:75
+msgid "Turn off instead of deleting, so past records keep their author."
+msgstr "डिलीट करने के बजाय बंद करें, ताकि पुराने रिकॉर्ड में लिखने वाले का नाम बना रहे।"
+
+#: apps/accounts/models.py:78
+msgid "operator staff"
+msgstr "ऑपरेटर स्टाफ"
+
+#: apps/accounts/models.py:81
+msgid ""
+"Can open the Django admin and the styleguide. Only for the people who run the app, never for "
+"business owners or their staff."
+msgstr ""
+"Django admin और स्टाइलगाइड खोल सकते हैं। सिर्फ़ ऐप चलाने वालों के लिए, बिज़नेस मालिकों या उनके "
+"स्टाफ के लिए कभी नहीं।"
+
+#: apps/accounts/models.py:85
+msgid "joined"
+msgstr "जुड़े"
+
+#: apps/accounts/models.py:94
+msgid "user"
+msgstr "यूज़र"
+
+#: apps/accounts/models.py:95
+msgid "users"
+msgstr "यूज़र्स"
+
+#: apps/accounts/models.py:101
+msgid "Someone already uses this email address."
+msgstr "यह ईमेल पता कोई और इस्तेमाल कर रहा है।"
+
+#: apps/core/navigation.py:32 templates/core/home.html:3 templates/core/home.html:4
+msgid "Home"
+msgstr "होम"
+
+#: apps/core/navigation.py:33
+msgid "Stock"
+msgstr "स्टॉक"
+
+#: apps/core/navigation.py:36
+msgid "Purchases"
+msgstr "खरीद"
+
+#: apps/core/navigation.py:41
+msgid "Tasks"
+msgstr "काम"
+
+#: apps/core/navigation.py:42
+msgid "Reports"
+msgstr "रिपोर्ट"
+
+#: apps/core/navigation.py:43
+msgid "Team"
+msgstr "टीम"
+
+#: apps/core/navigation.py:44
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: apps/core/navigation.py:53
+msgid "Orders"
+msgstr "ऑर्डर"
+
+#: apps/core/navigation.py:59 templates/core/more.html:3 templates/core/more.html:4
+msgid "More"
+msgstr "और"
+
+#: templates/base.html:22
+msgid "Skip to main content"
+msgstr "मुख्य हिस्से पर जाएँ"
+
+#: templates/base.html:27 templates/base.html:59
+msgid "Main"
+msgstr "मुख्य"
+
+#: templates/base.html:38
+msgid "Language:"
+msgstr "भाषा:"
+
+#: templates/components/toast.html:5
+msgid "Close message"
+msgstr "संदेश बंद करें"
+
+#: templates/core/home.html:6
+#, python-format
+msgid ""
+"%(PRODUCT_NAME)s is being built. Stock, purchase orders and tasks will appear here as each part is"
+" finished."
+msgstr ""
+"%(PRODUCT_NAME)s अभी बन रहा है। हर हिस्सा तैयार होने पर स्टॉक, खरीद ऑर्डर और काम यहाँ दिखेंगे।"
+
+#: templates/core/more.html:14
+msgid "Language"
+msgstr "भाषा"

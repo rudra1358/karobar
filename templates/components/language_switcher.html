@@ -1,0 +1,16 @@
+{% load i18n core %}{# Language switcher. Posts to Django's set_language view, which sets a cookie and
+returns to the same page. Each language is named in its own script. #}
+{% get_current_language as current %}{% get_available_languages as languages %}
+<form class="language-switcher{% if variant %} language-switcher--{{ variant }}{% endif %}" method="post" action="{% url 'set_language' %}">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <ul>
+    {% for code, name in languages %}
+    <li>
+      <button type="submit" name="language" value="{{ code }}" lang="{{ code }}"{% if code == current %} aria-current="true"{% endif %}>
+        {% if code == current %}{% icon "check" %}{% endif %}<span>{{ name }}</span>
+      </button>
+    </li>
+    {% endfor %}
+  </ul>
+</form>

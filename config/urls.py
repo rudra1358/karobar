@@ -9,5 +9,7 @@ from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    # Django's language switcher view: POST a language code, it sets the cookie.
+    path("i18n/", include("django.conf.urls.i18n")),
     path("", include("apps.core.urls")),
 ]

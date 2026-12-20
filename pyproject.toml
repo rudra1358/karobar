@@ -43,6 +43,8 @@ dev = [
     # tools/build_fonts.py: static instances, subsetting and woff2 output
     "fonttools==4.69.1",
     "brotli==1.2.1",
+    # Reads .po files for `manage.py export_translation_review`
+    "polib==1.2.0",
 ]
 
 [tool.uv]

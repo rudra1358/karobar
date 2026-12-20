@@ -10,5 +10,8 @@
   {% endfor %}
 </ul>
 {% endif %}
-{% block more_extra %}{% endblock %}
+<section class="section">
+  <h2>{% translate "Language" %}</h2>
+  {% include "components/language_switcher.html" with variant="list" %}
+</section>
 {% endblock %}

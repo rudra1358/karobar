@@ -22,6 +22,9 @@ media/
 test-results/
 playwright-report/
 
+# Translation review sheets: send them to reviewers, don't commit them
+translation-review*.csv
+
 # Build helpers (downloaded tarballs are checked, used, then thrown away)
 tools/.cache/
 

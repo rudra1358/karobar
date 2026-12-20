@@ -7,6 +7,7 @@ through compose.yaml; `.env` is git-ignored, `.env.example` shows the names.
 
 from pathlib import Path
 
+from django.conf.locale import LANG_INFO
 from environs import Env
 
 env = Env()
@@ -44,6 +45,9 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    # Picks the language for each request: the language cookie, then the browser's
+    # Accept-Language header, then LANGUAGE_CODE. Must come after sessions.
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -109,6 +113,23 @@ AUTH_PASSWORD_VALIDATORS = [
 # --- Language, time and numbers ------------------------------------------------------
 LANGUAGE_CODE = "en"
 USE_I18N = True
+# Language names in their own script: people look for the name they can read.
+# Keep in step with apps.accounts.models.Language (a test checks).
+LANGUAGES = [
+    ("en", "English"),
+    ("gu", "ગુજરાતી"),
+    ("hi", "हिन्दी"),
+]
+# Django ships no Gujarati locale, so it doesn't know the name of "gu" (D-012).
+LANG_INFO.setdefault(
+    "gu", {"bidi": False, "code": "gu", "name": "Gujarati", "name_local": "ગુજરાતી"}
+)
+LOCALE_PATHS = [BASE_DIR / "locale"]  # our .po/.mo files: locale/gu/, locale/hi/
+# The language choice is kept in a cookie for a year (no /gu/ prefixes in URLs, so the
+# same link works for everyone). From Phase 2 it is also saved on the User.
+LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
+LANGUAGE_COOKIE_SAMESITE = "Lax"
+LANGUAGE_COOKIE_HTTPONLY = True
 TIME_ZONE = "Asia/Kolkata"  # display zone; the database stores UTC
 USE_TZ = True
 # Off on purpose: it would also put commas in years and IDs ("2,026"). Money uses

@@ -1,0 +1,145 @@
+# DRAFT translations, written by Claude. NOT reviewed by a native speaker.
+# They stay drafts until Rudra confirms a native review (CLAUDE.md, brief Section 12).
+# Terms follow docs/i18n-glossary.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Karobar\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:18+0530\n"
+"PO-Revision-Date: 2026-12-20 20:30+0530\n"
+"Last-Translator: Claude (draft)\n"
+"Language-Team: DRAFT - not native-reviewed\n"
+"Language: gu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/accounts/admin.py:37
+msgid "Personal details"
+msgstr "વ્યક્તિગત વિગતો"
+
+#: apps/accounts/admin.py:39
+msgid "Permissions"
+msgstr "પરવાનગીઓ"
+
+#: apps/accounts/admin.py:42
+msgid "Record"
+msgstr "રેકોર્ડ"
+
+#: apps/accounts/models.py:62
+msgid "mobile number"
+msgstr "મોબાઇલ નંબર"
+
+#: apps/accounts/models.py:64
+msgid "email address"
+msgstr "ઇમેઇલ સરનામું"
+
+#: apps/accounts/models.py:65
+msgid "full name"
+msgstr "પૂરું નામ"
+
+#: apps/accounts/models.py:67
+msgid "language"
+msgstr "ભાષા"
+
+#: apps/accounts/models.py:73
+msgid "active"
+msgstr "સક્રિય"
+
+#: apps/accounts/models.py:75
+msgid "Turn off instead of deleting, so past records keep their author."
+msgstr "ડિલીટ કરવાને બદલે બંધ કરો, જેથી જૂના રેકોર્ડમાં લખનારનું નામ રહે."
+
+#: apps/accounts/models.py:78
+msgid "operator staff"
+msgstr "ઓપરેટર સ્ટાફ"
+
+#: apps/accounts/models.py:81
+msgid ""
+"Can open the Django admin and the styleguide. Only for the people who run the app, never for "
+"business owners or their staff."
+msgstr ""
+"Django admin અને સ્ટાઇલગાઇડ ખોલી શકે. ફક્ત એપ ચલાવનાર લોકો માટે, બિઝનેસ માલિકો કે તેમના સ્ટાફ માટે"
+" ક્યારેય નહીં."
+
+#: apps/accounts/models.py:85
+msgid "joined"
+msgstr "જોડાયા"
+
+#: apps/accounts/models.py:94
+msgid "user"
+msgstr "યુઝર"
+
+#: apps/accounts/models.py:95
+msgid "users"
+msgstr "યુઝર્સ"
+
+#: apps/accounts/models.py:101
+msgid "Someone already uses this email address."
+msgstr "આ ઇમેઇલ સરનામું કોઈ બીજું વાપરે છે."
+
+#: apps/core/navigation.py:32 templates/core/home.html:3 templates/core/home.html:4
+msgid "Home"
+msgstr "હોમ"
+
+#: apps/core/navigation.py:33
+msgid "Stock"
+msgstr "સ્ટોક"
+
+#: apps/core/navigation.py:36
+msgid "Purchases"
+msgstr "ખરીદી"
+
+#: apps/core/navigation.py:41
+msgid "Tasks"
+msgstr "કામ"
+
+#: apps/core/navigation.py:42
+msgid "Reports"
+msgstr "રિપોર્ટ"
+
+#: apps/core/navigation.py:43
+msgid "Team"
+msgstr "ટીમ"
+
+#: apps/core/navigation.py:44
+msgid "Settings"
+msgstr "સેટિંગ્સ"
+
+#: apps/core/navigation.py:53
+msgid "Orders"
+msgstr "ઓર્ડર"
+
+#: apps/core/navigation.py:59 templates/core/more.html:3 templates/core/more.html:4
+msgid "More"
+msgstr "વધુ"
+
+#: templates/base.html:22
+msgid "Skip to main content"
+msgstr "મુખ્ય ભાગ પર જાઓ"
+
+#: templates/base.html:27 templates/base.html:59
+msgid "Main"
+msgstr "મુખ્ય"
+
+#: templates/base.html:38
+msgid "Language:"
+msgstr "ભાષા:"
+
+#: templates/components/toast.html:5
+msgid "Close message"
+msgstr "સંદેશ બંધ કરો"
+
+#: templates/core/home.html:6
+#, python-format
+msgid ""
+"%(PRODUCT_NAME)s is being built. Stock, purchase orders and tasks will appear here as each part is"
+" finished."
+msgstr ""
+"%(PRODUCT_NAME)s હજી બની રહ્યું છે. દરેક ભાગ તૈયાર થાય તેમ સ્ટોક, ખરીદીના ઓર્ડર અને કામ અહીં "
+"દેખાશે."
+
+#: templates/core/more.html:14
+msgid "Language"
+msgstr "ભાષા"

@@ -19,6 +19,7 @@ TENANT_OBJECT = "tenant_object"
 URLS: dict[str, str] = {
     "core:home": PUBLIC,
     "core:more": PUBLIC,
+    "set_language": PUBLIC,  # Django's built-in language switcher (POST only)
 }
 
 # Whole namespaces we don't list one by one.

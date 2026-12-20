@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="stylesheet" href="{% static 'css/layout.css' %}">
   <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  {% block extra_head %}{% endblock %}
   {# htmx settings that keep it compatible with a strict Content Security Policy (D-010). #}
   <meta name="htmx-config" content='{"allowEval": false, "allowScriptTags": false, "includeIndicatorStyles": false, "selfRequestsOnly": true}'>
   <script src="{% static 'vendor/htmx-2.0.11.min.js' %}" defer></script>
@@ -30,7 +31,16 @@
       {% endfor %}
     </nav>
     {% endif %}
-    <div class="app-header__tools">{% block header_tools %}{% endblock %}</div>
+    <div class="app-header__tools">
+      {% block header_tools %}
+      {% get_current_language as current_language %}{% get_language_info for current_language as current_info %}
+      {# <details> opens and closes without JavaScript, and works with the keyboard. #}
+      <details class="header-menu">
+        <summary>{% icon "languages" %}<span class="visually-hidden">{% translate "Language:" %} </span><span lang="{{ current_language }}">{{ current_info.name_local }}</span>{% icon "chevron-down" %}</summary>
+        <div class="header-menu__panel">{% include "components/language_switcher.html" %}</div>
+      </details>
+      {% endblock %}
+    </div>
   </header>
 
   {% block sub_nav %}{% endblock %}
