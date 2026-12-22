@@ -507,3 +507,14 @@ Everything else stays as in the brief.
 - **Storage:** `media/` in development (git-ignored, no public address), memory in tests, a private S3-compatible bucket in production (`UPLOADS_*` variables). **The bucket must be set before the first deploy.**
 - **Locking an order** now locks only its own row. Before, it also locked the business and supplier rows, which could have made two people saving at once wait for each other for ever.
 - **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 7).
+
+## D-058 · Supplier payments and what is owed
+- **The formula** (brief 7): amount due = opening balance + bill amounts of goods received − payments. It is added up from the rows each time (`apps/purchasing/payments.py`), never stored, so it can't drift. One query gives the dues of a whole page of suppliers.
+- **The app writes payments down; it never moves money.** The form says so.
+- **A payment** has an amount, date (not in the future, at most 12 months back), how it was paid (cash, UPI, bank transfer, cheque, other), and optionally an order, a reference and a note. A post-dated cheque is recorded on the day it is paid.
+- **A wrong payment is undone,** with a reason; it stops counting and stays in the list, like receipts (D-057). The plan had a `reverses` link to a second payment row; a mark on the row itself gives the same result with less to explain.
+- **Paying more than is owed is allowed** and shows as "₹500 in advance". Totals keep what is owed and what is in advance apart: an advance to one supplier doesn't pay another.
+- **An order's payment status** compares the bills of its receipts with the payments recorded for it: Nothing to pay yet, Unpaid, Partly paid, Paid, Paid in advance (text, icon and colour). A payment "Not for one order" lowers what the supplier is owed, but not an order's own figure.
+- **Receipts without a bill amount** (staff can't see prices) aren't in the due; every page with a due says how many there are.
+- **Pages:** Payments (dues, largest first; advances; latest payments), all payments with a search, record, one payment, undo, and a supplier's account line by line with a running balance. `payments.view` to look, `payments.manage` to record and undo.
+- **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 8).

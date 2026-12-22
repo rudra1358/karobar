@@ -5,6 +5,7 @@
          ├──< PurchaseOrderRevision   (what was sent before each change)
          ├──< ShareLink               (opens the PDF without signing in, for 30 days)
          └──< GoodsReceipt ──< GoodsReceiptLine   (what came; a walk-in one has no order)
+    Supplier ──< SupplierPayment         (may be for one order, or just on account)
 
 An order's life (apps/purchasing/orders.py moves it, one function per step):
 
@@ -307,3 +308,54 @@ class GoodsReceiptLine(TenantModel):
 
     def __str__(self) -> str:
         return self.description
+
+
+class PaymentMode(models.TextChoices):
+    CASH = "cash", _("Cash")
+    UPI = "upi", _("UPI")
+    BANK = "bank", _("Bank transfer")
+    CHEQUE = "cheque", _("Cheque")
+    OTHER = "other", _("Other way")
+
+
+class SupplierPayment(TenantModel):
+    """Money paid to a supplier (brief 7). Never changed or deleted: a wrong one is undone
+    and stops counting (apps/purchasing/payments.py)."""
+
+    supplier = models.ForeignKey(
+        "suppliers.Supplier", on_delete=models.PROTECT, related_name="payments"
+    )
+    order = models.ForeignKey(
+        PurchaseOrder, on_delete=models.PROTECT, null=True, blank=True, related_name="payments"
+    )
+    amount = models.DecimalField(_("amount paid"), **MONEY)
+    paid_date = models.DateField(_("date paid"))
+    mode = models.CharField(_("how it was paid"), max_length=10, choices=PaymentMode.choices)
+    reference = models.CharField(_("reference"), max_length=80, blank=True)
+    note = models.CharField(_("note"), max_length=500, blank=True)
+    undone_at = models.DateTimeField(null=True, blank=True, editable=False)
+    undone_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        editable=False,
+    )
+    undo_reason = models.TextField(blank=True, editable=False)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=Q(amount__gt=0), name="payment_amount_positive")
+        ]
+        indexes = [
+            models.Index(fields=["business", "-paid_date"], name="payment_business_date"),
+            models.Index(fields=["business", "supplier"], name="payment_business_supplier"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.amount} ({self.paid_date})"
+
+    @property
+    def is_undone(self) -> bool:
+        return self.undone_at is not None

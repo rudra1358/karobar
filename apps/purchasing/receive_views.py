@@ -212,7 +212,7 @@ def receive_new(request: HttpRequest) -> HttpResponse:
     business = request.business
     chosen = request.POST.get("supplier") or request.GET.get("supplier")
     if not chosen:
-        return _pick_supplier(request, receiving=True)
+        return _pick_supplier(request, purpose="receive")
     supplier = _by_id(Supplier.objects.for_business(business).filter(is_archived=False), chosen)
     if supplier is None:
         raise Http404

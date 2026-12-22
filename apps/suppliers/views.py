@@ -75,6 +75,10 @@ def supplier_list(request: HttpRequest) -> HttpResponse:
     show_orders = _can(request, "purchasing.po.view")
     if show_orders:
         found = found.annotate(open_orders=_open_orders())
+    if _can(request, "payments.view"):
+        from apps.purchasing.payments import with_due  # that app imports this one
+
+        found = with_due(found, business)
     page = Paginator(found, PER_PAGE).get_page(request.GET.get("page"))
     query = request.GET.copy()
     query.pop("page", None)
@@ -190,7 +194,8 @@ def supplier_restore(request: HttpRequest, public_id) -> HttpResponse:
 
 @permission_required("suppliers.view")
 def supplier_detail(request: HttpRequest, public_id) -> HttpResponse:
-    from apps.purchasing.receive_views import recent_receipts  # that app imports this one
+    from apps.purchasing.payments import supplier_money  # that app imports this one
+    from apps.purchasing.receive_views import recent_receipts
 
     supplier = _supplier(request, public_id)
     number = supplier.whatsapp_number
@@ -203,6 +208,8 @@ def supplier_detail(request: HttpRequest, public_id) -> HttpResponse:
         "suppliers/supplier_detail.html",
         {
             "supplier": supplier,
+            "money": supplier_money(supplier) if _can(request, "payments.view") else None,
+            "can_pay": _can(request, "payments.manage"),
             "can_manage": _can(request, "suppliers.manage"),
             "show_due": _can(request, "payments.view"),
             "chat_link": whatsapp.chat_link(number) if number else "",

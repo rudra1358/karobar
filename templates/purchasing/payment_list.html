@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "All payments" %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:dues' %}">{% icon "arrow-left" %}<span>{% translate "Payments" %}</span></a>{% endblock %}
+{% block heading %}{% translate "All payments" %}{% endblock %}
+{% block primary_action %}{% if can_pay %}<a class="button button--primary" href="{% url 'purchasing:payment_new' %}{% if supplier %}?supplier={{ supplier.public_id }}{% endif %}">{% icon "plus" %}<span>{% translate "Record a payment" %}</span></a>{% endif %}{% endblock %}
+{% block content %}
+{% if not has_payments %}
+<div class="empty-state">
+  {% icon "wallet" %}
+  <h2>{% translate "No payments yet" %}</h2>
+  <p>{% translate "Write down what you pay suppliers, and the app keeps track of what is still due." %}</p>
+</div>
+{% else %}
+<form class="filters" method="get" role="search" novalidate>
+  {% if supplier %}<input type="hidden" name="supplier" value="{{ supplier.public_id }}">{% endif %}
+  <div class="search-row">
+    {% include "components/field.html" with field=form.q %}
+    <button class="button" type="submit">{% icon "search" %}<span>{% translate "Search" %}</span></button>
+  </div>
+</form>
+<div class="chips" role="status">
+  <b>{% blocktranslate count counter=page.paginator.count %}{{ counter }} payment{% plural %}{{ counter }} payments{% endblocktranslate %}</b>
+  {% if supplier %}<span class="chip"><span lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</span></span>{% endif %}
+  {% if filtered %}<a href="{% url 'purchasing:payment_list' %}">{% translate "Clear filters" %}</a>{% endif %}
+</div>
+{% if page.object_list %}
+{% include "purchasing/payment_rows.html" with payments=page %}
+{% if page.has_other_pages %}
+<nav class="pagination section" aria-label="{% translate 'Pages' %}">
+  {% if page.has_previous %}<a class="button" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number }}">{% icon "arrow-left" %}<span>{% translate "Previous" %}</span></a>{% endif %}
+  <span>{% blocktranslate with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a class="button" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.next_page_number }}"><span>{% translate "Next" %}</span>{% icon "chevron-right" %}</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<p>{% translate "Nothing matches. Check the number or the supplier's name." %}</p>
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -199,6 +199,16 @@ def _receipt(business):
     )
 
 
+def _payment(business):
+    from decimal import Decimal
+
+    from apps.purchasing import payments
+
+    return payments.record_payment(
+        business=business, by=None, supplier=_supplier(business), amount=Decimal(500), mode="upi"
+    )
+
+
 def _supplier_import(business):
     """A suppliers import waiting on its preview page, with one good row."""
     from django.core.files.uploadedfile import SimpleUploadedFile
@@ -371,6 +381,15 @@ URLS: dict[str, Spec] = {
     ),
     # A made-up token: "This link doesn't open an order any more" (404).
     "purchasing:shared_pdf": Public(ok_status=404, url_kwargs={"token": "not-a-real-token"}),
+    # Payments. Without ?supplier= or ?order= payment_new shows the supplier picker.
+    "purchasing:dues": Tenant(perm="payments.view"),
+    "purchasing:payment_list": Tenant(perm="payments.view"),
+    "purchasing:payment_new": Tenant(perm="payments.manage", methods=("GET", "POST")),
+    "purchasing:payment_detail": TenantObject(perm="payments.view", make=_payment),
+    "purchasing:payment_undo": TenantObject(
+        perm="payments.manage", methods=("GET", "POST"), make=_payment
+    ),
+    "purchasing:supplier_account": TenantObject(perm="payments.view", make=_supplier),
     # Receiving goods. Without ?supplier= receive_new shows the supplier picker.
     "purchasing:receive_home": Tenant(perm="purchasing.receive"),
     "purchasing:receive_new": Tenant(perm="purchasing.receive", methods=("GET", "POST")),

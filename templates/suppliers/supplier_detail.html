@@ -63,8 +63,12 @@
 {% if show_due %}
 <section class="section" aria-labelledby="due-h">
   <h2 id="due-h">{% translate "Amount due" %}</h2>
-  <p class="stock-total"><b>{{ supplier.opening_balance|inr }}</b></p>
-  {% if supplier.opening_balance %}<p class="meta">{% translate "Owed when you started using the app." %}</p>{% endif %}
+  <p class="stock-total"><b>{% include "purchasing/due.html" with due=money.due %}</b></p>
+  {% if money.no_amount %}<p class="callout callout--warning" role="note">{% icon "triangle-alert" %}<span>{% blocktranslate count counter=money.no_amount %}{{ counter }} receipt has no bill amount yet, so it isn't counted here.{% plural %}{{ counter }} receipts have no bill amount yet, so they aren't counted here.{% endblocktranslate %}</span></p>{% endif %}
+  <div class="button-row section-tight">
+    {% if can_pay %}<a class="button" href="{% url 'purchasing:payment_new' %}?supplier={{ supplier.public_id }}">{% icon "wallet" %}<span>{% translate "Record a payment" %}</span></a>{% endif %}
+    <a class="button" href="{% url 'purchasing:supplier_account' supplier.public_id %}">{% icon "file-text" %}<span>{% translate "See the account" %}</span></a>
+  </div>
 </section>
 {% endif %}
 

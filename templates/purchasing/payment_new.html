@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Record a payment" %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}{% if order %}<a class="back-link" href="{% url 'purchasing:order_detail' order.public_id %}">{% icon "arrow-left" %}<span>{{ order.number }}</span></a>{% else %}<a class="back-link" href="{% url 'purchasing:payment_new' %}">{% icon "arrow-left" %}<span>{% translate "Choose another supplier" %}</span></a>{% endif %}{% endblock %}
+{% block heading %}{% translate "Record a payment" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% include "components/error_summary.html" with form=form %}
+  <dl class="facts">
+    <dt>{% translate "Supplier" %}</dt><dd lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</dd>
+    <dt>{% translate "Due to this supplier" %}</dt><dd>{% include "purchasing/due.html" with due=supplier.due %}</dd>
+    {% if order_money.due > 0 %}<dt>{% blocktranslate with number=order.number %}Still to pay for {{ number }}{% endblocktranslate %}</dt><dd>{{ order_money.due|inr }}</dd>{% endif %}
+  </dl>
+  <p class="meta section-tight">{% translate "This only writes the payment down. The app doesn't move any money." %}</p>
+  <form class="section" method="post" novalidate data-busy="{% translate 'Saving…' %}">
+    {% csrf_token %}
+    {{ form.form_key }}
+    {% include "components/field.html" with field=form.amount prefix="₹" %}
+    {% include "components/field.html" with field=form.paid_date %}
+    {% include "components/field.html" with field=form.mode %}
+    {% if form.order %}{% include "components/field.html" with field=form.order %}{% endif %}
+    {% include "components/field.html" with field=form.reference %}
+    {% include "components/field.html" with field=form.note %}
+    <button class="button button--primary" type="submit" data-main>{% translate "Save payment" %}</button>
+  </form>
+</div>
+{% endblock %}

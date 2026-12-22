@@ -1,0 +1,14 @@
+{% load i18n core %}{% comment %}Payments as rows. Needs: payments.{% endcomment %}
+<ul class="list-rows">
+  {% for payment in payments %}
+  <li>
+    <a class="list-row" href="{% url 'purchasing:payment_detail' payment.public_id %}">
+      <span class="list-row__main">
+        <span class="list-row__title" lang="{{ payment.supplier.name|lang_of }}">{{ payment.supplier.name }}</span>
+        <span class="list-row__meta">{{ payment.paid_date|date:"d/m/Y" }} · {{ payment.get_mode_display }}{% if payment.reference %} · <span translate="no">{{ payment.reference }}</span>{% endif %}{% if payment.order %} · <span translate="no">{{ payment.order.number }}</span>{% endif %}</span>
+      </span>
+      <span class="list-row__end"><span class="num">{{ payment.amount|inr }}</span>{% if payment.is_undone %}<span class="tag tag--neutral">{% icon "undo-2" %}{% translate "Undone" %}</span>{% endif %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

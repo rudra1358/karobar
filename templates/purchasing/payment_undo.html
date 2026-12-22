@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Undo this payment?" %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:payment_detail' payment.public_id %}">{% icon "arrow-left" %}<span>{% translate "Payment" %}</span></a>{% endblock %}
+{% block heading %}{% translate "Undo this payment?" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% include "components/error_summary.html" with form=form %}
+  <p>{% translate "It stops counting, so the amount is due again. It stays in the list, marked “Undone”. No money moves." %}</p>
+  <dl class="facts">
+    <dt>{% translate "Supplier" %}</dt><dd lang="{{ payment.supplier.name|lang_of }}">{{ payment.supplier.name }}</dd>
+    <dt>{% translate "Date paid" %}</dt><dd>{{ payment.paid_date|date:"d/m/Y" }}</dd>
+    <dt>{% translate "How it was paid" %}</dt><dd>{{ payment.get_mode_display }}</dd>
+    <dt>{% translate "Amount paid" %}</dt><dd>{{ payment.amount|inr }}</dd>
+  </dl>
+  <form class="section" method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.reason %}
+    <div class="button-row">
+      <button class="button button--danger" type="submit">{% translate "Undo payment" %}</button>
+      <a class="button" href="{% url 'purchasing:payment_detail' payment.public_id %}">{% translate "Keep it" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -22,6 +22,9 @@ initShareFile(document);
 initBusyForms(document);
 initOrderForm(document);
 
+// On a small phone the section's tabs scroll sideways: bring the current one into view.
+document.querySelector(".sub-nav [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
+
 // After htmx swaps new HTML in, wire up anything inside it too.
 document.body.addEventListener("htmx:afterSwap", (event) => {
   initDialogs(event.detail.elt);

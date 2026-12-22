@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% blocktranslate with name=supplier.name %}Account: {{ name }}{% endblocktranslate %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:dues' %}">{% icon "arrow-left" %}<span>{% translate "Payments" %}</span></a>{% endblock %}
+{% block heading %}<span lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</span>{% endblock %}
+{% block primary_action %}{% if can_pay %}<a class="button button--primary" href="{% url 'purchasing:payment_new' %}?supplier={{ supplier.public_id }}">{% icon "plus" %}<span>{% translate "Record a payment" %}</span></a>{% endif %}{% endblock %}
+{% block content %}
+<dl class="facts narrow">
+  {% if supplier.opening_balance %}<dt>{% translate "Amount owed at the start" %}</dt><dd>{{ supplier.opening_balance|inr }}</dd>{% endif %}
+  <dt>{% translate "Bills of goods received" %}</dt><dd>{{ supplier.billed|inr }}</dd>
+  <dt>{% translate "Payments" %}</dt><dd>{{ supplier.paid|inr }}</dd>
+  <dt>{% translate "Amount due" %}</dt><dd>{% include "purchasing/due.html" with due=supplier.due %}</dd>
+</dl>
+{% if supplier.no_amount %}<p class="callout callout--warning" role="note">{% icon "triangle-alert" %}<span>{% blocktranslate count counter=supplier.no_amount %}{{ counter }} receipt has no bill amount yet, so it isn't counted here.{% plural %}{{ counter }} receipts have no bill amount yet, so they aren't counted here.{% endblocktranslate %}</span></p>{% endif %}
+
+<section class="section" aria-labelledby="account-h">
+  <h2 id="account-h">{% translate "Line by line" %}</h2>
+  {% if page.object_list %}
+  <ul class="list-rows ledger">
+    {% for entry in page %}
+    <li><div class="list-row">
+      <span class="list-row__main">
+        <span class="list-row__title">{% if entry.kind == "opening" %}{% translate "Amount owed at the start" %}{% elif entry.kind == "receipt" %}{% if can_open_receipts %}<a href="{% url 'purchasing:receipt_detail' entry.receipt.public_id %}">{% translate "Goods received" %} <span translate="no">{{ entry.receipt.number }}</span></a>{% else %}{% translate "Goods received" %} <span translate="no">{{ entry.receipt.number }}</span>{% endif %}{% else %}<a href="{% url 'purchasing:payment_detail' entry.payment.public_id %}">{% translate "Payment" %}: {{ entry.payment.get_mode_display }}</a>{% endif %}{% if entry.is_undone %} <span class="tag tag--neutral">{% icon "undo-2" %}{% translate "Undone" %}</span>{% endif %}</span>
+        <span class="list-row__meta">{% if entry.day %}{{ entry.day|date:"d/m/Y" }}{% endif %}{% if entry.receipt.bill_number %} · {% blocktranslate with number=entry.receipt.bill_number %}Bill {{ number }}{% endblocktranslate %}{% endif %}{% if entry.payment.reference %} · <span translate="no">{{ entry.payment.reference }}</span>{% endif %}{% if entry.receipt.order %} · <span translate="no">{{ entry.receipt.order.number }}</span>{% elif entry.payment.order %} · <span translate="no">{{ entry.payment.order.number }}</span>{% endif %}</span>
+      </span>
+      <span class="list-row__end">
+        {% if entry.is_undone %}{% if entry.change is not None %}<s class="num meta">{{ entry.change|inr|cut:"-" }}</s>{% endif %}{% elif entry.change is None %}<span class="tag tag--warn">{% icon "triangle-alert" %}{% translate "No amount" %}</span>{% else %}<b class="num">{% if entry.change < 0 %}−{% else %}+{% endif %}{{ entry.change|inr|cut:"-" }}</b>{% endif %}
+        <span class="meta">{% translate "Due" %}: {% include "purchasing/due.html" with due=entry.balance %}</span>
+      </span>
+    </div></li>
+    {% endfor %}
+  </ul>
+{% if page.has_other_pages %}
+<nav class="pagination section" aria-label="{% translate 'Pages' %}">
+  {% if page.has_previous %}<a class="button" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number }}">{% icon "arrow-left" %}<span>{% translate "Previous" %}</span></a>{% endif %}
+  <span>{% blocktranslate with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a class="button" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.next_page_number }}"><span>{% translate "Next" %}</span>{% icon "chevron-right" %}</a>{% endif %}
+</nav>
+{% endif %}
+  {% else %}
+  <p>{% translate "Nothing here yet. Bills of goods received and payments are listed as they come." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -109,6 +109,7 @@ def _orders(business, supplier):
     shared = orders.mark_sent(order=shared, by=None, can_approve=True)
     sharing.make_link(order=shared, by=None)
     partly, receipt, undone = _receipts(business, supplier, cement, pipe)
+    payment = _payments(business, supplier, partly)
     return {
         "draft": draft.public_id,
         "sent": sent.public_id,
@@ -116,6 +117,7 @@ def _orders(business, supplier):
         "partly": partly.public_id,
         "receipt": receipt.public_id,
         "undone": undone.public_id,
+        "payment": payment.public_id,
         "item": cement.public_id,
     }
 
@@ -149,6 +151,22 @@ def _receipts(business, supplier, cement, pipe):
     )
     undone = receiving.undo_receipt(receipt=undone, by=None, reason="Typed on the wrong supplier")
     return order, receipt, undone
+
+
+def _payments(business, supplier, order):
+    """Part of an order paid by UPI, an undone payment, and one supplier paid in advance."""
+    from apps.purchasing import payments
+    from apps.suppliers.tests.factories import make_supplier
+
+    shared = {"business": business, "by": None}
+    payment = payments.record_payment(
+        supplier=supplier, amount=D("6000"), mode="upi", order=order, reference="UTR 4417", **shared
+    )
+    wrong = payments.record_payment(supplier=supplier, amount=D("60000"), mode="cash", **shared)
+    payments.undo_payment(payment=wrong, by=None, reason="One zero too many")
+    rana = make_supplier(business, name="Rana Cement Agency")
+    payments.record_payment(supplier=rana, amount=D("2500"), mode="cheque", **shared)
+    return payment
 
 
 def _bill_photo():
@@ -195,6 +213,13 @@ PAGES = {
     "receipt-undone": "/receipts/{undone}/",
     "receipt-bill": "/receipts/{receipt}/bill/",
     "receipt-undo": "/receipts/{receipt}/undo/",
+    "payments": "/payments/",
+    "payments-all": "/payments/all/",
+    "payment-pick-supplier": "/payments/new/",
+    "payment-new": "/payments/new/?order={partly}",
+    "payment": "/payments/{payment}/",
+    "payment-undo": "/payments/{payment}/undo/",
+    "supplier-account": "/payments/account/{supplier}/",
 }
 
 

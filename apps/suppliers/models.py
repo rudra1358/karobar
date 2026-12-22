@@ -1,7 +1,7 @@
 """Suppliers: who the business buys from (brief 7 and 8.4).
 
-What a supplier owes or is owed comes later (purchasing): the amount due is the opening
-balance, plus goods received, minus payments. Only the opening balance is stored here,
+What a supplier is owed is worked out in apps/purchasing/payments.py: the opening balance,
+plus the bills of goods received, minus payments. Only the opening balance is stored here,
 for what was owed on the day the business started using the app.
 """
 

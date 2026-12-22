@@ -117,6 +117,20 @@
 </section>
 {% endif %}
 
+{% if money and money.status != "none" or money.no_amount or money and can_receive %}
+<section class="section narrow" aria-labelledby="money-h">
+  <h2 id="money-h">{% translate "Payment" %}</h2>
+  <p>{% include "purchasing/payment_tag.html" with status=money.status %}</p>
+  <dl class="facts section-tight">
+    <dt>{% translate "Bills of what came" %}</dt><dd>{{ money.billed|inr }}</dd>
+    <dt>{% translate "Paid for this order" %}</dt><dd>{{ money.paid|inr }}</dd>
+    {% if money.due > 0 %}<dt>{% translate "Still to pay" %}</dt><dd>{{ money.due|inr }}</dd>{% endif %}
+  </dl>
+  {% if money.no_amount %}<p class="meta section-tight">{% blocktranslate count counter=money.no_amount %}{{ counter }} receipt has no bill amount yet, so it isn't counted here.{% plural %}{{ counter }} receipts have no bill amount yet, so they aren't counted here.{% endblocktranslate %}</p>{% endif %}
+  {% if can_pay %}<div class="button-row section-tight"><a class="button" href="{% url 'purchasing:payment_new' %}?order={{ order.public_id }}">{% icon "wallet" %}<span>{% translate "Record a payment" %}</span></a></div>{% endif %}
+</section>
+{% endif %}
+
 {% if order.notes or order.terms %}
 <section class="section" aria-labelledby="notes-h">
   <h2 id="notes-h">{% translate "Notes and terms" %}</h2>

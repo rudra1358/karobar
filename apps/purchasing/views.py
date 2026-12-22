@@ -32,7 +32,7 @@ from apps.inventory.models import Item, Location
 from apps.suppliers.models import Supplier
 from apps.suppliers.views import find as find_suppliers
 
-from . import editor, orders, pdf, sharing
+from . import editor, orders, payments, pdf, sharing
 from .forms import FilterForm, OrderForm, ReasonForm
 from .models import FINISHED_STATUSES, OPEN_STATUSES, SENT_STATUSES, OrderStatus, PurchaseOrder
 
@@ -116,10 +116,13 @@ def order_list(request: HttpRequest) -> HttpResponse:
 # --- Making and changing an order ------------------------------------------------------------
 
 
-def _pick_supplier(request, order=None, *, receiving: bool = False) -> HttpResponse:
-    """Step 1 of a new order, or of goods without an order: who is the supplier?"""
+def _pick_supplier(request, order=None, *, purpose: str = "") -> HttpResponse:
+    """Step 1 of a new order, of goods without an order (purpose="receive") and of a
+    payment (purpose="pay"): which supplier?"""
     query = request.GET.get("q", "").strip()[:100]
     found = find_suppliers(request.business, query, language=get_language() or "en")
+    if purpose == "pay":
+        found = payments.with_due(found, request.business)
     context = {
         "order": order,
         "query": query,
@@ -129,7 +132,8 @@ def _pick_supplier(request, order=None, *, receiving: bool = False) -> HttpRespo
         .filter(is_archived=False)
         .exists(),
         "can_add": _can(request, "suppliers.manage"),
-        "receiving": receiving,
+        "receiving": purpose == "receive",
+        "paying": purpose == "pay",
     }
     if request.headers.get("HX-Request"):
         return render(request, "purchasing/pick_supplier.html#results", context)
@@ -491,6 +495,10 @@ def order_detail(request: HttpRequest, public_id) -> HttpResponse:
         "share": sharing.page_context(request, order),
         "can_receive": _can(request, "purchasing.receive") and status in SENT_STATUSES,
         "received": recent_receipts(request, order=order),
+        "money": payments.order_money(order)
+        if order.number and _can(request, "payments.view")
+        else None,
+        "can_pay": _can(request, "payments.manage") and status != OrderStatus.CANCELLED,
         "pdf_name": pdf.file_name(order),
     }
     return render(request, "purchasing/order_detail.html", context)

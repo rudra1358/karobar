@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Payments" %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block heading %}{% translate "Payments" %}{% endblock %}
+{% block primary_action %}{% if can_pay %}<a class="button button--primary" href="{% url 'purchasing:payment_new' %}">{% icon "plus" %}<span>{% translate "Record a payment" %}</span></a>{% endif %}{% endblock %}
+{% block content %}
+<section class="section-tight" aria-labelledby="owed-h">
+  <h2 id="owed-h">{% translate "You owe suppliers" %}</h2>
+  <p class="stock-total"><b class="num">{{ totals.owed|inr }}</b></p>
+  {% if no_amount %}<p class="callout callout--warning" role="note">{% icon "triangle-alert" %}<span>{% blocktranslate count counter=no_amount %}{{ counter }} receipt has no bill amount yet, so it isn't counted here.{% plural %}{{ counter }} receipts have no bill amount yet, so they aren't counted here.{% endblocktranslate %}</span></p>{% endif %}
+  {% if page.object_list %}
+  <ul class="list-rows section-tight">
+    {% for supplier in page %}
+    <li>
+      <a class="list-row" href="{% url 'purchasing:supplier_account' supplier.public_id %}">
+        <span class="list-row__main"><span class="list-row__title" lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</span>{% if supplier.payment_days is not None %}<span class="list-row__meta">{% blocktranslate count days=supplier.payment_days %}Pays in {{ days }} day{% plural %}Pays in {{ days }} days{% endblocktranslate %}</span>{% endif %}</span>
+        <span class="list-row__end"><span class="num">{{ supplier.due|inr }}</span></span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+{% if page.has_other_pages %}
+<nav class="pagination section" aria-label="{% translate 'Pages' %}">
+  {% if page.has_previous %}<a class="button" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number }}">{% icon "arrow-left" %}<span>{% translate "Previous" %}</span></a>{% endif %}
+  <span>{% blocktranslate with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a class="button" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.next_page_number }}"><span>{% translate "Next" %}</span>{% icon "chevron-right" %}</a>{% endif %}
+</nav>
+{% endif %}
+  {% else %}
+  <p>{% translate "Nothing is due. When goods come, their bills are added up here." %}</p>
+  {% endif %}
+</section>
+
+{% if advances %}
+<section class="section" aria-labelledby="advance-h">
+  <h2 id="advance-h">{% translate "Paid in advance" %}</h2>
+  <ul class="list-rows">
+    {% for supplier in advances %}
+    <li><a class="list-row" href="{% url 'purchasing:supplier_account' supplier.public_id %}"><span class="list-row__main"><span class="list-row__title" lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</span></span><span class="list-row__end">{% include "purchasing/due.html" with due=supplier.due %}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if recent %}
+<section class="section" aria-labelledby="recent-h">
+  <h2 id="recent-h">{% translate "Latest payments" %}</h2>
+  {% include "purchasing/payment_rows.html" with payments=recent %}
+  <p class="section-tight"><a href="{% url 'purchasing:payment_list' %}">{% translate "See all payments" %}</a></p>
+</section>
+{% endif %}
+{% endblock %}

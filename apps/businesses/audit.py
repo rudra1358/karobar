@@ -81,6 +81,8 @@ ACTIONS = {
     "receipt.created": _("Received goods: %(target)s"),
     "receipt.bill_changed": _("Changed the bill details of %(target)s"),
     "receipt.undone": _("Undid the goods receipt %(target)s"),
+    "payment.created": _("Recorded a payment: %(target)s"),
+    "payment.undone": _("Undid the payment %(target)s"),
     "order.cancelled": _("Cancelled the order %(target)s"),
     "order.closed": _("Closed the order %(target)s short"),
 }
@@ -146,6 +148,7 @@ _FIELD_LABELS = {
     "order_total": _("Order total"),
     "revision": _("Revision"),
     "order_number": _("Order number"),
+    "payment_mode": _("How it was paid"),
     "lines": _("Items"),
     "over_reason": _("Why more came than was ordered"),
     "bill_number": _("Bill or challan number"),
@@ -201,6 +204,10 @@ def _show(field: str, value) -> str:
         return str(state.name)
     if field in ("po_approval_limit", "opening_balance", "order_total", "bill_amount"):
         return format_inr(value)
+    if field == "payment_mode":
+        from apps.purchasing.models import PaymentMode
+
+        return str(dict(PaymentMode.choices).get(value, value))
     if field == "registration":
         from apps.suppliers.models import Registration
 

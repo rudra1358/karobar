@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n core tz %}
+{% block title %}{% translate "Payment" %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:dues' %}">{% icon "arrow-left" %}<span>{% translate "Payments" %}</span></a>{% endblock %}
+{% block heading %}{% blocktranslate with amount=payment.amount|inr %}Payment of {{ amount }}{% endblocktranslate %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% if payment.is_undone %}<p class="callout callout--warning" role="note">{% icon "undo-2" %}<span>{% timezone zone %}{% blocktranslate with date=payment.undone_at|date:"d/m/Y" %}Undone on {{ date }}: this payment doesn't count.{% endblocktranslate %}{% endtimezone %}{% if payment.undone_by %} {{ payment.undone_by.full_name }}:{% endif %} {{ payment.undo_reason }}</span></p>{% endif %}
+  <dl class="facts">
+    <dt>{% translate "Supplier" %}</dt><dd lang="{{ payment.supplier.name|lang_of }}">{{ payment.supplier.name }}</dd>
+    <dt>{% translate "Date paid" %}</dt><dd>{{ payment.paid_date|date:"d/m/Y" }}</dd>
+    <dt>{% translate "How it was paid" %}</dt><dd>{{ payment.get_mode_display }}</dd>
+    {% if payment.order %}<dt>{% translate "Order" %}</dt><dd>{% if can_open_order %}<a href="{% url 'purchasing:order_detail' payment.order.public_id %}" translate="no">{{ payment.order.number }}</a>{% else %}<span translate="no">{{ payment.order.number }}</span>{% endif %}</dd>{% endif %}
+    {% if payment.reference %}<dt>{% translate "Reference" %}</dt><dd translate="no">{{ payment.reference }}</dd>{% endif %}
+    {% if payment.note %}<dt>{% translate "Note" %}</dt><dd>{{ payment.note }}</dd>{% endif %}
+    {% if payment.created_by %}<dt>{% translate "Recorded by" %}</dt><dd>{{ payment.created_by.full_name }}</dd>{% endif %}
+    <dt>{% translate "Due to this supplier now" %}</dt><dd>{% include "purchasing/due.html" with due=supplier.due %}</dd>
+  </dl>
+  <div class="button-row section">
+    <a class="button" href="{% url 'purchasing:supplier_account' supplier.public_id %}">{% icon "file-text" %}<span>{% translate "See the account" %}</span></a>
+    {% if can_undo %}<a class="button button--danger" href="{% url 'purchasing:payment_undo' payment.public_id %}">{% translate "Undo payment" %}</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

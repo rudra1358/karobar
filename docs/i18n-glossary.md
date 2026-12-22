@@ -21,6 +21,8 @@
 | approval | Approval | મંજૂરી | मंज़ूरी | |
 | payment | Payment | પેમેન્ટ | पेमेंट | Alt: ચુકવણી / भुगतान (formal) |
 | due | Amount due | બાકી રકમ | बकाया राशि | Alt: લેણું / उधार (from whose side?) |
+| advance | Paid in advance | ઍડવાન્સ | एडवांस | |
+| account | A supplier's account | હિસાબ | हिसाब | Alt: ખાતું / खाता |
 | bill | Bill | બિલ | बिल | |
 | challan | Challan (delivery note) | ચલણ | चालान | The paper that comes with the goods when the bill comes later |
 | goods_receipt | Receipt (of goods) | રસીદ | रसीद | Our record that goods came (GRN). Ask if owners mix it up with a payment receipt |

@@ -1,0 +1,2 @@
+{% load i18n core %}{% comment %}What is owed: "₹500.00", or "₹500.00 in advance" when more was paid than owed.
+Usage: {% include "purchasing/due.html" with due=supplier.due %}{% endcomment %}{% if due < 0 %}<span class="num">{% blocktranslate with amount=due|inr|cut:"-" %}{{ amount }} in advance{% endblocktranslate %}</span>{% else %}<span class="num">{{ due|inr }}</span>{% endif %}

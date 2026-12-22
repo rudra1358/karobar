@@ -59,7 +59,7 @@
         <td>{{ supplier.city }}</td>
         <td><span translate="no">{{ supplier.gstin }}</span></td>
         {% if show_orders %}<td class="num">{% if supplier.open_orders %}<a href="{% url 'purchasing:order_list' %}?supplier={{ supplier.public_id }}">{{ supplier.open_orders }}</a>{% else %}0{% endif %}</td>{% endif %}
-        {% if show_due %}<td class="num">{{ supplier.opening_balance|inr }}</td>{% endif %}
+        {% if show_due %}<td class="num">{% include "purchasing/due.html" with due=supplier.due %}</td>{% endif %}
       </tr>
       {% endfor %}
     </tbody>
@@ -74,7 +74,7 @@
         <span class="list-row__title" lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</span>
         <span class="list-row__meta">{% if supplier.city %}{{ supplier.city }}{% endif %}{% if supplier.city and supplier.phone %} · {% endif %}{% if supplier.phone %}{{ supplier.phone|phone }}{% endif %}{% if show_orders and supplier.open_orders %} · {% blocktranslate count counter=supplier.open_orders %}{{ counter }} open order{% plural %}{{ counter }} open orders{% endblocktranslate %}{% endif %}</span>
       </span>
-      {% if show_due %}<span class="list-row__end">{{ supplier.opening_balance|inr }}</span>{% endif %}
+      {% if show_due %}<span class="list-row__end">{% include "purchasing/due.html" with due=supplier.due %}</span>{% endif %}
     </a>
   </li>
   {% endfor %}
