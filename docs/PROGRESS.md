@@ -1,10 +1,10 @@
 # Progress
 
-_Last updated: 2026-12-22 (Phase 3 built; waiting for Rudra's review)_
+_Last updated: 2026-12-22 (Phase 3 done; Phase 4 planning)_
 
 ## Current phase
 
-**Phase 3: Items and stock. All ten steps built, waiting for Rudra's review.** Plan approved by Rudra on 2026-12-22 (decisions D-037 to D-042). One review at the end of the phase, like Phase 2: each step was pushed with CI green. Decisions D-043 to D-048 were made during the build and are marked "Tell Rudra".
+**Phase 3: Items and stock. Done: reviewed by Rudra on 2026-12-22.** Plan approved by Rudra on 2026-12-22 (decisions D-037 to D-042). One review at the end of the phase, like Phase 2: each step was pushed with CI green. Decisions D-043 to D-048, made during the build, were confirmed in the review.
 
 Steps:
 1. ✅ Foundations: GST rates as data (`apps/gst/models.py`, seeded per D-018), HSN check, search text normalising (`apps/core/search.py`), the `qty` filter, document numbers (`apps/businesses/numbering.py`), the double-submit guard (`apps/businesses/idempotency.py`), `Business.allow_negative_stock`.
@@ -77,7 +77,7 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
 - **Demo data:** put a password (10+ characters) in `DEV_SEED_PASSWORD` in `.env`, then `docker compose run --rm web python manage.py seed_dev_data`.
 
 ## Next steps
-1. **Rudra reviews Phase 3**: try `docs/learning/phase-3-demo.md`, and confirm or change the assumed decisions D-043 to D-048 (Pillow CVE ignore, Low/Out rule, stock pages, export, import, setup). Then Phase 4 (suppliers and purchase orders) starts with `/plan`.
+1. **Phase 4: suppliers and purchase orders.** Plan first, then wait for Rudra's approval.
 2. Optional Phase 3 exercises in `docs/learning/phase-3-stock.md`, on `exercise/*` branches.
 3. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 

@@ -367,7 +367,7 @@ Everything else stays as in the brief.
 - Pillow 13.0.0, the newest release on 2026-12-22, has no fixed version yet. The flaw crashes the process when `ImageMath` divides or takes the modulo of a crafted 32-bit TIFF image by −1.
 - We never call `ImageMath` (Pillow is used by WeasyPrint for PDFs, and by photo resizing from Phase 5). So CI and the local command ignore this one ID: `pip-audit --ignore-vuln CVE-2026-137940`.
 - **Remove the flag** as soon as Pillow publishes a fix (Dependabot will open the update), and before the first deploy at the latest.
-- **Status:** Accepted (Claude, 2026-12-22). Tell Rudra.
+- **Status:** Accepted (Claude, 2026-12-22); confirmed by Rudra in the Phase 3 review, 2026-12-22.
 
 ## D-044 · When an item counts as "Low" or "Out of stock"; adding an item with its stock
 - **Out of stock:** the item's total across all locations is 0 or less. This includes an item that has never had stock, so a newly added item without opening stock shows in the "Low or out of stock" filter.
@@ -376,7 +376,7 @@ Everything else stays as in the brief.
 - **Adding an item** can record how many are in stock today ("In stock now"). It's saved as opening stock at the main location, valued at the usual purchase price if one is given, in the same transaction as the item. The box is shown only to people who may record stock (`stock.adjust`).
 - **Archiving an item that still has stock** is allowed: it leaves the list and the forms, its stock stays in the ledger, and restoring brings it back as it was. Reports (Phase 7) decide whether to count archived stock.
 - Number boxes accept "1,25,000", "₹ 395.50" and Gujarati or Devanagari digits (`apps/core/forms.NumberField`).
-- **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 5). Tell Rudra.
+- **Status:** Accepted (Claude, 2026-12-22, Phase 3 step 5); confirmed by Rudra in the Phase 3 review, 2026-12-22.
 
 ## D-045 · How the stock pages work
 - Stock in, Stock out, Correct count and Move stock each need an item. From the item's page the item comes with the link; from Home's quick actions the page first asks "Which item?" (a search whose results update as you type with htmx, and that still works as a plain form without JavaScript).
@@ -385,7 +385,7 @@ Everything else stays as in the brief.
 - **Undo** (people with `stock.count`) asks for confirmation and an optional reason, then adds cancelling entries (D-040). An undo can't be undone, an entry is undone once, and a transfer is undone whole.
 - After each entry the message says what was recorded and what is in stock now ("Recorded 10 pcs in. In stock now: 24 pcs.").
 - A stock call made inside another transaction (Phase 4's receiving) gets its own savepoint, so a refused entry leaves nothing behind, not even its form key.
-- **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 6). Tell Rudra.
+- **Status:** Accepted (Claude, 2026-12-22, Phase 3 step 6); confirmed by Rudra in the Phase 3 review, 2026-12-22.
 
 ## D-046 · Downloading the items list
 - **Excel (.xlsx) and CSV**, from links under the items list. The file has the list's filters and search, all pages, and the same columns the person may see on the page: no quantities without `stock.view`, no prices or values without `prices.purchase.view`.
@@ -393,7 +393,7 @@ Everything else stays as in the brief.
 - Numbers are plain numbers (no ₹, no commas) so they can be added up; Excel cells get number formats.
 - **Formula safety:** text starting with `=`, `+`, `-`, `@`, a tab or a line break gets a leading apostrophe in CSV, and is stored as text (never a formula) in Excel.
 - CSV is UTF-8 with a byte-order mark, so Excel shows Gujarati and Hindi correctly.
-- **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 7). Tell Rudra.
+- **Status:** Accepted (Claude, 2026-12-22, Phase 3 step 7); confirmed by Rudra in the Phase 3 review, 2026-12-22.
 
 ## D-047 · Importing items and opening stock
 - **Two kinds of import**, each with its own Excel template: *new items* (with an optional "In stock now" column that becomes opening stock at the main location, at the purchase price), and *opening stock* for items already in the list (by code or name, at any location, with an optional cost per unit). Importing needs `items.manage`; opening stock also needs `stock.adjust`.
@@ -405,11 +405,11 @@ Everything else stays as in the brief.
 - **Runs once:** the job row is locked, so a second tap on Confirm adds nothing. Each row is added in its own savepoint: a row that fails at that moment (someone added the same item after the preview) is skipped with "Not added: …", without undoing the others.
 - **Language of row problems:** they are written in the uploader's language when the file is checked, and saved with the job; someone reading the preview in another language sees them in the uploader's language. Column names, buttons and counts follow the reader.
 - **Audit:** one "Imported items from items.xlsx" event with rows added and skipped, plus the usual event for each item and each opening stock entry.
-- **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 8). Tell Rudra.
+- **Status:** Accepted (Claude, 2026-12-22, Phase 3 step 8); confirmed by Rudra in the Phase 3 review, 2026-12-22.
 
 ## D-048 · Units and items in first-login setup
 - The wizard now has four steps: business details → **language and units** → **add your items** → invite your team. Every step can still be skipped or left for later (D-027).
 - **Units:** all standard units start ticked. Unticked ones are archived, not deleted, and can be brought back from this step or the Units page. At least one must stay ticked. An item that already uses an unticked unit keeps it.
 - **Add your items:** up to five rows of name, unit and "In stock now", all added together or none (a row with a problem shows it and nothing is saved). A double tap adds them once. A link offers the Excel import instead; once the business has any item, the step counts as done and the wizard moves on.
 - **Checklist:** "Choose the language and the units you use" counts as done only after units were chosen, so owners who finished setup before Phase 3, and owners who set the language on the Settings page, still see it. "Add the items you keep in stock" is done as soon as the business has an item, however it was added.
-- **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 9). Tell Rudra.
+- **Status:** Accepted (Claude, 2026-12-22, Phase 3 step 9); confirmed by Rudra in the Phase 3 review, 2026-12-22.
