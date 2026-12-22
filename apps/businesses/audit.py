@@ -68,6 +68,16 @@ ACTIONS = {
     "supplier.archived": _("Archived the supplier %(target)s"),
     "supplier.restored": _("Restored the supplier %(target)s"),
     "import.suppliers": _("Imported suppliers from %(target)s"),
+    "order.created": _("Made a draft order: %(target)s"),
+    "order.changed": _("Changed the order %(target)s"),
+    "order.revised": _("Revised the order %(target)s"),
+    "order.deleted": _("Deleted the draft order %(target)s"),
+    "order.submitted": _("Sent the order %(target)s for approval"),
+    "order.approved": _("Approved the order %(target)s"),
+    "order.sent_back": _("Sent back the order %(target)s"),
+    "order.sent": _("Sent the order %(target)s to the supplier"),
+    "order.cancelled": _("Cancelled the order %(target)s"),
+    "order.closed": _("Closed the order %(target)s short"),
 }
 
 _SECRET_WORDS = ("password", "token", "secret", "otp", "recovery")
@@ -128,6 +138,9 @@ _FIELD_LABELS = {
     "item_name": _("Item name"),
     "supplier_name": _("Supplier name"),
     "preferred_supplier": _("Usual supplier"),
+    "order_total": _("Order total"),
+    "revision": _("Revision"),
+    "reason": _("Reason"),
     "contact_person": _("Contact person"),
     "whatsapp": _("WhatsApp number"),
     "registration": _("GST registration"),
@@ -174,7 +187,7 @@ def _show(field: str, value) -> str:
         return str(SystemRole.LABELS[value])
     if field == "state" and (state := get_state(value)):
         return str(state.name)
-    if field in ("po_approval_limit", "opening_balance"):
+    if field in ("po_approval_limit", "opening_balance", "order_total"):
         return format_inr(value)
     if field == "registration":
         from apps.suppliers.models import Registration

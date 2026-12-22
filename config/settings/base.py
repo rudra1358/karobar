@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "apps.businesses",
     "apps.suppliers",
     "apps.inventory",
+    "apps.purchasing",
     "apps.operator",
 ]
 

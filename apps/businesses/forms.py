@@ -24,6 +24,7 @@ AREAS = [
     ("stock", _("Stock")),
     ("location", _("Locations")),
     ("supplier", _("Suppliers")),
+    ("order", _("Purchase orders")),
 ]
 
 # Areas whose actions don't all start with "<area>.": items include units, categories and
