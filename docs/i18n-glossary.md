@@ -45,3 +45,17 @@
 | two_step | Two-step sign-in | બે-પગલાં સાઇન ઇન | दो-चरण साइन इन | Never "2FA" or "OTP" in the UI (D-036). Ask if "બે-સ્ટેપ / टू-स्टेप" reads better |
 | recovery_codes | Recovery codes | રિકવરી કોડ | रिकवरी कोड | |
 | turn_off | Turn off (a person) | બંધ કરો | बंद करें | Not "delete": their history stays |
+| unit | Unit (kg, pieces…) | એકમ | इकाई | Added in Phase 3. Alt: યુનિટ / यूनिट (loanword) |
+| pieces | Pieces (pcs) | નંગ | नग | The default unit |
+| category | Category | કેટેગરી | कैटेगरी | Alt: પ્રકાર / प्रकार |
+| location | Location (shop, godown) | જગ્યા | जगह | Alt: સ્થળ / स्थान (formal) |
+| opening_stock | Opening stock | શરૂઆતનો સ્ટોક | शुरुआती स्टॉक | What was on the shelf on day one |
+| in_stock_now | In stock now | હાલ સ્ટોકમાં | अभी स्टॉक में | |
+| reorder_level | Reorder level | ફરી ઓર્ડર કરવાનું સ્તર | दोबारा ऑर्डर का स्तर | Long; ask if "ઓછામાં ઓછો સ્ટોક / न्यूनतम स्टॉक" reads better |
+| average_cost | Average cost | સરેરાશ કિંમત | औसत लागत | |
+| move_stock | Move stock (between locations) | સ્ટોક ખસેડો | स्टॉक ले जाएँ | Not "transfer" in the UI |
+| undo_entry | Undo entry | નોંધ રદ કરો | एंट्री रद्द करें | The entry stays; a new one cancels it. gu uses નોંધ, hi uses एंट्री: pick one style |
+| archive | Archive | આર્કાઇવ કરો | आर्काइव करें | Not "delete": history stays. Ask if "હટાવો / हटाएँ" is clearer |
+| import_file | Import from Excel | Excel માંથી લાવો | Excel से लाएँ | |
+| row | Row (of a file) | લાઇન | लाइन | Alt: હરોળ / पंक्ति (formal) |
+| template_file | Template | ટેમ્પ્લેટ | टेम्पलेट | The empty Excel file to fill in |

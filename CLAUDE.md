@@ -24,6 +24,8 @@ docker compose run --rm migrate                 # compile translations + migrate
 docker compose run --rm web python manage.py makemigrations
 docker compose run --rm web python manage.py makemessages -l gu -l hi   # our override skips .venv/docs/tools and fuzzy guesses (D-035)
 docker compose run --rm web python manage.py export_translation_review   # CSV for native reviewers
+docker compose run --rm web python manage.py seed_dev_data   # a made-up demo business with items and stock (DEBUG only; DEV_SEED_PASSWORD in .env)
+docker compose run --rm web python manage.py check_stock     # stock balances vs. the ledger; --fix repairs
 docker compose run --rm web python tools/build_fonts.py                  # rebuild static/fonts/
 docker compose exec web python manage.py createsuperuser --noinput       # the operator account, from DJANGO_SUPERUSER_* in .env; /operator/ asks them to set up two-step sign-in
 docker compose exec web python manage.py reset_2fa "+91 98765 43210"     # someone lost their phone and recovery codes: check who is asking first

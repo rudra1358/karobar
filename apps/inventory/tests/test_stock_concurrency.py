@@ -109,3 +109,24 @@ def test_a_double_tap_at_the_same_moment_saves_once(business):
     assert _level(business, item, main) == D(4)
     with scope(business=business):
         assert StockMovement.objects.filter(item=item).count() == 1
+
+
+def test_confirming_an_import_twice_at_the_same_moment_adds_once(business):
+    """Two taps on "Add 2 items" arrive together: the job row lock makes the second wait,
+    then find the job already done."""
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from apps.inventory import importing
+
+    upload = SimpleUploadedFile("items.csv", b"Item name,Unit,In stock now\nRice,kg,5\nDal,kg,3\n")
+    job = importing.create_job(business=business, by=None, kind="items", upload=upload)
+
+    def confirm():
+        return importing.confirm(business=business, by=None, job=job).added_count
+
+    outcomes = run_at_once(confirm, confirm)
+    assert sorted(outcomes) == [2, 2]  # both see the finished job; it ran once
+    with scope(business=business):
+        assert Item.objects.filter(business=business).count() == 2
+        assert StockMovement.objects.filter(business=business).count() == 2
+    assert find_mismatches(business) == []

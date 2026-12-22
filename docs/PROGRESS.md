@@ -1,10 +1,10 @@
 # Progress
 
-_Last updated: 2026-12-22 (Phase 3, step 9 of 10)_
+_Last updated: 2026-12-22 (Phase 3 built; waiting for Rudra's review)_
 
 ## Current phase
 
-**Phase 3: Items and stock. In progress.** Plan approved by Rudra on 2026-12-22 (decisions D-037 to D-042). One review at the end of the phase, like Phase 2: each step is pushed with CI green.
+**Phase 3: Items and stock. All ten steps built, waiting for Rudra's review.** Plan approved by Rudra on 2026-12-22 (decisions D-037 to D-042). One review at the end of the phase, like Phase 2: each step was pushed with CI green. Decisions D-043 to D-048 were made during the build and are marked "Tell Rudra".
 
 Steps:
 1. ✅ Foundations: GST rates as data (`apps/gst/models.py`, seeded per D-018), HSN check, search text normalising (`apps/core/search.py`), the `qty` filter, document numbers (`apps/businesses/numbering.py`), the double-submit guard (`apps/businesses/idempotency.py`), `Business.allow_negative_stock`.
@@ -16,7 +16,19 @@ Steps:
 7. ✅ Download the items list as Excel or CSV, with its filters and the reader's columns (`apps/inventory/export.py`, D-046).
 8. ✅ Import items or opening stock from Excel or CSV: template in the reader's language, a preview with each bad row's problem, confirm once, bad rows to download (`apps/inventory/importing.py`, `import_views.py`, D-047). defusedxml protects the Excel reader.
 9. ✅ First-login setup has four steps: units join the language step, and a new "Add your items" step takes up to five items or points to the import. The checklist reopens both for owners who finished setup earlier (D-048).
-10. Browser tests, learning doc, demo script.
+10. ✅ The stock journey in a real browser (`tests/e2e/test_stock_journey.py`), `docs/learning/phase-3-stock.md` (concepts, a request trace of a stock out, the average-cost formula, the lock order, common errors, exercises), `docs/learning/phase-3-demo.md`, the `seed_dev_data` command, and Phase 3 glossary terms.
+
+## Phase 3 exit check (brief Section 16: "stock tests pass, including concurrency; import reports bad rows clearly")
+- **Stock tests, including concurrency:** `test_stock.py` (balances, average cost, negative stock, whole-number units, undo, counts) and `test_stock_concurrency.py` (real parallel transactions: two stock outs that together exceed stock, two stock ins, opposite moves, a first-ever movement race, a double submit, a double import confirm, and a random sequence that `check_stock` then finds consistent).
+- **The ledger can't be edited:** a PostgreSQL trigger refuses UPDATE and DELETE on stock movements; undo is a new entry.
+- **Import reports bad rows clearly:** each bad row is listed with the column and what to do ("Unit: “kgs” isn't one of your units. Use one of: …"), skipped on confirm, and downloadable with a Problem column. Confirm runs once.
+- **Isolation:** `tests/url_registry.py` now lists 76 URLs (6 public, 8 for any signed-in person, 8 operator-only, 26 tenant pages with a permission, 28 tenant object pages). Every one gets the generated anonymous / wrong-role / other-business tests.
+- **Browser tests:** the Phase 2 journey now goes through the units and items setup steps. The stock journey covers: owner adds an item → stock in → staff in Hindi records stock out and sees no ₹ → count correction → a godown and a move → an import with a bad row. Every stock page is checked in en/gu/hi at 360 and 1280 px for sideways scrolling, 44 px targets, axe and console/CSP errors.
+- **Tests and checks:**
+  - 1,210 tests pass in Docker, including 243 browser tests; none skipped;
+  - `makemigrations --check` is clean; `check --deploy` with production settings: "no issues (1 silenced)";
+  - pre-commit is clean; pip-audit: no known vulnerabilities (1 ignored, D-043); CI is green on every Phase 3 push (step 6's run was cancelled by step 7's, which passed with it).
+  - `seed_dev_data` builds a demo business that `check_stock` finds consistent (tested).
 
 **Phase 2** (accounts, businesses, team, permissions) is done: reviewed by Rudra on 2026-12-22.
 
@@ -62,10 +74,12 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
 - Install the git hook once, so checks run before each commit: `uv run pre-commit install`.
 - **Operator account:** `docker compose exec web python manage.py createsuperuser --noinput` (from `DJANGO_SUPERUSER_*` in `.env`). Sign in at `/sign-in/`; `/operator/` then asks you to set up two-step sign-in. Keep the recovery codes somewhere safe.
 - After pulling changes that add a package, rebuild: `docker compose up --build`. Step 8 added defusedxml, so rebuild once.
+- **Demo data:** put a password (10+ characters) in `DEV_SEED_PASSWORD` in `.env`, then `docker compose run --rm web python manage.py seed_dev_data`.
 
 ## Next steps
-1. Phase 3 step 10: the stock browser journey, `docs/learning/phase-3-stock.md`, `phase-3-demo.md`, a `seed_dev_data` command, glossary and the phase exit check.
-2. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
+1. **Rudra reviews Phase 3**: try `docs/learning/phase-3-demo.md`, and confirm or change the assumed decisions D-043 to D-048 (Pillow CVE ignore, Low/Out rule, stock pages, export, import, setup). Then Phase 4 (suppliers and purchase orders) starts with `/plan`.
+2. Optional Phase 3 exercises in `docs/learning/phase-3-stock.md`, on `exercise/*` branches.
+3. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 
 ## Open questions for Rudra
 None block Phase 3. Most matter before pilots or the first deploy. Question 4 (more than one location) no longer blocks: Phase 3 builds locations either way, hidden until a business adds a second one.
