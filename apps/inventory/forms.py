@@ -133,6 +133,32 @@ class UnitChoiceField(forms.ModelChoiceField):
         return obj.label if obj.short == obj.label else f"{obj.label} ({obj.short})"
 
 
+class UnitMultipleChoiceField(forms.ModelMultipleChoiceField):
+    def label_from_instance(self, obj: Unit) -> str:
+        return obj.label if obj.short == obj.label else f"{obj.label} ({obj.short})"
+
+
+class UnitsForm(forms.Form):
+    """First-login setup: tick the units the business uses."""
+
+    units = UnitMultipleChoiceField(
+        label=_("Units you use"),
+        help_text=_("Only these are offered when you add an item. You can change them later."),
+        queryset=Unit.objects.none(),
+        to_field_name="public_id",
+        widget=forms.CheckboxSelectMultiple,
+        error_messages={"required": _("Tick at least one unit")},
+    )
+
+    def __init__(self, *args, business, **kwargs):
+        super().__init__(*args, **kwargs)
+        with scope(business=business):
+            units = _units_in_order(Unit.objects.for_business(business))
+            self.fields["units"].queryset = units
+            if not self.is_bound:
+                self.initial["units"] = [u.public_id for u in units if not u.is_archived]
+
+
 class ItemForm(forms.Form):
     """Add or change an item. Without the price permission there is no price box at
     all, so the price can't be seen or changed (D-038)."""
@@ -580,3 +606,46 @@ class ImportForm(forms.Form):
             self.fields["kind"].widget = forms.HiddenInput()
         if not self.is_bound:
             self.initial["kind"] = ImportJob.Kind.ITEMS
+
+
+# --- First-login setup: a few items by hand ---------------------------------------------
+
+
+class QuickItemForm(forms.Form):
+    """One row of the setup step "Add your items". A row left as it was is ignored."""
+
+    name = forms.CharField(
+        label=_("Item name"),
+        max_length=120,
+        widget=forms.TextInput(attrs={"class": "input", "autocomplete": "off"}),
+        error_messages={"required": _("Enter the item's name")},
+    )
+    unit = UnitChoiceField(
+        label=_("Unit"),
+        queryset=Unit.objects.none(),
+        to_field_name="public_id",
+        empty_label=None,
+        widget=forms.Select(attrs={"class": "select"}),
+        error_messages={"invalid_choice": _("Choose a unit from the list")},
+    )
+    opening_quantity = _quantity_field(_("In stock now"), "")
+
+    def __init__(self, *args, business, **kwargs):
+        super().__init__(*args, **kwargs)
+        with scope(business=business):
+            units = _units_in_order(Unit.objects.for_business(business).filter(is_archived=False))
+            first = units.first()
+        self.fields["unit"].queryset = units
+        # The unit starts on the first one (pcs): a row nobody typed in is "unchanged",
+        # so the formset skips it.
+        self.fields["unit"].initial = first.public_id if first else None
+        self.fields["opening_quantity"].hide_optional = True
+
+
+QuickItemFormSet = forms.formset_factory(
+    QuickItemForm, extra=5, max_num=5, absolute_max=5, validate_max=True
+)
+
+
+class QuickItemsForm(OnceForm):
+    """The one-time key for the "Add your items" step (its rows are QuickItemFormSet)."""

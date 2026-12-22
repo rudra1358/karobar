@@ -1,9 +1,11 @@
 """First-login setup for owners (brief Section 8.1), and the "Finish setting up" checklist.
 
-The wizard has three steps, each skippable, with progress saved on the Business:
+The wizard has four steps, each skippable, with progress saved on the Business:
 
     details   business details and "Are you GST registered?"
-    language  the language for WhatsApp messages and documents sent out
+    language  the language for WhatsApp messages and documents sent out, and the units
+              the business uses
+    items     add a few items by hand with how many are in stock, or import a file
     team      invite the team with links shared on WhatsApp
 
 `Business.setup_step` is the next step to show, or "" once the owner has been through
@@ -11,8 +13,10 @@ the wizard (finished or chose "Do this later"). `Business.setup_done` lists the 
 they completed rather than skipped. After the wizard, Home shows a checklist of the
 steps still to do, until they're all done or the owner hides it.
 
-The brief's "units" and "add items" steps join the wizard in Phase 3, when units and
-items exist (docs/DECISIONS.md).
+Units and items joined in Phase 3 (D-048). Owners who finished the wizard before then
+see "Choose the language and units" and "Add your items" open on the checklist: the
+language step counts as done only once "units" is in `setup_done` too, and the items
+step once the business has an item, however it was added.
 """
 
 from dataclasses import dataclass
@@ -24,17 +28,20 @@ from django_scopes import scope
 
 from .models import Business, Invite, Membership
 
-DETAILS, LANGUAGE, TEAM = "details", "language", "team"
-STEPS = (DETAILS, LANGUAGE, TEAM)
+DETAILS, LANGUAGE, ITEMS, TEAM = "details", "language", "items", "team"
+STEPS = (DETAILS, LANGUAGE, ITEMS, TEAM)
+UNITS = "units"  # not a step of its own: saved in setup_done with LANGUAGE
 
 TITLES: dict[str, Promise] = {
     DETAILS: _("Business details"),
-    LANGUAGE: _("Language"),
+    LANGUAGE: _("Language and units"),
+    ITEMS: _("Add your items"),
     TEAM: _("Invite your team"),
 }
 CHECKLIST_LABELS: dict[str, Promise] = {
     DETAILS: _("Add your business details and GST number"),
-    LANGUAGE: _("Choose the language for messages and documents"),
+    LANGUAGE: _("Choose the language and the units you use"),
+    ITEMS: _("Add the items you keep in stock"),
     TEAM: _("Invite the people who work with you"),
 }
 
@@ -60,10 +67,11 @@ def _after(step: str) -> str:
 
 
 @transaction.atomic
-def complete(business: Business, step: str) -> Business:
-    """The step was done: remember it and move the wizard on."""
-    if step not in business.setup_done:
-        business.setup_done = [*business.setup_done, step]
+def complete(business: Business, step: str, *, also: tuple[str, ...] = ()) -> Business:
+    """The step was done: remember it (and `also`, like UNITS) and move the wizard on."""
+    for done in (step, *also):
+        if done not in business.setup_done:
+            business.setup_done = [*business.setup_done, done]
     return _move_on(business, step)
 
 
@@ -107,11 +115,22 @@ def checklist(business: Business) -> list[ChecklistItem]:
     if business.setup_hidden or wizard_due(business):
         return []
     done = set(business.setup_done)
+    if UNITS not in done:
+        done.discard(LANGUAGE)  # language chosen before units existed (or from Settings)
     if TEAM not in done and _has_team(business):
         done.add(TEAM)  # people joined or were invited from the Team page instead
+    if ITEMS not in done and has_items(business):
+        done.add(ITEMS)  # added from the Items page or an import instead
     if done >= set(STEPS):
         return []
     return [ChecklistItem(step, str(CHECKLIST_LABELS[step]), step in done) for step in STEPS]
+
+
+def has_items(business: Business) -> bool:
+    from apps.inventory.models import Item  # inventory builds on businesses, not the reverse
+
+    with scope(business=business):
+        return Item.objects.for_business(business).exists()
 
 
 def _has_team(business: Business) -> bool:

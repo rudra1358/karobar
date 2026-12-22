@@ -75,10 +75,21 @@ def test_operator_to_owner_to_staff(open_page, staff_cookies):
     check_page(page, "setup-details-gu-phone")
     page.get_by_label(t("gu", "No"), exact=True).check()
     page.get_by_role("button", name=t("gu", "Save and continue")).click()
-    # Step 2: language, already Gujarati.
+    # Step 2: language, already Gujarati, and units (all ticked; untick dozen).
     expect(page.locator("input[name=default_language][value=gu]")).to_be_checked()
+    check_page(page, "setup-language-gu-phone")
+    page.locator("input[name=units]").nth(8).uncheck()
     page.get_by_role("button", name=t("gu", "Save and continue")).click()
-    # Step 3: invite a staff member.
+    # Step 3: two items with how many are in stock.
+    expect(page.locator(".step-count")).to_contain_text("3")
+    page.locator("#id_items-0-name").fill("સિમેન્ટ 53 ગ્રેડ")
+    page.locator("#id_items-0-unit").select_option(index=8)  # bag (dozen is gone now)
+    page.locator("#id_items-0-opening_quantity").fill("40")
+    page.locator("#id_items-1-name").fill("PVC pipe 1 inch")
+    page.locator("#id_items-1-opening_quantity").fill("25")
+    check_page(page, "setup-items-gu-phone")
+    page.get_by_role("button", name=t("gu", "Save and continue")).click()
+    # Step 4: invite a staff member.
     page.get_by_label(t("gu", "Their name")).fill("Ramesh Solanki")
     page.get_by_label(t("gu", "Their mobile number")).fill("98123 00072")
     page.get_by_label(re.compile("^" + t("gu", "Staff") + ":")).check()

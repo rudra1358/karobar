@@ -3,10 +3,11 @@ One form field: label, hint, error, input (GOV.UK order).
 Usage: {% include "components/field.html" with field=form.quantity %}
 Optional: prefix="₹" shows a fixed text before the input.
 Optional: reveal=True adds a "Show" button to a password box (static/js/password-toggle.js).
+Radio buttons and lists of checkboxes are a fieldset with the label as its legend.
 A field needed only sometimes (GSTIN when GST registered) sets `hide_optional = True` on the
 form field, so it isn't labelled "(optional)".
 {% endcomment %}
-{% if field.widget_type == "radioselect" %}
+{% if field.widget_type == "radioselect" or field.widget_type == "checkboxselectmultiple" %}
 <fieldset class="field{% if field.errors %} field--error{% endif %}">
   <legend class="field__label">{{ field.label }}</legend>
   {% if field.help_text %}<span class="field__hint">{{ field.help_text }}</span>{% endif %}

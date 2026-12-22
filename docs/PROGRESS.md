@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2026-12-22 (Phase 3, step 8 of 10)_
+_Last updated: 2026-12-22 (Phase 3, step 9 of 10)_
 
 ## Current phase
 
@@ -15,7 +15,7 @@ Steps:
 6. ✅ The item page's stock buttons and entries, the full history, stock in / out / count / move / undo pages with the item picker (`apps/inventory/stock_views.py`), Home's quick actions and low-stock count (D-045).
 7. ✅ Download the items list as Excel or CSV, with its filters and the reader's columns (`apps/inventory/export.py`, D-046).
 8. ✅ Import items or opening stock from Excel or CSV: template in the reader's language, a preview with each bad row's problem, confirm once, bad rows to download (`apps/inventory/importing.py`, `import_views.py`, D-047). defusedxml protects the Excel reader.
-9. First-login setup: units and "add items".
+9. ✅ First-login setup has four steps: units join the language step, and a new "Add your items" step takes up to five items or points to the import. The checklist reopens both for owners who finished setup earlier (D-048).
 10. Browser tests, learning doc, demo script.
 
 **Phase 2** (accounts, businesses, team, permissions) is done: reviewed by Rudra on 2026-12-22.
@@ -64,7 +64,7 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
 - After pulling changes that add a package, rebuild: `docker compose up --build`. Step 8 added defusedxml, so rebuild once.
 
 ## Next steps
-1. Phase 3 step 9: first-login setup gets units (in the language step) and an "add items" step; the Home checklist gains "Add your items".
+1. Phase 3 step 10: the stock browser journey, `docs/learning/phase-3-stock.md`, `phase-3-demo.md`, a `seed_dev_data` command, glossary and the phase exit check.
 2. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 
 ## Open questions for Rudra

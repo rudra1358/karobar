@@ -148,6 +148,28 @@ def create_item(
     return item
 
 
+class RowProblem(Exception):
+    """Adding several items: row `index` (from 0) can't be saved. Nothing was saved."""
+
+    def __init__(self, index: int, error: ValidationError):
+        super().__init__(index, error)
+        self.index, self.error = index, error
+
+
+@transaction.atomic
+def add_items(*, business, by, rows: list[dict], key=None) -> list[Item]:
+    """Add a few items at once (first-login setup): all of them or none. Each row has
+    name, unit and opening_quantity."""
+    claim(business, key, by)
+    added = []
+    for index, row in enumerate(rows):
+        try:
+            added.append(create_item(business=business, by=by, **row))
+        except ValidationError as error:
+            raise RowProblem(index, error) from error
+    return added
+
+
 @transaction.atomic
 def update_item(*, item: Item, by, **fields) -> Item:
     unknown = set(fields) - set(EDITABLE)

@@ -117,6 +117,23 @@ def restore_unit(*, unit: Unit, by):
         return _set_archived(unit, by, False, "unit.restored")
 
 
+@transaction.atomic
+def choose_units(*, business, by, chosen) -> None:
+    """First-login setup: the units ticked stay (or come back); the others are archived.
+    Items that already use an archived unit keep it (D-048)."""
+    chosen = {unit.pk for unit in chosen}
+    if not chosen:
+        raise ValidationError({"units": _("Tick at least one unit")})
+    with scope(business=business):
+        for unit in Unit.objects.for_business(business).select_for_update().order_by("pk"):
+            _set_archived(
+                unit,
+                by,
+                unit.pk not in chosen,
+                "unit.restored" if unit.pk in chosen else "unit.archived",
+            )
+
+
 # --- Categories -------------------------------------------------------------------------
 
 

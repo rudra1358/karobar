@@ -406,3 +406,10 @@ Everything else stays as in the brief.
 - **Language of row problems:** they are written in the uploader's language when the file is checked, and saved with the job; someone reading the preview in another language sees them in the uploader's language. Column names, buttons and counts follow the reader.
 - **Audit:** one "Imported items from items.xlsx" event with rows added and skipped, plus the usual event for each item and each opening stock entry.
 - **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 8). Tell Rudra.
+
+## D-048 · Units and items in first-login setup
+- The wizard now has four steps: business details → **language and units** → **add your items** → invite your team. Every step can still be skipped or left for later (D-027).
+- **Units:** all standard units start ticked. Unticked ones are archived, not deleted, and can be brought back from this step or the Units page. At least one must stay ticked. An item that already uses an unticked unit keeps it.
+- **Add your items:** up to five rows of name, unit and "In stock now", all added together or none (a row with a problem shows it and nothing is saved). A double tap adds them once. A link offers the Excel import instead; once the business has any item, the step counts as done and the wizard moves on.
+- **Checklist:** "Choose the language and the units you use" counts as done only after units were chosen, so owners who finished setup before Phase 3, and owners who set the language on the Settings page, still see it. "Add the items you keep in stock" is done as soon as the business has an item, however it was added.
+- **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 9). Tell Rudra.

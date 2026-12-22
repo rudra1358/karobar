@@ -1,14 +1,16 @@
-"""First-login setup: the three-step wizard and the checklist on Home."""
+"""First-login setup: the four-step wizard and the checklist on Home."""
 
 import pytest
 from django.urls import reverse
-from django_scopes import scopes_disabled
+from django_scopes import scope, scopes_disabled
 
 from apps.businesses import setup
 from apps.businesses.models import AuditEvent, Business, Invite, Role
 from apps.businesses.permissions import SystemRole
 from apps.businesses.tests.factories import make_business, make_member
 from apps.gst.gstin import check_character
+from apps.inventory.models import Item, StockLevel, Unit
+from apps.inventory.tests.factories import make_item
 
 SETUP = reverse("businesses:setup")
 HOME = reverse("core:home")
@@ -108,17 +110,184 @@ def test_skipping_moves_on_without_marking_done(new_owner_client, new_business):
     assert business.setup_done == []
 
 
-def test_language_step(new_owner_client, new_business):
+def _units(business, *keys):
+    with scope(business=business):
+        return [Unit.objects.get(business=business, system_key=k).public_id for k in keys]
+
+
+def _active_units(business) -> set[str]:
+    with scope(business=business):
+        found = Unit.objects.filter(business=business, is_archived=False)
+        return set(found.values_list("system_key", flat=True))
+
+
+def test_language_step_saves_the_language_and_units(new_owner_client, new_business):
     setup.skip(new_business, setup.DETAILS)
-    new_owner_client.post(SETUP, {"step": "language", "default_language": "gu"})
+    page = new_owner_client.get(SETUP)
+    assert page.context["title"] == "Language and units"
+    assert 'name="units"' in page.text
+    new_owner_client.post(
+        SETUP,
+        {"step": "language", "default_language": "gu", "units": _units(new_business, "pcs", "kg")},
+    )
     business = _reload(new_business)
     assert business.default_language == "gu"
+    assert business.setup_step == setup.ITEMS
+    assert {setup.LANGUAGE, setup.UNITS} <= set(business.setup_done)
+    assert _active_units(business) == {"pcs", "kg"}
+
+
+def test_units_can_come_back_and_one_is_needed(new_owner_client, new_business):
+    setup.skip(new_business, setup.DETAILS)
+    new_owner_client.post(
+        SETUP, {"step": "language", "default_language": "en", "units": _units(new_business, "kg")}
+    )
+    response = new_owner_client.post(
+        SETUP + "?step=language", {"step": "language", "default_language": "en"}
+    )
+    assert response.status_code == 200
+    assert "Tick at least one unit" in response.text
+    new_owner_client.post(
+        SETUP,
+        {"step": "language", "default_language": "en", "units": _units(new_business, "kg", "box")},
+    )
+    assert _active_units(new_business) == {"kg", "box"}
+
+
+def test_an_item_keeps_a_unit_that_was_unticked(new_owner_client, new_business):
+    item = make_item(new_business, "Rice", unit_key="kg")
+    setup.skip(new_business, setup.DETAILS)
+    new_owner_client.post(
+        SETUP, {"step": "language", "default_language": "en", "units": _units(new_business, "pcs")}
+    )
+    with scope(business=new_business):
+        assert Item.objects.get(pk=item.pk).unit.system_key == "kg"
+
+
+def _items_step(business, **rows):
+    """The items step's POST, as a browser sends it: every row's unit select has a value."""
+    [pcs] = _units(business, "pcs")
+    data = {
+        **{f"items-{n}-unit": pcs for n in range(5)},
+        "step": "items",
+        "action": "save",
+        "form_key": "6f1d3c2a-0000-4000-8000-000000000001",
+        "items-TOTAL_FORMS": "5",
+        "items-INITIAL_FORMS": "0",
+        "items-MIN_NUM_FORMS": "0",
+        "items-MAX_NUM_FORMS": "5",
+    }
+    return {**data, **rows}
+
+
+def _at_items_step(business):
+    setup.skip(business, setup.DETAILS)
+    setup.skip(business, setup.LANGUAGE)
+
+
+def test_items_step_adds_the_rows_typed_in(new_owner_client, new_business):
+    _at_items_step(new_business)
+    page = new_owner_client.get(SETUP)
+    assert page.context["number"] == 3
+    assert page.context["total"] == 4
+    pcs, kg = _units(new_business, "pcs", "kg")
+    response = new_owner_client.post(
+        SETUP,
+        _items_step(
+            new_business,
+            **{
+                "items-0-name": "Rice",
+                "items-0-unit": kg,
+                "items-0-opening_quantity": "25.5",
+                "items-1-name": "",
+                "items-1-unit": pcs,
+                "items-1-opening_quantity": "",
+                "items-2-name": "Soap",
+                "items-2-unit": pcs,
+                "items-2-opening_quantity": "",
+            },
+        ),
+    )
+    assert response.status_code == 302
+    business = _reload(new_business)
     assert business.setup_step == setup.TEAM
+    assert setup.ITEMS in business.setup_done
+    with scope(business=business):
+        assert sorted(Item.objects.values_list("name", flat=True)) == ["Rice", "Soap"]
+        assert StockLevel.objects.get(item__name="Rice").quantity == 25.5
+
+
+def test_items_step_twice_with_the_same_key_adds_once(new_owner_client, new_business):
+    _at_items_step(new_business)
+    [pcs] = _units(new_business, "pcs")
+    data = _items_step(new_business, **{"items-0-name": "Soap", "items-0-unit": pcs})
+    new_owner_client.post(SETUP, data)
+    new_owner_client.post(SETUP + "?step=items", data)
+    with scope(business=new_business):
+        assert Item.objects.count() == 1
+
+
+def test_items_step_shows_row_problems_and_adds_nothing(new_owner_client, new_business):
+    _at_items_step(new_business)
+    [pcs] = _units(new_business, "pcs")
+    response = new_owner_client.post(
+        SETUP,
+        _items_step(
+            new_business,
+            **{
+                "items-0-name": "Soap",
+                "items-0-unit": pcs,
+                "items-1-name": "soap",
+                "items-1-unit": pcs,
+                "items-2-name": "",
+                "items-2-unit": pcs,
+                "items-2-opening_quantity": "1.5",
+            },
+        ),
+    )
+    assert response.status_code == 200
+    assert "Item 3: Enter the item&#x27;s name" in response.text
+    response = new_owner_client.post(
+        SETUP,
+        _items_step(
+            new_business,
+            **{
+                "items-0-name": "Soap",
+                "items-0-unit": pcs,
+                "items-1-name": "soap",
+                "items-1-unit": pcs,
+                "items-1-opening_quantity": "2",
+            },
+        ),
+    )
+    assert response.status_code == 200
+    assert "Item 2:" in response.text
+    with scope(business=new_business):
+        assert not Item.objects.exists()
+
+
+def test_items_step_needs_one_row_or_a_skip(new_owner_client, new_business):
+    _at_items_step(new_business)
+    [pcs] = _units(new_business, "pcs")
+    response = new_owner_client.post(SETUP, _items_step(new_business, **{"items-0-unit": pcs}))
+    assert "Enter at least one item, or skip this step." in response.text
+    new_owner_client.post(SETUP, {"step": "items", "action": "skip"})
+    assert _reload(new_business).setup_step == setup.TEAM
+
+
+def test_items_step_is_done_after_an_import(new_owner_client, new_business):
+    _at_items_step(new_business)
+    assert 'href="/stock/import/"' in new_owner_client.get(SETUP).text
+    make_item(new_business, "Rice", unit_key="kg")  # as if imported from the file
+    response = new_owner_client.get(SETUP)
+    assert response.url == SETUP
+    assert _reload(new_business).setup_step == setup.TEAM
 
 
 def test_team_step_makes_an_invite_and_finishes(new_owner_client, new_business):
     setup.skip(new_business, setup.DETAILS)
     setup.skip(new_business, setup.LANGUAGE)
+    setup.skip(new_business, setup.ITEMS)
     with scopes_disabled():
         staff = Role.objects.get(business=new_business, system_key=SystemRole.STAFF)
     response = new_owner_client.post(
@@ -150,6 +319,7 @@ def test_checklist_shows_what_is_done_and_can_be_hidden(new_owner_client, new_bu
     assert [(i.step, i.done) for i in items] == [
         ("details", True),
         ("language", False),
+        ("items", False),
         ("team", False),
     ]
     new_owner_client.post(reverse("businesses:setup_hide"))
@@ -166,8 +336,19 @@ def test_checklist_counts_people_who_joined_another_way(new_business):
 
 def test_checklist_disappears_when_everything_is_done(new_business):
     for step in setup.STEPS:
-        setup.complete(new_business, step)
+        setup.complete(new_business, step, also=(setup.UNITS,) if step == setup.LANGUAGE else ())
     assert setup.checklist(new_business) == []
+
+
+def test_owners_who_finished_before_phase_3_see_units_and_items_open(new_business):
+    new_business.setup_step = ""
+    new_business.setup_done = [setup.DETAILS, setup.LANGUAGE, setup.TEAM]
+    new_business.save()
+    open_steps = [i.step for i in setup.checklist(new_business) if not i.done]
+    assert open_steps == [setup.LANGUAGE, setup.ITEMS]
+    make_item(new_business, "Rice", unit_key="kg")
+    open_steps = [i.step for i in setup.checklist(new_business) if not i.done]
+    assert open_steps == [setup.LANGUAGE]
 
 
 def test_a_step_can_be_redone_from_the_checklist_without_restarting(new_owner_client, new_business):

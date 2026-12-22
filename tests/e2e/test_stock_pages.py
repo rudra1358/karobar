@@ -117,6 +117,8 @@ PAGES = {
     "units": "/stock/units/",
     "categories": "/stock/categories/",
     "category": "/stock/categories/{category}/",
+    "setup-units": "/setup/?step=language",
+    "setup-items": "/setup/?step=items",
     "import": "/stock/import/",
     "import-preview": "/stock/import/{job}/",
     "locations": "/settings/locations/",

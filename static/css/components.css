@@ -547,6 +547,9 @@ a.list-row:hover { background: var(--row-hover); color: var(--ink); }
 }
 .stock-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
 @media (min-width: 48rem) { .stock-actions { display: flex; flex-wrap: wrap; } }
+.quick-item { margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-3) 0; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); }
+.quick-item legend { padding: 0 var(--s-1); font-weight: var(--fw-label); }
+.quick-item__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3); }
 .steps-list { padding-inline-start: 1.5rem; }
 .steps-list > li + li { margin-block-start: var(--s-3); }
 .steps-list .link-list { margin-block-start: var(--s-2); }

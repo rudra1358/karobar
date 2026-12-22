@@ -1,5 +1,6 @@
 """The items list, adding and changing items, and the item's page (Phase 3 step 5)."""
 
+import re
 import uuid
 from decimal import Decimal as D
 
@@ -344,9 +345,15 @@ def test_without_stock_view_there_are_no_quantities(business):
     _receive(business, item, 86)
     page = client.get(LIST)
     assert "stock" not in page.context["form"].fields
-    assert "86" not in page.content.decode()
+    assert not _shows_number(page, "86")
     detail = client.get(reverse("inventory:item_detail", args=[item.public_id]))
-    assert "86" not in detail.content.decode()
+    assert not _shows_number(detail, "86")
+
+
+def _shows_number(response, number: str) -> bool:
+    """Whether the page's text (not its tags: tokens and IDs are random) has the number."""
+    text = re.sub(r"<[^>]*>", " ", response.content.decode())
+    return re.search(rf"(?<![\w.,]){re.escape(number)}(?![\w.,])", text) is not None
 
 
 def test_staff_without_stock_adjust_get_no_opening_stock_box(business):

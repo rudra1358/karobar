@@ -39,6 +39,7 @@ from .forms import (
     LanguageForm,
     RoleForm,
 )
+from .idempotency import AlreadySaved
 from .middleware import SESSION_KEY
 from .models import AuditEvent, Business, Invite, Membership
 
@@ -187,7 +188,13 @@ def make_invite_from_form(request: HttpRequest, form: InviteForm) -> dict | None
 
 @permission_required("settings.manage")
 def setup_wizard(request: HttpRequest) -> HttpResponse:
-    """The owner's three setup steps. Each can be saved, skipped, or left for later."""
+    """The owner's four setup steps. Each can be saved, skipped, or left for later.
+
+    The units (language step) and items step use apps/inventory's forms and services,
+    imported inside the view: inventory builds on businesses, not the other way round."""
+    from apps.inventory import catalogue, items
+    from apps.inventory.forms import QuickItemFormSet, QuickItemsForm, UnitsForm
+
     business = request.business
     step = setup.current_step(business, request.POST.get("step") or request.GET.get("step", ""))
     action = request.POST.get("action", "save")
@@ -198,8 +205,13 @@ def setup_wizard(request: HttpRequest) -> HttpResponse:
         setup.skip(business, step)
         return _after_step(business)
 
+    # Back from importing a file at the items step: the step is done.
+    imported = request.method == "GET" and "step" not in request.GET
+    if step == setup.ITEMS and imported and setup.has_items(business):
+        setup.complete(business, step)
+        return _after_step(business)
     data = request.POST if request.method == "POST" else None
-    share = None
+    share = units_form = formset = None
     if step == setup.DETAILS:
         # A copy, so a form that fails its checks can't change request.business.
         form = BusinessDetailsForm(data, instance=Business.objects.get(pk=business.pk))
@@ -210,14 +222,43 @@ def setup_wizard(request: HttpRequest) -> HttpResponse:
             return _after_step(business)
     elif step == setup.LANGUAGE:
         form = LanguageForm(data, initial={"default_language": business.default_language})
-        if data is not None and form.is_valid():
+        units_form = UnitsForm(data, business=business)
+        if data is not None and form.is_valid() and units_form.is_valid():
             services.update_business(
                 business=business,
                 by=request.user,
                 default_language=form.cleaned_data["default_language"],
             )
-            setup.complete(business, step)
+            catalogue.choose_units(
+                business=business, by=request.user, chosen=units_form.cleaned_data["units"]
+            )
+            setup.complete(business, step, also=(setup.UNITS,))
             return _after_step(business)
+    elif step == setup.ITEMS:
+        form = QuickItemsForm(data)
+        formset = QuickItemFormSet(data, prefix="items", form_kwargs={"business": business})
+        if data is not None and form.is_valid() and formset.is_valid():
+            filled = [row for row in formset if row.has_changed()]
+            if not filled:
+                form.add_error(None, _("Enter at least one item, or skip this step."))
+            else:
+                try:
+                    items.add_items(
+                        business=business,
+                        by=request.user,
+                        rows=[row.cleaned_data for row in filled],
+                        key=form.cleaned_data["form_key"],
+                    )
+                except AlreadySaved:
+                    pass  # a double tap: the first one added them
+                except items.RowProblem as problem:
+                    row, error = filled[problem.index], problem.error
+                    fields = getattr(error, "error_dict", {}).keys()
+                    row.add_error(None, error if set(fields) <= set(row.fields) else error.messages)
+                    filled = None
+                if filled is not None:
+                    setup.complete(business, step)
+                    return _after_step(business)
     else:
         form = InviteForm(data, business=business)
         if data is not None and form.is_valid():
@@ -234,6 +275,8 @@ def setup_wizard(request: HttpRequest) -> HttpResponse:
             "total": len(setup.STEPS),
             "title": setup.TITLES[step],
             "share": share,
+            "units_form": units_form,
+            "formset": formset,
         },
     )
 

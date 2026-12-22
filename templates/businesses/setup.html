@@ -15,12 +15,16 @@
   {% if step == "details" %}
   <p>{% translate "Your business name and GST number go on purchase orders. You can change them later in Settings." %}</p>
   {% elif step == "language" %}
-  <p>{% translate "Suppliers and your team get messages in this language." %}</p>
+  <p>{% translate "Suppliers and your team get messages in this language. Then tick the units you buy and sell in." %}</p>
+  {% elif step == "items" %}
+  <p>{% translate "Add a few things you keep in stock, with how many you have now. Add the rest later, one by one or from a file." %}</p>
+  <p class="downloads">{% icon "file-spreadsheet" %}<a href="{% url 'inventory:import_start' %}">{% translate "Have a list in Excel? Import it instead" %}</a></p>
   {% else %}
   <p>{% translate "Each person gets their own link to join, shared on WhatsApp. Their role decides what they can see and do." %}</p>
   {% endif %}
 
-  {% include "components/error_summary.html" with form=form %}
+  {% if step == "items" %}{% include "businesses/setup_items_errors.html" %}{% else %}{% include "components/error_summary.html" with form=form %}{% endif %}
+  {% if units_form %}{% include "components/error_summary.html" with form=units_form %}{% endif %}
   <form method="post" novalidate>
     {% csrf_token %}
     <input type="hidden" name="step" value="{{ step }}">
@@ -39,6 +43,21 @@
       {% include "components/field.html" with field=form.email %}
     {% elif step == "language" %}
       {% include "components/field.html" with field=form.default_language lang_options=True %}
+      {% include "components/field.html" with field=units_form.units %}
+    {% elif step == "items" %}
+      {{ form.form_key }}
+      {{ formset.management_form }}
+      {% for row in formset %}
+      <fieldset class="quick-item{% if row.errors %} field--error{% endif %}">
+        <legend>{% blocktranslate with number=forloop.counter %}Item {{ number }}{% endblocktranslate %}</legend>
+        {% for error in row.non_field_errors %}<p class="field__error">{% icon "circle-x" %}<span>{{ error }}</span></p>{% endfor %}
+        {% include "components/field.html" with field=row.name %}
+        <div class="quick-item__pair">
+          {% include "components/field.html" with field=row.unit %}
+          {% include "components/field.html" with field=row.opening_quantity %}
+        </div>
+      </fieldset>
+      {% endfor %}
     {% else %}
       {% include "components/field.html" with field=form.name %}
       {% include "components/field.html" with field=form.phone %}
