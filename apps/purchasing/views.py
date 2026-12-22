@@ -17,6 +17,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.cache import add_never_cache_headers
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
@@ -28,7 +29,7 @@ from apps.inventory.models import Item, Location
 from apps.suppliers.models import Supplier
 from apps.suppliers.views import find as find_suppliers
 
-from . import editor, orders
+from . import editor, orders, pdf
 from .forms import FilterForm, OrderForm, ReasonForm
 from .models import FINISHED_STATUSES, OPEN_STATUSES, SENT_STATUSES, OrderStatus, PurchaseOrder
 
@@ -483,6 +484,18 @@ def order_detail(request: HttpRequest, public_id) -> HttpResponse:
         "limit": order.business.po_approval_limit,
     }
     return render(request, "purchasing/order_detail.html", context)
+
+
+@permission_required("purchasing.po.view")
+def order_pdf(request: HttpRequest, public_id) -> HttpResponse:
+    """The order as a PDF, in the order's language. Opens in the browser's PDF viewer
+    (where Print is); ?download=1 saves it instead. Never cached: it holds prices."""
+    order = _order(request, public_id)
+    response = HttpResponse(pdf.render(order), content_type="application/pdf")
+    how = "attachment" if request.GET.get("download") == "1" else "inline"
+    response["Content-Disposition"] = f'{how}; filename="{pdf.file_name(order)}"'
+    add_never_cache_headers(response)
+    return response
 
 
 def _act(request, order, call, done: str):

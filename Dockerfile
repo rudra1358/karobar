@@ -44,9 +44,14 @@ FROM base AS dev
 
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
 
+# poppler-utils (pdftotext, pdftoppm): tests read the order PDFs and turn them into PNGs
+# to look at. Dev and CI only; production doesn't need it (D-055).
 RUN uv sync --frozen --no-install-project \
     && playwright install --with-deps chromium \
-    && chmod -R a+rX /opt/ms-playwright
+    && chmod -R a+rX /opt/ms-playwright \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends poppler-utils \
+    && rm -rf /var/lib/apt/lists/*
 
 USER app
 EXPOSE 8000

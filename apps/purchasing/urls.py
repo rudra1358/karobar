@@ -10,6 +10,7 @@ urlpatterns = [
     path("orders/items/", views.order_items, name="order_items"),
     path("orders/totals/", views.order_totals, name="order_totals"),
     path("orders/<uuid:public_id>/", views.order_detail, name="order_detail"),
+    path("orders/<uuid:public_id>/pdf/", views.order_pdf, name="order_pdf"),
     path("orders/<uuid:public_id>/edit/", views.order_edit, name="order_edit"),
     path("orders/<uuid:public_id>/send/", views.order_send, name="order_send"),
     path("orders/<uuid:public_id>/approve/", views.order_approve, name="order_approve"),

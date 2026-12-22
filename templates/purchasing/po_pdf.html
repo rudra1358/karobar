@@ -1,0 +1,209 @@
+{% load i18n core %}<!DOCTYPE html>
+{% comment %}
+The purchase order PDF (brief 8.5), laid out by WeasyPrint on A4. Rendered in the
+order's language by apps/purchasing/pdf.py; `data` is the snapshot of the order.
+No request here: everything comes from the context.
+{% endcomment %}
+<html lang="{{ order.language }}">
+<head>
+<meta charset="utf-8">
+<title>{% if data.number %}{{ data.number }}{% else %}{% translate "Draft order" %}{% endif %}</title>
+<style>
+{% for face in fonts %}@font-face { font-family: "{{ face.family }}"; font-weight: {{ face.weight }}; src: url("{{ face.url }}"); }
+{% endfor %}
+@page {
+  size: A4;
+  margin: 14mm 12mm 16mm;
+  @top-center { content: element(banner); }
+  @bottom-left { content: element(footer); }
+  @bottom-right { content: {{ page_counter|safe }}; font: 8pt "Anek Latin", "Anek Gujarati", "Anek Devanagari"; color: #555; }
+}
+* { box-sizing: border-box; }
+html { font-family: "Anek Latin", "Anek Gujarati", "Anek Devanagari"; font-size: 9pt; line-height: 1.35; color: #1a1a1a; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+.banner { position: running(banner); font-weight: 700; font-size: 10pt; letter-spacing: 0.04em; padding: 1mm 4mm; border: 1.5pt solid; }
+.banner--draft { color: #8a5a00; }
+.banner--cancelled { color: #a3261c; }
+.footer { position: running(footer); font-size: 8pt; color: #555; }
+.top { display: flex; justify-content: space-between; gap: 8mm; padding-bottom: 4mm; border-bottom: 1.5pt solid #1a1a1a; }
+.logo { width: 24mm; height: 24mm; object-fit: contain; margin-bottom: 2mm; }
+.business-name { font-size: 15pt; font-weight: 700; line-height: 1.15; }
+.muted { color: #555; }
+.title { flex: none; text-align: right; }
+.title h1 { font-size: 14pt; font-weight: 700; letter-spacing: 0.02em; }
+.meta { width: auto; margin: 2mm 0 0 auto; }
+.meta th, .meta td { padding: 0.3mm 0 0.3mm 3mm; text-align: right; white-space: nowrap; border: 0; }
+.meta th { font-weight: 400; color: #555; }
+.meta td { font-weight: 600; }
+.parties { display: flex; gap: 4mm; margin: 4mm 0; }
+.party { flex: 1; border: 0.75pt solid #999; padding: 2.5mm 3mm; }
+.party h2, .block h2 { font-size: 8pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #555; margin-bottom: 1mm; }
+.party .name { font-weight: 700; font-size: 10pt; }
+.address { white-space: pre-line; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 1.5mm 1.5mm; vertical-align: top; }
+thead th { font-size: 7.5pt; font-weight: 600; text-align: left; border-top: 0.75pt solid #1a1a1a; border-bottom: 0.75pt solid #1a1a1a; background: #f1f1f1; }
+tbody td { border-bottom: 0.5pt solid #ccc; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lines .sn { width: 7mm; }
+.local { display: block; color: #444; }
+.after { display: flex; gap: 6mm; margin-top: 4mm; break-inside: avoid; }
+.after > .left { flex: 1.3; }
+.after > .right { flex: 1; }
+.rates { font-size: 8pt; }
+.rates caption { text-align: left; font-size: 8pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #555; padding-bottom: 1mm; }
+.totals th { text-align: left; font-weight: 400; }
+.totals td, .totals th { padding: 1mm 1.5mm; border-bottom: 0.5pt solid #ccc; }
+.totals .grand th, .totals .grand td { font-weight: 700; font-size: 11pt; border-top: 1pt solid #1a1a1a; padding-top: 2mm; }
+.words { margin-top: 2mm; }
+.block { margin-top: 4mm; break-inside: avoid; }
+.text { white-space: pre-line; }
+.estimate { margin-top: 4mm; font-size: 8pt; color: #555; }
+.sign { margin-top: 8mm; margin-left: auto; width: 70mm; text-align: center; break-inside: avoid; }
+.sign .space { height: 16mm; }
+.sign .line { border-top: 0.75pt solid #1a1a1a; padding-top: 1mm; }
+</style>
+</head>
+<body>
+{% if draft %}<div class="banner banner--draft">{% translate "DRAFT: not sent to the supplier" %}</div>
+{% elif cancelled %}<div class="banner banner--cancelled">{% translate "CANCELLED: do not supply" %}</div>{% endif %}
+<div class="footer">{% if data.number %}{{ data.number }}{% else %}{% translate "Draft order" %}{% endif %} · {{ data.business.name }}</div>
+
+<header class="top">
+  <div>
+    {% if logo %}<img class="logo" src="{{ logo }}" alt="">{% endif %}
+    <p class="business-name">{{ data.business.name }}</p>
+    {% if data.business.legal_name and data.business.legal_name != data.business.name %}<p>{{ data.business.legal_name }}</p>{% endif %}
+    {% if data.business.address %}<p class="address">{{ data.business.address }}</p>{% endif %}
+    {% if business_state %}<p>{{ business_state }}</p>{% endif %}
+    {% if data.business.gstin %}<p>{% translate "GSTIN" %}: <strong>{{ data.business.gstin }}</strong></p>{% endif %}
+    {% if business_phone or data.business.email %}<p class="muted">{{ business_phone }}{% if business_phone and data.business.email %} · {% endif %}{{ data.business.email }}</p>{% endif %}
+  </div>
+  <div class="title">
+    <h1>{% translate "Purchase order" %}</h1>
+    <table class="meta">
+      <tr><th scope="row">{% translate "Order number" %}</th><td>{% if data.number %}{{ data.number }}{% else %}{% translate "Given when sent" %}{% endif %}</td></tr>
+      <tr><th scope="row">{% translate "Order date" %}</th><td>{{ order_date|date:"d/m/Y" }}</td></tr>
+      {% if expected_date %}<tr><th scope="row">{% translate "Expected by" %}</th><td>{{ expected_date|date:"d/m/Y" }}</td></tr>{% endif %}
+      {% if data.revision %}<tr><th scope="row">{% translate "Revision" %}</th><td>{{ data.revision }}</td></tr>{% endif %}
+    </table>
+  </div>
+</header>
+
+<div class="parties">
+  <section class="party">
+    <h2>{% translate "Supplier" %}</h2>
+    <p class="name">{{ data.supplier.name }}</p>
+    {% if data.supplier.address %}<p class="address">{{ data.supplier.address }}</p>{% endif %}
+    {% if supplier_state %}<p>{{ supplier_state }}</p>{% endif %}
+    {% if data.supplier.gstin %}<p>{% translate "GSTIN" %}: <strong>{{ data.supplier.gstin }}</strong></p>{% endif %}
+    {% if supplier_phone %}<p>{{ supplier_phone }}</p>{% endif %}
+  </section>
+  <section class="party">
+    <h2>{% translate "Deliver to" %}</h2>
+    <p class="name">{{ data.deliver_to.name }}</p>
+    {% if data.deliver_to.address %}<p class="address">{{ data.deliver_to.address }}</p>{% endif %}
+    {% if delivery_state %}<p>{{ delivery_state }}</p>{% endif %}
+  </section>
+</div>
+
+<table class="lines">
+  <thead>
+    <tr>
+      <th class="sn num" scope="col">{% translate "S.No." %}</th>
+      <th scope="col">{% translate "Item" %}</th>
+      <th scope="col">{% translate "HSN" %}</th>
+      <th class="num" scope="col">{% translate "Qty" %}</th>
+      <th scope="col">{% translate "Unit" %}</th>
+      <th class="num" scope="col">{% translate "Rate" %}</th>
+      {% if has_discount %}<th class="num" scope="col">{% translate "Discount" %}</th>{% endif %}
+      <th class="num" scope="col">{% translate "Taxable value" %}</th>
+      {% if mode != "none" %}<th class="num" scope="col">{% translate "GST" %}</th>
+      <th class="num" scope="col">{% translate "Tax" %}</th>{% endif %}
+      <th class="num" scope="col">{% translate "Total" %}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for line in lines %}
+    <tr>
+      <td class="sn num">{{ line.number }}</td>
+      <td>{{ line.item }}{% if line.local_name and line.local_name != line.item %}<span class="local">{{ line.local_name }}</span>{% endif %}</td>
+      <td>{{ line.hsn }}</td>
+      <td class="num">{{ line.quantity|qty }}</td>
+      <td>{{ line.unit }}</td>
+      <td class="num">{{ line.rate|inr }}</td>
+      {% if has_discount %}<td class="num">{% if line.discount_percent %}{{ line.discount_percent|gst_rate }}{% endif %}</td>{% endif %}
+      <td class="num">{{ line.taxable|inr }}</td>
+      {% if mode != "none" %}<td class="num">{{ line.gst_rate|gst_rate }}</td>
+      <td class="num">{{ line.tax|inr }}</td>{% endif %}
+      <td class="num">{{ line.total|inr }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="after">
+  <div class="left">
+    {% if mode == "none" %}
+    <p>{% translate "No GST is added to this order." %}</p>
+    {% else %}
+    <table class="rates">
+      <caption>{% translate "Tax by rate" %}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{% translate "GST" %}</th>
+          <th class="num" scope="col">{% translate "Taxable value" %}</th>
+          {% if mode == "igst" %}<th class="num" scope="col">{% translate "IGST" %}</th>
+          {% else %}<th class="num" scope="col">{% translate "CGST" %}</th>
+          <th class="num" scope="col">{% if mode == "cgst_utgst" %}{% translate "UTGST" %}{% else %}{% translate "SGST" %}{% endif %}</th>{% endif %}
+          <th class="num" scope="col">{% translate "Tax" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in by_rate %}
+        <tr>
+          <td>{{ row.gst_rate|gst_rate }}</td>
+          <td class="num">{{ row.taxable|inr }}</td>
+          {% if mode == "igst" %}<td class="num">{{ row.igst|inr }}</td>
+          {% else %}<td class="num">{{ row.cgst|inr }}</td><td class="num">{{ row.sgst|inr }}</td>{% endif %}
+          <td class="num">{{ row.tax|inr }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    <p class="words"><span class="muted">{% translate "Amount in words" %}:</span> <span lang="en">{{ in_words }}</span></p>
+  </div>
+  <div class="right">
+    <table class="totals">
+      <tbody>
+        <tr><th scope="row">{% translate "Taxable value" %}</th><td class="num">{{ totals.taxable|inr }}</td></tr>
+        {% if totals.discount %}<tr><th scope="row">{% translate "Discount included" %}</th><td class="num">{{ totals.discount|inr }}</td></tr>{% endif %}
+        {% if mode == "cgst_sgst" or mode == "cgst_utgst" %}
+        <tr><th scope="row">{% translate "CGST" %}</th><td class="num">{{ totals.cgst|inr }}</td></tr>
+        <tr><th scope="row">{% if mode == "cgst_utgst" %}{% translate "UTGST" %}{% else %}{% translate "SGST" %}{% endif %}</th><td class="num">{{ totals.sgst|inr }}</td></tr>
+        {% elif mode == "igst" %}
+        <tr><th scope="row">{% translate "IGST" %}</th><td class="num">{{ totals.igst|inr }}</td></tr>
+        {% endif %}
+        {% if totals.round_off %}<tr><th scope="row">{% translate "Round off" %}</th><td class="num">{{ totals.round_off|inr }}</td></tr>{% endif %}
+        <tr class="grand"><th scope="row">{% translate "Grand total" %}</th><td class="num">{{ totals.grand_total|inr }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if data.notes %}<section class="block"><h2>{% translate "Note for the supplier" %}</h2><p class="text">{{ data.notes }}</p></section>{% endif %}
+{% if data.terms %}<section class="block"><h2>{% translate "Terms" %}</h2><p class="text">{{ data.terms }}</p></section>{% endif %}
+
+<p class="estimate">{% translate "Tax shown is an estimate; the supplier's tax invoice is final." %}</p>
+
+<div class="sign">
+  <p>{% blocktranslate with business=data.business.name %}For {{ business }}{% endblocktranslate %}</p>
+  <div class="space"></div>
+  <p class="line">{% translate "Authorised signatory" %}</p>
+</div>
+</body>
+</html>

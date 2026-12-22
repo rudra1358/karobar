@@ -38,6 +38,11 @@
 </section>
 {% endif %}
 
+<div class="button-row section-tight">
+  <a class="button" href="{% url 'purchasing:order_pdf' order.public_id %}?download=1" download>{% icon "download" %}<span>{% translate "Download PDF" %}</span></a>
+  <a class="button" href="{% url 'purchasing:order_pdf' order.public_id %}" target="_blank" rel="noopener">{% icon "printer" %}<span>{% translate "Open PDF to print" %}</span></a>
+</div>
+
 <section class="section" aria-labelledby="details-h">
   <h2 id="details-h">{% translate "Details" %}</h2>
   <dl class="facts">

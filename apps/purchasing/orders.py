@@ -605,6 +605,7 @@ def snapshot(order: PurchaseOrder) -> dict:
         "lines": [
             {
                 "item": line.description,
+                "local_name": line.item.local_name,
                 "hsn": line.hsn_code,
                 "quantity": str(line.quantity),
                 "unit": line.unit.short,
@@ -615,7 +616,7 @@ def snapshot(order: PurchaseOrder) -> dict:
                 "tax": str(line.tax),
                 "total": str(line.total),
             }
-            for line in order.lines.select_related("unit")
+            for line in order.lines.select_related("unit", "item")
         ],
         "totals": {
             "taxable": str(order.taxable),

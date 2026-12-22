@@ -291,5 +291,7 @@ LOGGING = {
         "django.db.backends": {"level": "WARNING"},
         # django-axes would log numbers and IP addresses; keep only its real errors.
         "axes": {"level": "ERROR"},
+        # WeasyPrint logs each step of every PDF at INFO; keep its warnings (missing glyphs).
+        "weasyprint.progress": {"level": "WARNING"},
     },
 }

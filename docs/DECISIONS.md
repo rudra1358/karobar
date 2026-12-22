@@ -471,3 +471,12 @@ Everything else stays as in the brief.
 - **Prices on orders:** anyone who can see purchase orders (`purchasing.po.view`) sees their rates and totals; an order is a priced document. To keep prices from someone, don't give them purchase orders. Staff receive goods without prices (step 7). Confirmed by Rudra, 2026-12-22.
 - **A draft that was never sent** can only be deleted, not cancelled.
 - **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 4); prices on orders confirmed by Rudra the same day.
+
+## D-055 · The purchase order PDF
+- **Made by WeasyPrint** from `templates/purchasing/po_pdf.html` (`apps/purchasing/pdf.py`), A4, in the order's own language whatever the reader's language is. A sent order prints its snapshot (D-053); an unsent one prints as it is now with a "DRAFT: not sent to the supplier" banner on every page; a cancelled one has "CANCELLED: do not supply".
+- **Contents (brief 8.5):** business name, address, state, GSTIN, phone and email; supplier and its GSTIN; delivery address; number, date, expected date, revision; lines (S.No., item with its local name under it, HSN, quantity, unit, rate, discount when any line has one, taxable value, GST %, tax, total; no tax columns when no GST applies); tax by rate (CGST + SGST or UTGST, or IGST); totals with round off; amount in words (English only until native review, D-013); notes and terms; "Tax shown is an estimate…"; "For {business}" and "Authorised signatory"; "Page X of Y" and the order number in the footer. Column headings repeat on each page.
+- **No logo yet:** the template has a logo slot, filled when uploads exist (step 7 builds private uploads; the logo setting joins them).
+- **Fonts and network:** one family name per script, as D-022's PDF test found. A URL fetcher hands WeasyPrint only our nine Anek font files; any other address (typed into a note, say) is refused, so making a PDF never touches the network. Typed text is escaped like any page.
+- **Getting it:** "Download PDF" and "Open PDF to print" (the browser's PDF viewer prints) on the order's page, for anyone with `purchasing.po.view`. The response is never cached (it holds prices). File name: the order number with `/` as `-` (`PO-2026-27-0001.pdf`), or `draft-order.pdf`.
+- **Checked as images:** `poppler-utils` is installed in the dev image only (CI uses it; production doesn't). Tests read the PDF's text with `pdftotext` and save the first page of each language as `test-results/screenshots/po-pdf-{en,gu,hi}.png` to look at.
+- **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 5).
