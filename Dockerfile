@@ -77,5 +77,6 @@ ENV DJANGO_SETTINGS_MODULE=config.settings.prod
 # Render sets $PORT. Sync workers: the app has no long-lived connections.
 # Access log: request code, method, path WITHOUT the query string, status, bytes, time.
 # No IP address and no query string (they can hold personal data; brief Section 19).
-ENV GUNICORN_CMD_ARGS="--workers 3 --access-logfile - --access-logformat '[%({x-request-id}o)s] %(m)s %(U)s %(s)s %(B)s %(M)sms'"
+# The logger class cuts the secret part out of links (/p/<token>/).
+ENV GUNICORN_CMD_ARGS="--workers 3 --logger-class config.gunicorn_logger.Logger --access-logfile - --access-logformat '[%({x-request-id}o)s] %(m)s %(U)s %(s)s %(B)s %(M)sms'"
 CMD ["sh", "-c", "gunicorn config.wsgi --bind 0.0.0.0:${PORT:-8000}"]

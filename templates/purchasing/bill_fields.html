@@ -1,0 +1,7 @@
+{% load i18n core %}{% comment %}The boxes of a BillForm. photo_again: a photo was chosen, but the page came back with a mistake; browsers empty the box then.{% endcomment %}
+{% include "components/field.html" with field=form.bill_number %}
+{% include "components/field.html" with field=form.bill_date %}
+{% if form.bill_amount %}{% include "components/field.html" with field=form.bill_amount prefix="₹" %}{% endif %}
+{% include "components/field.html" with field=form.bill_photo %}
+{% if photo_again and not form.bill_photo.errors %}<p class="field__error">{% icon "info" %}<span>{% translate "Choose the photo again: it wasn't saved." %}</span></p>{% endif %}
+{% include "components/field.html" with field=form.notes %}

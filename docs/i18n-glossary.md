@@ -22,6 +22,10 @@
 | payment | Payment | પેમેન્ટ | पेमेंट | Alt: ચુકવણી / भुगतान (formal) |
 | due | Amount due | બાકી રકમ | बकाया राशि | Alt: લેણું / उधार (from whose side?) |
 | bill | Bill | બિલ | बिल | |
+| challan | Challan (delivery note) | ચલણ | चालान | The paper that comes with the goods when the bill comes later |
+| goods_receipt | Receipt (of goods) | રસીદ | रसीद | Our record that goods came (GRN). Ask if owners mix it up with a payment receipt |
+| receive_goods | Receive goods | માલ લો | माल लें | |
+| undo_receipt | Undo receipt | રસીદ રદ કરો | रसीद रद्द करें | |
 | rate | Rate | ભાવ | रेट / भाव | |
 | quantity | Quantity | જથ્થો | मात्रा | Many say “Qty” or “નંગ / नग” for pieces |
 | total | Total | કુલ | कुल | |

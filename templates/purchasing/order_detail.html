@@ -4,7 +4,7 @@
 {% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
 {% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:order_list' %}">{% icon "arrow-left" %}<span>{% translate "Purchase orders" %}</span></a>{% endblock %}
 {% block heading %}{% if order.number %}<span translate="no">{{ order.number }}</span>{% else %}{% translate "Draft order" %}{% endif %}{% endblock %}
-{% block primary_action %}{% if can_edit %}<a class="button" href="{% url 'purchasing:order_edit' order.public_id %}">{% if order.status == "sent" or order.status == "partly_received" %}{% translate "Change order" %}{% else %}{% translate "Change details" %}{% endif %}</a>{% endif %}{% endblock %}
+{% block primary_action %}{% if can_receive or can_edit %}<div class="button-row">{% if can_receive %}<a class="button button--primary" href="{% url 'purchasing:receive_order' order.public_id %}">{% icon "truck" %}<span>{% translate "Receive goods" %}</span></a>{% endif %}{% if can_edit %}<a class="button" href="{% url 'purchasing:order_edit' order.public_id %}">{% if order.status == "sent" or order.status == "partly_received" %}{% translate "Change order" %}{% else %}{% translate "Change details" %}{% endif %}</a>{% endif %}</div>{% endif %}{% endblock %}
 {% block content %}
 <p class="order-status section-tight">
   {% include "purchasing/status_tag.html" with order=order %}
@@ -109,6 +109,13 @@
   {% include "purchasing/sum_table.html" with line_count=lines|length %}
   <p class="meta section-tight">{% include "purchasing/tax_note.html" %} {% translate "Tax shown is an estimate; the supplier's tax invoice is final." %}</p>
 </section>
+
+{% if received.receipts %}
+<section class="section" aria-labelledby="received-h">
+  <h2 id="received-h">{% translate "Goods received" %}</h2>
+  {% include "purchasing/receipt_rows.html" with receipts=received.receipts show_price=received.show_price hide_supplier=True hide_order=True %}
+</section>
+{% endif %}
 
 {% if order.notes or order.terms %}
 <section class="section" aria-labelledby="notes-h">

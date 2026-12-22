@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Goods without an order" %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:receive_new' %}">{% icon "arrow-left" %}<span>{% translate "Choose another supplier" %}</span></a>{% endblock %}
+{% block heading %}{% translate "Goods without an order" %}{% endblock %}
+{% block content %}
+<div class="order-form">
+  {% include "components/error_summary.html" with form=form %}
+  {% if line_errors %}
+  <div class="error-summary" role="alert" tabindex="-1" data-error-summary>
+    <h2>{% icon "triangle-alert" %}<span>{% translate "Some lines need fixing" %}</span></h2>
+    <ul>{% for error in line_errors %}<li><a href="#{{ error.anchor }}">{{ error.text }}</a></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  <p>{% translate "Supplier" %}: <b lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</b></p>
+  <form id="order-form" method="post" enctype="multipart/form-data" novalidate data-busy="{% translate 'Saving…' %}">
+    {% csrf_token %}
+    {# Enter in a box presses the first button: make that one just refresh the page. #}
+    <button type="submit" name="refresh" value="1" hidden>{% translate "Refresh" %}</button>
+    {{ form.form_key }}
+    <input type="hidden" name="supplier" value="{{ supplier.public_id }}">
+    <section class="step" aria-labelledby="step-items">
+      <h2 class="step__title" id="step-items"><span class="step__n">1</span>{% translate "What came?" %}</h2>
+      <div class="step__body">
+        {% if form.bill_amount %}<p class="meta">{% translate "Leave the rate empty if you don't know it." %}</p>{% endif %}
+        <div id="order-lines" class="order-lines">
+          {% for row in rows %}{% include "purchasing/receive_line.html" %}{% endfor %}
+        </div>
+        <div class="field add-line">
+          <label class="field__label" for="item-q">{% translate "Add an item" %}</label>
+          <span class="field__hint" id="item-q-hint">{% translate "Type 2 or more letters of the name, the Gujarati or Hindi name, or the code." %}</span>
+          <div class="search-row">
+            <input class="input" type="search" id="item-q" name="q" value="{{ query }}" autocomplete="off" enterkeyhint="search" aria-describedby="item-q-hint" aria-controls="item-results" data-item-search
+                   hx-get="{% url 'purchasing:receive_items' %}" hx-trigger="input changed delay:300ms, search" hx-target="#item-results" hx-swap="outerHTML" hx-sync="this:queue last">
+            <button class="button" type="submit" name="find" value="1" formnovalidate>{% icon "search" %}<span>{% translate "Find" %}</span></button>
+          </div>
+          {% include "purchasing/item_results.html" with receiving=True %}
+        </div>
+      </div>
+    </section>
+    {% include "purchasing/receive_details.html" %}
+    <div class="sticky-bar">
+      <div class="sticky-bar__buttons">
+        <button class="button button--primary" type="submit" data-main>{% icon "package-plus" %}<span>{% translate "Add to stock" %}</span></button>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

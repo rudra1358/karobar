@@ -2,6 +2,7 @@
 
     @member_required                  any active member of the active business
     @permission_required("team.manage")  a member whose role has that permission
+    @permission_required("a", "b")        ... or has at least one of these
 
 Both send people who aren't signed in to the sign-in page. A signed-in person with no
 business sees "You're not part of a business yet"; a member of a paused business sees
@@ -45,9 +46,9 @@ def member_required(view):
     return wrapped
 
 
-def permission_required(code: str):
-    if code not in permissions.ALL_CODES:
-        raise ImproperlyConfigured(f"Unknown permission {code!r}; see permissions.py.")
+def permission_required(*codes: str):
+    if not codes or not permissions.ALL_CODES.issuperset(codes):
+        raise ImproperlyConfigured(f"Unknown permission in {codes!r}; see permissions.py.")
 
     def decorator(view):
         @wraps(view)
@@ -56,11 +57,11 @@ def permission_required(code: str):
             refusal = _refusal(request)
             if refusal is not None:
                 return refusal
-            if not request.membership.has_perm(code):
+            if not any(request.membership.has_perm(code) for code in codes):
                 raise PermissionDenied
             return view(request, *args, **kwargs)
 
-        wrapped.required_permission = code
+        wrapped.required_permission = codes[0] if len(codes) == 1 else codes
         return wrapped
 
     return decorator

@@ -116,8 +116,8 @@ def order_list(request: HttpRequest) -> HttpResponse:
 # --- Making and changing an order ------------------------------------------------------------
 
 
-def _pick_supplier(request, order=None) -> HttpResponse:
-    """Step 1 of a new order: whom are you buying from?"""
+def _pick_supplier(request, order=None, *, receiving: bool = False) -> HttpResponse:
+    """Step 1 of a new order, or of goods without an order: who is the supplier?"""
     query = request.GET.get("q", "").strip()[:100]
     found = find_suppliers(request.business, query, language=get_language() or "en")
     context = {
@@ -129,6 +129,7 @@ def _pick_supplier(request, order=None) -> HttpResponse:
         .filter(is_archived=False)
         .exists(),
         "can_add": _can(request, "suppliers.manage"),
+        "receiving": receiving,
     }
     if request.headers.get("HX-Request"):
         return render(request, "purchasing/pick_supplier.html#results", context)
@@ -189,7 +190,7 @@ def _find_items(business, query: str):
     return list(listing.items(business, filters, language=get_language() or "en")[:PICKER_LIMIT])
 
 
-def _handle_editing_buttons(request, rows) -> tuple[bool, list, str]:
+def _handle_editing_buttons(request, rows, make_row=editor.new_row) -> tuple[bool, list, str]:
     """The buttons that only change the page, not the order: find items, add one,
     remove one. Returns (handled, search results, search text)."""
     business = request.business
@@ -204,7 +205,7 @@ def _handle_editing_buttons(request, rows) -> tuple[bool, list, str]:
             request.POST["add_item"],
         )
         if item is not None and len(rows) < orders.MAX_LINES:
-            rows.append(editor.new_row(business, item))
+            rows.append(make_row(business, item))
         return True, None, ""
     if "remove" in request.POST:
         rows[:] = [row for row in rows if row.key != request.POST["remove"]]
@@ -439,7 +440,7 @@ def order_items(request: HttpRequest) -> HttpResponse:
         )
     query = request.GET.get("q", "").strip()[:100]
     context = {"results": _find_items(business, query), "query": query, "limit": PICKER_LIMIT}
-    return render(request, "purchasing/order_form.html#item-results", context)
+    return render(request, "purchasing/item_results.html", context)
 
 
 @require_POST
@@ -461,6 +462,8 @@ def order_totals(request: HttpRequest) -> HttpResponse:
 
 @permission_required("purchasing.po.view")
 def order_detail(request: HttpRequest, public_id) -> HttpResponse:
+    from .receive_views import recent_receipts  # that module imports this one
+
     order = _order(request, public_id)
     lines = list(order.lines.select_related("item", "unit").order_by("position", "pk"))
     can_manage = _can(request, "purchasing.po.manage")
@@ -486,6 +489,8 @@ def order_detail(request: HttpRequest, public_id) -> HttpResponse:
         "can_delete": can_manage and status == OrderStatus.DRAFT and not order.number,
         "limit": order.business.po_approval_limit,
         "share": sharing.page_context(request, order),
+        "can_receive": _can(request, "purchasing.receive") and status in SENT_STATUSES,
+        "received": recent_receipts(request, order=order),
         "pdf_name": pdf.file_name(order),
     }
     return render(request, "purchasing/order_detail.html", context)

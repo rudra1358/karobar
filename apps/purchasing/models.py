@@ -3,7 +3,8 @@
     PurchaseOrder ──< PurchaseOrderLine >── Item
          │
          ├──< PurchaseOrderRevision   (what was sent before each change)
-         └──< ShareLink               (opens the PDF without signing in, for 30 days)
+         ├──< ShareLink               (opens the PDF without signing in, for 30 days)
+         └──< GoodsReceipt ──< GoodsReceiptLine   (what came; a walk-in one has no order)
 
 An order's life (apps/purchasing/orders.py moves it, one function per step):
 
@@ -27,6 +28,7 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Language
 from apps.businesses.tenancy import TenantModel
+from apps.core.uploads import private_storage
 from apps.gst.tax import TaxMode
 
 MONEY = {"max_digits": 14, "decimal_places": 2}
@@ -214,3 +216,94 @@ class ShareLink(TenantModel):
 
     def __str__(self) -> str:
         return f"{self.order_id} ({self.expires_at:%Y-%m-%d})"
+
+
+class GoodsReceipt(TenantModel):
+    """Goods that came in, with the supplier's bill (brief 7). Made by
+    apps/purchasing/receiving.py together with the stock movements. Never deleted: a wrong
+    one is undone (`undone_at`), and its stock entries are reversed."""
+
+    number = models.CharField(_("receipt number"), max_length=40, editable=False)
+    # Empty for goods bought without an order (a "walk-in" purchase).
+    order = models.ForeignKey(
+        PurchaseOrder, on_delete=models.PROTECT, null=True, blank=True, related_name="receipts"
+    )
+    supplier = models.ForeignKey(
+        "suppliers.Supplier", on_delete=models.PROTECT, related_name="receipts"
+    )
+    location = models.ForeignKey("inventory.Location", on_delete=models.PROTECT, related_name="+")
+    received_date = models.DateField(_("date received"))
+    bill_number = models.CharField(_("bill or challan number"), max_length=50, blank=True)
+    bill_date = models.DateField(_("bill date"), null=True, blank=True)
+    # What the goods come to at the rates known, with GST; None if a rate isn't known.
+    worked_out = models.DecimalField(**MONEY, null=True, blank=True, editable=False)
+    # What the supplier's bill says, and so what is owed. The worked-out amount unless
+    # someone types another; None until someone who knows the amount fills it in.
+    bill_amount = models.DecimalField(_("bill amount"), **MONEY, null=True, blank=True)
+    bill_file = models.FileField(storage=private_storage, max_length=200, blank=True)
+    notes = models.TextField(_("note"), blank=True)
+    # Why more came than was ordered (only when Settings allows it).
+    over_reason = models.TextField(blank=True)
+    undone_at = models.DateTimeField(null=True, blank=True, editable=False)
+    undone_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        editable=False,
+    )
+    undo_reason = models.TextField(blank=True, editable=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["business", "number"], name="receipt_number_unique"),
+            models.CheckConstraint(
+                condition=Q(bill_amount__isnull=True) | Q(bill_amount__gte=0),
+                name="receipt_amount_not_negative",
+            ),
+        ]
+        indexes = [
+            models.Index(fields=["business", "-received_date"], name="receipt_business_date"),
+            models.Index(fields=["business", "supplier"], name="receipt_business_supplier"),
+        ]
+
+    def __str__(self) -> str:
+        return self.number
+
+    @property
+    def is_undone(self) -> bool:
+        return self.undone_at is not None
+
+    @property
+    def bill_is_photo(self) -> bool:
+        return (self.bill_file.name or "").endswith(".jpg")
+
+
+class GoodsReceiptLine(TenantModel):
+    receipt = models.ForeignKey(GoodsReceipt, on_delete=models.PROTECT, related_name="lines")
+    # Emptied if the line is later taken off the order, which is only possible once this
+    # receipt has been undone.
+    order_line = models.ForeignKey(
+        PurchaseOrderLine,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="receipt_lines",
+    )
+    item = models.ForeignKey("inventory.Item", on_delete=models.PROTECT, related_name="+")
+    description = models.CharField(max_length=200)
+    unit = models.ForeignKey("inventory.Unit", on_delete=models.PROTECT, related_name="+")
+    quantity = models.DecimalField(**QUANTITY)
+    # Per unit, after discount and before GST: what goes into the average cost (D-057).
+    unit_cost = models.DecimalField(**MONEY, null=True, blank=True)
+    total = models.DecimalField(**MONEY, null=True, blank=True)  # with GST
+
+    class Meta:
+        ordering = ["id"]
+        constraints = [
+            models.CheckConstraint(condition=Q(quantity__gt=0), name="receiptline_quantity_valid")
+        ]
+
+    def __str__(self) -> str:
+        return self.description

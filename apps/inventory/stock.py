@@ -96,12 +96,13 @@ class Posting:
 # --- Retrying after a deadlock ---------------------------------------------------------
 
 
-def _retry_on_deadlock(function):
+def retry_on_deadlock(function):
     """Run again (up to 3 times) if PostgreSQL ends the transaction as a deadlock victim.
 
     Locking in ID order makes deadlocks unlikely, but PostgreSQL can still pick a victim
     in rare cases. Retrying is only possible when this call owns the transaction: inside
-    someone else's transaction (Phase 4's receive goods), the error goes up to them.
+    someone else's transaction (receiving goods), the error goes up to them; they use
+    this decorator themselves.
 
     Inside someone else's transaction the call still gets its own savepoint, so a refused
     entry leaves nothing behind (not even its claimed form key): the caller can catch
@@ -128,7 +129,7 @@ def _retry_on_deadlock(function):
 # --- The actions people take -----------------------------------------------------------
 
 
-@_retry_on_deadlock
+@retry_on_deadlock
 def stock_in(*, business, by, item, location, quantity, unit_cost=None, note="", key=None):
     """Stock that arrived without a purchase order (brief 8.3, "Stock in")."""
     quantity = _positive(quantity)
@@ -136,7 +137,7 @@ def stock_in(*, business, by, item, location, quantity, unit_cost=None, note="",
     return _post(business, by, [line], key=key, action="stock.in")
 
 
-@_retry_on_deadlock
+@retry_on_deadlock
 def opening_stock(*, business, by, item, location, quantity, unit_cost=None, note="", key=None):
     """What was already on the shelf when the business started using the app."""
     quantity = _positive(quantity)
@@ -144,7 +145,7 @@ def opening_stock(*, business, by, item, location, quantity, unit_cost=None, not
     return _post(business, by, [line], key=key, action="stock.opening")
 
 
-@_retry_on_deadlock
+@retry_on_deadlock
 def stock_out(*, business, by, item, location, quantity, reason, note="", key=None):
     """Stock that left: used, sold, damaged, returned to the supplier, or other."""
     if reason not in OUT_KINDS:
@@ -153,7 +154,7 @@ def stock_out(*, business, by, item, location, quantity, reason, note="", key=No
     return _post(business, by, [line], key=key, action="stock.out")
 
 
-@_retry_on_deadlock
+@retry_on_deadlock
 def correct_count(*, business, by, item, location, counted, expected=None, note="", key=None):
     """Set stock to what was counted. Records the difference as a COUNT_CORRECTION.
 
@@ -178,7 +179,7 @@ def correct_count(*, business, by, item, location, counted, expected=None, note=
         return _post(business, by, [line], key=None, action="stock.count")
 
 
-@_retry_on_deadlock
+@retry_on_deadlock
 def transfer(*, business, by, item, from_location, to_location, quantity, note="", key=None):
     """Move stock between two locations: one movement out, one in, same posting."""
     if from_location.pk == to_location.pk:
@@ -191,13 +192,12 @@ def transfer(*, business, by, item, from_location, to_location, quantity, note="
     return _post(business, by, lines, key=key, action="stock.transfer")
 
 
-@_retry_on_deadlock
+@retry_on_deadlock
 def undo(*, business, by, movement: StockMovement, note="", key=None):
     """Undo a stock entry with reversing movements (D-040). A transfer is undone whole.
 
     A movement can be undone once; an undo can't itself be undone (record a new entry
-    instead). Goods received against a purchase order are undone from the receipt
-    (Phase 4), not here."""
+    instead). Goods received are undone from their receipt, not here (undo_goods)."""
     if movement.business_id != business.pk:
         raise ValidationError(_("This entry isn't in this business."))
     with scope(business=business):
@@ -228,6 +228,75 @@ def undo(*, business, by, movement: StockMovement, note="", key=None):
         return _post(business, by, lines, key=key, action="stock.undo", allow_archived=True)
 
 
+# --- Goods received (apps/purchasing/receiving.py) --------------------------------------
+
+GOODS_RECEIPT = "goods_receipt"  # StockMovement.reference_type
+
+
+@dataclass(frozen=True)
+class Arrival:
+    item: Item
+    quantity: Decimal
+    unit_cost: Decimal | None  # before GST; None: cost unknown
+
+
+@retry_on_deadlock
+def goods_in(*, business, by, location, arrivals, reference, note, allow_archived=False):
+    """Everything on one goods receipt, as one posting. `reference` is the receipt's public
+    ID. No Activity log entry here: the receipt writes its own.
+
+    `allow_archived`: goods on an order may be of an item archived since it was ordered.
+    They're standing in the shop, so they are counted."""
+    if location.is_archived:
+        raise ValidationError({"location": _("This location is archived. Choose another one.")})
+    lines = [
+        Line(
+            each.item,
+            location,
+            _positive(each.quantity),
+            MovementKind.PURCHASE_RECEIPT,
+            unit_cost=_cost(each.unit_cost),
+            note=note,
+            reference_type=GOODS_RECEIPT,
+            reference_id=reference,
+        )
+        for each in arrivals
+    ]
+    return _post(business, by, lines, key=None, action=None, allow_archived=allow_archived)
+
+
+@retry_on_deadlock
+def undo_goods(*, business, by, reference, note):
+    """Take a whole goods receipt back out of stock (Undo receipt). Refused, like any stock
+    out, if some of it has already been used and stock may not go below zero."""
+    with scope(business=business):
+        movements = list(
+            StockMovement.objects.for_business(business)
+            .filter(
+                reference_type=GOODS_RECEIPT,
+                reference_id=reference,
+                kind=MovementKind.PURCHASE_RECEIPT,
+            )
+            .select_related("item__unit", "location")
+            .order_by("id")
+        )
+        lines = [
+            Line(
+                m.item,
+                m.location,
+                -m.quantity,
+                MovementKind.REVERSAL,
+                unit_cost=m.unit_cost,
+                note=note,
+                reverses=m,
+                reference_type=GOODS_RECEIPT,
+                reference_id=reference,
+            )
+            for m in movements
+        ]
+        return _post(business, by, lines, key=None, action=None, allow_archived=True)
+
+
 # --- The one function that writes stock ------------------------------------------------
 
 
@@ -251,6 +320,8 @@ def _post(business, by, lines: list[Line], *, key, action, allow_archived=False)
             new_balance = level.quantity + line.quantity
             if new_balance < 0 and line.quantity < 0 and not business.allow_negative_stock:
                 message = _not_enough(business, item, line.location, level.quantity)
+                if len(items) > 1:  # several items at once: say which one
+                    message = f"{item.name}: {message}"
                 raise ValidationError({"quantity": message})
             unit_cost = _apply_cost(item, totals[item.pk], line)
             totals[item.pk] += line.quantity
@@ -278,7 +349,8 @@ def _post(business, by, lines: list[Line], *, key, action, allow_archived=False)
             level.updated_at = now  # bulk_update doesn't run auto_now
         StockLevel.objects.bulk_update(levels.values(), ["quantity", "updated_at"])
         Item.objects.bulk_update(items.values(), ["average_cost"])
-        _record(business, by, action, lines)
+        if action is not None:  # None: the caller writes its own Activity log entry
+            _record(business, by, action, lines)
     return Posting(posting, movements)
 
 

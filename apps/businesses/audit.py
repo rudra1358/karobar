@@ -78,6 +78,9 @@ ACTIONS = {
     "order.sent": _("Sent the order %(target)s to the supplier"),
     "order.link_made": _("Made a link to the PDF of the order %(target)s"),
     "order.link_off": _("Turned off the link to the PDF of the order %(target)s"),
+    "receipt.created": _("Received goods: %(target)s"),
+    "receipt.bill_changed": _("Changed the bill details of %(target)s"),
+    "receipt.undone": _("Undid the goods receipt %(target)s"),
     "order.cancelled": _("Cancelled the order %(target)s"),
     "order.closed": _("Closed the order %(target)s short"),
 }
@@ -142,6 +145,13 @@ _FIELD_LABELS = {
     "preferred_supplier": _("Usual supplier"),
     "order_total": _("Order total"),
     "revision": _("Revision"),
+    "order_number": _("Order number"),
+    "lines": _("Items"),
+    "over_reason": _("Why more came than was ordered"),
+    "bill_number": _("Bill or challan number"),
+    "bill_date": _("Bill date"),
+    "bill_amount": _("Bill amount"),
+    "bill_photo": _("Photo of the bill added"),
     "reason": _("Reason"),
     "contact_person": _("Contact person"),
     "whatsapp": _("WhatsApp number"),
@@ -189,7 +199,7 @@ def _show(field: str, value) -> str:
         return str(SystemRole.LABELS[value])
     if field == "state" and (state := get_state(value)):
         return str(state.name)
-    if field in ("po_approval_limit", "opening_balance", "order_total"):
+    if field in ("po_approval_limit", "opening_balance", "order_total", "bill_amount"):
         return format_inr(value)
     if field == "registration":
         from apps.suppliers.models import Registration

@@ -1,0 +1,18 @@
+{% load i18n core %}{% comment %}
+When, where, and the supplier's bill: the second half of both receive pages.
+Needs: form (a ReceiveForm), photo_again.
+{% endcomment %}
+<section class="step" aria-labelledby="step-when">
+  <h2 class="step__title" id="step-when"><span class="step__n">2</span>{% translate "When and where" %}</h2>
+  <div class="step__body">
+    {% include "components/field.html" with field=form.received_date %}
+    {% if form.one_place %}<div hidden>{{ form.location }}</div>{% else %}{% include "components/field.html" with field=form.location %}{% endif %}
+  </div>
+</section>
+<section class="step" aria-labelledby="step-bill">
+  <h2 class="step__title" id="step-bill"><span class="step__n">3</span>{% translate "The supplier's bill" %}</h2>
+  <div class="step__body">
+    <p class="meta">{% translate "If the bill comes later, leave this empty and fill it in then." %}</p>
+    {% include "purchasing/bill_fields.html" %}
+  </div>
+</section>

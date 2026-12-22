@@ -27,10 +27,13 @@
 <section class="section" aria-labelledby="stock-h">
   <h2 id="stock-h">{% translate "Stock" %}</h2>
   {% if has_items %}
-  {% if can_adjust %}
+  {% if can_adjust or can_receive %}
   <div class="stock-actions">
+    {% if can_adjust %}
     <a class="button button--primary" href="{% url 'inventory:stock_in' %}">{% icon "package-plus" %}<span>{% translate "Stock in" %}</span></a>
     <a class="button button--primary" href="{% url 'inventory:stock_out' %}">{% icon "package-minus" %}<span>{% translate "Stock out" %}</span></a>
+    {% endif %}
+    {% if can_receive %}<a class="button" href="{% url 'purchasing:receive_home' %}">{% icon "truck" %}<span>{% translate "Receive goods" %}</span></a>{% endif %}
   </div>
   {% endif %}
   {% if low_count is not None %}

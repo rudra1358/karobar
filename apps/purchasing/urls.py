@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import receive_views, views
 
 app_name = "purchasing"
 
@@ -20,6 +20,15 @@ urlpatterns = [
     path("orders/<uuid:public_id>/cancel/", views.order_cancel, name="order_cancel"),
     path("orders/<uuid:public_id>/close/", views.order_close, name="order_close"),
     path("orders/<uuid:public_id>/delete/", views.order_delete, name="order_delete"),
+    path("receive/", receive_views.receive_home, name="receive_home"),
+    path("receive/new/", receive_views.receive_new, name="receive_new"),
+    path("receive/items/", receive_views.receive_items, name="receive_items"),
+    path("receive/<uuid:public_id>/", receive_views.receive_order, name="receive_order"),
+    path("receipts/", receive_views.receipt_list, name="receipt_list"),
+    path("receipts/<uuid:public_id>/", receive_views.receipt_detail, name="receipt_detail"),
+    path("receipts/<uuid:public_id>/bill/", receive_views.receipt_bill, name="receipt_bill"),
+    path("receipts/<uuid:public_id>/photo/", receive_views.receipt_photo, name="receipt_photo"),
+    path("receipts/<uuid:public_id>/undo/", receive_views.receipt_undo, name="receipt_undo"),
     # Short, because it goes into a WhatsApp message. No sign-in: the token is the proof.
     path("p/<str:token>/", views.shared_pdf, name="shared_pdf"),
 ]

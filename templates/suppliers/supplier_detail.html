@@ -52,6 +52,14 @@
 </section>
 {% endif %}
 
+{% if received.receipts %}
+<section class="section" aria-labelledby="received-h">
+  <h2 id="received-h">{% translate "Goods received" %}</h2>
+  {% include "purchasing/receipt_rows.html" with receipts=received.receipts show_price=received.show_price hide_supplier=True %}
+  {% if received.receipts|length == recent_limit %}<p class="section-tight"><a href="{% url 'purchasing:receipt_list' %}?supplier={{ supplier.public_id }}">{% translate "See all goods received from this supplier" %}</a></p>{% endif %}
+</section>
+{% endif %}
+
 {% if show_due %}
 <section class="section" aria-labelledby="due-h">
   <h2 id="due-h">{% translate "Amount due" %}</h2>

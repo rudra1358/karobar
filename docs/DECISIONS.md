@@ -365,7 +365,7 @@ Everything else stays as in the brief.
 
 ## D-043 · pip-audit ignores CVE-2026-137940 (Pillow ImageMath) until a fix ships
 - Pillow 13.0.0, the newest release on 2026-12-22, has no fixed version yet. The flaw crashes the process when `ImageMath` divides or takes the modulo of a crafted 32-bit TIFF image by −1.
-- We never call `ImageMath` (Pillow is used by WeasyPrint for PDFs, and by photo resizing from Phase 5). So CI and the local command ignore this one ID: `pip-audit --ignore-vuln CVE-2026-137940`.
+- We never call `ImageMath` (Pillow is used by WeasyPrint for PDFs, and since Phase 4 step 7 to clean uploaded photos, where it opens only JPEG, PNG and WebP). So CI and the local command ignore this one ID: `pip-audit --ignore-vuln CVE-2026-137940`.
 - **Remove the flag** as soon as Pillow publishes a fix (Dependabot will open the update), and before the first deploy at the latest.
 - **Status:** Accepted (Claude, 2026-12-22); confirmed by Rudra in the Phase 3 review, 2026-12-22.
 
@@ -488,5 +488,22 @@ Everything else stays as in the brief.
 - **One working link per order** (a database constraint), for 30 days (D-049). The page and the message give the last whole day it works. It stops at once when someone turns it off, or when the order is revised, cancelled or closed short. While a business is paused its links don't open. A received order keeps its link until it expires, and it can still be turned off.
 - **Who:** anyone with `purchasing.po.view` can make a link or turn it off (they can already download the PDF). Both are in the activity log; opening a link isn't recorded.
 - **Opening it** needs no sign-in and shows the PDF with its prices. A made-up, expired or turned-off link gives the same 404 page, which names no business. Search engines are told not to index it, it is never cached, and one IP address may open 60 in 15 minutes.
-- **Logs:** Django logs the path of a failed page, which would have put link tokens in the log. `HideLinkTokensFilter` cuts them out for PDF links, and for the invite and new-password links from Phase 2. The web server's own access log needs the same care at the first deploy (Phase 8).
+- **Logs:** Django logs the path of a failed page, which would have put link tokens in the log. `HideLinkTokensFilter` cuts them out for PDF links, and for the invite and new-password links from Phase 2. The production web server's access log prints paths too, so it got the same treatment in step 7 (`config/gunicorn_logger.py`, set in the Dockerfile).
 - **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 6).
+
+## D-057 · Receiving goods, the supplier's bill, and private uploads
+- **Pages** (`/receive/`, `/receipts/`): orders waiting for goods (expected first at the top, late ones marked), receive an order, goods without an order, the list of receipts, a receipt, its bill, Undo receipt. "Receive goods" is also on Home and on a sent order's page.
+- **Receiving an order:** one box per line, filled in with what is still due. Empty or 0 means nothing came. The order becomes Partly received or Received by itself. Numbers are `GRN/2026-27/0001`, by the financial year of the date the goods came (not in the future, at most 12 months back).
+- **More than ordered** is refused ("Only 4 bag still due on this order."). With the setting on (D-051) it is allowed with a reason, which is kept on the receipt.
+- **Goods without an order** need a supplier (for the dues) and at least one item. The rate may be left empty.
+- **What goods cost:** the rate less the line's discount, before GST, goes into the average cost (D-039). GST isn't part of the cost: a registered business normally gets it back as input credit. **To check with a CA:** businesses that can't claim it would want it included.
+- **Bill amount** is what will be owed (step 8). It is worked out with GST by the same arithmetic as the order, unless someone types what the bill says; the receipt shows both when they differ. Rounding to the rupee happens on each receipt, so the parts of an order can differ from its total by a rupee.
+- **Staff see no prices:** no rates, no amounts, and no bill photo, not even one they took themselves (the bill shows prices). Goods they receive without an order have no known cost, so the average cost stays as it is and the receipt shows "No amount" until someone who sees prices fills it in.
+- **The bill can come later:** number, date, amount, photo and note can be changed afterwards ("Change bill details", logged). What came can't be changed, only undone. The same bill number twice from one supplier gives a warning, not a refusal, because one bill can cover two deliveries.
+- **Undo receipt** (`purchasing.po.manage`) needs a reason, cancels the stock entries, and makes the order wait for the goods again. It also opens an order again that was closed short. It is refused when some of the goods are already used and stock may not go below zero. The receipt stays in the list, marked "Undone". An entry from a receipt can't be undone alone from the item's page.
+- **Who sees receipts:** anyone who can receive goods or see purchase orders. `permission_required` now accepts several codes ("any of these"), and the isolation harness checks each one alone.
+- **Private uploads** (`apps/core/uploads.py`, reused by task photos in Phase 5): JPG, PNG, WebP or PDF, up to **10 MB** (the plan said 5; photos from today's phones are often bigger). The content decides the type, not the file's name. Photos are turned upright, made at most 2,000 pixels, and written again without location or phone details. PDFs are kept as they are, so their own details stay in them. File names are random; a file whose receipt wasn't saved is removed, and a replaced photo is deleted.
+- **Serving them:** through a page that checks the business and `prices.purchase.view`, never cached. The brief asks for signed, expiring URLs; a page that checks the person each time is stricter, and the bucket stays completely private.
+- **Storage:** `media/` in development (git-ignored, no public address), memory in tests, a private S3-compatible bucket in production (`UPLOADS_*` variables). **The bucket must be set before the first deploy.**
+- **Locking an order** now locks only its own row. Before, it also locked the business and supplier rows, which could have made two people saving at once wait for each other for ever.
+- **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 7).

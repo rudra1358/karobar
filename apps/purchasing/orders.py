@@ -152,7 +152,7 @@ def change_order(
         raise TypeError(f"Not order fields: {sorted(unknown)}")
     business = order.business
     with scope(business=business):
-        order = _locked(order)
+        order = locked(order)
         if order.status in FINISHED_STATUSES:
             raise ValidationError(_("This order is finished and can't be changed."))
         sent = order.status in SENT_STATUSES
@@ -197,7 +197,7 @@ def change_order(
                 snapshot=old_snapshot,
             )
             order.revision += 1
-            order.status = _status_from_lines(order)
+            order.status = status_from_lines(order)
             if order.status == OrderStatus.RECEIVED:
                 order.finished_at = timezone.now()
             order.snapshot = snapshot(order)
@@ -222,7 +222,7 @@ def delete_draft(*, order: PurchaseOrder, by) -> None:
     """Only a draft that never had a number may be deleted (CLAUDE.md: only drafts)."""
     business = order.business
     with scope(business=business):
-        order = _locked(order)
+        order = locked(order)
         if order.status != OrderStatus.DRAFT or order.number:
             raise ValidationError(
                 _("Only a draft that was never sent can be deleted. Cancel this order instead.")
@@ -239,7 +239,7 @@ def delete_draft(*, order: PurchaseOrder, by) -> None:
 def submit_for_approval(*, order: PurchaseOrder, by) -> PurchaseOrder:
     business = order.business
     with scope(business=business):
-        order = _locked(order)
+        order = locked(order)
         _expect(order, OrderStatus.DRAFT)
         _check_ready(order)
         _number(business, order)
@@ -256,7 +256,7 @@ def approve(*, order: PurchaseOrder, by) -> PurchaseOrder:
     """The caller checks `purchasing.po.approve`; the view does."""
     business = order.business
     with scope(business=business):
-        order = _locked(order)
+        order = locked(order)
         _expect(order, OrderStatus.PENDING_APPROVAL)
         order.status = OrderStatus.APPROVED
         order.approved_by, order.approved_at = by, timezone.now()
@@ -274,7 +274,7 @@ def send_back(*, order: PurchaseOrder, by, reason: str) -> PurchaseOrder:
         raise ValidationError({"reason": _("Say what needs to change")})
     business = order.business
     with scope(business=business):
-        order = _locked(order)
+        order = locked(order)
         _expect(order, OrderStatus.PENDING_APPROVAL)
         order.status = OrderStatus.DRAFT
         order.status_reason = reason
@@ -297,7 +297,7 @@ def mark_sent(*, order: PurchaseOrder, by, can_approve: bool) -> PurchaseOrder:
     From Draft when no approval is needed, or from Approved."""
     business = order.business
     with scope(business=business):
-        order = _locked(order)
+        order = locked(order)
         if order.status == OrderStatus.DRAFT:
             _check_ready(order)
             if needs_approval(order, can_approve=can_approve):
@@ -330,7 +330,7 @@ def cancel(*, order: PurchaseOrder, by, reason: str) -> PurchaseOrder:
         raise ValidationError({"reason": _("Say why the order is cancelled")})
     business = order.business
     with scope(business=business):
-        order = _locked(order)
+        order = locked(order)
         if order.status in FINISHED_STATUSES:
             raise ValidationError(_("This order is already finished."))
         if not order.number:
@@ -367,7 +367,7 @@ def close_short(*, order: PurchaseOrder, by, reason: str) -> PurchaseOrder:
         raise ValidationError({"reason": _("Say why the rest won't come")})
     business = order.business
     with scope(business=business):
-        order = _locked(order)
+        order = locked(order)
         _expect(order, OrderStatus.PARTLY_RECEIVED)
         order.status = OrderStatus.CLOSED
         order.status_reason = reason
@@ -389,10 +389,13 @@ def close_short(*, order: PurchaseOrder, by, reason: str) -> PurchaseOrder:
 # --- Inside ---------------------------------------------------------------------------------
 
 
-def _locked(order: PurchaseOrder) -> PurchaseOrder:
+def locked(order: PurchaseOrder) -> PurchaseOrder:
+    """The order as it is now, with its row locked until the transaction ends. Only its own
+    row (of="self"): locking the business's or supplier's row too would make everyone else
+    in the business wait, and two people saving at once could deadlock."""
     return (
         PurchaseOrder.objects.for_business(order.business)
-        .select_for_update()
+        .select_for_update(of=("self",))
         .select_related("business", "supplier", "deliver_to")
         .get(pk=order.pk)
     )
@@ -546,7 +549,7 @@ def _gst_rates():
     return GstRate.objects.values_list("rate", "is_active")
 
 
-def _status_from_lines(order: PurchaseOrder) -> str:
+def status_from_lines(order: PurchaseOrder) -> str:
     """Sent, partly received or received, from what has come so far."""
     lines = list(order.lines.all())
     if lines and all(line.received >= line.quantity for line in lines):

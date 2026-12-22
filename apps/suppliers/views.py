@@ -190,6 +190,8 @@ def supplier_restore(request: HttpRequest, public_id) -> HttpResponse:
 
 @permission_required("suppliers.view")
 def supplier_detail(request: HttpRequest, public_id) -> HttpResponse:
+    from apps.purchasing.receive_views import recent_receipts  # that app imports this one
+
     supplier = _supplier(request, public_id)
     number = supplier.whatsapp_number
     show_orders = _can(request, "purchasing.po.view")
@@ -207,6 +209,7 @@ def supplier_detail(request: HttpRequest, public_id) -> HttpResponse:
             "state_warning": state_warning(supplier) if supplier.state_mismatch else "",
             "show_orders": show_orders,
             "recent_orders": recent,
+            "received": recent_receipts(request, supplier=supplier),
             "recent_limit": RECENT_ORDERS,
             "can_order": _can(request, "purchasing.po.manage") and not supplier.is_archived,
         },

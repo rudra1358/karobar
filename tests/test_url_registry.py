@@ -59,9 +59,9 @@ def test_registry_entries_are_specs():
 def test_every_tenant_url_names_a_permission():
     for name, spec in url_registry.URLS.items():
         if isinstance(spec, Tenant):
-            assert spec.perm == MEMBER or spec.perm in permissions.ALL_CODES, (
-                f"{name}: Tenant(perm=...) must be MEMBER or a code from permissions.py"
-            )
+            assert spec.perm == MEMBER or permissions.ALL_CODES.issuperset(
+                spec.perm if isinstance(spec.perm, tuple) else (spec.perm,)
+            ), f"{name}: Tenant(perm=...) must be MEMBER or a code from permissions.py"
 
 
 def test_every_object_url_can_make_an_object():

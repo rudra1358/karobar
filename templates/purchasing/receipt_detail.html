@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n core tz %}
+{% block title %}{{ receipt.number }}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:receipt_list' %}">{% icon "arrow-left" %}<span>{% translate "Goods received" %}</span></a>{% endblock %}
+{% block heading %}<span translate="no">{{ receipt.number }}</span>{% endblock %}
+{% block primary_action %}{% if can_change %}<a class="button" href="{% url 'purchasing:receipt_bill' receipt.public_id %}">{% translate "Change bill details" %}</a>{% endif %}{% endblock %}
+{% block content %}
+{% if receipt.is_undone %}
+<p class="callout callout--warning" role="note">{% icon "undo-2" %}<span>{% timezone zone %}{% blocktranslate with date=receipt.undone_at|date:"d/m/Y" %}Undone on {{ date }}: these goods are not in stock.{% endblocktranslate %}{% endtimezone %}{% if receipt.undone_by %} {{ receipt.undone_by.full_name }}:{% endif %} {{ receipt.undo_reason }}</span></p>
+{% elif show_price and receipt.bill_amount is None %}
+<p class="callout callout--warning" role="note">{% icon "triangle-alert" %}<span>{% translate "The bill amount isn't filled in yet, so it isn't counted in what you owe." %}</span></p>
+{% endif %}
+
+<section class="section" aria-labelledby="goods-h">
+  <h2 id="goods-h">{% translate "What came" %}</h2>
+  <ul class="list-rows">
+    {% for line in lines %}
+    <li><div class="list-row">
+      <span class="list-row__main">
+        <span class="list-row__title" lang="{{ line.description|lang_of }}">{{ line.description }}</span>
+        {% if show_price %}<span class="list-row__meta">{% if line.unit_cost is not None %}{% blocktranslate with cost=line.unit_cost|inr unit=line.unit.short %}{{ cost }} per {{ unit }}{% endblocktranslate %}{% else %}{% translate "Rate not known" %}{% endif %}</span>{% endif %}
+      </span>
+      <span class="list-row__end"><b>{{ line.quantity|qty }} {{ line.unit.short }}</b>{% if show_price and line.total is not None %}<span class="num">{{ line.total|inr }}</span>{% endif %}</span>
+    </div></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section" aria-labelledby="details-h">
+  <h2 id="details-h">{% translate "Details" %}</h2>
+  <dl class="facts">
+    <dt>{% translate "Supplier" %}</dt><dd lang="{{ receipt.supplier.name|lang_of }}">{{ receipt.supplier.name }}</dd>
+    <dt>{% translate "Order" %}</dt><dd>{% if can_open_order %}<a href="{% url 'purchasing:order_detail' receipt.order.public_id %}" translate="no">{{ receipt.order.number }}</a>{% elif receipt.order %}<span translate="no">{{ receipt.order.number }}</span>{% else %}{% translate "Without an order" %}{% endif %}</dd>
+    <dt>{% translate "Date the goods came" %}</dt><dd>{{ receipt.received_date|date:"d/m/Y" }}</dd>
+    {% if several_locations %}<dt>{% translate "Where the goods went" %}</dt><dd>{{ receipt.location.name }}</dd>{% endif %}
+    {% if receipt.created_by %}<dt>{% translate "Received by" %}</dt><dd>{{ receipt.created_by.full_name }}</dd>{% endif %}
+    {% if receipt.over_reason %}<dt>{% translate "Why more came than was ordered" %}</dt><dd>{{ receipt.over_reason }}</dd>{% endif %}
+    {% if receipt.notes %}<dt>{% translate "Note" %}</dt><dd>{{ receipt.notes|linebreaksbr }}</dd>{% endif %}
+  </dl>
+</section>
+
+<section class="section" aria-labelledby="bill-h">
+  <h2 id="bill-h">{% translate "The supplier's bill" %}</h2>
+  <dl class="facts">
+    <dt>{% translate "Bill or challan number" %}</dt><dd>{{ receipt.bill_number|default:_("Not set") }}</dd>
+    <dt>{% translate "Bill date" %}</dt><dd>{% if receipt.bill_date %}{{ receipt.bill_date|date:"d/m/Y" }}{% else %}{% translate "Not set" %}{% endif %}</dd>
+    {% if show_price %}
+    <dt>{% translate "Bill amount" %}</dt><dd>{% if receipt.bill_amount is not None %}{{ receipt.bill_amount|inr }}{% else %}{% translate "Not set" %}{% endif %}</dd>
+    {% if differs %}<dt>{% translate "Worked out from the rates" %}</dt><dd>{{ receipt.worked_out|inr }}</dd>{% endif %}
+    {% elif receipt.bill_file %}
+    <dt>{% translate "Photo of the bill" %}</dt><dd>{% translate "Added" %}</dd>
+    {% endif %}
+  </dl>
+  {% if show_price and receipt.bill_file %}
+  {% if receipt.bill_is_photo %}
+  <a class="bill-photo section-tight" href="{% url 'purchasing:receipt_photo' receipt.public_id %}" target="_blank" rel="noopener"><img src="{% url 'purchasing:receipt_photo' receipt.public_id %}" alt="{% translate 'Photo of the bill' %}" loading="lazy"></a>
+  {% else %}
+  <p class="section-tight"><a class="button" href="{% url 'purchasing:receipt_photo' receipt.public_id %}" target="_blank" rel="noopener">{% icon "file-text" %}<span>{% translate "Open the bill (PDF)" %}</span></a></p>
+  {% endif %}
+  {% endif %}
+</section>
+
+{% if can_undo %}
+<section class="section" aria-labelledby="wrong-h">
+  <h2 id="wrong-h">{% translate "Is this receipt wrong?" %}</h2>
+  <p>{% translate "Undo it, then receive the goods again with the right numbers." %}</p>
+  <div class="button-row section-tight"><a class="button button--danger" href="{% url 'purchasing:receipt_undo' receipt.public_id %}">{% translate "Undo receipt" %}</a></div>
+</section>
+{% endif %}
+{% endblock %}

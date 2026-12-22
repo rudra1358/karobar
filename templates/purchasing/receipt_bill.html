@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Bill details" %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:receipt_detail' receipt.public_id %}">{% icon "arrow-left" %}<span>{{ receipt.number }}</span></a>{% endblock %}
+{% block heading %}{% translate "Bill details" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% include "components/error_summary.html" with form=form %}
+  <p><span lang="{{ receipt.supplier.name|lang_of }}">{{ receipt.supplier.name }}</span> · <span translate="no">{{ receipt.number }}</span></p>
+  <form method="post" enctype="multipart/form-data" novalidate data-busy="{% translate 'Saving…' %}">
+    {% csrf_token %}
+    {% if receipt.bill_file %}<p class="meta">{% translate "A photo is already added. A new one takes its place." %}</p>{% endif %}
+    {% include "purchasing/bill_fields.html" %}
+    <div class="button-row">
+      <button class="button button--primary" type="submit" data-main>{% translate "Save bill details" %}</button>
+      <a class="button" href="{% url 'purchasing:receipt_detail' receipt.public_id %}">{% translate "Go back" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

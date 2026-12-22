@@ -51,29 +51,7 @@
                    hx-get="{% url 'purchasing:order_items' %}" hx-trigger="input changed delay:300ms, search" hx-target="#item-results" hx-swap="outerHTML" hx-sync="this:queue last">
             <button class="button" type="submit" name="find" value="1" formnovalidate>{% icon "search" %}<span>{% translate "Find" %}</span></button>
           </div>
-          {% partialdef item-results inline %}
-          <div id="item-results" class="item-results" aria-live="polite">
-            {% if results %}
-            <ul class="list-rows">
-              {% for item in results %}
-              <li>
-                <button class="list-row list-row--button" type="submit" name="add_item" value="{{ item.public_id }}" formnovalidate data-add-item
-                        hx-get="{% url 'purchasing:order_items' %}?item={{ item.public_id }}" hx-target="#order-lines" hx-swap="beforeend">
-                  <span class="list-row__main">
-                    <span class="list-row__title" lang="{{ item.name|lang_of }}">{{ item.name }}</span>
-                    <span class="list-row__meta">{% if item.local_name %}<span lang="{{ item.local_name|lang_of }}">{{ item.local_name }}</span> · {% endif %}{{ item.code }} · {% blocktranslate with quantity=item.in_stock|qty unit=item.unit.short %}{{ quantity }} {{ unit }} in stock{% endblocktranslate %}</span>
-                  </span>
-                  <span class="list-row__end">{% icon "plus" %}<span class="visually-hidden">{% translate "Add" %}</span></span>
-                </button>
-              </li>
-              {% endfor %}
-            </ul>
-            {% if results|length == limit %}<p class="meta section-tight">{% blocktranslate %}Showing the first {{ limit }}. Type more of the name to find others.{% endblocktranslate %}</p>{% endif %}
-            {% elif query|length >= 2 %}
-            <p>{% blocktranslate %}No item matches “{{ query }}”. Check the spelling, or try the code.{% endblocktranslate %}</p>
-            {% endif %}
-          </div>
-          {% endpartialdef %}
+          {% include "purchasing/item_results.html" %}
         </div>
       </div>
     </section>

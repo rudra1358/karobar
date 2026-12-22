@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Receive goods" %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block heading %}{% translate "Receive goods" %}{% endblock %}
+{% block primary_action %}<a class="button" href="{% url 'purchasing:receive_new' %}">{% icon "plus" %}<span>{% translate "Goods without an order" %}</span></a>{% endblock %}
+{% block content %}
+<section class="section-tight" aria-labelledby="waiting-h">
+  <h2 id="waiting-h">{% translate "Orders waiting for goods" %}</h2>
+  {% if has_waiting %}
+  <form class="filters" method="get" role="search" novalidate>
+    <div class="field">
+      <label class="field__label" for="waiting-q">{% translate "Search orders" %}</label>
+      <span class="field__hint" id="waiting-q-hint">{% translate "Order number or supplier" %}</span>
+      <div class="search-row">
+        <input class="input" type="search" id="waiting-q" name="q" value="{{ query }}" autocomplete="off" enterkeyhint="search" aria-describedby="waiting-q-hint">
+        <button class="button" type="submit">{% icon "search" %}<span>{% translate "Search" %}</span></button>
+      </div>
+    </div>
+  </form>
+  {% if page.object_list %}
+  <ul class="list-rows">
+    {% for order in page %}
+    <li>
+      <a class="list-row" href="{% url 'purchasing:receive_order' order.public_id %}">
+        <span class="list-row__main">
+          <span class="list-row__title" lang="{{ order.supplier.name|lang_of }}">{{ order.supplier.name }}</span>
+          <span class="list-row__meta"><span translate="no">{{ order.number }}</span> · {% blocktranslate count counter=order.due %}{{ counter }} item due{% plural %}{{ counter }} items due{% endblocktranslate %}</span>
+        </span>
+        <span class="list-row__end">{% if order.expected_date %}{% if order.expected_date < today %}<span class="tag tag--warn">{% icon "clock" %}{% blocktranslate with date=order.expected_date|date:"d/m/Y" %}Late, due {{ date }}{% endblocktranslate %}</span>{% else %}<span class="meta">{{ order.expected_date|date:"d/m/Y" }}</span>{% endif %}{% else %}{% icon "chevron-right" %}{% endif %}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if page.has_other_pages %}
+  <nav class="pagination section" aria-label="{% translate 'Pages' %}">
+    {% if page.has_previous %}<a class="button" href="?q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">{% icon "arrow-left" %}<span>{% translate "Previous" %}</span></a>{% endif %}
+    <span>{% blocktranslate with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
+    {% if page.has_next %}<a class="button" href="?q={{ query|urlencode }}&amp;page={{ page.next_page_number }}"><span>{% translate "Next" %}</span>{% icon "chevron-right" %}</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <p>{% translate "Nothing matches. Check the number or the supplier's name." %} <a href="{% url 'purchasing:receive_home' %}">{% translate "Show all" %}</a></p>
+  {% endif %}
+  {% else %}
+  <p>{% translate "No order is waiting for goods. Orders show here once they are sent to the supplier." %}</p>
+  {% endif %}
+</section>
+
+{% if recent %}
+<section class="section" aria-labelledby="recent-h">
+  <h2 id="recent-h">{% translate "Received lately" %}</h2>
+  {% include "purchasing/receipt_rows.html" with receipts=recent %}
+  <p class="section-tight"><a href="{% url 'purchasing:receipt_list' %}">{% translate "See all goods received" %}</a></p>
+</section>
+{% endif %}
+{% endblock %}

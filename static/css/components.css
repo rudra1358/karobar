@@ -675,3 +675,7 @@ a.list-row:hover { background: var(--row-hover); color: var(--ink); }
   .sticky-bar { bottom: 0; margin-inline: 0; border: var(--rule) solid var(--border); border-top: var(--edge) solid var(--ink); }
 }
 .order-status { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+/* The photo of a supplier's bill on a goods receipt: small here, full size when opened. */
+.bill-photo { display: block; max-width: 20rem; }
+.bill-photo img { display: block; width: 100%; height: auto; border: var(--rule) solid var(--border); border-radius: var(--r); }

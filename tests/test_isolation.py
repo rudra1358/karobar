@@ -162,7 +162,7 @@ def test_tenant_page_of_a_paused_business_is_refused(name, spec):
     if name is None:
         return
     business = make_business()
-    member = member_with(business, spec.perm)
+    member = member_with(business, spec.perm[0] if isinstance(spec.perm, tuple) else spec.perm)
     url, _ = url_in(business, name, spec)
     Business.objects.filter(pk=business.pk).update(status=Business.Status.SUSPENDED)
     response = send(signed_in(member.user), spec, url)
@@ -189,10 +189,12 @@ def test_tenant_page_needs_the_permission(name, spec):
 def test_tenant_page_opens_for_the_right_role(name, spec):
     if name is None:
         return
-    business = make_business()
-    member = member_with(business, spec.perm)
-    url, _ = url_in(business, name, spec)
-    assert send(signed_in(member.user), spec, url).status_code == spec.ok_status
+    # A page open to any of several permissions must open with each of them alone.
+    for perm in spec.perm if isinstance(spec.perm, tuple) else (spec.perm,):
+        business = make_business(name=f"With {perm}")
+        member = member_with(business, perm)
+        url, _ = url_in(business, name, spec)
+        assert send(signed_in(member.user), spec, url).status_code == spec.ok_status, perm
 
 
 def check_other_businesss_object(name, spec):

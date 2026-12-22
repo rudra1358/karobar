@@ -50,9 +50,10 @@ class Operator(Spec):
 
 @dataclass(frozen=True)
 class Tenant(Spec):
-    """A page of the active business. `perm` is a permission code or MEMBER."""
+    """A page of the active business. `perm` is a permission code, a tuple of codes (any
+    one of them is enough) or MEMBER."""
 
-    perm: str = ""
+    perm: str | tuple[str, ...] = ""
 
 
 @dataclass(frozen=True)
@@ -178,6 +179,24 @@ def _pending_order(business):
 
 def _sent_order(business):
     return _order(business, "sent")
+
+
+def _receipt(business):
+    """A goods receipt without an order: 5 pieces, no prices, with a bill (a PDF)."""
+    from decimal import Decimal
+
+    from apps.core.uploads import Clean
+    from apps.inventory.tests.factories import main_location
+    from apps.purchasing import receiving
+
+    return receiving.receive_walk_in(
+        business=business,
+        by=None,
+        supplier=_supplier(business),
+        location=main_location(business),
+        arrivals=[receiving.WalkInArrival(_item(business), Decimal(5))],
+        photo=Clean(b"%PDF-1.7", "pdf"),
+    )
 
 
 def _supplier_import(business):
@@ -352,6 +371,24 @@ URLS: dict[str, Spec] = {
     ),
     # A made-up token: "This link doesn't open an order any more" (404).
     "purchasing:shared_pdf": Public(ok_status=404, url_kwargs={"token": "not-a-real-token"}),
+    # Receiving goods. Without ?supplier= receive_new shows the supplier picker.
+    "purchasing:receive_home": Tenant(perm="purchasing.receive"),
+    "purchasing:receive_new": Tenant(perm="purchasing.receive", methods=("GET", "POST")),
+    "purchasing:receive_items": Tenant(perm="purchasing.receive"),
+    "purchasing:receive_order": TenantObject(
+        perm="purchasing.receive", methods=("GET", "POST"), make=_sent_order
+    ),
+    "purchasing:receipt_list": Tenant(perm=("purchasing.receive", "purchasing.po.view")),
+    "purchasing:receipt_detail": TenantObject(
+        perm=("purchasing.receive", "purchasing.po.view"), make=_receipt
+    ),
+    "purchasing:receipt_bill": TenantObject(
+        perm="purchasing.receive", methods=("GET", "POST"), make=_receipt
+    ),
+    "purchasing:receipt_photo": TenantObject(perm="prices.purchase.view", make=_receipt),
+    "purchasing:receipt_undo": TenantObject(
+        perm="purchasing.po.manage", methods=("GET", "POST"), make=_receipt
+    ),
     "purchasing:order_edit": TenantObject(
         perm="purchasing.po.manage", methods=("GET", "POST"), make=_order
     ),

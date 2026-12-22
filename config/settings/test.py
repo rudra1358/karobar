@@ -10,6 +10,9 @@ ALLOWED_HOSTS = ["testserver", "localhost", "127.0.0.1"]
 # connects as the owner role, which may create databases. The app role may not.
 DATABASES = {"default": env.dj_db_url("DATABASE_OWNER_URL")}
 
+# In memory: tests leave no files behind.
+STORAGES = {**STORAGES, "private": {"BACKEND": "django.core.files.storage.InMemoryStorage"}}
+
 # Argon2 is slow on purpose; tests create many users. Never use MD5 outside tests.
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 

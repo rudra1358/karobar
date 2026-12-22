@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% blocktranslate with number=receipt.number %}Undo {{ number }}?{% endblocktranslate %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:receipt_detail' receipt.public_id %}">{% icon "arrow-left" %}<span>{{ receipt.number }}</span></a>{% endblock %}
+{% block heading %}{% blocktranslate with number=receipt.number %}Undo {{ number }}?{% endblocktranslate %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% include "components/error_summary.html" with form=form %}
+  <p>{% translate "These goods go out of stock again. The receipt stays in the list, marked “Undone”." %}{% if receipt.order %} {% blocktranslate with number=receipt.order.number %}{{ number }} waits for them again.{% endblocktranslate %}{% endif %}</p>
+  <ul class="list-rows section-tight">
+    {% for line in lines %}
+    <li><div class="list-row"><span class="list-row__main"><span class="list-row__title" lang="{{ line.description|lang_of }}">{{ line.description }}</span></span><span class="list-row__end"><b>{{ line.quantity|qty }} {{ line.unit.short }}</b></span></div></li>
+    {% endfor %}
+  </ul>
+  <form class="section" method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.reason %}
+    <div class="button-row">
+      <button class="button button--danger" type="submit">{% translate "Undo receipt" %}</button>
+      <a class="button" href="{% url 'purchasing:receipt_detail' receipt.public_id %}">{% translate "Keep it" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

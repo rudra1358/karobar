@@ -90,13 +90,17 @@ class RequestIDFilter(logging.Filter):
 _SECRET_PATHS = re.compile(r"(/(?:p|invite|sign-in/new-password/[^/\s]+)/)[^/\s]+")
 
 
+def hide_link_tokens(text: str) -> str:
+    return _SECRET_PATHS.sub(r"\1[hidden]", text)
+
+
 class HideLinkTokensFilter(logging.Filter):
     """Django logs the path of a page that failed ("Not Found: /p/<token>/"). Whoever reads
     the log could open the link, so the token is cut out: "Not Found: /p/[hidden]/"."""
 
     def filter(self, record: logging.LogRecord) -> bool:
         text = record.getMessage()
-        hidden = _SECRET_PATHS.sub(r"\1[hidden]", text)
+        hidden = hide_link_tokens(text)
         if hidden != text:
             record.msg, record.args = hidden, ()
         return True

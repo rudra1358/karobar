@@ -9,6 +9,7 @@ import { initPasswordToggles } from "./password-toggle.js";
 import { initCopyButtons } from "./copy.js";
 import { initShowIf } from "./show-if.js";
 import { initShareFile } from "./share-file.js";
+import { initBusyForms } from "./busy.js";
 import { initOrderForm } from "./order-form.js";
 
 initDialogs(document);
@@ -18,6 +19,7 @@ initPasswordToggles(document);
 initCopyButtons(document);
 initShowIf(document);
 initShareFile(document);
+initBusyForms(document);
 initOrderForm(document);
 
 // After htmx swaps new HTML in, wire up anything inside it too.

@@ -46,6 +46,7 @@ def _stock_today(request) -> dict:
         "show_stock_part": True,
         "has_items": has_items,
         "can_adjust": has_items and membership.has_perm("stock.adjust"),
+        "can_receive": has_items and membership.has_perm("purchasing.receive"),
         "can_add_items": membership.has_perm("items.manage"),
         "low_count": (
             low_stock_count(business) if has_items and membership.has_perm("stock.view") else None

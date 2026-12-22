@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% blocktranslate with number=order.number %}Receive {{ number }}{% endblocktranslate %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:receive_home' %}">{% icon "arrow-left" %}<span>{% translate "Receive goods" %}</span></a>{% endblock %}
+{% block heading %}{% blocktranslate with number=order.number %}Receive {{ number }}{% endblocktranslate %}{% endblock %}
+{% block content %}
+<div class="order-form">
+  {% include "components/error_summary.html" with form=form %}
+  {% if line_errors %}
+  <div class="error-summary" role="alert" tabindex="-1" data-error-summary>
+    <h2>{% icon "triangle-alert" %}<span>{% translate "Some lines need fixing" %}</span></h2>
+    <ul>{% for error in line_errors %}<li><a href="#{{ error.anchor }}">{{ error.text }}</a></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  <p>{% translate "Supplier" %}: <b lang="{{ order.supplier.name|lang_of }}">{{ order.supplier.name }}</b></p>
+  <form method="post" enctype="multipart/form-data" novalidate data-busy="{% translate 'Saving…' %}">
+    {% csrf_token %}
+    {{ form.form_key }}
+    <section class="step" aria-labelledby="step-items">
+      <h2 class="step__title" id="step-items"><span class="step__n">1</span>{% translate "What came?" %}</h2>
+      <div class="step__body">
+        <p class="meta">{% translate "Count the goods. Change a number if less came; put 0 if nothing came." %}</p>
+        <div class="order-lines">
+          {% for row in rows %}
+          <section class="order-line{% if row.error or row.form.errors %} order-line--error{% endif %}" id="{{ row.prefix }}" aria-labelledby="{{ row.prefix }}-name">
+            <h3 class="order-line__name" id="{{ row.prefix }}-name"><span lang="{{ row.line.description|lang_of }}">{{ row.line.description }}</span>{% if row.item.local_name %}<small lang="{{ row.item.local_name|lang_of }}">{{ row.item.local_name }}</small>{% endif %}</h3>
+            {% if row.error %}<p class="field__error">{% icon "circle-x" %}<span><span class="visually-hidden">{% translate "Error:" %} </span>{{ row.error }}</span></p>{% endif %}
+            <p class="order-line__facts">
+              <span class="tag tag--neutral">{% blocktranslate with quantity=row.line.quantity|qty unit=row.line.unit.short %}Ordered {{ quantity }} {{ unit }}{% endblocktranslate %}</span>
+              {% if row.line.received %}<span class="tag tag--neutral">{% icon "truck" %}{% blocktranslate with quantity=row.line.received|qty unit=row.line.unit.short %}{{ quantity }} {{ unit }} came{% endblocktranslate %}</span>
+              <span class="tag tag--warn">{% icon "clock" %}{% blocktranslate with quantity=row.line.pending|qty unit=row.line.unit.short %}{{ quantity }} {{ unit }} due{% endblocktranslate %}</span>{% endif %}
+            </p>
+            <div class="order-line__two">{% include "components/field.html" with field=row.form.quantity %}</div>
+          </section>
+          {% endfor %}
+        </div>
+        {% if form.over_reason %}{% include "components/field.html" with field=form.over_reason %}{% endif %}
+      </div>
+    </section>
+    {% include "purchasing/receive_details.html" %}
+    <div class="sticky-bar">
+      <div class="sticky-bar__buttons">
+        <button class="button button--primary" type="submit" data-main>{% icon "package-plus" %}<span>{% translate "Add to stock" %}</span></button>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

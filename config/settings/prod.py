@@ -60,3 +60,22 @@ STORAGES = {
     **STORAGES,
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
+
+# --- Bills and photos: a private S3-compatible bucket (D-016, D-057) ---------------------
+# Must be set before the first deploy: without it files go to the container's own disk,
+# which is emptied on every deploy.
+UPLOADS_BUCKET = env.str("UPLOADS_BUCKET", default="")
+if UPLOADS_BUCKET:
+    STORAGES["private"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": UPLOADS_BUCKET,
+            "endpoint_url": env.str("UPLOADS_ENDPOINT_URL", default=None),
+            "region_name": env.str("UPLOADS_REGION", default=None),
+            "access_key": env.str("UPLOADS_ACCESS_KEY"),
+            "secret_key": env.str("UPLOADS_SECRET_KEY"),
+            "default_acl": None,  # the bucket's own setting: private
+            "querystring_auth": True,
+            "file_overwrite": False,
+        },
+    }

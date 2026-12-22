@@ -1,6 +1,9 @@
-{% load i18n access %}{% comment %}The Purchases section's pages. Receive goods and Payments join in later steps.{% endcomment %}
-{% can "purchasing.po.view" as can_see_orders %}{% can "suppliers.view" as can_see_suppliers %}
+{% load i18n access %}{% comment %}The Purchases section's pages. Payments join in the next step.{% endcomment %}
+{% can "purchasing.po.view" as can_see_orders %}{% can "suppliers.view" as can_see_suppliers %}{% can "purchasing.receive" as can_receive %}
+{% with match=request.resolver_match %}
 <nav class="sub-nav" aria-label="{% translate 'Purchases' %}">
-  {% if can_see_orders %}<a href="{% url 'purchasing:order_list' %}"{% if request.resolver_match.namespace == "purchasing" %} aria-current="page"{% endif %}>{% translate "Orders" %}</a>{% endif %}
-  {% if can_see_suppliers %}<a href="{% url 'suppliers:supplier_list' %}"{% if request.resolver_match.namespace == "suppliers" %} aria-current="page"{% endif %}>{% translate "Suppliers" %}</a>{% endif %}
+  {% if can_see_orders %}<a href="{% url 'purchasing:order_list' %}"{% if match.namespace == "purchasing" and "receive" not in match.url_name and "receipt" not in match.url_name %} aria-current="page"{% endif %}>{% translate "Orders" %}</a>{% endif %}
+  {% if can_receive %}<a href="{% url 'purchasing:receive_home' %}"{% if "receive" in match.url_name or "receipt" in match.url_name %} aria-current="page"{% endif %}>{% translate "Receive goods" %}</a>{% elif can_see_orders %}<a href="{% url 'purchasing:receipt_list' %}"{% if "receipt" in match.url_name %} aria-current="page"{% endif %}>{% translate "Goods received" %}</a>{% endif %}
+  {% if can_see_suppliers %}<a href="{% url 'suppliers:supplier_list' %}"{% if match.namespace == "suppliers" %} aria-current="page"{% endif %}>{% translate "Suppliers" %}</a>{% endif %}
 </nav>
+{% endwith %}

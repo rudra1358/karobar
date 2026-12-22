@@ -108,12 +108,63 @@ def _orders(business, supplier):
     shared = make_order(business, supplier, [line(cement, "10", "368")])
     shared = orders.mark_sent(order=shared, by=None, can_approve=True)
     sharing.make_link(order=shared, by=None)
+    partly, receipt, undone = _receipts(business, supplier, cement, pipe)
     return {
         "draft": draft.public_id,
         "sent": sent.public_id,
         "shared": shared.public_id,
+        "partly": partly.public_id,
+        "receipt": receipt.public_id,
+        "undone": undone.public_id,
         "item": cement.public_id,
     }
+
+
+def _receipts(business, supplier, cement, pipe):
+    """An order that came in part, with a photo of the bill, and a receipt undone."""
+    from django_scopes import scope
+
+    from apps.core import uploads
+    from apps.inventory.tests.factories import main_location
+    from apps.purchasing import orders, receiving
+    from apps.purchasing.tests.factories import line, make_order
+
+    order = make_order(business, supplier, [line(cement, "40", "368"), line(pipe, "12", "640")])
+    order = orders.mark_sent(order=order, by=None, can_approve=True)
+    with scope(business=business):
+        first = order.lines.order_by("position").first()
+    shared = {"by": None, "location": main_location(business)}
+    receipt = receiving.receive_order(
+        order=order,
+        arrivals=[receiving.OrderArrival(first, D("25"))],
+        details=receiving.Details(bill_number="MS/2026/114", bill_amount=D("10900")),
+        photo=uploads.clean(_bill_photo()),
+        **shared,
+    )
+    undone = receiving.receive_walk_in(
+        business=business,
+        supplier=supplier,
+        arrivals=[receiving.WalkInArrival(pipe, D("3"))],
+        **shared,
+    )
+    undone = receiving.undo_receipt(receipt=undone, by=None, reason="Typed on the wrong supplier")
+    return order, receipt, undone
+
+
+def _bill_photo():
+    """A made-up bill: a white page with ruled lines."""
+    import io
+
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    from PIL import Image, ImageDraw
+
+    page = Image.new("RGB", (900, 1200), "white")
+    draw = ImageDraw.Draw(page)
+    for y in range(120, 1150, 60):
+        draw.line((60, y, 840, y), fill="#7a8a99", width=3)
+    out = io.BytesIO()
+    page.save(out, "JPEG")
+    return SimpleUploadedFile("bill.jpg", out.getvalue(), content_type="image/jpeg")
 
 
 PAGES = {
@@ -134,6 +185,16 @@ PAGES = {
     "order-shared": "/orders/{shared}/",
     "order-revise": "/orders/{sent}/edit/",
     "order-cancel": "/orders/{sent}/cancel/",
+    "order-partly": "/orders/{partly}/",
+    "receive-home": "/receive/",
+    "receive-order": "/receive/{partly}/",
+    "receive-pick-supplier": "/receive/new/",
+    "receive-new": "/receive/new/?supplier={supplier}",
+    "receipts": "/receipts/",
+    "receipt": "/receipts/{receipt}/",
+    "receipt-undone": "/receipts/{undone}/",
+    "receipt-bill": "/receipts/{receipt}/bill/",
+    "receipt-undo": "/receipts/{receipt}/undo/",
 }
 
 
@@ -262,3 +323,52 @@ def test_the_dead_link_page(open_page, lang, viewport):
     # The browser itself notes the 404 in its console; anything else is a problem.
     opened.problems[:] = [p for p in opened.problems if "404" not in p]
     check(opened, "order-link-dead", lang, viewport, status=404)
+
+
+def test_receive_what_came_with_a_photo_of_the_bill(open_page, buyer, tmp_path):
+    """The boxes are filled in with what is due: change one, add the photo, save."""
+    bill = tmp_path / "bill.jpg"
+    bill.write_bytes(_bill_photo().read())
+    opened = open_page(f"/orders/{buyer['partly']}/", cookies=buyer["cookies"])
+    page = opened.page
+    page.locator("main").get_by_role("link", name="Receive goods").click()
+    cement = page.get_by_label("Came now (bag)")
+    expect(cement).to_have_value("15")
+    expect(page.get_by_label("Came now (pcs)")).to_have_value("12")
+    cement.fill("16")
+    page.get_by_role("button", name="Add to stock").click()
+    expect(page.get_by_text("Line 1: Only 15 bag still due on this order.")).to_be_visible()
+    check(opened, "receive-order-error", "en", "phone")
+
+    page.get_by_label("Came now (bag)").fill("15")
+    page.get_by_label("Bill or challan number").fill("MS/2026/131")
+    page.get_by_label("Photo of the bill").set_input_files(bill)
+    page.get_by_role("button", name="Add to stock").click()
+    page.get_by_text("Everything on").wait_for()
+    photo = page.get_by_role("img", name="Photo of the bill")
+    photo.scroll_into_view_if_needed()
+    expect(photo).to_have_js_property("naturalWidth", 900)
+    check(opened, "receipt-saved", "en", "phone")
+
+
+def test_goods_without_an_order_line_by_line(open_page, buyer):
+    path = f"/receive/new/?supplier={buyer['supplier']}"
+    opened = open_page(path, cookies=buyer["cookies"])
+    page = opened.page
+    page.get_by_label("Add an item").fill("ceme")
+    page.locator("[data-add-item]").first.click()
+    quantity = page.get_by_label("Quantity (bag)")
+    quantity.wait_for()
+    expect(quantity).to_be_focused()
+    quantity.fill("4")
+    expect(page.get_by_label("Rate (₹ per bag)")).to_have_value("368.00")
+    quantity.press("Enter")
+    page.get_by_label("Add an item").fill("pipe")
+    page.get_by_label("Add an item").press("Enter")
+    page.get_by_label("Quantity (pcs)").wait_for()
+    page.locator("[data-order-line]").last.get_by_role("button", name="Remove").click()
+    check(opened, "receive-new-lines", "en", "phone")
+    page.get_by_role("button", name="Add to stock").click()
+    page.get_by_text("The goods are in stock.").wait_for()
+    expect(page.get_by_text("4 bag", exact=True)).to_be_visible()
+    expect(page.get_by_text("GI pipe 1 inch")).to_have_count(0)

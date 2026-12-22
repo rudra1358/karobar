@@ -25,3 +25,23 @@ def test_tokens_are_cut_out_of_log_lines(path, logged):
 
 def test_every_log_line_goes_through_the_filter(settings):
     assert "hide_tokens" in settings.LOGGING["handlers"]["console"]["filters"]
+
+
+def test_the_web_servers_access_log_hides_them_too():
+    from datetime import timedelta
+    from types import SimpleNamespace
+
+    from gunicorn.config import Config
+
+    from config.gunicorn_logger import Logger
+
+    environ = {
+        "REQUEST_METHOD": "GET",
+        "RAW_URI": "/p/s3cr3t/",
+        "PATH_INFO": "/p/s3cr3t/",
+        "SERVER_PROTOCOL": "HTTP/1.1",
+    }
+    response = SimpleNamespace(status="200 OK", headers=[], sent=1)
+    request = SimpleNamespace(headers=[])
+    atoms = Logger(Config()).atoms(response, request, environ, timedelta(seconds=1))
+    assert (atoms["U"], atoms["r"]) == ("/p/[hidden]/", "GET /p/[hidden]/ HTTP/1.1")

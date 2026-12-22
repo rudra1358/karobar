@@ -355,6 +355,8 @@ def ledger_context(request) -> dict:
     return {
         "can_undo": request.membership.has_perm("stock.count"),
         "show_price": request.membership.has_perm("prices.purchase.view"),
+        "can_open_receipts": request.membership.has_perm("purchasing.receive")
+        or request.membership.has_perm("purchasing.po.view"),
         "several_locations": Location.objects.for_business(request.business).count() > 1,
         "zone": request.business.timezone,
     }

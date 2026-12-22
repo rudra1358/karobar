@@ -1,0 +1,17 @@
+{% load i18n core %}{% comment %}
+Goods receipts as rows. Needs: receipts, show_price.
+Optional: hide_supplier, hide_order (on the supplier's or the order's own page).
+{% endcomment %}
+<ul class="list-rows">
+  {% for receipt in receipts %}
+  <li>
+    <a class="list-row" href="{% url 'purchasing:receipt_detail' receipt.public_id %}">
+      <span class="list-row__main">
+        <span class="list-row__title">{% if hide_supplier %}<span translate="no">{{ receipt.number }}</span>{% else %}<span lang="{{ receipt.supplier.name|lang_of }}">{{ receipt.supplier.name }}</span>{% endif %}</span>
+        <span class="list-row__meta">{% if not hide_supplier %}<span translate="no">{{ receipt.number }}</span> · {% endif %}{{ receipt.received_date|date:"d/m/Y" }}{% if receipt.bill_number %} · {% blocktranslate with number=receipt.bill_number %}Bill {{ number }}{% endblocktranslate %}{% endif %}{% if not hide_order and receipt.order %} · <span translate="no">{{ receipt.order.number }}</span>{% endif %}</span>
+      </span>
+      <span class="list-row__end">{% if receipt.is_undone %}<span class="tag tag--neutral">{% icon "undo-2" %}{% translate "Undone" %}</span>{% elif show_price %}{% if receipt.bill_amount is not None %}<span class="num">{{ receipt.bill_amount|inr }}</span>{% else %}<span class="tag tag--warn">{% icon "triangle-alert" %}{% translate "No amount" %}</span>{% endif %}{% endif %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

@@ -333,7 +333,8 @@ class StockMovement(TenantModel):
     reverses = models.OneToOneField(
         "self", on_delete=models.PROTECT, null=True, blank=True, related_name="reversed_by"
     )
-    # What caused it, when that's a document (Phase 4: a goods receipt line).
+    # What caused it, when that's a document: "goods_receipt" and the receipt's
+    # public ID (apps/purchasing/receiving.py).
     reference_type = models.CharField(max_length=30, blank=True)
     reference_id = models.UUIDField(null=True, blank=True)
 
