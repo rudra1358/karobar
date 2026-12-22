@@ -121,3 +121,16 @@ def last_active(when) -> str:
     return gettext("Last active on %(date)s") % {
         "date": timezone.localtime(when).strftime("%d/%m/%Y")
     }
+
+
+@register.filter
+def lang_of(text) -> str:
+    """{{ item.local_name|lang_of }} -> "gu", "hi" or "": the language of a name, from its
+    script, for a lang="" attribute so screen readers read it with the right voice.
+    Devanagari is taken as Hindi (the app's only Devanagari language)."""
+    for char in str(text or ""):
+        if "\u0a80" <= char <= "\u0aff":
+            return "gu"
+        if "\u0900" <= char <= "\u097f":
+            return "hi"
+    return ""

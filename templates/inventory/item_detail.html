@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'inventory:item_list' %}">{% icon "arrow-left" %}<span>{% translate "Items" %}</span></a>{% endblock %}
+{% block heading %}{{ item.name }}{% endblock %}
+{% block primary_action %}{% if can_manage and not item.is_archived %}<a class="button" href="{% url 'inventory:item_edit' item.public_id %}">{% translate "Change details" %}</a>{% endif %}{% endblock %}
+{% block content %}
+{% if item.is_archived %}
+<div class="panel section-tight">
+  <p><span class="tag tag--neutral">{% icon "inbox" %}{% translate "Archived" %}</span> {% translate "This item isn't in the items list or the forms." %}</p>
+  {% if can_manage %}
+  <form method="post" action="{% url 'inventory:item_restore' item.public_id %}">
+    {% csrf_token %}
+    <button class="button" type="submit">{% translate "Restore item" %}</button>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
+
+<p class="meta">{% if item.local_name %}<span lang="{{ item.local_name|lang_of }}">{{ item.local_name }}</span> · {% endif %}{{ item.code }}</p>
+
+{% if show_stock %}
+<section class="section" aria-labelledby="stock-h">
+  <h2 id="stock-h">{% translate "In stock" %}</h2>
+  <p class="stock-total"><b>{{ total|qty }} {{ item.unit.short }}</b> {% include "inventory/stock_tag.html" with status=status %}</p>
+  {% if levels|length > 1 %}
+  <ul class="list-rows section-tight">
+    {% for location, quantity in levels %}
+    <li><div class="list-row"><span class="list-row__main"><span class="list-row__title">{{ location.name }}</span></span><span class="list-row__end">{{ quantity|qty }} {{ item.unit.short }}</span></div></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="details-h">
+  <h2 id="details-h">{% translate "Details" %}</h2>
+  <dl class="facts">
+    <dt>{% translate "Unit" %}</dt><dd>{{ item.unit.label }}{% if item.unit.is_archived %} ({% translate "archived" %}){% endif %}</dd>
+    <dt>{% translate "Category" %}</dt><dd>{{ item.category|default:_("No category") }}</dd>
+    <dt>{% translate "Reorder level" %}</dt><dd>{% if item.reorder_level %}{{ item.reorder_level|qty }} {{ item.unit.short }}{% else %}{% translate "Not set" %}{% endif %}</dd>
+    <dt>{% translate "Usual order quantity" %}</dt><dd>{% if item.reorder_quantity %}{{ item.reorder_quantity|qty }} {{ item.unit.short }}{% else %}{% translate "Not set" %}{% endif %}</dd>
+    {% if show_price %}
+    <dt>{% translate "Usual purchase price" %}</dt><dd>{% if item.purchase_price is not None %}{{ item.purchase_price|inr }}{% else %}{% translate "Not set" %}{% endif %}</dd>
+    <dt>{% translate "Average cost" %}</dt><dd>{{ item.average_cost|inr }}</dd>
+    {% if value is not None %}<dt>{% translate "Stock value" %}</dt><dd>{{ value|inr }}</dd>{% endif %}
+    {% endif %}
+    <dt>{% translate "HSN code" %}</dt><dd>{{ item.hsn_code|default:_("Not set") }}</dd>
+    <dt>{% translate "GST rate" %}</dt><dd>{{ item.gst_rate|default:_("Not set") }}</dd>
+    {% if item.notes %}<dt>{% translate "Notes" %}</dt><dd>{{ item.notes|linebreaksbr }}</dd>{% endif %}
+  </dl>
+</section>
+{% endblock %}

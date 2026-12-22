@@ -8,6 +8,8 @@
 - The unit, category and GST rate must belong to the same business (or, for GST, be
   a rate that is still offered). The forms only offer those; the service checks again,
   because a browser can send any ID.
+- Adding an item can record how many are in stock now ("opening stock") in the same
+  transaction, at the main location: either both are saved or neither.
 """
 
 from decimal import Decimal
@@ -18,10 +20,12 @@ from django.utils.translation import gettext as _
 from django_scopes import scope
 
 from apps.businesses import audit
+from apps.businesses.idempotency import claim
 from apps.businesses.numbering import take_number
 from apps.gst.hsn import clean_hsn
 
-from .models import Category, Item, Unit
+from . import stock
+from .models import Category, Item, Location, Unit
 
 EDITABLE = (
     "name",
@@ -85,6 +89,16 @@ def _check(business, item: Item, *, new_unit: bool = True, new_rate: bool = True
             raise ValidationError({field: archived if same.is_archived else taken})
     if item.gst_rate_id and not item.gst_rate.is_active and new_rate:
         raise ValidationError({"gst_rate": _("This GST rate is no longer used. Choose another.")})
+    if not unit.allows_decimal:
+        for field in ("reorder_level", "reorder_quantity"):
+            value = getattr(item, field) or Decimal(0)
+            if value != value.to_integral_value():
+                raise ValidationError(
+                    {
+                        field: _("%(unit)s are counted in whole numbers. Enter a number like 3.")
+                        % {"unit": unit.label}
+                    }
+                )
 
 
 def _next_free_code(business) -> str:
@@ -96,10 +110,16 @@ def _next_free_code(business) -> str:
 
 
 @transaction.atomic
-def create_item(*, business, by, name: str, unit: Unit, **fields) -> Item:
+def create_item(
+    *, business, by, name: str, unit: Unit, opening_quantity=None, key=None, **fields
+) -> Item:
+    """Add an item. `opening_quantity`: how many are in stock now (at the main location,
+    valued at the purchase price if there is one). `key`: the form's one-time key, so a
+    double tap adds the item once (raises AlreadySaved the second time)."""
     unknown = set(fields) - set(EDITABLE)
     if unknown:
         raise TypeError(f"Not item fields: {sorted(unknown)}")
+    claim(business, key, by)
     with scope(business=business):
         item = Item(business=business, name=name, unit=unit, created_by=by, **fields)
         _check(business, item)
@@ -108,6 +128,23 @@ def create_item(*, business, by, name: str, unit: Unit, **fields) -> Item:
         item.full_clean()  # also checks the unique name and code
         item.save()
         audit.record(business, by, "item.created", target=item, label=item.name)
+        if opening_quantity:
+            main = Location.objects.for_business(business).get(is_default=True)
+            try:
+                stock.opening_stock(
+                    business=business,
+                    by=by,
+                    item=item,
+                    location=main,
+                    quantity=opening_quantity,
+                    unit_cost=item.purchase_price,
+                )
+            except ValidationError as error:
+                # Show it next to the "In stock now" box, not the form's top.
+                messages = (
+                    error.message_dict.get("quantity") if hasattr(error, "error_dict") else None
+                )
+                raise ValidationError({"opening_quantity": messages or error.messages}) from error
     return item
 
 

@@ -367,3 +367,12 @@ Everything else stays as in the brief.
 - We never call `ImageMath` (Pillow is used by WeasyPrint for PDFs, and by photo resizing from Phase 5). So CI and the local command ignore this one ID: `pip-audit --ignore-vuln CVE-2026-137940`.
 - **Remove the flag** as soon as Pillow publishes a fix (Dependabot will open the update), and before the first deploy at the latest.
 - **Status:** Accepted (Claude, 2026-12-22). Tell Rudra.
+
+## D-044 · When an item counts as "Low" or "Out of stock"; adding an item with its stock
+- **Out of stock:** the item's total across all locations is 0 or less. This includes an item that has never had stock, so a newly added item without opening stock shows in the "Low or out of stock" filter.
+- **Low:** a reorder level is set (more than 0) and the total is at or below it. With no reorder level, an item is never "Low".
+- The reorder level is for the whole business, so Low and Out of stock always use the total. When the list is filtered to one location, the In stock column shows that location's quantity, but the tag still reflects the total.
+- **Adding an item** can record how many are in stock today ("In stock now"). It's saved as opening stock at the main location, valued at the usual purchase price if one is given, in the same transaction as the item. The box is shown only to people who may record stock (`stock.adjust`).
+- **Archiving an item that still has stock** is allowed: it leaves the list and the forms, its stock stays in the ledger, and restoring brings it back as it was. Reports (Phase 7) decide whether to count archived stock.
+- Number boxes accept "1,25,000", "₹ 395.50" and Gujarati or Devanagari digits (`apps/core/forms.NumberField`).
+- **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 5). Tell Rudra.

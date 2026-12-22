@@ -1,10 +1,17 @@
 from django.urls import path
 
 from . import catalogue_views as catalogue
+from . import item_views as item
 
 app_name = "inventory"
 
 urlpatterns = [
+    path("stock/", item.item_list, name="item_list"),
+    path("stock/items/new/", item.item_create, name="item_create"),
+    path("stock/items/<uuid:public_id>/", item.item_detail, name="item_detail"),
+    path("stock/items/<uuid:public_id>/edit/", item.item_edit, name="item_edit"),
+    path("stock/items/<uuid:public_id>/archive/", item.item_archive, name="item_archive"),
+    path("stock/items/<uuid:public_id>/restore/", item.item_restore, name="item_restore"),
     path("stock/units/", catalogue.unit_list, name="unit_list"),
     path("stock/units/new/", catalogue.unit_create, name="unit_create"),
     path("stock/units/<uuid:public_id>/", catalogue.unit_detail, name="unit_detail"),

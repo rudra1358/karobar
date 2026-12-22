@@ -34,13 +34,13 @@ def test_no_menus_without_a_business(request_for):
 
 def test_nav_only_lists_pages_that_exist(request_for):
     links = navigation.build(navigation.PRIMARY, request_for("/"))
-    # Home, Team and Settings exist so far; Stock, Purchases, ... appear when their apps add URLs.
-    assert [link.key for link in links] == ["home", "team", "settings"]
+    # Purchases, Tasks and Reports appear when their apps add URLs (Phases 4-7).
+    assert [link.key for link in links] == ["home", "stock", "team", "settings"]
 
 
-def test_bottom_bar_has_home_and_more_in_phase_1(request_for):
+def test_bottom_bar_has_home_stock_and_more_in_phase_3(request_for):
     links = navigation.build(navigation.BOTTOM, request_for("/"))
-    assert [link.key for link in links] == ["home", "more"]
+    assert [link.key for link in links] == ["home", "stock", "more"]
 
 
 def test_current_page_is_marked(request_for):

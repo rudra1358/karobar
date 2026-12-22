@@ -1,0 +1,2 @@
+{% load i18n core %}{% comment %}Low / Out of stock: text + icon + colour, never colour alone (brief 8.3).
+Usage: {% include "inventory/stock_tag.html" with status=status %} where status is "out", "low" or "".{% endcomment %}{% if status == "out" %}<span class="tag tag--danger">{% icon "circle-x" %}{% translate "Out of stock" %}</span>{% elif status == "low" %}<span class="tag tag--warn">{% icon "triangle-alert" %}{% translate "Low" %}</span>{% endif %}

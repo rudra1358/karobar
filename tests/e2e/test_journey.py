@@ -89,7 +89,7 @@ def test_operator_to_owner_to_staff(open_page, staff_cookies):
     expect(page).to_have_url(re.compile(r"/$"))
     assert owner.problems == []
 
-    # 4. The staff member joins in Hindi and sees only Home (no Team, no Settings).
+    # 4. The staff member joins in Hindi and sees Home and Stock (no Team, no Settings).
     staff = open_page(staff_link, viewport="desktop")
     page = staff.page
     join(page, "hi", "Ramesh Solanki")
@@ -99,8 +99,7 @@ def test_operator_to_owner_to_staff(open_page, staff_cookies):
     joined = t("hi", "You have joined %(business)s.") % {"business": "Patel Hardware"}
     expect(page.locator("#toasts")).to_contain_text(joined)
     nav = page.locator(".top-nav a")
-    expect(nav).to_have_count(1)
-    expect(nav).to_have_text(t("hi", "Home"))
+    expect(nav).to_have_text([t("hi", "Home"), t("hi", "Stock")])
     check_page(page, "staff-home-hi-desktop")
     assert staff.problems == []
     # Typing the Team address anyway gets the "not allowed" page.

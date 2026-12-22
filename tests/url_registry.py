@@ -115,6 +115,20 @@ def _archived_unit(business):
     return _custom_unit(business, archived=True)
 
 
+def _item(business, archived=False):
+    from apps.inventory import items
+    from apps.inventory.tests.factories import unit
+
+    item = items.create_item(business=business, by=None, name="PVC pipe", unit=unit(business))
+    if archived:
+        items.archive_item(item=item, by=None)
+    return item
+
+
+def _archived_item(business):
+    return _item(business, archived=True)
+
+
 def _category(business, archived=False):
     from apps.inventory import catalogue
 
@@ -200,6 +214,17 @@ URLS: dict[str, Spec] = {
         perm="team.manage", methods=("POST",), ok_status=302, make=_waiting_invite
     ),
     "core:home": Tenant(perm=MEMBER),
+    # Phase 3: items (items.view to look, items.manage to change; D-038)
+    "inventory:item_list": Tenant(perm="items.view"),
+    "inventory:item_create": Tenant(perm="items.manage", methods=("GET", "POST")),
+    "inventory:item_detail": TenantObject(perm="items.view", make=_item),
+    "inventory:item_edit": TenantObject(perm="items.manage", methods=("GET", "POST"), make=_item),
+    "inventory:item_archive": TenantObject(
+        perm="items.manage", methods=("POST",), ok_status=302, make=_item
+    ),
+    "inventory:item_restore": TenantObject(
+        perm="items.manage", methods=("POST",), ok_status=302, make=_archived_item
+    ),
     # Phase 3: units and categories (items.manage, D-038)
     "inventory:unit_list": Tenant(perm="items.manage"),
     "inventory:unit_create": Tenant(perm="items.manage", methods=("GET", "POST")),

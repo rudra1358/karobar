@@ -22,6 +22,24 @@ def number_input(extra_class: str = "") -> forms.TextInput:
     )
 
 
+# Gujarati and Devanagari digits (U+0AE6-U+0AEF, U+0966-U+096F) -> 0-9. Phone keyboards
+# in those languages type them; people shouldn't have to switch keyboards for a number.
+_DIGITS = str.maketrans(
+    {**{chr(0x0AE6 + n): str(n) for n in range(10)}, **{chr(0x0966 + n): str(n) for n in range(10)}}
+)
+
+
+class NumberField(forms.DecimalField):
+    """A DecimalField that reads numbers the way people type them in India:
+    "1,25,000", "₹ 395.50", "૧૨.૫". Commas, spaces and the rupee sign are ignored."""
+
+    def to_python(self, value):
+        if isinstance(value, str):
+            value = value.translate(_DIGITS)
+            value = "".join(value.replace(",", "").replace("₹", "").split())
+        return super().to_python(value)
+
+
 class StyleguideDemoForm(forms.Form):
     supplier = forms.CharField(
         label=_("Supplier"),

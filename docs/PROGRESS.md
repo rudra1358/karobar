@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2026-12-22 (Phase 3, step 4 of 10)_
+_Last updated: 2026-12-22 (Phase 3, step 5 of 10)_
 
 ## Current phase
 
@@ -11,7 +11,7 @@ Steps:
 2. ✅ Inventory models: locations, units, categories, items, stock levels, the movement ledger (protected by a database trigger), default "Main" location and units.
 3. ✅ The stock service (`apps/inventory/stock.py`), `check_stock`, unit and threaded concurrency tests.
 4. ✅ Units, categories and locations pages (`apps/inventory/catalogue.py`, `catalogue_views.py`); "Allow stock below zero" in Settings. Units and categories need `items.manage`; locations and the stock rule need `settings.manage`.
-5. Items list (search, filters, low stock) and add / edit / archive.
+5. ✅ Items list (`apps/inventory/item_list.py`: search, filters, low stock, sorting, no query per row), add / change / archive / restore with optional opening stock, a first item page (D-044). Browser checks for every stock page so far (`tests/e2e/test_stock_pages.py`).
 6. Item detail, ledger, stock in / out / count / transfer / undo, Home quick actions.
 7. Export to CSV / XLSX.
 8. Import items and opening stock.
@@ -64,7 +64,7 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
 - After pulling changes that add a package, rebuild: `docker compose up --build`.
 
 ## Next steps
-1. Phase 3 step 5: items list (search, filters, low stock) and add / edit / archive.
+1. Phase 3 step 6: the item page's ledger, stock in / out / count / transfer / undo, the item picker, Home quick actions and the low-stock row.
 2. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 
 ## Open questions for Rudra

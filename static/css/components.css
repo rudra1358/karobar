@@ -495,3 +495,26 @@ a.list-row:hover { background: var(--row-hover); color: var(--ink); }
 .allowed-list { margin: 0 0 var(--s-4); padding: 0; list-style: none; }
 .allowed-list li { display: flex; align-items: flex-start; gap: var(--s-2); padding: var(--s-1) 0; }
 .allowed-list .icon { flex: none; margin-top: 0.2em; color: var(--ok); }
+
+/* ---- Items list: a table on wider screens, list rows on phones (brief 8.3) ---------------- */
+@media (max-width: 47.99rem) { .wide-only { display: none !important; } }
+@media (min-width: 48rem) { .narrow-only { display: none !important; } }
+.search-row { display: flex; align-items: flex-end; gap: var(--s-2); }
+.search-row .field { flex: 1; margin-bottom: 0; }
+.search-row .button { flex: none; }
+.filters__more { margin-top: var(--s-3); }
+.filters__more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--touch-min);
+  font-weight: var(--fw-label);
+  cursor: pointer;
+  list-style: none;
+}
+.filters__more > summary::-webkit-details-marker { display: none; }
+.filters__more[open] > summary .icon:last-child { transform: rotate(180deg); }
+.filters__more .filters__fields { margin-top: var(--s-3); }
+.stock-figure { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--s-2); }
+.stock-figure__number, .stock-total b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stock-total { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: var(--fs-m); }

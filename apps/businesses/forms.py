@@ -63,6 +63,8 @@ class ActivityFilterForm(forms.Form):
             )
             people = [(str(m.user.public_id), m.user.full_name) for m in members]
         self.fields["person"].choices = [("", _("Everyone")), *people]
+        for field in self.fields.values():
+            field.hide_optional = True  # every filter is optional: no "(optional)" on each
 
     def clean(self):
         cleaned = super().clean()
