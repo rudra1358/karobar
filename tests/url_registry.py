@@ -125,6 +125,23 @@ def _item(business, archived=False):
     return item
 
 
+def _movement(business):
+    from decimal import Decimal
+
+    from apps.inventory import stock
+    from apps.inventory.tests.factories import main_location
+
+    item = _item(business)
+    posting = stock.stock_in(
+        business=business,
+        by=None,
+        item=item,
+        location=main_location(business),
+        quantity=Decimal(5),
+    )
+    return posting.movements[0]
+
+
 def _archived_item(business):
     return _item(business, archived=True)
 
@@ -224,6 +241,15 @@ URLS: dict[str, Spec] = {
     ),
     "inventory:item_restore": TenantObject(
         perm="items.manage", methods=("POST",), ok_status=302, make=_archived_item
+    ),
+    "inventory:item_history": TenantObject(perm="stock.view", make=_item),
+    # Stock pages: without ?item= they show the item picker
+    "inventory:stock_in": Tenant(perm="stock.adjust", methods=("GET", "POST")),
+    "inventory:stock_out": Tenant(perm="stock.adjust", methods=("GET", "POST")),
+    "inventory:stock_count": Tenant(perm="stock.count", methods=("GET", "POST")),
+    "inventory:stock_transfer": Tenant(perm="stock.adjust", methods=("GET", "POST")),
+    "inventory:movement_undo": TenantObject(
+        perm="stock.count", methods=("GET", "POST"), make=_movement
     ),
     # Phase 3: units and categories (items.manage, D-038)
     "inventory:unit_list": Tenant(perm="items.manage"),

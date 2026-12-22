@@ -30,7 +30,27 @@ def home(request: HttpRequest) -> HttpResponse:
         if setup.wizard_due(request.business):
             return redirect("businesses:setup")
         checklist = setup.checklist(request.business)
-    return render(request, "core/home.html", {"checklist": checklist})
+    return render(request, "core/home.html", {"checklist": checklist, **_stock_today(request)})
+
+
+def _stock_today(request) -> dict:
+    """Home's stock part: the quick actions and how many items need ordering."""
+    from apps.inventory.item_list import low_stock_count
+    from apps.inventory.models import Item
+
+    membership, business = request.membership, request.business
+    if not membership.has_perm("items.view"):
+        return {}
+    has_items = Item.objects.for_business(business).filter(is_archived=False).exists()
+    return {
+        "show_stock_part": True,
+        "has_items": has_items,
+        "can_adjust": has_items and membership.has_perm("stock.adjust"),
+        "can_add_items": membership.has_perm("items.manage"),
+        "low_count": (
+            low_stock_count(business) if has_items and membership.has_perm("stock.view") else None
+        ),
+    }
 
 
 @member_required

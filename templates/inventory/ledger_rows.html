@@ -1,0 +1,26 @@
+{% load i18n core tz %}{% comment %}
+An item's stock entries, newest first. Used by the item page (recent ones) and the
+history page (all, by page). Needs: rows = [(movement, undoable)], item, can_undo,
+show_price, several_locations, zone.
+{% endcomment %}
+{% timezone zone %}
+<ul class="list-rows ledger">
+  {% for m, undoable in rows %}
+  <li>
+    <div class="list-row">
+      <span class="list-row__main">
+        <span class="list-row__title">{{ m.get_kind_display }}{% if m.undone %} <span class="tag tag--neutral">{% icon "undo-2" %}{% translate "Undone" %}</span>{% endif %}</span>
+        <span class="list-row__meta"><time datetime="{{ m.created_at|date:'c' }}">{{ m.created_at|date:"d/m/Y, g:i A" }}</time>{% if m.created_by %} · {{ m.created_by.full_name }}{% endif %}{% if several_locations %} · {{ m.location.name }}{% endif %}</span>
+        {% if m.note %}<span class="list-row__meta">{{ m.note }}</span>{% endif %}
+        {% if show_price and m.unit_cost is not None and m.is_in %}<span class="list-row__meta">{% blocktranslate with cost=m.unit_cost|inr unit=item.unit.short %}{{ cost }} per {{ unit }}{% endblocktranslate %}</span>{% endif %}
+        {% if can_undo and undoable %}<a class="ledger__undo" href="{% url 'inventory:movement_undo' m.public_id %}">{% icon "undo-2" %}<span>{% translate "Undo" %}</span><span class="visually-hidden"> {{ m.get_kind_display }}, {{ m.created_at|date:"d/m/Y, g:i A" }}</span></a>{% endif %}
+      </span>
+      <span class="list-row__end">
+        <b class="ledger__change ledger__change--{% if m.is_in %}in{% else %}out{% endif %}">{% if m.is_in %}+{% else %}−{% endif %}{{ m.quantity|qty|cut:"-" }} {{ item.unit.short }}</b>
+        <span class="meta">{% blocktranslate with left=m.balance_after|qty unit=item.unit.short %}{{ left }} {{ unit }} left{% endblocktranslate %}</span>
+      </span>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endtimezone %}

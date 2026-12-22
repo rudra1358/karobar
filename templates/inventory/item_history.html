@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% blocktranslate with name=item.name %}History: {{ name }}{% endblocktranslate %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'inventory:item_detail' item.public_id %}">{% icon "arrow-left" %}<span>{{ item.name }}</span></a>{% endblock %}
+{% block heading %}{% translate "Stock history" %}{% endblock %}
+{% block content %}
+<p class="meta">{{ item.name }} · {{ item.code }}</p>
+{% if rows %}
+{% include "inventory/ledger_rows.html" %}
+{% if page.has_other_pages %}
+<nav class="pagination section" aria-label="{% translate 'Pages' %}">
+  {% if page.has_previous %}<a class="button" href="?page={{ page.previous_page_number }}">{% icon "arrow-left" %}<span>{% translate "Newer" %}</span></a>{% endif %}
+  <span>{% blocktranslate with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a class="button" href="?page={{ page.next_page_number }}"><span>{% translate "Older" %}</span>{% icon "chevron-right" %}</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="empty-state"><h2>{% translate "No stock entries yet" %}</h2><p>{% translate "Stock in, stock out, counts and moves for this item will be listed here." %}</p></div>
+{% endif %}
+{% endblock %}

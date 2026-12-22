@@ -23,8 +23,10 @@ from . import items
 from .catalogue_views import _save_or_errors
 from .forms import ItemFilterForm, ItemForm, NewItemForm
 from .models import Item, Location, StockLevel
+from .stock_views import can_undo, ledger_context, movements_for
 
 ITEMS_PER_PAGE = 50
+RECENT = 10  # entries on the item's page; the rest are on its history page
 
 
 def _can(request, code: str) -> bool:
@@ -202,12 +204,13 @@ def item_restore(request: HttpRequest, public_id) -> HttpResponse:
 
 @permission_required("items.view")
 def item_detail(request: HttpRequest, public_id) -> HttpResponse:
-    """The item's details and stock per location. The ledger and the stock buttons
-    arrive in Phase 3 step 6."""
+    """The item's stock per location, the buttons that change it, its latest stock
+    entries, and its details."""
     item = _item(request, public_id)
     seen = _visibility(request)
     levels = []
     total = None
+    recent = []
     if seen["show_stock"]:
         business = request.business
         locations = Location.objects.for_business(business).order_by("-is_default", "name")
@@ -224,6 +227,7 @@ def item_detail(request: HttpRequest, public_id) -> HttpResponse:
         ]
         total = sum((quantity for _location, quantity in levels), start=0)
         item.in_stock = total
+        recent = [(m, can_undo(m)) for m in movements_for(business, item)[: RECENT + 1]]
     return render(
         request,
         "inventory/item_detail.html",
@@ -234,5 +238,10 @@ def item_detail(request: HttpRequest, public_id) -> HttpResponse:
             "total": total,
             "status": listing.status(item) if total is not None else "",
             "value": total * item.average_cost if seen["show_value"] else None,
+            "recent": recent[:RECENT],
+            "more_history": len(recent) > RECENT,
+            "can_adjust": _can(request, "stock.adjust") and not item.is_archived,
+            "can_count": _can(request, "stock.count") and not item.is_archived,
+            **ledger_context(request),
         },
     )

@@ -30,6 +30,26 @@
     {% endfor %}
   </ul>
   {% endif %}
+  {% if can_adjust or can_count %}
+  <div class="stock-actions section-tight">
+    {% if can_adjust %}
+    <a class="button button--primary" href="{% url 'inventory:stock_in' %}?item={{ item.public_id }}">{% icon "package-plus" %}<span>{% translate "Stock in" %}</span></a>
+    <a class="button button--primary" href="{% url 'inventory:stock_out' %}?item={{ item.public_id }}">{% icon "package-minus" %}<span>{% translate "Stock out" %}</span></a>
+    {% endif %}
+    {% if can_count %}<a class="button" href="{% url 'inventory:stock_count' %}?item={{ item.public_id }}">{% icon "clipboard-check" %}<span>{% translate "Correct count" %}</span></a>{% endif %}
+    {% if can_adjust and levels|length > 1 %}<a class="button" href="{% url 'inventory:stock_transfer' %}?item={{ item.public_id }}">{% icon "arrow-right-left" %}<span>{% translate "Move stock" %}</span></a>{% endif %}
+  </div>
+  {% endif %}
+</section>
+
+<section class="section" aria-labelledby="entries-h">
+  <h2 id="entries-h">{% translate "Latest stock entries" %}</h2>
+  {% if recent %}
+  {% include "inventory/ledger_rows.html" with rows=recent %}
+  {% if more_history %}<p class="section-tight"><a href="{% url 'inventory:item_history' item.public_id %}">{% translate "See all stock entries" %}</a></p>{% endif %}
+  {% else %}
+  <p class="meta">{% translate "No stock entries yet." %}</p>
+  {% endif %}
 </section>
 {% endif %}
 

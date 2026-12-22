@@ -14,7 +14,7 @@ from apps.core.forms import NumberField, number_input
 from apps.gst.models import GstRate
 
 from .item_list import Filters
-from .models import Category, Location, Unit
+from .models import Category, Location, MovementKind, Unit
 from .units import SYSTEM_UNITS
 
 
@@ -372,3 +372,178 @@ class ItemFilterForm(forms.Form):
             archived=data.get("show") == "archived",
             sort=data.get("sort") or "",
         )
+
+
+# --- Stock in / out / count / transfer / undo -------------------------------------------
+# Each is a OnceForm: a double tap saves once (D-011). Quantities are checked again by
+# the stock service (apps/inventory/stock.py), which also knows the unit's rules.
+
+
+def _amount_field(label, *, required=True, minimum=Decimal("0.001"), help_text="") -> NumberField:
+    errors = _number_errors(3)
+    errors["required"] = _("Enter the quantity")
+    errors["min_value"] = _("Enter more than 0") if minimum > 0 else _("Enter 0 or more")
+    return NumberField(
+        label=label,
+        help_text=help_text,
+        required=required,
+        max_digits=14,
+        decimal_places=3,
+        min_value=minimum,
+        widget=number_input("input--short"),
+        error_messages=errors,
+    )
+
+
+def _note_field(label=None, help_text="") -> forms.CharField:
+    return forms.CharField(
+        label=label or _("Note"),
+        max_length=200,
+        required=False,
+        widget=forms.TextInput(attrs={"class": "input", "autocomplete": "off"}),
+        help_text=help_text,
+    )
+
+
+class LocationChoiceField(forms.ModelChoiceField):
+    def __init__(self, label, **kwargs):
+        super().__init__(
+            label=label,
+            queryset=Location.objects.none(),
+            to_field_name="public_id",
+            empty_label=None,
+            widget=forms.Select(attrs={"class": "select"}),
+            error_messages={
+                "required": _("Choose a location"),
+                "invalid_choice": _("Choose a location from the list"),
+            },
+            **kwargs,
+        )
+
+
+class StockForm(OnceForm):
+    """What the stock forms share: the business's active locations, main one first.
+    With a single location the box is hidden (D-041): there is nothing to choose."""
+
+    location_fields = ("location",)
+
+    def __init__(self, *args, business, item, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.item = item
+        with scope(business=business):
+            active = Location.objects.for_business(business).filter(is_archived=False)
+            active = active.order_by("-is_default", "name")
+            locations = list(active)
+        self.several_locations = len(locations) > 1
+        self.only_location = None if self.several_locations else locations[0]
+        for name in self.location_fields:
+            field = self.fields[name]
+            field.queryset = active
+            if not self.is_bound and name not in self.initial:
+                self.initial[name] = locations[0]
+            if not self.several_locations:
+                field.widget = forms.HiddenInput()
+                field.required = False  # nothing to choose: clean() fills in the only one
+
+    def clean(self):
+        cleaned = super().clean()
+        if self.only_location is not None:
+            for name in self.location_fields:
+                if not cleaned.get(name) and name not in self.errors:
+                    cleaned[name] = self.only_location
+        return cleaned
+
+
+class StockInForm(StockForm):
+    quantity = _amount_field(_("Quantity"))
+    location = LocationChoiceField(_("Where it went"))
+    unit_cost = NumberField(
+        label=_("Cost per unit"),
+        required=False,
+        max_digits=14,
+        decimal_places=2,
+        min_value=Decimal(0),
+        widget=number_input("input--short"),
+        help_text=_("Before GST. Leave empty if you don't know: the average cost stays as it is."),
+        error_messages=_number_errors(2),
+    )
+    note = _note_field(help_text=_("Where it came from, a bill number, anything useful."))
+
+    def __init__(self, *args, show_price=True, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["quantity"].label = _("Quantity in %(unit)s") % {"unit": self.item.unit.label}
+        self.fields["unit_cost"].label = _("Cost per %(unit)s") % {"unit": self.item.unit.short}
+        if not show_price:
+            del self.fields["unit_cost"]
+
+
+class StockOutForm(StockForm):
+    quantity = _amount_field(_("Quantity"))
+    location = LocationChoiceField(_("Taken from"))
+    reason = forms.ChoiceField(
+        label=_("Why did it go out?"),
+        widget=forms.RadioSelect,
+        error_messages={"required": _("Choose why the stock went out")},
+    )
+    note = _note_field(help_text=_("Who took it, which job, a bill number: anything useful."))
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["quantity"].label = _("Quantity in %(unit)s") % {"unit": self.item.unit.label}
+        kinds = MovementKind
+        self.fields["reason"].choices = [
+            (kinds.STOCK_OUT_USED, _("Used in work")),
+            (kinds.STOCK_OUT_SOLD, _("Sold")),
+            (kinds.DAMAGE_WASTAGE, _("Damaged or wasted")),
+            (kinds.RETURN_TO_SUPPLIER, _("Returned to the supplier")),
+            (kinds.STOCK_OUT_OTHER, _("Other (say why in the note)")),
+        ]
+
+
+class CountForm(StockForm):
+    """Correct count. `expected` is the quantity the page showed; if it has changed by
+    the time this is saved, the page shows the new figure instead (StockChanged)."""
+
+    location = LocationChoiceField(_("Location counted"))
+    counted = _amount_field(_("Counted quantity"), minimum=Decimal(0))
+    expected = forms.DecimalField(max_digits=14, decimal_places=3, widget=forms.HiddenInput)
+    note = _note_field(
+        _("Reason"), help_text=_("For example: found 2 broken, or a sale wasn't recorded.")
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["counted"].label = _("How many %(unit)s did you count?") % {
+            "unit": self.item.unit.label
+        }
+        # The location is chosen before the form (the page's ?location=), so the figure
+        # shown is the one for that place.
+        self.fields["location"].widget = forms.HiddenInput()
+
+
+class TransferForm(StockForm):
+    location_fields = ("from_location", "to_location")
+
+    quantity = _amount_field(_("Quantity"))
+    from_location = LocationChoiceField(_("Move from"))
+    to_location = LocationChoiceField(_("Move to"))
+    note = _note_field()
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["quantity"].label = _("Quantity in %(unit)s") % {"unit": self.item.unit.label}
+        choices = list(self.fields["to_location"].queryset)
+        if not self.is_bound and len(choices) > 1:
+            self.initial["from_location"], self.initial["to_location"] = choices[0], choices[1]
+
+    def clean(self):
+        cleaned = super().clean()
+        if cleaned.get("from_location") and cleaned.get("from_location") == cleaned.get(
+            "to_location"
+        ):
+            self.add_error("to_location", _("Choose a different location to move it to"))
+        return cleaned
+
+
+class UndoForm(OnceForm):
+    note = _note_field(_("Why undo it?"), help_text=_("For example: typed 100 instead of 10."))

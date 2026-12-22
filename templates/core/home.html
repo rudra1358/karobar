@@ -23,5 +23,28 @@
   </form>
 </section>
 {% endif %}
-<p>{% blocktranslate %}{{ PRODUCT_NAME }} is being built. Stock, purchase orders and tasks will appear here as each part is finished.{% endblocktranslate %}</p>
+{% if show_stock_part %}
+<section class="section" aria-labelledby="stock-h">
+  <h2 id="stock-h">{% translate "Stock" %}</h2>
+  {% if has_items %}
+  {% if can_adjust %}
+  <div class="stock-actions">
+    <a class="button button--primary" href="{% url 'inventory:stock_in' %}">{% icon "package-plus" %}<span>{% translate "Stock in" %}</span></a>
+    <a class="button button--primary" href="{% url 'inventory:stock_out' %}">{% icon "package-minus" %}<span>{% translate "Stock out" %}</span></a>
+  </div>
+  {% endif %}
+  {% if low_count is not None %}
+  <ul class="link-list section-tight">
+    <li><a href="{% url 'inventory:item_list' %}?stock=low">{% if low_count %}{% icon "triangle-alert" %}{% else %}{% icon "circle-check" %}{% endif %}<span>{% if low_count %}{% blocktranslate count counter=low_count %}{{ counter }} item is low or out of stock{% plural %}{{ counter }} items are low or out of stock{% endblocktranslate %}{% else %}{% translate "No items are low on stock" %}{% endif %}</span>{% icon "chevron-right" %}</a></li>
+  </ul>
+  {% endif %}
+  {% elif can_add_items %}
+  <p>{% translate "Add the things you keep in stock to start recording what comes in and goes out." %}</p>
+  <a class="button button--primary" href="{% url 'inventory:item_create' %}">{% icon "plus" %}<span>{% translate "Add an item" %}</span></a>
+  {% else %}
+  <p class="meta">{% translate "No items yet. The owner or a manager adds them." %}</p>
+  {% endif %}
+</section>
+{% endif %}
+<p class="meta section">{% blocktranslate %}{{ PRODUCT_NAME }} is being built. Purchase orders and tasks will appear here as each part is finished.{% endblocktranslate %}</p>
 {% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% comment %}The layout every stock form shares: which item, how much the app shows now, then the form.{% endcomment %}
+{% block title %}{{ title }}: {{ item.name }}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'inventory:item_detail' item.public_id %}">{% icon "arrow-left" %}<span>{{ item.name }}</span></a>{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p class="stock-form__item"><b>{{ item.name }}</b>{% if item.local_name %} · <span lang="{{ item.local_name|lang_of }}">{{ item.local_name }}</span>{% endif %}<br>
+  <span class="meta">{% block shown %}{% blocktranslate %}In stock now: {{ in_stock }}{% endblocktranslate %}{% endblock %}</span></p>
+  {% block before_form %}{% endblock %}
+  {% if form %}
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.form_key }}
+    {% block fields %}{% endblock %}
+    <button class="button button--primary" type="submit">{% block submit %}{% endblock %}</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

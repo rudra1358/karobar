@@ -10,6 +10,7 @@ from decimal import Decimal as D
 import pytest
 from django.conf import settings
 from django.test import Client
+from django_scopes import scope
 
 from .conftest import LANGUAGES, VIEWPORTS
 from .test_business_pages import check
@@ -67,6 +68,8 @@ def shop(live_server):
         to_location=godown,
         quantity=D(4),
     )
+    with scope(business=business):
+        first_entry = pipe.movements.order_by("id").first()
     client = Client()
     client.force_login(owner)
     session = client.cookies[settings.SESSION_COOKIE_NAME].value
@@ -75,6 +78,7 @@ def shop(live_server):
             {"name": settings.SESSION_COOKIE_NAME, "value": session, "url": live_server.url}
         ],
         "item": pipe.public_id,
+        "entry": first_entry.public_id,
         "category": pipes.public_id,
         "location": godown.public_id,
     }
@@ -87,6 +91,14 @@ PAGES = {
     "item-new": "/stock/items/new/",
     "item": "/stock/items/{item}/",
     "item-edit": "/stock/items/{item}/edit/",
+    "item-history": "/stock/items/{item}/history/",
+    "pick-item": "/stock/in/?q=pipe",
+    "stock-in": "/stock/in/?item={item}",
+    "stock-out": "/stock/out/?item={item}",
+    "stock-count": "/stock/count/?item={item}",
+    "stock-move": "/stock/move/?item={item}",
+    "undo": "/stock/entries/{entry}/undo/",
+    "home-with-stock": "/",
     "units": "/stock/units/",
     "categories": "/stock/categories/",
     "category": "/stock/categories/{category}/",

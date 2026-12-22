@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load i18n core tz %}
+{% block title %}{% translate "Undo this entry?" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'inventory:item_detail' item.public_id %}">{% icon "arrow-left" %}<span>{{ item.name }}</span></a>{% endblock %}
+{% block heading %}{% translate "Undo this entry?" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>{% translate "The app adds an entry that cancels it. Both stay in the history." %}</p>
+  {% timezone zone %}
+  <ul class="list-rows section-tight">
+    {% for m in posting %}
+    <li><div class="list-row">
+      <span class="list-row__main">
+        <span class="list-row__title">{{ m.get_kind_display }}: {{ m.item.name }}</span>
+        <span class="list-row__meta">{{ m.created_at|date:"d/m/Y, g:i A" }}{% if m.created_by %} · {{ m.created_by.full_name }}{% endif %} · {{ m.location.name }}</span>
+        {% if m.note %}<span class="list-row__meta">{{ m.note }}</span>{% endif %}
+      </span>
+      <span class="list-row__end"><b>{% if m.is_in %}+{% else %}−{% endif %}{{ m.quantity|qty|cut:"-" }} {{ m.item.unit.short }}</b></span>
+    </div></li>
+    {% endfor %}
+  </ul>
+  {% endtimezone %}
+  {% include "components/error_summary.html" with form=form %}
+  <form class="section" method="post" novalidate>
+    {% csrf_token %}
+    {{ form.form_key }}
+    {% include "components/field.html" with field=form.note %}
+    <div class="button-row">
+      <button class="button button--danger" type="submit">{% translate "Undo entry" %}</button>
+      <a class="button" href="{% url 'inventory:item_detail' item.public_id %}">{% translate "Keep it" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

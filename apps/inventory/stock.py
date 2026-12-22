@@ -101,12 +101,17 @@ def _retry_on_deadlock(function):
 
     Locking in ID order makes deadlocks unlikely, but PostgreSQL can still pick a victim
     in rare cases. Retrying is only possible when this call owns the transaction: inside
-    someone else's transaction (Phase 4's receive goods), the error goes up to them."""
+    someone else's transaction (Phase 4's receive goods), the error goes up to them.
+
+    Inside someone else's transaction the call still gets its own savepoint, so a refused
+    entry leaves nothing behind (not even its claimed form key): the caller can catch
+    the error, and the same form can be saved again once it's fixed."""
 
     @functools.wraps(function)
     def wrapped(*args, **kwargs):
         if connection.in_atomic_block:
-            return function(*args, **kwargs)
+            with transaction.atomic():  # a savepoint
+                return function(*args, **kwargs)
         for attempt in range(3):
             try:
                 with transaction.atomic():
@@ -245,7 +250,8 @@ def _post(business, by, lines: list[Line], *, key, action, allow_archived=False)
             level = levels[(item.pk, line.location.pk)]
             new_balance = level.quantity + line.quantity
             if new_balance < 0 and line.quantity < 0 and not business.allow_negative_stock:
-                raise ValidationError(_not_enough(business, item, line.location, level.quantity))
+                message = _not_enough(business, item, line.location, level.quantity)
+                raise ValidationError({"quantity": message})
             unit_cost = _apply_cost(item, totals[item.pk], line)
             totals[item.pk] += line.quantity
             level.quantity = new_balance

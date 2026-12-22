@@ -1,0 +1,23 @@
+{% extends "inventory/stock_form_base.html" %}
+{% load i18n core %}
+{% block shown %}{% if locations|length > 1 %}{% blocktranslate with place=chosen.name %}The app shows {{ shown }} at {{ place }}.{% endblocktranslate %}{% else %}{% blocktranslate %}The app shows {{ shown }}.{% endblocktranslate %}{% endif %}{% endblock %}
+{% block before_form %}
+{% if locations|length > 1 %}
+<form class="search-row section-tight" method="get">
+  <input type="hidden" name="item" value="{{ item.public_id }}">
+  <div class="field">
+    <label class="field__label" for="count-location">{% translate "Location counted" %}</label>
+    <select class="select" id="count-location" name="location">
+      {% for place in locations %}<option value="{{ place.public_id }}"{% if place == chosen %} selected{% endif %}>{{ place.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <button class="button" type="submit">{% translate "Change location" %}</button>
+</form>
+{% endif %}
+{% endblock %}
+{% block fields %}
+{{ form.location }}{{ form.expected }}
+{% include "components/field.html" with field=form.counted %}
+{% include "components/field.html" with field=form.note %}
+{% endblock %}
+{% block submit %}{% translate "Save count" %}{% endblock %}

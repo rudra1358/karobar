@@ -376,3 +376,12 @@ Everything else stays as in the brief.
 - **Archiving an item that still has stock** is allowed: it leaves the list and the forms, its stock stays in the ledger, and restoring brings it back as it was. Reports (Phase 7) decide whether to count archived stock.
 - Number boxes accept "1,25,000", "₹ 395.50" and Gujarati or Devanagari digits (`apps/core/forms.NumberField`).
 - **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 5). Tell Rudra.
+
+## D-045 · How the stock pages work
+- Stock in, Stock out, Correct count and Move stock each need an item. From the item's page the item comes with the link; from Home's quick actions the page first asks "Which item?" (a search whose results update as you type with htmx, and that still works as a plain form without JavaScript).
+- With one location, no page asks where (D-041); the form fills in the only location.
+- **Correct count** asks for the location first (with several), then shows "The app shows 14 pcs" and takes the counted figure. If stock changed in the meantime, the page shows the new figure and keeps what was typed, instead of saving a difference worked out from the old one.
+- **Undo** (people with `stock.count`) asks for confirmation and an optional reason, then adds cancelling entries (D-040). An undo can't be undone, an entry is undone once, and a transfer is undone whole.
+- After each entry the message says what was recorded and what is in stock now ("Recorded 10 pcs in. In stock now: 24 pcs.").
+- A stock call made inside another transaction (Phase 4's receiving) gets its own savepoint, so a refused entry leaves nothing behind, not even its form key.
+- **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 6). Tell Rudra.

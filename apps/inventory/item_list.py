@@ -120,3 +120,14 @@ def status(item: Item) -> str:
     if item.reorder_level > 0 and item.in_stock <= item.reorder_level:
         return "low"
     return ""
+
+
+def low_stock_count(business) -> int:
+    """How many items in use are low or out of stock (D-044), for Home."""
+    return (
+        Item.objects.for_business(business)
+        .filter(is_archived=False)
+        .annotate(in_stock=_stock(business))
+        .filter(LOW_OR_OUT)
+        .count()
+    )

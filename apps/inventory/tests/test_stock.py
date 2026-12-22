@@ -463,3 +463,27 @@ def test_a_random_day_of_work_keeps_ledger_and_balances_in_step(business, main, 
                     balance += movement.quantity
                     assert movement.balance_after == balance
             assert balance >= 0
+
+
+def test_a_refused_entry_inside_another_transaction_leaves_its_key_unused(business):
+    """Phase 4's receiving calls the stock service inside its own transaction. A refused
+    entry must roll back to its savepoint, so the same form key can be used again."""
+    from django.db import transaction
+
+    from apps.businesses.models import SubmittedForm
+
+    item = make_item(business)
+    key = uuid.uuid4()
+    with transaction.atomic():
+        with pytest.raises(ValidationError):
+            stock.stock_out(
+                business=business,
+                by=None,
+                item=item,
+                location=main_location(business),
+                quantity=D(1),
+                reason=MovementKind.STOCK_OUT_USED,
+                key=key,
+            )
+        with scope(business=business):
+            assert not SubmittedForm.objects.filter(key=key).exists()

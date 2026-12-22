@@ -1,0 +1,14 @@
+{% extends "inventory/stock_form_base.html" %}
+{% load i18n %}
+{% block before_form %}
+{% if not form %}
+<p>{% translate "Stock can be moved once there are two locations, like a shop and a godown. The owner adds locations in Settings." %}</p>
+{% endif %}
+{% endblock %}
+{% block fields %}
+{% include "components/field.html" with field=form.quantity %}
+{% include "components/field.html" with field=form.from_location %}
+{% include "components/field.html" with field=form.to_location %}
+{% include "components/field.html" with field=form.note %}
+{% endblock %}
+{% block submit %}{% translate "Move stock" %}{% endblock %}

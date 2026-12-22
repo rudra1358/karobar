@@ -1,0 +1,9 @@
+{% extends "inventory/stock_form_base.html" %}
+{% load i18n %}
+{% block fields %}
+{% include "components/field.html" with field=form.quantity %}
+{% if form.several_locations %}{% include "components/field.html" with field=form.location %}{% else %}{{ form.location }}{% endif %}
+{% include "components/field.html" with field=form.reason %}
+{% include "components/field.html" with field=form.note %}
+{% endblock %}
+{% block submit %}{% translate "Record stock out" %}{% endblock %}

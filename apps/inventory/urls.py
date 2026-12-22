@@ -2,6 +2,7 @@ from django.urls import path
 
 from . import catalogue_views as catalogue
 from . import item_views as item
+from . import stock_views as stock
 
 app_name = "inventory"
 
@@ -12,6 +13,12 @@ urlpatterns = [
     path("stock/items/<uuid:public_id>/edit/", item.item_edit, name="item_edit"),
     path("stock/items/<uuid:public_id>/archive/", item.item_archive, name="item_archive"),
     path("stock/items/<uuid:public_id>/restore/", item.item_restore, name="item_restore"),
+    path("stock/items/<uuid:public_id>/history/", stock.item_history, name="item_history"),
+    path("stock/in/", stock.stock_in, name="stock_in"),
+    path("stock/out/", stock.stock_out, name="stock_out"),
+    path("stock/count/", stock.stock_count, name="stock_count"),
+    path("stock/move/", stock.stock_transfer, name="stock_transfer"),
+    path("stock/entries/<uuid:public_id>/undo/", stock.movement_undo, name="movement_undo"),
     path("stock/units/", catalogue.unit_list, name="unit_list"),
     path("stock/units/new/", catalogue.unit_create, name="unit_create"),
     path("stock/units/<uuid:public_id>/", catalogue.unit_detail, name="unit_detail"),

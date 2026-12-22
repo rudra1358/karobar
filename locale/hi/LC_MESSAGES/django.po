@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:22+0530\n"
+"POT-Creation-Date: 2026-12-22 15:32+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -504,49 +504,50 @@ msgid "Item code"
 msgstr "आइटम कोड"
 
 #: apps/businesses/audit.py:123 apps/inventory/forms.py:166
-#: apps/inventory/forms.py:302 templates/inventory/item_detail.html:40
+#: apps/inventory/forms.py:302 templates/inventory/item_detail.html:60
 #: templates/inventory/item_list.html:50
 msgid "Category"
 msgstr "कैटेगरी"
 
 #: apps/businesses/audit.py:124 apps/inventory/forms.py:155
-#: templates/inventory/item_detail.html:39
+#: templates/inventory/item_detail.html:59
 msgid "Unit"
 msgstr "इकाई"
 
 #: apps/businesses/audit.py:125 apps/inventory/forms.py:199
-#: apps/inventory/models.py:183 templates/inventory/item_detail.html:48
+#: apps/inventory/models.py:183 templates/inventory/item_detail.html:68
 msgid "HSN code"
 msgstr "HSN कोड"
 
 #: apps/businesses/audit.py:126 apps/gst/models.py:24 apps/gst/models.py:31
 #: apps/inventory/forms.py:208 apps/inventory/models.py:190
-#: templates/inventory/item_detail.html:49
+#: templates/inventory/item_detail.html:69
 msgid "GST rate"
 msgstr "GST दर"
 
-#: apps/businesses/audit.py:127 templates/inventory/item_detail.html:44
+#: apps/businesses/audit.py:127 templates/inventory/item_detail.html:64
 msgid "Usual purchase price"
 msgstr "सामान्य खरीद भाव"
 
 #: apps/businesses/audit.py:128 apps/inventory/forms.py:192
-#: templates/inventory/item_detail.html:41
+#: templates/inventory/item_detail.html:61
 #: templates/inventory/item_list.html:53
 msgid "Reorder level"
 msgstr "दोबारा ऑर्डर का स्तर"
 
 #: apps/businesses/audit.py:129 apps/inventory/forms.py:196
-#: templates/inventory/item_detail.html:42
+#: templates/inventory/item_detail.html:62
 msgid "Usual order quantity"
 msgstr "सामान्य ऑर्डर मात्रा"
 
 #: apps/businesses/audit.py:130 apps/inventory/forms.py:217
-#: templates/inventory/item_detail.html:50
+#: templates/inventory/item_detail.html:70
 msgid "Notes"
 msgstr "नोट"
 
 #: apps/businesses/audit.py:131 apps/core/forms.py:51
-#: templates/core/styleguide.html:122
+#: apps/inventory/forms.py:460 apps/inventory/forms.py:483
+#: apps/inventory/forms.py:529 templates/core/styleguide.html:122
 msgid "Quantity"
 msgstr "मात्रा"
 
@@ -619,7 +620,7 @@ msgstr "आइटम, इकाइयाँ और कैटेगरी"
 
 #: apps/businesses/forms.py:23 apps/core/navigation.py:42
 #: apps/inventory/forms.py:310 templates/businesses/settings.html:29
-#: templates/core/styleguide.html:225
+#: templates/core/home.html:28 templates/core/styleguide.html:225
 msgid "Stock"
 msgstr "स्टॉक"
 
@@ -1184,7 +1185,7 @@ msgstr "सप्लायर का नाम लिखें"
 msgid "In bags. You can use decimals, like 12.5"
 msgstr "बैग में. दशमलव भी चलेगा, जैसे 12.5"
 
-#: apps/core/forms.py:58
+#: apps/core/forms.py:58 apps/inventory/forms.py:384
 msgid "Enter the quantity"
 msgstr "मात्रा लिखें"
 
@@ -1285,7 +1286,7 @@ msgstr "आख़िरी बार %(date)s को सक्रिय"
 msgid "Page not found"
 msgstr "पेज नहीं मिला"
 
-#: apps/core/views.py:66 templates/core/styleguide.html:202
+#: apps/core/views.py:86 templates/core/styleguide.html:202
 msgid "Order saved as draft."
 msgstr "ऑर्डर ड्राफ्ट के रूप में सेव हो गया।"
 
@@ -1595,7 +1596,7 @@ msgstr "%(name)s कैटेगरी फिर से चुनी जा स�
 msgid "%(name)s is added. Stock pages now ask which location."
 msgstr "%(name)s जुड़ गई। अब स्टॉक के पेज पूछेंगे कि कौन सी जगह।"
 
-#: apps/inventory/catalogue_views.py:278 apps/inventory/item_views.py:172
+#: apps/inventory/catalogue_views.py:278 apps/inventory/item_views.py:174
 #, python-format
 msgid "%(name)s is saved."
 msgstr "%(name)s सेव हो गई।"
@@ -1681,7 +1682,7 @@ msgstr ""
 msgid "Enter a number, like 12 or 12.5"
 msgstr "संख्या लिखें, जैसे 12 या 12.5"
 
-#: apps/inventory/forms.py:106
+#: apps/inventory/forms.py:106 apps/inventory/forms.py:386
 msgid "Enter 0 or more"
 msgstr "0 या उससे ज़्यादा लिखें"
 
@@ -1689,12 +1690,12 @@ msgstr "0 या उससे ज़्यादा लिखें"
 msgid "Use at most 2 digits after the point, for paise"
 msgstr "पैसे के लिए दशमलव के बाद ज़्यादा से ज़्यादा 2 अंक लिखें"
 
-#: apps/inventory/forms.py:110 apps/inventory/stock.py:380
+#: apps/inventory/forms.py:110 apps/inventory/stock.py:386
 msgid "Use at most 3 digits after the point"
 msgstr "दशमलव के बाद ज़्यादा से ज़्यादा 3 अंक लिखें"
 
 #: apps/inventory/forms.py:112 apps/inventory/forms.py:113
-#: apps/inventory/stock.py:382
+#: apps/inventory/stock.py:388
 msgid "This number is too big"
 msgstr "यह अंक बहुत बड़ा है"
 
@@ -1719,7 +1720,7 @@ msgstr "इकाई चुनें"
 msgid "Choose a unit from the list"
 msgstr "सूची से इकाई चुनें"
 
-#: apps/inventory/forms.py:170 templates/inventory/item_detail.html:40
+#: apps/inventory/forms.py:170 templates/inventory/item_detail.html:60
 msgid "No category"
 msgstr "कोई कैटेगरी नहीं"
 
@@ -1750,11 +1751,11 @@ msgstr "कम होने पर आप आम तौर पर कितन�
 msgid "4, 6 or 8 digits, from your supplier's bill."
 msgstr "4, 6 या 8 अंक, सप्लायर के बिल से।"
 
-#: apps/inventory/forms.py:211 templates/inventory/item_detail.html:41
-#: templates/inventory/item_detail.html:42
-#: templates/inventory/item_detail.html:44
-#: templates/inventory/item_detail.html:48
-#: templates/inventory/item_detail.html:49
+#: apps/inventory/forms.py:211 templates/inventory/item_detail.html:61
+#: templates/inventory/item_detail.html:62
+#: templates/inventory/item_detail.html:64
+#: templates/inventory/item_detail.html:68
+#: templates/inventory/item_detail.html:69
 msgid "Not set"
 msgstr "तय नहीं"
 
@@ -1791,12 +1792,12 @@ msgstr "सिर्फ़ स्टॉक खत्म"
 msgid "Items in use"
 msgstr "इस्तेमाल में आइटम"
 
-#: apps/inventory/forms.py:285 apps/inventory/item_views.py:101
+#: apps/inventory/forms.py:285 apps/inventory/item_views.py:103
 msgid "Archived items"
 msgstr "आर्काइव किए गए आइटम"
 
 #: apps/inventory/forms.py:288 templates/core/styleguide.html:75
-#: templates/inventory/item_list.html:22
+#: templates/inventory/item_list.html:22 templates/inventory/pick_item.html:15
 msgid "Search"
 msgstr "खोजें"
 
@@ -1837,22 +1838,143 @@ msgstr "सबसे ज़्यादा स्टॉक मूल्य प�
 msgid "Newest first"
 msgstr "नए पहले"
 
-#: apps/inventory/item_views.py:133
+#: apps/inventory/forms.py:386
+msgid "Enter more than 0"
+msgstr "0 से ज़्यादा लिखें"
+
+#: apps/inventory/forms.py:402
+msgid "Note"
+msgstr "नोट"
+
+#: apps/inventory/forms.py:419
+msgid "Choose a location"
+msgstr "जगह चुनें"
+
+#: apps/inventory/forms.py:420
+msgid "Choose a location from the list"
+msgstr "सूची से जगह चुनें"
+
+#: apps/inventory/forms.py:461
+msgid "Where it went"
+msgstr "कहाँ रखा"
+
+#: apps/inventory/forms.py:463
+msgid "Cost per unit"
+msgstr "प्रति इकाई लागत"
+
+#: apps/inventory/forms.py:469
+msgid ""
+"Before GST. Leave empty if you don't know: the average cost stays as it is."
+msgstr "GST से पहले। पता न हो तो खाली छोड़ें: औसत लागत वैसी ही रहेगी।"
+
+#: apps/inventory/forms.py:472
+msgid "Where it came from, a bill number, anything useful."
+msgstr "कहाँ से आया, बिल नंबर, कुछ भी काम का।"
+
+#: apps/inventory/forms.py:476 apps/inventory/forms.py:494
+#: apps/inventory/forms.py:536
+#, python-format
+msgid "Quantity in %(unit)s"
+msgstr "मात्रा (%(unit)s)"
+
+#: apps/inventory/forms.py:477
+#, python-format
+msgid "Cost per %(unit)s"
+msgstr "प्रति %(unit)s लागत"
+
+#: apps/inventory/forms.py:484
+msgid "Taken from"
+msgstr "कहाँ से लिया"
+
+#: apps/inventory/forms.py:486
+msgid "Why did it go out?"
+msgstr "बाहर क्यों गया?"
+
+#: apps/inventory/forms.py:488 apps/inventory/stock.py:151
+msgid "Choose why the stock went out"
+msgstr "स्टॉक क्यों बाहर गया, चुनें"
+
+#: apps/inventory/forms.py:490
+msgid "Who took it, which job, a bill number: anything useful."
+msgstr "कौन ले गया, कौन सा काम, बिल नंबर: कुछ भी काम का।"
+
+#: apps/inventory/forms.py:497
+msgid "Used in work"
+msgstr "काम में इस्तेमाल हुआ"
+
+#: apps/inventory/forms.py:498 apps/inventory/models.py:289
+msgid "Sold"
+msgstr "बिका"
+
+#: apps/inventory/forms.py:499 apps/inventory/models.py:290
+msgid "Damaged or wasted"
+msgstr "खराब या बर्बाद"
+
+#: apps/inventory/forms.py:500
+msgid "Returned to the supplier"
+msgstr "सप्लायर को वापस किया"
+
+#: apps/inventory/forms.py:501
+msgid "Other (say why in the note)"
+msgstr "अन्य (कारण नोट में लिखें)"
+
+#: apps/inventory/forms.py:509 templates/inventory/stock_count.html:9
+msgid "Location counted"
+msgstr "गिनती की जगह"
+
+#: apps/inventory/forms.py:510
+msgid "Counted quantity"
+msgstr "गिनी गई मात्रा"
+
+#: apps/inventory/forms.py:513
+msgid "Reason"
+msgstr "कारण"
+
+#: apps/inventory/forms.py:513
+msgid "For example: found 2 broken, or a sale wasn't recorded."
+msgstr "जैसे: 2 टूटे मिले, या बिक्री दर्ज नहीं हुई थी।"
+
+#: apps/inventory/forms.py:518
+#, python-format
+msgid "How many %(unit)s did you count?"
+msgstr "आपने कितने %(unit)s गिने?"
+
+#: apps/inventory/forms.py:530
+msgid "Move from"
+msgstr "कहाँ से"
+
+#: apps/inventory/forms.py:531
+msgid "Move to"
+msgstr "कहाँ"
+
+#: apps/inventory/forms.py:546 apps/inventory/stock.py:185
+msgid "Choose a different location to move it to"
+msgstr "ले जाने के लिए दूसरी जगह चुनें"
+
+#: apps/inventory/forms.py:551
+msgid "Why undo it?"
+msgstr "रद्द क्यों कर रहे हैं?"
+
+#: apps/inventory/forms.py:551
+msgid "For example: typed 100 instead of 10."
+msgstr "जैसे: 10 की जगह 100 लिख दिया।"
+
+#: apps/inventory/item_views.py:135
 msgid "This item was already added."
 msgstr "यह आइटम पहले ही जुड़ चुका था।"
 
-#: apps/inventory/item_views.py:136
+#: apps/inventory/item_views.py:138
 #, python-format
 msgid "%(name)s is added."
 msgstr "%(name)s जुड़ गया।"
 
-#: apps/inventory/item_views.py:185
+#: apps/inventory/item_views.py:187
 #, python-format
 msgid "%(name)s is archived. Its history is kept, and you can restore it."
 msgstr ""
 "%(name)s आर्काइव हो गया। इसका इतिहास रखा गया है, और आप इसे वापस ला सकते हैं।"
 
-#: apps/inventory/item_views.py:196
+#: apps/inventory/item_views.py:198
 #, python-format
 msgid "%(name)s is back in the items list."
 msgstr "%(name)s फिर से आइटम की सूची में है।"
@@ -1883,7 +2005,7 @@ msgstr ""
 msgid "This GST rate is no longer used. Choose another."
 msgstr "यह GST दर अब इस्तेमाल नहीं होती। दूसरी चुनें।"
 
-#: apps/inventory/items.py:98 apps/inventory/stock.py:369
+#: apps/inventory/items.py:98 apps/inventory/stock.py:375
 #, python-format
 msgid "%(unit)s are counted in whole numbers. Enter a number like 3."
 msgstr "%(unit)s पूरे अंकों में गिने जाते हैं। 3 जैसा अंक लिखें।"
@@ -1977,21 +2099,15 @@ msgstr "शुरुआती स्टॉक"
 msgid "Goods received"
 msgstr "माल मिला"
 
-#: apps/inventory/models.py:287
+#: apps/inventory/models.py:287 apps/inventory/stock_views.py:124
+#: apps/inventory/stock_views.py:148 templates/core/home.html:32
+#: templates/inventory/item_detail.html:36
 msgid "Stock in"
 msgstr "स्टॉक जमा"
 
 #: apps/inventory/models.py:288
 msgid "Used"
 msgstr "इस्तेमाल हुआ"
-
-#: apps/inventory/models.py:289
-msgid "Sold"
-msgstr "बिका"
-
-#: apps/inventory/models.py:290
-msgid "Damaged or wasted"
-msgstr "खराब या बर्बाद"
 
 #: apps/inventory/models.py:291
 msgid "Returned to supplier"
@@ -2013,7 +2129,7 @@ msgstr "यहाँ लाया गया"
 msgid "Moved out"
 msgstr "यहाँ से ले जाया गया"
 
-#: apps/inventory/models.py:296
+#: apps/inventory/models.py:296 templates/inventory/ledger_rows.html:12
 msgid "Undone"
 msgstr "रद्द किया"
 
@@ -2022,55 +2138,47 @@ msgid ""
 "Stock changed while you were counting. Check the new figure and save again."
 msgstr "आपके गिनते समय स्टॉक बदल गया। नया आंकड़ा देखकर फिर से सेव करें।"
 
-#: apps/inventory/stock.py:146
-msgid "Choose why the stock went out"
-msgstr "स्टॉक क्यों बाहर गया, चुनें"
-
-#: apps/inventory/stock.py:160
+#: apps/inventory/stock.py:165
 msgid "A count can't be below zero"
 msgstr "गिनती शून्य से कम नहीं हो सकती"
 
-#: apps/inventory/stock.py:180
-msgid "Choose a different location to move it to"
-msgstr "ले जाने के लिए दूसरी जगह चुनें"
-
-#: apps/inventory/stock.py:197
+#: apps/inventory/stock.py:202
 msgid "This entry isn't in this business."
 msgstr "यह एंट्री इस बिज़नेस की नहीं है।"
 
-#: apps/inventory/stock.py:206
+#: apps/inventory/stock.py:211
 msgid "An undo can't be undone. Record a new entry instead."
 msgstr "रद्द किया हुआ फिर रद्द नहीं होता। इसकी जगह नई एंट्री करें।"
 
-#: apps/inventory/stock.py:208
+#: apps/inventory/stock.py:213
 msgid "Goods received are corrected from the receipt."
 msgstr "मिला हुआ माल उसकी रसीद से सुधारा जाता है।"
 
-#: apps/inventory/stock.py:210
+#: apps/inventory/stock.py:215
 msgid "This entry has already been undone."
 msgstr "यह एंट्री पहले ही रद्द हो चुकी है।"
 
-#: apps/inventory/stock.py:356
+#: apps/inventory/stock.py:362
 msgid "Choose an item and a location from this business."
 msgstr "इस बिज़नेस का आइटम और जगह चुनें।"
 
-#: apps/inventory/stock.py:360
+#: apps/inventory/stock.py:366
 msgid "This item is archived. Restore it before changing its stock."
 msgstr "यह आइटम आर्काइव है। इसका स्टॉक बदलने से पहले इसे वापस लाएँ।"
 
-#: apps/inventory/stock.py:362
+#: apps/inventory/stock.py:368
 msgid "This location is archived. Choose another one."
 msgstr "यह जगह आर्काइव है। दूसरी चुनें।"
 
-#: apps/inventory/stock.py:389
+#: apps/inventory/stock.py:395
 msgid "Enter a quantity more than 0"
 msgstr "0 से ज़्यादा मात्रा लिखें"
 
-#: apps/inventory/stock.py:400
+#: apps/inventory/stock.py:406
 msgid "A cost can't be below zero"
 msgstr "कीमत शून्य से कम नहीं हो सकती"
 
-#: apps/inventory/stock.py:412
+#: apps/inventory/stock.py:418
 #, python-format
 msgid ""
 "Only %(amount)s in stock at %(location)s. Record a Stock In first, or ask the"
@@ -2079,7 +2187,7 @@ msgstr ""
 "%(location)s में सिर्फ़ %(amount)s स्टॉक है। पहले स्टॉक जमा करें, या मालिक से"
 " सेटिंग्स में शून्य से कम स्टॉक चालू करने को कहें।"
 
-#: apps/inventory/stock.py:416
+#: apps/inventory/stock.py:422
 #, python-format
 msgid ""
 "Only %(amount)s in stock. Record a Stock In first, or ask the owner to allow "
@@ -2087,6 +2195,64 @@ msgid ""
 msgstr ""
 "सिर्फ़ %(amount)s स्टॉक है। पहले स्टॉक जमा करें, या मालिक से सेटिंग्स में "
 "शून्य से कम स्टॉक चालू करने को कहें।"
+
+#: apps/inventory/stock_views.py:89
+msgid "This was already saved."
+msgstr "यह पहले ही सेव हो चुका था।"
+
+#: apps/inventory/stock_views.py:104
+#, python-format
+msgid "In stock now: %(amount)s."
+msgstr "अभी स्टॉक में: %(amount)s।"
+
+#: apps/inventory/stock_views.py:146
+#, python-format
+msgid "Recorded %(amount)s in."
+msgstr "%(amount)s जमा दर्ज हुआ।"
+
+#: apps/inventory/stock_views.py:155 apps/inventory/stock_views.py:178
+#: templates/core/home.html:33 templates/inventory/item_detail.html:37
+msgid "Stock out"
+msgstr "स्टॉक बाहर"
+
+#: apps/inventory/stock_views.py:176
+#, python-format
+msgid "Recorded %(amount)s out."
+msgstr "%(amount)s बाहर दर्ज हुआ।"
+
+#: apps/inventory/stock_views.py:194 apps/inventory/stock_views.py:256
+#: templates/inventory/item_detail.html:39
+msgid "Correct count"
+msgstr "गिनती सुधारें"
+
+#: apps/inventory/stock_views.py:241
+msgid "The count matches the app: nothing to change."
+msgstr "गिनती ऐप से मिलती है: कुछ बदलना नहीं है।"
+
+#: apps/inventory/stock_views.py:243
+#, python-format
+msgid "Count saved: %(amount)s more than the app showed."
+msgstr "गिनती सेव हुई: ऐप में दिख रहे से %(amount)s ज़्यादा।"
+
+#: apps/inventory/stock_views.py:247
+#, python-format
+msgid "Count saved: %(amount)s fewer than the app showed."
+msgstr "गिनती सेव हुई: ऐप में दिख रहे से %(amount)s कम।"
+
+#: apps/inventory/stock_views.py:270 apps/inventory/stock_views.py:273
+#: apps/inventory/stock_views.py:299 templates/inventory/item_detail.html:40
+#: templates/inventory/stock_transfer.html:14
+msgid "Move stock"
+msgstr "स्टॉक ले जाएँ"
+
+#: apps/inventory/stock_views.py:293
+#, python-format
+msgid "Moved %(amount)s from %(from)s to %(to)s."
+msgstr "%(amount)s %(from)s से %(to)s ले जाया गया।"
+
+#: apps/inventory/stock_views.py:385
+msgid "The entry is undone."
+msgstr "एंट्री रद्द हो गई।"
 
 #: apps/inventory/units.py:28
 msgid "Pieces"
@@ -2690,20 +2856,26 @@ msgstr "%(product)s सपोर्ट"
 msgid "Automatic"
 msgstr "अपने आप"
 
-#: templates/businesses/activity.html:39 templates/inventory/item_list.html:107
+#: templates/businesses/activity.html:39
+#: templates/inventory/item_history.html:11
+#: templates/inventory/item_list.html:107
 msgid "Pages"
 msgstr "पेज"
 
 #: templates/businesses/activity.html:40
+#: templates/inventory/item_history.html:12
 msgid "Newer"
 msgstr "नए"
 
-#: templates/businesses/activity.html:41 templates/inventory/item_list.html:109
+#: templates/businesses/activity.html:41
+#: templates/inventory/item_history.html:13
+#: templates/inventory/item_list.html:109
 #, python-format
 msgid "Page %(number)s of %(total)s"
 msgstr "%(total)s में से पेज %(number)s"
 
 #: templates/businesses/activity.html:42
+#: templates/inventory/item_history.html:14
 msgid "Older"
 msgstr "पुराने"
 
@@ -3174,14 +3346,41 @@ msgstr "(हो गया)"
 msgid "Hide this list"
 msgstr "यह सूची छिपाएँ"
 
-#: templates/core/home.html:26
+#: templates/core/home.html:38
+#, python-format
+msgid "%(counter)s item is low or out of stock"
+msgid_plural "%(counter)s items are low or out of stock"
+msgstr[0] "%(counter)s आइटम का स्टॉक कम है या खत्म है"
+msgstr[1] "%(counter)s आइटम का स्टॉक कम है या खत्म है"
+
+#: templates/core/home.html:38
+msgid "No items are low on stock"
+msgstr "किसी आइटम का स्टॉक कम नहीं है"
+
+#: templates/core/home.html:42
+msgid ""
+"Add the things you keep in stock to start recording what comes in and goes "
+"out."
+msgstr "क्या आया और क्या गया, यह दर्ज करने के लिए स्टॉक में रखी चीज़ें जोड़ें।"
+
+#: templates/core/home.html:43 templates/inventory/item_form.html:3
+#: templates/inventory/item_form.html:5 templates/inventory/item_list.html:5
+#: templates/inventory/item_list.html:13
+msgid "Add an item"
+msgstr "आइटम जोड़ें"
+
+#: templates/core/home.html:45
+msgid "No items yet. The owner or a manager adds them."
+msgstr "अभी कोई आइटम नहीं। मालिक या मैनेजर जोड़ते हैं।"
+
+#: templates/core/home.html:49
 #, python-format
 msgid ""
-"%(PRODUCT_NAME)s is being built. Stock, purchase orders and tasks will appear"
-" here as each part is finished."
+"%(PRODUCT_NAME)s is being built. Purchase orders and tasks will appear here "
+"as each part is finished."
 msgstr ""
-"%(PRODUCT_NAME)s अभी बन रहा है। हर हिस्सा तैयार होने पर स्टॉक, खरीद ऑर्डर और "
-"काम यहाँ दिखेंगे।"
+"%(PRODUCT_NAME)s बन रहा है। हर हिस्सा तैयार होने पर खरीद ऑर्डर और काम यहाँ "
+"दिखेंगे।"
 
 #: templates/core/styleguide.html:12
 msgid "Breadcrumb"
@@ -3243,7 +3442,7 @@ msgstr "फिर से लोड करें"
 #: templates/core/styleguide.html:118 templates/core/styleguide.html:226
 #: templates/inventory/item_detail.html:4 templates/inventory/item_form.html:4
 #: templates/inventory/item_list.html:3 templates/inventory/item_list.html:4
-#: templates/inventory/item_list.html:46
+#: templates/inventory/item_list.html:46 templates/inventory/pick_item.html:4
 msgid "Items"
 msgstr "आइटम"
 
@@ -3420,19 +3619,31 @@ msgstr "यह आइटम आइटम की सूची या फ़ॉर
 msgid "Restore item"
 msgstr "आइटम वापस लाएँ"
 
-#: templates/inventory/item_detail.html:37
+#: templates/inventory/item_detail.html:46
+msgid "Latest stock entries"
+msgstr "स्टॉक की ताज़ा एंट्री"
+
+#: templates/inventory/item_detail.html:49
+msgid "See all stock entries"
+msgstr "स्टॉक की सभी एंट्री देखें"
+
+#: templates/inventory/item_detail.html:51
+msgid "No stock entries yet."
+msgstr "अभी स्टॉक की कोई एंट्री नहीं।"
+
+#: templates/inventory/item_detail.html:57
 msgid "Details"
 msgstr "विवरण"
 
-#: templates/inventory/item_detail.html:39
+#: templates/inventory/item_detail.html:59
 msgid "archived"
 msgstr "आर्काइव किया गया"
 
-#: templates/inventory/item_detail.html:45
+#: templates/inventory/item_detail.html:65
 msgid "Average cost"
 msgstr "औसत लागत"
 
-#: templates/inventory/item_detail.html:46
+#: templates/inventory/item_detail.html:66
 #: templates/inventory/item_list.html:55
 msgid "Stock value"
 msgstr "स्टॉक का मूल्य"
@@ -3441,11 +3652,6 @@ msgstr "स्टॉक का मूल्य"
 #, python-format
 msgid "Change %(name)s"
 msgstr "%(name)s बदलें"
-
-#: templates/inventory/item_form.html:3 templates/inventory/item_form.html:5
-#: templates/inventory/item_list.html:5 templates/inventory/item_list.html:13
-msgid "Add an item"
-msgstr "आइटम जोड़ें"
 
 #: templates/inventory/item_form.html:18
 msgid "Reordering"
@@ -3482,6 +3688,24 @@ msgstr ""
 #: templates/inventory/item_form.html:47
 msgid "Archive item"
 msgstr "आइटम आर्काइव करें"
+
+#: templates/inventory/item_history.html:3
+#, python-format
+msgid "History: %(name)s"
+msgstr "इतिहास: %(name)s"
+
+#: templates/inventory/item_history.html:5
+msgid "Stock history"
+msgstr "स्टॉक का इतिहास"
+
+#: templates/inventory/item_history.html:18
+msgid "No stock entries yet"
+msgstr "अभी स्टॉक की कोई एंट्री नहीं"
+
+#: templates/inventory/item_history.html:18
+msgid ""
+"Stock in, stock out, counts and moves for this item will be listed here."
+msgstr "इस आइटम का स्टॉक जमा, बाहर, गिनती और ले जाना यहाँ दिखेगा।"
 
 #: templates/inventory/item_list.html:10
 msgid "No items yet"
@@ -3551,6 +3775,20 @@ msgstr "वर्तनी जाँचें, कम शब्द लिखे�
 msgid "Lists used by items"
 msgstr "आइटम में इस्तेमाल होने वाली सूचियाँ"
 
+#: templates/inventory/ledger_rows.html:15
+#, python-format
+msgid "%(cost)s per %(unit)s"
+msgstr "%(cost)s प्रति %(unit)s"
+
+#: templates/inventory/ledger_rows.html:16
+msgid "Undo"
+msgstr "रद्द करें"
+
+#: templates/inventory/ledger_rows.html:20
+#, python-format
+msgid "%(left)s %(unit)s left"
+msgstr "%(left)s %(unit)s बचे"
+
 #: templates/inventory/location_form.html:3
 #: templates/inventory/location_form.html:5
 #: templates/inventory/location_list.html:6
@@ -3601,9 +3839,84 @@ msgstr "मुख्य जगह: जब कोई जगह न चुने �
 msgid "Archived locations"
 msgstr "आर्काइव की गई जगहें"
 
+#: templates/inventory/movement_undo.html:3
+#: templates/inventory/movement_undo.html:5
+msgid "Undo this entry?"
+msgstr "यह एंट्री रद्द करनी है?"
+
+#: templates/inventory/movement_undo.html:8
+msgid "The app adds an entry that cancels it. Both stay in the history."
+msgstr "ऐप इसे रद्द करने वाली नई एंट्री जोड़ेगा। दोनों इतिहास में रहेंगी।"
+
+#: templates/inventory/movement_undo.html:29
+msgid "Undo entry"
+msgstr "एंट्री रद्द करें"
+
+#: templates/inventory/movement_undo.html:30
+msgid "Keep it"
+msgstr "रहने दें"
+
+#: templates/inventory/pick_item.html:10
+msgid "Which item?"
+msgstr "कौन सा आइटम?"
+
+#: templates/inventory/pick_item.html:11
+msgid ""
+"Type 2 or more letters of the name, the Gujarati or Hindi name, or the code."
+msgstr "नाम, गुजराती या हिंदी नाम, या कोड के 2 या ज़्यादा अक्षर लिखें।"
+
+#: templates/inventory/pick_item.html:36
+#, python-format
+msgid "Showing the first %(limit)s. Type more of the name to find others."
+msgstr "पहले %(limit)s दिखाए हैं। और खोजने के लिए नाम ज़्यादा लिखें।"
+
+#: templates/inventory/pick_item.html:38
+#, python-format
+msgid "No item matches “%(query)s”. Check the spelling, or try the code."
+msgstr "“%(query)s” से कोई आइटम नहीं मिला। वर्तनी जाँचें, या कोड से खोजें।"
+
+#: templates/inventory/stock_count.html:3
+#, python-format
+msgid "The app shows %(shown)s at %(place)s."
+msgstr "ऐप %(place)s में %(shown)s दिखाता है।"
+
+#: templates/inventory/stock_count.html:3
+#, python-format
+msgid "The app shows %(shown)s."
+msgstr "ऐप %(shown)s दिखाता है।"
+
+#: templates/inventory/stock_count.html:14
+msgid "Change location"
+msgstr "जगह बदलें"
+
+#: templates/inventory/stock_count.html:23
+msgid "Save count"
+msgstr "गिनती सेव करें"
+
+#: templates/inventory/stock_form_base.html:11
+#, python-format
+msgid "In stock now: %(in_stock)s"
+msgstr "अभी स्टॉक में: %(in_stock)s"
+
+#: templates/inventory/stock_in.html:9
+msgid "Record stock in"
+msgstr "स्टॉक जमा दर्ज करें"
+
+#: templates/inventory/stock_out.html:9
+msgid "Record stock out"
+msgstr "स्टॉक बाहर दर्ज करें"
+
 #: templates/inventory/stock_tag.html:3
 msgid "Low"
 msgstr "कम"
+
+#: templates/inventory/stock_transfer.html:5
+msgid ""
+"Stock can be moved once there are two locations, like a shop and a godown. "
+"The owner adds locations in Settings."
+msgstr ""
+"दो जगहें हों, जैसे दुकान और गोदाम, तब स्टॉक ले जा सकते हैं। मालिक सेटिंग्स "
+"में जगह जोड़ते हैं।"
 
 #: templates/inventory/unit_form.html:3 templates/inventory/unit_form.html:5
 #: templates/inventory/unit_list.html:5
@@ -3752,6 +4065,14 @@ msgstr "व्यवसाय बनाएँ, फिर उसके माल�
 #: templates/operator/owner_invite.html:5
 msgid "Owner invite"
 msgstr "मालिक के लिए न्योता"
+
+#, python-format
+#~ msgid ""
+#~ "%(PRODUCT_NAME)s is being built. Stock, purchase orders and tasks will appear"
+#~ " here as each part is finished."
+#~ msgstr ""
+#~ "%(PRODUCT_NAME)s अभी बन रहा है। हर हिस्सा तैयार होने पर स्टॉक, खरीद ऑर्डर और "
+#~ "काम यहाँ दिखेंगे।"
 
 #~ msgid "4, 6 or 8 digits, from your supplier's bill. Optional."
 #~ msgstr "4, 6 या 8 अंक, सप्लायर के बिल से। वैकल्पिक।"
