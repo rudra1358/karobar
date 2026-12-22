@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2026-12-22 (Phase 4 in progress: step 1)_
+_Last updated: 2026-12-22 (Phase 4 in progress: step 2)_
 
 ## Current phase
 
@@ -8,7 +8,7 @@ _Last updated: 2026-12-22 (Phase 4 in progress: step 1)_
 
 Steps:
 1. ✅ Foundations: GST arithmetic in one module (`apps/gst/tax.py`, D-050), amount in words (`apps/core/amount_words.py`), financial year and number format (`apps/businesses/numbering.py`), purchase order settings on the Settings page (D-051), a location's own state.
-2. Suppliers: list, add, change, archive, detail with dues; preferred supplier on items; supplier import.
+2. ✅ Suppliers (`apps/suppliers/`): list with search, add, change, archive, restore, a page with call and WhatsApp buttons and the GSTIN-state warning; an item's usual supplier; import from Excel through the shared import engine (D-052). Reached from the More page until orders exist.
 3. Purchase order models and services: drafts, lines, totals, numbers, approval, revisions, cancel, close short.
 4. Purchase order pages: list, phone-first create/edit with live totals, detail and actions.
 5. PDF in English, Gujarati and Hindi, checked as images.
@@ -93,7 +93,7 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
 - **Demo data:** put a password (10+ characters) in `DEV_SEED_PASSWORD` in `.env`, then `docker compose run --rm web python manage.py seed_dev_data`.
 
 ## Next steps
-1. **Phase 4 step 2: suppliers.**
+1. **Phase 4 step 3: purchase order models and services.**
 2. Optional Phase 3 exercises in `docs/learning/phase-3-stock.md`, on `exercise/*` branches.
 3. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 

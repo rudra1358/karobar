@@ -10,6 +10,12 @@
   {% endfor %}
 </ul>
 {% endif %}
+{% can "suppliers.view" as can_see_suppliers %}
+{% if can_see_suppliers %}
+<ul class="link-list section">
+  <li><a href="{% url 'suppliers:supplier_list' %}">{% icon "truck" %}<span>{% translate "Suppliers" %}</span>{% icon "chevron-right" %}</a></li>
+</ul>
+{% endif %}
 {% can "audit.view" as can_see_activity %}
 {% if can_see_activity %}
 <ul class="link-list section">

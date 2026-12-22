@@ -341,6 +341,18 @@ fieldset.field--error { padding-inline-start: var(--s-3); }
   border-radius: var(--r);
 }
 
+/* A note that needs attention but doesn't stop anything (e.g. GSTIN and state differ). */
+.callout {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  margin-block: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r);
+}
+.callout--warning { color: var(--ink); background: var(--warn-bg); border-inline-start: 4px solid var(--warn); }
+.callout--warning > svg { color: var(--warn); flex: none; margin-block-start: 0.15em; }
+
 /* ---- Tables: ruled like a register, amounts right-aligned with tabular digits ------------- */
 .table-wrap {
   overflow-x: auto;

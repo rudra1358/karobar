@@ -1,4 +1,4 @@
-"""Import items or opening stock from an Excel or CSV file (brief 8.3, D-042).
+"""Import items, opening stock or suppliers from an Excel or CSV file (brief 8.3, D-042).
 
 Three stages:
 1. read(): the file becomes rows of text. Only .xlsx and .csv, at most 5 MB and 2,000
@@ -12,14 +12,21 @@ Three stages:
 
 Column names are recognised in English, Gujarati and Hindi, whatever the reader's
 language, and unknown columns are ignored (and listed on the preview).
+
+Each kind of import is a `Kind` in `kinds()`: its columns, its row checker, how a good
+row is added, and a few words for the files and pages. Suppliers' kind lives in
+apps/suppliers/importing.py and is added there, so this engine doesn't import suppliers
+code at the top (that would be a circular import: suppliers code uses this module).
 """
 
 import csv
 import io
 import zipfile
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, datetime
 from decimal import Decimal
+from functools import cache
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -113,7 +120,48 @@ STOCK_COLUMNS = (
     Column("note", gettext_lazy("Note")),
 )
 
-COLUMNS = {ImportJob.Kind.ITEMS: ITEM_COLUMNS, ImportJob.Kind.OPENING_STOCK: STOCK_COLUMNS}
+
+@dataclass(frozen=True)
+class Kind:
+    """One kind of import."""
+
+    columns: tuple[Column, ...]
+    checker: Callable  # checker(business) -> an object with check(row, values)
+    add: Callable  # add(business, by, clean, made_categories) adds one good row
+    action: str  # the Activity log action for the whole import
+    sheet_title: object  # lazy: the template's first sheet
+    help_rows: Callable  # help_rows(business) -> extra rows for the "How to fill it in" sheet
+    describe: Callable  # describe(values) -> (label, [details]) for the preview page
+
+
+@cache
+def kinds() -> dict[str, Kind]:
+    from apps.suppliers.importing import SUPPLIERS  # see the module docstring
+
+    return {
+        ImportJob.Kind.ITEMS: Kind(
+            ITEM_COLUMNS,
+            lambda business: ItemChecker(business),
+            lambda *args: _add_item(*args),
+            "import.items",
+            gettext_lazy("Items"),
+            lambda business: _item_help(business),
+            lambda values: _describe_item(values),
+        ),
+        ImportJob.Kind.OPENING_STOCK: Kind(
+            STOCK_COLUMNS,
+            lambda business: StockChecker(business),
+            lambda *args: _add_stock(*args),
+            "import.opening_stock",
+            gettext_lazy("Opening stock"),
+            lambda business: _stock_help(business),
+            lambda values: (
+                values.get("item", ""),
+                [values.get("quantity", ""), values.get("location", "")],
+            ),
+        ),
+        ImportJob.Kind.SUPPLIERS: SUPPLIERS,
+    }
 
 
 def _key(text) -> str:
@@ -205,11 +253,12 @@ def _text(value) -> str:
 # --- 2. Checking every row --------------------------------------------------------------
 
 
-def _number(text: str, places: int, *, positive=False) -> Decimal:
+def _number(text: str, places: int, *, positive=False, signed=False) -> Decimal:
+    """`positive`: more than 0. `signed`: may be below 0 (an amount owed either way)."""
     field = NumberField(
         max_digits=14,
         decimal_places=places,
-        min_value=Decimal("0.001") if positive else Decimal(0),
+        min_value=None if signed else Decimal("0.001") if positive else Decimal(0),
         error_messages={
             "invalid": _("enter a number, like 12 or 12.5"),
             "min_value": _("enter more than 0") if positive else _("enter 0 or more"),
@@ -233,12 +282,12 @@ class _Checker:
     def problem(self, column: str, text: str) -> None:
         self.problems.append(f"{column}: {text}")
 
-    def number(self, values, key, title, places, *, positive=False, unit=None):
+    def number(self, values, key, title, places, *, positive=False, signed=False, unit=None):
         text = values.get(key, "")
         if not text:
             return None
         try:
-            value = _number(text, places, positive=positive)
+            value = _number(text, places, positive=positive, signed=signed)
         except ValidationError as error:
             self.problem(title, error.messages[0])
             return None
@@ -466,7 +515,8 @@ class StockChecker(_Checker):
 
 def create_job(*, business, by, kind: str, upload) -> ImportJob:
     """Read and check the file; save nothing but the job (for the preview)."""
-    columns = COLUMNS[kind]
+    spec = kinds()[kind]
+    columns = spec.columns
     rows = read(upload)
     if not rows:
         raise FileProblem(_("The file is empty."))
@@ -486,7 +536,7 @@ def create_job(*, business, by, kind: str, upload) -> ImportJob:
     if not body:
         raise FileProblem(_("The file has column names but no rows under them."))
     with scope(business=business):
-        checker = ItemChecker(business) if kind == ImportJob.Kind.ITEMS else StockChecker(business)
+        checker = spec.checker(business)
         checked = []
         for number, cells in enumerate(body, start=2):
             values = {
@@ -526,7 +576,7 @@ def confirm(*, business, by, job: ImportJob) -> ImportJob:
         if job.status != ImportJob.Status.PREVIEW:
             return job
         rows = job.data["rows"]
-        add = _add_item if job.kind == ImportJob.Kind.ITEMS else _add_stock
+        spec = kinds()[job.kind]
         made_categories: dict[str, Category] = {}
         added = 0
         for row in rows:
@@ -534,7 +584,7 @@ def confirm(*, business, by, job: ImportJob) -> ImportJob:
                 continue
             try:
                 with transaction.atomic():  # a savepoint: one bad row doesn't undo the others
-                    add(business, by, row["clean"], made_categories)
+                    spec.add(business, by, row["clean"], made_categories)
                 added += 1
             except ValidationError as error:
                 row["clean"] = None
@@ -549,7 +599,7 @@ def confirm(*, business, by, job: ImportJob) -> ImportJob:
         audit.record(
             business,
             by,
-            "import.items" if job.kind == ImportJob.Kind.ITEMS else "import.opening_stock",
+            spec.action,
             target=job,
             label=job.file_name,
             changes={"rows_added": [None, added], "rows_skipped": [None, job.bad_count]},
@@ -644,9 +694,10 @@ def _book(headers, rows, *, widths=None) -> Workbook:
 def template(business, kind: str) -> bytes:
     """An empty sheet with the column names in the active language, and a second sheet
     that says what goes in each column, with this business's units and GST rates."""
-    columns = COLUMNS[kind]
+    spec = kinds()[kind]
+    columns = spec.columns
     book = _book([str(c.title) for c in columns], [], widths=[22] * len(columns))
-    book.active.title = (_("Items") if kind == ImportJob.Kind.ITEMS else _("Opening stock"))[:31]
+    book.active.title = str(spec.sheet_title)[:31]
     help_sheet = book.create_sheet(_("How to fill it in")[:31])
     help_sheet.append([_("Column"), _("Needed?"), _("What to put in it")])
     for cell in help_sheet[1]:
@@ -655,18 +706,11 @@ def template(business, kind: str) -> bytes:
         needed = _("Yes") if column.required else _("No")
         help_sheet.append([str(column.title), needed, str(column.hint)])
     with scope(business=business):
-        if kind == ImportJob.Kind.ITEMS:
-            units = Unit.objects.for_business(business).filter(is_archived=False)
-            help_sheet.append([])
-            help_sheet.append([_("Units"), "", ", ".join(unit.short for unit in units)])
-            rates = GstRate.objects.filter(is_active=True).order_by("rate")
-            help_sheet.append(
-                [_("GST rates"), "", ", ".join(format_rate(rate.rate) for rate in rates)]
-            )
-        else:
-            places = Location.objects.for_business(business).filter(is_archived=False)
-            help_sheet.append([])
-            help_sheet.append([_("Locations"), "", ", ".join(place.name for place in places)])
+        extra = spec.help_rows(business)
+    if extra:
+        help_sheet.append([])
+        for row in extra:
+            help_sheet.append(row)
     for letter, width in (("A", 28), ("B", 10), ("C", 60)):
         help_sheet.column_dimensions[letter].width = width
     out = io.BytesIO()
@@ -708,16 +752,28 @@ def preview_rows(job: ImportJob) -> tuple[list[PreviewRow], list[PreviewRow]]:
     for row in job.data["rows"]:
         raw = row["raw"]
         values = {key: raw[i] for i, key in enumerate(keys) if key and i < len(raw)}
-        if job.kind == ImportJob.Kind.ITEMS:
-            label = values.get("name", "")
-            parts = [values.get("unit", ""), values.get("category", "")]
-            if values.get("opening_quantity"):
-                parts.append(
-                    _("In stock now: %(quantity)s") % {"quantity": values["opening_quantity"]}
-                )
-        else:
-            label = values.get("item", "")
-            parts = [values.get("quantity", ""), values.get("location", "")]
+        label, parts = kinds()[job.kind].describe(values)
         shown = PreviewRow(row["row"], label, " · ".join(p for p in parts if p), row["problems"])
         (good if row["clean"] is not None else bad).append(shown)
     return good, bad
+
+
+def _describe_item(values) -> tuple[str, list[str]]:
+    parts = [values.get("unit", ""), values.get("category", "")]
+    if values.get("opening_quantity"):
+        parts.append(_("In stock now: %(quantity)s") % {"quantity": values["opening_quantity"]})
+    return values.get("name", ""), parts
+
+
+def _item_help(business) -> list[list[str]]:
+    units = Unit.objects.for_business(business).filter(is_archived=False)
+    rates = GstRate.objects.filter(is_active=True).order_by("rate")
+    return [
+        [_("Units"), "", ", ".join(unit.short for unit in units)],
+        [_("GST rates"), "", ", ".join(format_rate(rate.rate) for rate in rates)],
+    ]
+
+
+def _stock_help(business) -> list[list[str]]:
+    places = Location.objects.for_business(business).filter(is_archived=False)
+    return [[_("Locations"), "", ", ".join(place.name for place in places)]]

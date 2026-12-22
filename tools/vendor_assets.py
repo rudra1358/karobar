@@ -80,6 +80,16 @@ ICONS = [
     "undo-2",  # undo an entry
     "upload",  # import
     "file-spreadsheet",  # template, export
+    # Phase 4: suppliers and purchasing
+    "phone",  # call a supplier
+    "message-circle",  # WhatsApp chat
+    "share-2",  # share a purchase order
+    "printer",  # print
+    "file-text",  # PDF
+    "send",  # send to supplier
+    "wallet",  # payments
+    "link",  # share link
+    "ban",  # cancel an order
 ]
 
 SVG_NS = "http://www.w3.org/2000/svg"

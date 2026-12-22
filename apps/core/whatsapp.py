@@ -11,3 +11,8 @@ def message_link(phone, text: str) -> str:
     """`phone` is a PhoneNumber (phonenumber_field)."""
     digits = phone.as_e164.lstrip("+")
     return f"https://wa.me/{digits}?text={quote(text)}"
+
+
+def chat_link(phone) -> str:
+    """Open a WhatsApp chat with this number, with nothing typed yet."""
+    return f"https://wa.me/{phone.as_e164.lstrip('+')}"

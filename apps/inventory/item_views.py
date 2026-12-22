@@ -43,12 +43,13 @@ def _visibility(request) -> dict:
         "show_stock": show_stock,
         "show_price": _can(request, "prices.purchase.view"),
         "show_value": show_stock and _can(request, "prices.purchase.view"),
+        "show_suppliers": _can(request, "suppliers.view"),
     }
 
 
 def _item(request, public_id) -> Item:
     found = Item.objects.for_business(request.business).select_related(
-        "unit", "category__parent", "gst_rate"
+        "unit", "category__parent", "gst_rate", "preferred_supplier"
     )
     return get_object_or_404(found, public_id=public_id)
 
@@ -123,6 +124,7 @@ def item_create(request: HttpRequest) -> HttpResponse:
         business=request.business,
         show_price=seen["show_price"],
         show_stock=_can(request, "stock.adjust"),
+        show_suppliers=seen["show_suppliers"],
     )
     if request.method == "POST" and form.is_valid():
         data = dict(form.cleaned_data)
@@ -160,6 +162,7 @@ def item_edit(request: HttpRequest, public_id) -> HttpResponse:
         "reorder_quantity": item.reorder_quantity or None,
         "hsn_code": item.hsn_code,
         "gst_rate": item.gst_rate,
+        "preferred_supplier": item.preferred_supplier,
         "notes": item.notes,
     }
     form = ItemForm(
@@ -168,6 +171,7 @@ def item_edit(request: HttpRequest, public_id) -> HttpResponse:
         business=request.business,
         item=item,
         show_price=seen["show_price"],
+        show_suppliers=seen["show_suppliers"],
     )
     if request.method == "POST" and form.is_valid():
         saved = _save_or_errors(

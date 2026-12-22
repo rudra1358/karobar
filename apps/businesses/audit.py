@@ -63,6 +63,11 @@ ACTIONS = {
     "location.updated": _("Changed the location %(target)s"),
     "location.archived": _("Archived the location %(target)s"),
     "location.restored": _("Restored the location %(target)s"),
+    "supplier.created": _("Added the supplier %(target)s"),
+    "supplier.updated": _("Changed the supplier %(target)s"),
+    "supplier.archived": _("Archived the supplier %(target)s"),
+    "supplier.restored": _("Restored the supplier %(target)s"),
+    "import.suppliers": _("Imported suppliers from %(target)s"),
 }
 
 _SECRET_WORDS = ("password", "token", "secret", "otp", "recovery")
@@ -121,6 +126,14 @@ _FIELD_LABELS = {
     "default_language": _("Language of the business"),
     "role_name": _("Role name"),
     "item_name": _("Item name"),
+    "supplier_name": _("Supplier name"),
+    "preferred_supplier": _("Usual supplier"),
+    "contact_person": _("Contact person"),
+    "whatsapp": _("WhatsApp number"),
+    "registration": _("GST registration"),
+    "pan": _("PAN"),
+    "payment_days": _("Payment terms (days)"),
+    "opening_balance": _("Amount owed at the start"),
     "local_name": _("Name in Gujarati or Hindi"),
     "code": _("Item code"),
     "category": _("Category"),
@@ -161,8 +174,12 @@ def _show(field: str, value) -> str:
         return str(SystemRole.LABELS[value])
     if field == "state" and (state := get_state(value)):
         return str(state.name)
-    if field == "po_approval_limit":
+    if field in ("po_approval_limit", "opening_balance"):
         return format_inr(value)
+    if field == "registration":
+        from apps.suppliers.models import Registration
+
+        return str(dict(Registration.choices).get(value, value))
     if field == "default_language":
         return str(dict(Language.choices).get(value, value))
     return str(value)

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% if supplier %}{% blocktranslate with name=supplier.name %}Change {{ name }}{% endblocktranslate %}{% else %}{% translate "Add a supplier" %}{% endif %}{% endblock %}
+{% block breadcrumbs %}{% if supplier %}<a class="back-link" href="{% url 'suppliers:supplier_detail' supplier.public_id %}">{% icon "arrow-left" %}<span>{{ supplier.name }}</span></a>{% else %}<a class="back-link" href="{% url 'suppliers:supplier_list' %}">{% icon "arrow-left" %}<span>{% translate "Suppliers" %}</span></a>{% endif %}{% endblock %}
+{% block heading %}{% if supplier %}{% blocktranslate with name=supplier.name %}Change {{ name }}{% endblocktranslate %}{% else %}{% translate "Add a supplier" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.form_key %}{{ form.form_key }}{% endif %}
+    {% include "components/field.html" with field=form.name %}
+    {% include "components/field.html" with field=form.contact_person %}
+    {% include "components/field.html" with field=form.phone %}
+    {% include "components/field.html" with field=form.whatsapp %}
+    {% include "components/field.html" with field=form.email %}
+
+    <h2 class="section">{% translate "GST" %}</h2>
+    {% include "components/field.html" with field=form.registration %}
+    <div data-show-if="registration=registered,composition">
+      {% include "components/field.html" with field=form.gstin %}
+    </div>
+    {% include "components/field.html" with field=form.pan %}
+
+    <h2 class="section">{% translate "Address" %}</h2>
+    {% include "components/field.html" with field=form.state %}
+    {% include "components/field.html" with field=form.city %}
+    {% include "components/field.html" with field=form.address %}
+    {% include "components/field.html" with field=form.pin_code %}
+
+    <h2 class="section">{% translate "Payments" %}</h2>
+    {% include "components/field.html" with field=form.payment_days %}
+    {% include "components/field.html" with field=form.opening_balance %}
+    {% include "components/field.html" with field=form.notes %}
+
+    <div class="button-row">
+      {% if supplier %}
+      <button class="button button--primary" type="submit">{% translate "Save supplier" %}</button>
+      {% else %}
+      <button class="button button--primary" type="submit">{% translate "Add supplier" %}</button>
+      <button class="button" type="submit" name="add_another" value="1">{% translate "Add and start another" %}</button>
+      {% endif %}
+    </div>
+  </form>
+
+  {% if supplier and not supplier.is_archived %}
+  <section class="section" aria-labelledby="archive-h">
+    <h2 id="archive-h">{% translate "Archive this supplier" %}</h2>
+    <p>{% translate "Use this for suppliers you no longer buy from. They leave the list and the forms; their orders and payments stay, and you can restore them." %}</p>
+    <form method="post" action="{% url 'suppliers:supplier_archive' supplier.public_id %}">
+      {% csrf_token %}
+      <button class="button button--danger" type="submit">{% translate "Archive supplier" %}</button>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

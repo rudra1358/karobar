@@ -23,6 +23,7 @@ AREAS = [
     ("item", _("Items, units and categories")),
     ("stock", _("Stock")),
     ("location", _("Locations")),
+    ("supplier", _("Suppliers")),
 ]
 
 # Areas whose actions don't all start with "<area>.": items include units, categories and
@@ -30,6 +31,7 @@ AREAS = [
 AREA_PREFIXES = {
     "item": ("item.", "unit.", "category.", "import.items"),
     "stock": ("stock.", "import.opening_stock"),
+    "supplier": ("supplier.", "import.suppliers"),
 }
 
 

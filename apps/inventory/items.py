@@ -38,6 +38,7 @@ EDITABLE = (
     "purchase_price",
     "reorder_level",
     "reorder_quantity",
+    "preferred_supplier",
     "notes",
 )
 
@@ -67,6 +68,9 @@ def _check(business, item: Item, *, new_unit: bool = True, new_rate: bool = True
     category: Category | None = item.category if item.category_id else None
     if category is not None and category.business_id != business.pk:
         raise ValidationError({"category": _("Choose a category from the list")})
+    supplier = item.preferred_supplier if item.preferred_supplier_id else None
+    if supplier is not None and supplier.business_id != business.pk:
+        raise ValidationError({"preferred_supplier": _("Choose a supplier from the list")})
     # The database constraints catch duplicates too, but only as a whole-form error;
     # checking here puts the message next to the right box.
     others = Item.objects.for_business(business).exclude(pk=item.pk)

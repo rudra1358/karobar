@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{{ supplier.name }}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'suppliers:supplier_list' %}">{% icon "arrow-left" %}<span>{% translate "Suppliers" %}</span></a>{% endblock %}
+{% block heading %}<span lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</span>{% endblock %}
+{% block primary_action %}{% if can_manage and not supplier.is_archived %}<a class="button" href="{% url 'suppliers:supplier_edit' supplier.public_id %}">{% translate "Change details" %}</a>{% endif %}{% endblock %}
+{% block content %}
+{% if supplier.is_archived %}
+<div class="panel section-tight">
+  <p><span class="tag tag--neutral">{% icon "inbox" %}{% translate "Archived" %}</span> {% translate "This supplier isn't in the suppliers list or the forms." %}</p>
+  {% if can_manage %}
+  <form method="post" action="{% url 'suppliers:supplier_restore' supplier.public_id %}">
+    {% csrf_token %}
+    <button class="button" type="submit">{% translate "Restore supplier" %}</button>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if state_warning %}<p class="callout callout--warning" role="note">{% icon "triangle-alert" %}<span>{{ state_warning }}</span></p>{% endif %}
+
+{% if supplier.phone or chat_link %}
+<div class="button-row section-tight">
+  {% if supplier.phone %}<a class="button" href="tel:{{ supplier.phone.as_e164 }}">{% icon "phone" %}<span>{% blocktranslate with number=supplier.phone|phone %}Call {{ number }}{% endblocktranslate %}</span></a>{% endif %}
+  {% if chat_link %}<a class="button" href="{{ chat_link }}" target="_blank" rel="noopener">{% icon "message-circle" %}<span>{% translate "Open WhatsApp" %}</span></a>{% endif %}
+</div>
+{% endif %}
+
+{% if show_due %}
+<section class="section" aria-labelledby="due-h">
+  <h2 id="due-h">{% translate "Amount due" %}</h2>
+  <p class="stock-total"><b>{{ supplier.opening_balance|inr }}</b></p>
+  {% if supplier.opening_balance %}<p class="meta">{% translate "Owed when you started using the app." %}</p>{% endif %}
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="details-h">
+  <h2 id="details-h">{% translate "Details" %}</h2>
+  <dl class="facts">
+    {% if supplier.contact_person %}<dt>{% translate "Contact person" %}</dt><dd>{{ supplier.contact_person }}</dd>{% endif %}
+    <dt>{% translate "Phone" %}</dt><dd>{% if supplier.phone %}{{ supplier.phone|phone }}{% else %}{% translate "Not set" %}{% endif %}</dd>
+    {% if supplier.whatsapp %}<dt>{% translate "WhatsApp number" %}</dt><dd>{{ supplier.whatsapp|phone }}</dd>{% endif %}
+    {% if supplier.email %}<dt>{% translate "Email" %}</dt><dd><a href="mailto:{{ supplier.email }}">{{ supplier.email }}</a></dd>{% endif %}
+    <dt>{% translate "GST" %}</dt><dd>{{ supplier.get_registration_display }}</dd>
+    {% if supplier.gstin %}<dt>{% translate "GSTIN" %}</dt><dd><span translate="no">{{ supplier.gstin }}</span></dd>{% endif %}
+    {% if supplier.pan %}<dt>{% translate "PAN" %}</dt><dd><span translate="no">{{ supplier.pan }}</span></dd>{% endif %}
+    <dt>{% translate "State" %}</dt><dd>{{ supplier.get_state_display|default:_("Not set") }}</dd>
+    {% if supplier.city or supplier.address or supplier.pin_code %}<dt>{% translate "Address" %}</dt><dd>{% if supplier.address %}{{ supplier.address|linebreaksbr }}<br>{% endif %}{{ supplier.city }}{% if supplier.pin_code %} {{ supplier.pin_code }}{% endif %}</dd>{% endif %}
+    <dt>{% translate "Payment terms" %}</dt><dd>{% if supplier.payment_days is not None %}{% blocktranslate count days=supplier.payment_days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}{% else %}{% translate "Not set" %}{% endif %}</dd>
+    {% if supplier.notes %}<dt>{% translate "Notes" %}</dt><dd>{{ supplier.notes|linebreaksbr }}</dd>{% endif %}
+  </dl>
+</section>
+{% endblock %}

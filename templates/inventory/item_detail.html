@@ -67,6 +67,7 @@
     {% endif %}
     <dt>{% translate "HSN code" %}</dt><dd>{{ item.hsn_code|default:_("Not set") }}</dd>
     <dt>{% translate "GST rate" %}</dt><dd>{{ item.gst_rate|default:_("Not set") }}</dd>
+    {% if show_suppliers %}<dt>{% translate "Usual supplier" %}</dt><dd>{% if item.preferred_supplier %}<a href="{% url 'suppliers:supplier_detail' item.preferred_supplier.public_id %}">{{ item.preferred_supplier.name }}</a>{% else %}{% translate "Not set" %}{% endif %}</dd>{% endif %}
     {% if item.notes %}<dt>{% translate "Notes" %}</dt><dd>{{ item.notes|linebreaksbr }}</dd>{% endif %}
   </dl>
 </section>

@@ -146,6 +146,22 @@ def _archived_item(business):
     return _item(business, archived=True)
 
 
+def _supplier(business):
+    from apps.suppliers import services
+
+    return services.create_supplier(business=business, by=None, name="Patel Hardware")
+
+
+def _supplier_import(business):
+    """A suppliers import waiting on its preview page, with one good row."""
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from apps.inventory import importing
+
+    upload = SimpleUploadedFile("suppliers.csv", b"Supplier name\nPatel Hardware\n")
+    return importing.create_job(business=business, by=None, kind="suppliers", upload=upload)
+
+
 def _import_job(business):
     """An items import waiting on its preview page, with one good row."""
     from django.core.files.uploadedfile import SimpleUploadedFile
@@ -270,6 +286,29 @@ URLS: dict[str, Spec] = {
         perm="items.manage", methods=("POST",), ok_status=302, make=_import_job
     ),
     "inventory:import_bad_rows": TenantObject(perm="items.manage", make=_import_job),
+    # Suppliers
+    "suppliers:supplier_list": Tenant(perm="suppliers.view"),
+    "suppliers:supplier_create": Tenant(perm="suppliers.manage", methods=("GET", "POST")),
+    "suppliers:supplier_detail": TenantObject(perm="suppliers.view", make=_supplier),
+    "suppliers:supplier_edit": TenantObject(
+        perm="suppliers.manage", methods=("GET", "POST"), make=_supplier
+    ),
+    "suppliers:supplier_archive": TenantObject(
+        perm="suppliers.manage", methods=("POST",), ok_status=302, make=_supplier
+    ),
+    "suppliers:supplier_restore": TenantObject(
+        perm="suppliers.manage", methods=("POST",), ok_status=302, make=_supplier
+    ),
+    "suppliers:import_start": Tenant(perm="suppliers.manage", methods=("GET", "POST")),
+    "suppliers:import_template": Tenant(perm="suppliers.manage", url_kwargs={"kind": "suppliers"}),
+    "suppliers:import_preview": TenantObject(perm="suppliers.manage", make=_supplier_import),
+    "suppliers:import_confirm": TenantObject(
+        perm="suppliers.manage", methods=("POST",), ok_status=302, make=_supplier_import
+    ),
+    "suppliers:import_cancel": TenantObject(
+        perm="suppliers.manage", methods=("POST",), ok_status=302, make=_supplier_import
+    ),
+    "suppliers:import_bad_rows": TenantObject(perm="suppliers.manage", make=_supplier_import),
     # Stock pages: without ?item= they show the item picker
     "inventory:stock_in": Tenant(perm="stock.adjust", methods=("GET", "POST")),
     "inventory:stock_out": Tenant(perm="stock.adjust", methods=("GET", "POST")),

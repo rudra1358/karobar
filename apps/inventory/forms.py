@@ -14,9 +14,10 @@ from apps.core.forms import NumberField, number_input
 from apps.core.forms import number_errors as _number_errors
 from apps.gst.models import GstRate
 from apps.gst.states import state_choices
+from apps.suppliers.models import Supplier
 
 from .item_list import Filters
-from .models import Category, ImportJob, Location, MovementKind, Unit
+from .models import Category, Location, MovementKind, Unit
 from .units import SYSTEM_UNITS
 
 
@@ -240,13 +241,23 @@ class ItemForm(forms.Form):
         help_text=_("The rate on your supplier's bill. Purchase orders use it."),
         error_messages={"invalid_choice": _("Choose a GST rate from the list")},
     )
+    preferred_supplier = forms.ModelChoiceField(
+        label=_("Usual supplier"),
+        queryset=Supplier.objects.none(),
+        to_field_name="public_id",
+        required=False,
+        empty_label=_("Not set"),
+        widget=forms.Select(attrs={"class": "select"}),
+        help_text=_("Reordering from low stock puts this item on an order to them."),
+        error_messages={"invalid_choice": _("Choose a supplier from the list")},
+    )
     notes = forms.CharField(
         label=_("Notes"),
         required=False,
         widget=forms.Textarea(attrs={"class": "textarea", "rows": 3}),
     )
 
-    def __init__(self, *args, business, item=None, show_price=True, **kwargs):
+    def __init__(self, *args, business, item=None, show_price=True, show_suppliers=True, **kwargs):
         super().__init__(*args, **kwargs)
         with scope(business=business):
             units = Unit.objects.for_business(business).filter(is_archived=False)
@@ -269,6 +280,16 @@ class ItemForm(forms.Form):
         self.fields["gst_rate"].queryset = rates.order_by("rate")
         if not show_price:
             del self.fields["purchase_price"]
+        if show_suppliers:
+            with scope(business=business):
+                suppliers = Supplier.objects.for_business(business).filter(is_archived=False)
+                if item is not None and item.preferred_supplier_id:
+                    suppliers = suppliers | Supplier.objects.for_business(business).filter(
+                        pk=item.preferred_supplier_id
+                    )
+                self.fields["preferred_supplier"].queryset = suppliers.order_by("name")
+        else:
+            del self.fields["preferred_supplier"]  # supplier names need suppliers.view
 
     def clean_reorder_level(self):
         return self.cleaned_data["reorder_level"] or Decimal(0)
@@ -595,18 +616,14 @@ class ImportForm(forms.Form):
         },
     )
 
-    def __init__(self, *args, allow_stock: bool, **kwargs):
+    def __init__(self, *args, choices: list[tuple[str, str]], **kwargs):
+        """`choices`: the kinds of import this person may do on this page."""
         super().__init__(*args, **kwargs)
-        choices = [(ImportJob.Kind.ITEMS, _("New items (with how many are in stock, if you like)"))]
-        if allow_stock:
-            choices.append(
-                (ImportJob.Kind.OPENING_STOCK, _("Opening stock for items already in the list"))
-            )
         self.fields["kind"].choices = choices
         if len(choices) == 1:
             self.fields["kind"].widget = forms.HiddenInput()
-        if not self.is_bound:
-            self.initial["kind"] = ImportJob.Kind.ITEMS
+        if not self.is_bound and choices:
+            self.initial["kind"] = choices[0][0]
 
 
 # --- First-login setup: a few items by hand ---------------------------------------------

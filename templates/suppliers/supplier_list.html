@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Suppliers" %}{% endblock %}
+{% block heading %}{% translate "Suppliers" %}{% endblock %}
+{% block primary_action %}{% if can_manage %}<a class="button button--primary" href="{% url 'suppliers:supplier_create' %}">{% icon "plus" %}<span>{% translate "Add a supplier" %}</span></a>{% endif %}{% endblock %}
+{% block content %}
+{% if not has_suppliers %}
+<div class="empty-state">
+  {% icon "truck" %}
+  <h2>{% translate "No suppliers yet" %}</h2>
+  {% if can_manage %}
+  <p>{% translate "Add the people and firms you buy from. Then you can send them purchase orders." %}</p>
+  <div class="button-row">
+    <a class="button button--primary" href="{% url 'suppliers:supplier_create' %}">{% icon "plus" %}<span>{% translate "Add a supplier" %}</span></a>
+    <a class="button" href="{% url 'suppliers:import_start' %}">{% icon "file-spreadsheet" %}<span>{% translate "Import from Excel" %}</span></a>
+  </div>
+  {% else %}
+  <p>{% translate "The owner or a manager adds the suppliers. They will be listed here." %}</p>
+  {% endif %}
+</div>
+{% else %}
+<form class="filters" method="get" role="search" novalidate>
+  <div class="search-row">
+    {% include "components/field.html" with field=form.q %}
+    <button class="button" type="submit">{% icon "search" %}<span>{% translate "Search" %}</span></button>
+  </div>
+  <details class="filters__more"{% if archived %} open{% endif %}>
+    <summary>{% icon "list-filter" %}<span>{% translate "Show archived" %}</span>{% icon "chevron-down" %}</summary>
+    <div class="filters__fields">{% include "components/field.html" with field=form.show %}</div>
+    <button class="button button--primary" type="submit">{% translate "Show suppliers" %}</button>
+  </details>
+</form>
+
+<div class="chips" role="status">
+  <b>{% blocktranslate count counter=page.paginator.count %}{{ counter }} supplier{% plural %}{{ counter }} suppliers{% endblocktranslate %}</b>
+  {% if search or archived %}<a href="{% url 'suppliers:supplier_list' %}">{% translate "Clear filters" %}</a>{% endif %}
+</div>
+
+{% if page.object_list %}
+<div class="table-wrap wide-only">
+  <table class="table">
+    <caption class="visually-hidden">{% translate "Suppliers" %}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{% translate "Supplier" %}</th>
+        <th scope="col">{% translate "Phone" %}</th>
+        <th scope="col">{% translate "City or town" %}</th>
+        <th scope="col">{% translate "GSTIN" %}</th>
+        {% if show_due %}<th scope="col" class="num">{% translate "Amount due" %}</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for supplier in page %}
+      <tr>
+        <td><a href="{% url 'suppliers:supplier_detail' supplier.public_id %}" lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</a>{% if supplier.contact_person %}<span class="cell-sub">{{ supplier.contact_person }}</span>{% endif %}</td>
+        <td>{% if supplier.phone %}<a href="tel:{{ supplier.phone.as_e164 }}">{{ supplier.phone|phone }}</a>{% endif %}</td>
+        <td>{{ supplier.city }}</td>
+        <td><span translate="no">{{ supplier.gstin }}</span></td>
+        {% if show_due %}<td class="num">{{ supplier.opening_balance|inr }}</td>{% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<ul class="list-rows narrow-only">
+  {% for supplier in page %}
+  <li>
+    <a class="list-row" href="{% url 'suppliers:supplier_detail' supplier.public_id %}">
+      <span class="list-row__main">
+        <span class="list-row__title" lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</span>
+        <span class="list-row__meta">{% if supplier.city %}{{ supplier.city }}{% endif %}{% if supplier.city and supplier.phone %} · {% endif %}{% if supplier.phone %}{{ supplier.phone|phone }}{% endif %}</span>
+      </span>
+      {% if show_due %}<span class="list-row__end">{{ supplier.opening_balance|inr }}</span>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+
+{% if page.has_other_pages %}
+<nav class="pagination section" aria-label="{% translate 'Pages' %}">
+  {% if page.has_previous %}<a class="button" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number }}">{% icon "arrow-left" %}<span>{% translate "Previous" %}</span></a>{% endif %}
+  <span>{% blocktranslate with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a class="button" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.next_page_number }}"><span>{% translate "Next" %}</span>{% icon "chevron-right" %}</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="empty-state">
+  {% icon "search" %}
+  <h2>{% translate "No suppliers match" %}</h2>
+  <p>{% translate "Check the spelling, try fewer words, or clear the filters." %}</p>
+  <div class="button-row"><a class="button" href="{% url 'suppliers:supplier_list' %}">{% translate "Clear filters" %}</a></div>
+</div>
+{% endif %}
+{% endif %}
+
+{% if can_manage and has_suppliers %}
+<ul class="link-list section">
+  <li><a href="{% url 'suppliers:import_start' %}">{% icon "file-spreadsheet" %}<span>{% translate "Import suppliers from Excel" %}</span>{% icon "chevron-right" %}</a></li>
+</ul>
+{% endif %}
+{% endblock %}

@@ -438,3 +438,13 @@ Everything else stays as in the brief.
 - Numbers are `PO/2026-27/0001`: prefix, financial year, at least four digits, counted per business, per kind and per financial year. The year follows `Business.financial_year_start_month` (April); a business whose year starts in January gets `PO/2027/0001`. Changing the prefix affects only numbers given out afterwards.
 - A location can have its own state (blank = the business's state); it decides the GST on orders delivered there.
 - **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 1).
+
+## D-052 · Suppliers
+- **Who:** `suppliers.view` sees the list and pages; `suppliers.manage` adds, changes, archives, restores and imports. The amount due is shown only with `payments.view`. Staff see no suppliers.
+- **GST:** "GST registered", "Composition scheme (charges no GST)" or "Not GST registered". The first two need a valid GSTIN (format and check character). If no state is chosen, the GSTIN's state is used. A state that differs from the GSTIN's is saved, with a warning after saving and on the supplier's page (brief 8.4): GST on orders follows the state chosen. The PAN is filled in from the GSTIN; a typed PAN that doesn't match it is refused.
+- **Names** are unique per business, ignoring case and extra spaces, archived suppliers included ("Restore it, or choose another name").
+- **Opening balance:** "Amount you owed them when you started", from the old books. It may be negative (they owed you). It is the start of the amount due; goods received and payments come in steps 7 and 8.
+- **Usual supplier** on an item (`Item.preferred_supplier`), for reordering from low stock. The box is shown only to people who may see suppliers.
+- **Import:** the items import engine now has a list of kinds (`apps/inventory/importing.kinds()`); suppliers are a third kind with their own pages under `/suppliers/import/` and `suppliers.manage`. A job from one place is 404 in the other. Columns: name (needed), contact, phone, WhatsApp, email, GSTIN, state (its name in any of the three languages, or its code), city, address, PIN, payment days, amount owed at the start, notes. A GSTIN makes the supplier "GST registered"; a composition supplier is changed on their page afterwards.
+- **Until purchase orders exist** (step 4), the Suppliers list is reached from the More page; then it joins the Purchases section.
+- **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 2).

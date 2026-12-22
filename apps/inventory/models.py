@@ -222,6 +222,15 @@ class Item(TenantModel):
         validators=[MinValueValidator(0)],
         help_text=_("How much you usually order when it runs low."),
     )
+    # Reordering from low stock groups items into one draft order per usual supplier.
+    preferred_supplier = models.ForeignKey(
+        "suppliers.Supplier",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="usual_items",
+        verbose_name=_("usual supplier"),
+    )
     notes = models.TextField(_("notes"), blank=True)
     is_archived = models.BooleanField(default=False, editable=False)
     # Name, local name and code, normalised for search (apps/core/search.py, D-014).
@@ -360,7 +369,8 @@ class StockMovement(TenantModel):
 
 
 class ImportJob(TenantModel):
-    """One upload of items or opening stock, between "preview" and "confirm" (D-042).
+    """One upload of items, opening stock or suppliers, between "preview" and "confirm"
+    (D-042).
 
     The file itself isn't kept: `data` holds the column headers and, per row, what was
     in it, the checked values and any problems. Confirming adds the good rows once
@@ -369,6 +379,7 @@ class ImportJob(TenantModel):
     class Kind(models.TextChoices):
         ITEMS = "items", _("Items")
         OPENING_STOCK = "opening_stock", _("Opening stock")
+        SUPPLIERS = "suppliers", _("Suppliers")
 
     class Status(models.TextChoices):
         PREVIEW = "preview", _("Waiting for you to check")

@@ -1,16 +1,15 @@
 {% extends "base.html" %}
 {% load i18n core %}
 {% block title %}{% translate "Import from Excel" %}{% endblock %}
-{% block breadcrumbs %}<a class="back-link" href="{% url 'inventory:item_list' %}">{% icon "arrow-left" %}<span>{% translate "Items" %}</span></a>{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{{ back_url }}">{% icon "arrow-left" %}<span>{{ place.back_label }}</span></a>{% endblock %}
 {% block heading %}{% translate "Import from Excel" %}{% endblock %}
 {% block content %}
 <div class="narrow">
-  <p>{% translate "Add many items at once from an Excel or CSV file. You check every row before anything is added." %}</p>
+  <p>{{ place.intro }}</p>
   <ol class="steps-list section-tight">
     <li>{% translate "Download the template and copy your rows into it. Keep the first row: it has the column names." %}
       <ul class="link-list section-tight">
-        <li><a href="{% url 'inventory:import_template' 'items' %}">{% icon "download" %}<span>{% translate "Template for new items" %}</span></a></li>
-        {% if allow_stock %}<li><a href="{% url 'inventory:import_template' 'opening_stock' %}">{% icon "download" %}<span>{% translate "Template for opening stock" %}</span></a></li>{% endif %}
+        {% for label, url in templates %}<li><a href="{{ url }}">{% icon "download" %}<span>{{ label }}</span></a></li>{% endfor %}
       </ul>
     </li>
     <li>{% translate "Upload the file here." %}</li>
@@ -23,7 +22,7 @@
     {% include "components/field.html" with field=form.file %}
     <div class="button-row">
       <button class="button button--primary" type="submit">{% icon "upload" %}<span>{% translate "Upload and check" %}</span></button>
-      <a class="button" href="{% url 'inventory:item_list' %}">{% translate "Cancel" %}</a>
+      <a class="button" href="{{ back_url }}">{% translate "Cancel" %}</a>
     </div>
   </form>
 </div>

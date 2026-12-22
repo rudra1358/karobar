@@ -23,6 +23,7 @@
     {% if form.purchase_price %}{% include "components/field.html" with field=form.purchase_price %}{% endif %}
     {% include "components/field.html" with field=form.hsn_code %}
     {% include "components/field.html" with field=form.gst_rate %}
+    {% if form.preferred_supplier %}{% include "components/field.html" with field=form.preferred_supplier %}{% endif %}
 
     <h2 class="section">{% translate "More" %}</h2>
     {% include "components/field.html" with field=form.code %}
