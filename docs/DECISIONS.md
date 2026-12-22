@@ -45,6 +45,7 @@ Phase 1 pins these exactly in `pyproject.toml` + `uv.lock`. Each line notes the 
 | whitenoise | 6.12.0 | Django 6.1 support is still in "Unreleased"; smoke-test |
 | phonenumbers / django-phonenumber-field | 9.0.45 / 9.1.0 | |
 | openpyxl | 3.1.5 | no release since 2024; pure Python, stable |
+| defusedxml | 0.7.1 | openpyxl uses it automatically to read uploaded `.xlsx` files safely (D-042); pure Python |
 | Pillow | 13.0.0 | |
 | gunicorn | 27.0.1 | sync workers; no async needed |
 | sentry-sdk | 2.78.x | **not** 3.x yet (new major, 4 weeks old) |
@@ -393,3 +394,15 @@ Everything else stays as in the brief.
 - **Formula safety:** text starting with `=`, `+`, `-`, `@`, a tab or a line break gets a leading apostrophe in CSV, and is stored as text (never a formula) in Excel.
 - CSV is UTF-8 with a byte-order mark, so Excel shows Gujarati and Hindi correctly.
 - **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 7). Tell Rudra.
+
+## D-047 · Importing items and opening stock
+- **Two kinds of import**, each with its own Excel template: *new items* (with an optional "In stock now" column that becomes opening stock at the main location, at the purchase price), and *opening stock* for items already in the list (by code or name, at any location, with an optional cost per unit). Importing needs `items.manage`; opening stock also needs `stock.adjust`.
+- **Upload, check, then add.** The file is read and every row checked; nothing is saved but an `ImportJob` holding each row's text, checked values and problems (the file itself isn't kept). The preview lists rows with problems in plain words ("Unit: “kgs” isn't one of your units. Use one of: …") and the rows to add. Confirm adds the good rows and skips the bad ones; the bad rows download as Excel with a Problem column, to fix and upload again.
+- **Limits:** .xlsx or .csv only, up to 5 MB and 2,000 rows. CSV must be UTF-8 (a byte-order mark is fine; comma, semicolon or tab). Excel is read in read-only mode with defusedxml installed, so XML entity tricks are refused.
+- **Column names** are recognised in English, Gujarati and Hindi, ignoring case and a trailing `*`; unknown columns are ignored and listed. Units match by name or short name in any of the three languages.
+- **New categories:** a category name that doesn't exist yet is added as a new top-level category (the preview lists them first). An archived category is refused, so it isn't silently brought back.
+- **Duplicates:** an item name or code already in use (also by an archived item), or repeated in the file, is a problem on that row. Opening stock refuses the same item and location twice in one file.
+- **Runs once:** the job row is locked, so a second tap on Confirm adds nothing. Each row is added in its own savepoint: a row that fails at that moment (someone added the same item after the preview) is skipped with "Not added: …", without undoing the others.
+- **Language of row problems:** they are written in the uploader's language when the file is checked, and saved with the job; someone reading the preview in another language sees them in the uploader's language. Column names, buttons and counts follow the reader.
+- **Audit:** one "Imported items from items.xlsx" event with rows added and skipped, plus the usual event for each item and each opening stock entry.
+- **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 8). Tell Rudra.

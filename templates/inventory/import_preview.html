@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% if job.status == "preview" %}{% translate "Check the rows" %}{% elif job.status == "done" %}{% translate "Import finished" %}{% else %}{% translate "Import cancelled" %}{% endif %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'inventory:item_list' %}">{% icon "arrow-left" %}<span>{% translate "Items" %}</span></a>{% endblock %}
+{% block heading %}{% if job.status == "preview" %}{% translate "Check the rows" %}{% elif job.status == "done" %}{% translate "Import finished" %}{% else %}{% translate "Import cancelled" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p class="meta"><span lang="">{{ job.file_name }}</span> · {{ job.get_kind_display }}</p>
+
+  {% if job.status == "preview" %}
+  <p>{% if job.good_count %}<span class="tag tag--ok">{% icon "circle-check" %}<span>{% blocktranslate count count=job.good_count %}{{ count }} row is ready to add.{% plural %}{{ count }} rows are ready to add.{% endblocktranslate %}</span></span>{% endif %}
+  {% if job.bad_count %}<span class="tag tag--danger">{% icon "circle-x" %}<span>{% blocktranslate count count=job.bad_count %}{{ count }} row has a problem and will be skipped.{% plural %}{{ count }} rows have problems and will be skipped.{% endblocktranslate %}</span></span>{% endif %}</p>
+  {% if new_categories %}<p>{% translate "These new categories will be added:" %} <b>{{ new_categories|join:", " }}</b></p>{% endif %}
+  {% if ignored %}<p>{% translate "These columns aren't used, so they are left out:" %} {{ ignored|join:", " }}</p>{% endif %}
+
+  {% if job.good_count %}
+  <form class="section-tight" method="post" action="{% url 'inventory:import_confirm' job.public_id %}">
+    {% csrf_token %}
+    <div class="button-row">
+      <button class="button button--primary" type="submit">{% icon "check" %}<span>{% if job.kind == "items" %}{% blocktranslate count count=job.good_count %}Add {{ count }} item{% plural %}Add {{ count }} items{% endblocktranslate %}{% else %}{% blocktranslate count count=job.good_count %}Add opening stock for {{ count }} row{% plural %}Add opening stock for {{ count }} rows{% endblocktranslate %}{% endif %}</span></button>
+      <button class="button" type="submit" form="cancel-import">{% translate "Cancel import" %}</button>
+    </div>
+  </form>
+  {% else %}
+  <p>{% translate "No row can be added. Fix the rows below and upload the file again." %}</p>
+  <div class="button-row">
+    <a class="button button--primary" href="{% url 'inventory:import_start' %}">{% icon "upload" %}<span>{% translate "Upload a file" %}</span></a>
+    <button class="button" type="submit" form="cancel-import">{% translate "Cancel import" %}</button>
+  </div>
+  {% endif %}
+  <form id="cancel-import" method="post" action="{% url 'inventory:import_cancel' job.public_id %}">{% csrf_token %}</form>
+
+  {% elif job.status == "done" %}
+  <p><span class="tag tag--ok">{% icon "circle-check" %}<span>{% if job.kind == "items" %}{% blocktranslate count count=job.added_count %}Added {{ count }} item.{% plural %}Added {{ count }} items.{% endblocktranslate %}{% else %}{% blocktranslate count count=job.added_count %}Added opening stock from {{ count }} row.{% plural %}Added opening stock from {{ count }} rows.{% endblocktranslate %}{% endif %}</span></span>
+  {% if job.bad_count %}<span class="tag tag--danger">{% icon "circle-x" %}<span>{% blocktranslate count count=job.bad_count %}{{ count }} row was skipped.{% plural %}{{ count }} rows were skipped.{% endblocktranslate %}</span></span>{% endif %}</p>
+  <div class="button-row">
+    <a class="button button--primary" href="{% url 'inventory:item_list' %}">{% translate "Go to items" %}</a>
+    <a class="button" href="{% url 'inventory:import_start' %}">{% translate "Import another file" %}</a>
+  </div>
+
+  {% else %}
+  <p>{% translate "Nothing from this file was added." %}</p>
+  <div class="button-row"><a class="button button--primary" href="{% url 'inventory:import_start' %}">{% icon "upload" %}<span>{% translate "Upload a file" %}</span></a></div>
+  {% endif %}
+
+  {% if bad %}
+  <section class="section" aria-labelledby="bad-h">
+    <h2 id="bad-h">{% if job.status == "done" %}{% translate "Rows not added" %}{% else %}{% translate "Rows with problems" %}{% endif %}</h2>
+    <p class="downloads">{% icon "download" %}<a href="{% url 'inventory:import_bad_rows' job.public_id %}">{% translate "Download these rows to fix them" %}</a></p>
+    <ul class="list-rows section-tight">
+      {% for row in bad %}
+      <li><div class="list-row">
+        <span class="list-row__main">
+          <span class="list-row__title">{% blocktranslate with number=row.row %}Row {{ number }}{% endblocktranslate %}{% if row.label %}: <span lang="{{ row.label|lang_of }}">{{ row.label }}</span>{% endif %}</span>
+          {% for problem in row.problems %}<span class="field__error">{% icon "circle-x" %}<span>{{ problem }}</span></span>{% endfor %}
+        </span>
+      </div></li>
+      {% endfor %}
+    </ul>
+    {% if more_bad %}<p class="meta">{% translate "Only the first 200 are shown. The download has them all." %}</p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if good and job.status == "preview" %}
+  <section class="section" aria-labelledby="good-h">
+    <h2 id="good-h">{% translate "Rows to add" %}</h2>
+    <ul class="list-rows section-tight">
+      {% for row in good %}
+      <li><div class="list-row">
+        <span class="list-row__main">
+          <span class="list-row__title">{% blocktranslate with number=row.row %}Row {{ number }}{% endblocktranslate %}: <span lang="{{ row.label|lang_of }}">{{ row.label }}</span></span>
+          {% if row.detail %}<span class="list-row__meta">{{ row.detail }}</span>{% endif %}
+        </span>
+      </div></li>
+      {% endfor %}
+    </ul>
+    {% if more_good %}<p class="meta">{% translate "Only the first 200 are shown. All of them will be added." %}</p>{% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

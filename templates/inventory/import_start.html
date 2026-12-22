@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Import from Excel" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'inventory:item_list' %}">{% icon "arrow-left" %}<span>{% translate "Items" %}</span></a>{% endblock %}
+{% block heading %}{% translate "Import from Excel" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>{% translate "Add many items at once from an Excel or CSV file. You check every row before anything is added." %}</p>
+  <ol class="steps-list section-tight">
+    <li>{% translate "Download the template and copy your rows into it. Keep the first row: it has the column names." %}
+      <ul class="link-list section-tight">
+        <li><a href="{% url 'inventory:import_template' 'items' %}">{% icon "download" %}<span>{% translate "Template for new items" %}</span></a></li>
+        {% if allow_stock %}<li><a href="{% url 'inventory:import_template' 'opening_stock' %}">{% icon "download" %}<span>{% translate "Template for opening stock" %}</span></a></li>{% endif %}
+      </ul>
+    </li>
+    <li>{% translate "Upload the file here." %}</li>
+    <li>{% translate "Check the rows, then add them." %}</li>
+  </ol>
+  {% include "components/error_summary.html" with form=form %}
+  <form class="section" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% if form.kind.is_hidden %}{{ form.kind }}{% else %}{% include "components/field.html" with field=form.kind %}{% endif %}
+    {% include "components/field.html" with field=form.file %}
+    <div class="button-row">
+      <button class="button button--primary" type="submit">{% icon "upload" %}<span>{% translate "Upload and check" %}</span></button>
+      <a class="button" href="{% url 'inventory:item_list' %}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

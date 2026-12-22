@@ -27,6 +27,7 @@ dependencies = [
     "sentry-sdk==2.78.0",
     # Draws the 2FA set-up QR code as SVG on the server (pure Python, no dependencies).
     "segno==1.6.6",
+    "defusedxml==0.7.1",
 ]
 
 [dependency-groups]

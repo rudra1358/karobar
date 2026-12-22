@@ -280,6 +280,18 @@
   font: inherit;
 }
 .input--short { max-width: 10rem; }
+.input--file { padding: var(--s-2); cursor: pointer; }
+.input--file::file-selector-button {
+  margin-inline-end: var(--s-3);
+  padding: var(--s-1) var(--s-3);
+  border: var(--edge) solid var(--ink);
+  border-radius: var(--r);
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--fw-label);
+  cursor: pointer;
+}
 .input.num { text-align: end; }
 .textarea { min-height: 6rem; resize: vertical; }
 .field--error :is(.input, .select, .textarea) { border-color: var(--danger); }
@@ -535,5 +547,8 @@ a.list-row:hover { background: var(--row-hover); color: var(--ink); }
 }
 .stock-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
 @media (min-width: 48rem) { .stock-actions { display: flex; flex-wrap: wrap; } }
+.steps-list { padding-inline-start: 1.5rem; }
+.steps-list > li + li { margin-block-start: var(--s-3); }
+.steps-list .link-list { margin-block-start: var(--s-2); }
 .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); }
 .downloads a { display: inline-flex; align-items: center; min-height: var(--touch-min); font-weight: var(--fw-label); }

@@ -21,9 +21,11 @@ pytestmark = [pytest.mark.e2e, pytest.mark.django_db(transaction=True)]
 @pytest.fixture
 def shop(live_server):
     """An Owner's session cookie and the public IDs the pages need. Names are fictional."""
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
     from apps.businesses.permissions import SystemRole
     from apps.businesses.tests.factories import make_business, make_member
-    from apps.inventory import catalogue, stock
+    from apps.inventory import catalogue, importing, stock
     from apps.inventory.tests.factories import main_location, make_item
 
     membership = make_member(make_business(name="Shree Ganesh Traders"), SystemRole.OWNER)
@@ -70,6 +72,18 @@ def shop(live_server):
     )
     with scope(business=business):
         first_entry = pipe.movements.order_by("id").first()
+    upload = SimpleUploadedFile(
+        "items.csv",
+        (
+            "Item name,Name in Gujarati or Hindi,Unit,Category,In stock now,Colour\n"
+            "Ball valve 1 inch,બોલ વાલ્વ 1 ઇંચ,pcs,Plumbing,12,Red\n"
+            "Wall putty (20 kg),वॉल पुट्टी,bag,Paint,5,\n"
+            "Cement OPC 53 grade (50 kg),,bag,,,\n"
+            "Elbow 1 inch,,pcs,Pipes,2.5,\n"
+            "Hacksaw blade,,pieces please,,,\n"
+        ).encode(),
+    )
+    job = importing.create_job(business=business, by=owner, kind="items", upload=upload)
     client = Client()
     client.force_login(owner)
     session = client.cookies[settings.SESSION_COOKIE_NAME].value
@@ -81,6 +95,7 @@ def shop(live_server):
         "entry": first_entry.public_id,
         "category": pipes.public_id,
         "location": godown.public_id,
+        "job": job.public_id,
     }
 
 
@@ -102,6 +117,8 @@ PAGES = {
     "units": "/stock/units/",
     "categories": "/stock/categories/",
     "category": "/stock/categories/{category}/",
+    "import": "/stock/import/",
+    "import-preview": "/stock/import/{job}/",
     "locations": "/settings/locations/",
     "location": "/settings/locations/{location}/",
 }

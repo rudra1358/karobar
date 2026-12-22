@@ -24,8 +24,12 @@ AREAS = [
     ("location", _("Locations")),
 ]
 
-# Areas whose actions start with more than one prefix ("item" also covers units).
-AREA_PREFIXES = {"item": ("item.", "unit.", "category.")}
+# Areas whose actions don't all start with "<area>.": items include units, categories and
+# item imports; stock includes opening stock imports.
+AREA_PREFIXES = {
+    "item": ("item.", "unit.", "category.", "import.items"),
+    "stock": ("stock.", "import.opening_stock"),
+}
 
 
 class ActivityFilterForm(forms.Form):

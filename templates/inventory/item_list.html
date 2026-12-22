@@ -10,7 +10,10 @@
   <h2>{% translate "No items yet" %}</h2>
   {% if can_manage %}
   <p>{% translate "Add the things you buy and keep in stock. Then you can record stock coming in and going out." %}</p>
-  <div class="button-row"><a class="button button--primary" href="{% url 'inventory:item_create' %}">{% icon "plus" %}<span>{% translate "Add an item" %}</span></a></div>
+  <div class="button-row">
+    <a class="button button--primary" href="{% url 'inventory:item_create' %}">{% icon "plus" %}<span>{% translate "Add an item" %}</span></a>
+    <a class="button" href="{% url 'inventory:import_start' %}">{% icon "file-spreadsheet" %}<span>{% translate "Import from Excel" %}</span></a>
+  </div>
   {% else %}
   <p>{% translate "The owner or a manager adds the items. They will be listed here." %}</p>
   {% endif %}
@@ -131,6 +134,7 @@
   <ul class="link-list">
     <li><a href="{% url 'inventory:unit_list' %}">{% icon "ruler" %}<span>{% translate "Units" %}</span>{% icon "chevron-right" %}</a></li>
     <li><a href="{% url 'inventory:category_list' %}">{% icon "folder" %}<span>{% translate "Categories" %}</span>{% icon "chevron-right" %}</a></li>
+    <li><a href="{% url 'inventory:import_start' %}">{% icon "file-spreadsheet" %}<span>{% translate "Import from Excel" %}</span>{% icon "chevron-right" %}</a></li>
   </ul>
 </section>
 {% endif %}

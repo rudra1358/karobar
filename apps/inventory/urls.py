@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import catalogue_views as catalogue
+from . import import_views as imports
 from . import item_views as item
 from . import stock_views as stock
 
@@ -15,6 +16,16 @@ urlpatterns = [
     path("stock/items/<uuid:public_id>/archive/", item.item_archive, name="item_archive"),
     path("stock/items/<uuid:public_id>/restore/", item.item_restore, name="item_restore"),
     path("stock/items/<uuid:public_id>/history/", stock.item_history, name="item_history"),
+    path("stock/import/", imports.import_start, name="import_start"),
+    path("stock/import/template-<str:kind>.xlsx", imports.import_template, name="import_template"),
+    path("stock/import/<uuid:public_id>/", imports.import_preview, name="import_preview"),
+    path("stock/import/<uuid:public_id>/add/", imports.import_confirm, name="import_confirm"),
+    path("stock/import/<uuid:public_id>/cancel/", imports.import_cancel, name="import_cancel"),
+    path(
+        "stock/import/<uuid:public_id>/rows-to-fix.xlsx",
+        imports.import_bad_rows,
+        name="import_bad_rows",
+    ),
     path("stock/in/", stock.stock_in, name="stock_in"),
     path("stock/out/", stock.stock_out, name="stock_out"),
     path("stock/count/", stock.stock_count, name="stock_count"),

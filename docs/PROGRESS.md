@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2026-12-22 (Phase 3, step 7 of 10)_
+_Last updated: 2026-12-22 (Phase 3, step 8 of 10)_
 
 ## Current phase
 
@@ -14,7 +14,7 @@ Steps:
 5. ✅ Items list (`apps/inventory/item_list.py`: search, filters, low stock, sorting, no query per row), add / change / archive / restore with optional opening stock, a first item page (D-044). Browser checks for every stock page so far (`tests/e2e/test_stock_pages.py`).
 6. ✅ The item page's stock buttons and entries, the full history, stock in / out / count / move / undo pages with the item picker (`apps/inventory/stock_views.py`), Home's quick actions and low-stock count (D-045).
 7. ✅ Download the items list as Excel or CSV, with its filters and the reader's columns (`apps/inventory/export.py`, D-046).
-8. Import items and opening stock.
+8. ✅ Import items or opening stock from Excel or CSV: template in the reader's language, a preview with each bad row's problem, confirm once, bad rows to download (`apps/inventory/importing.py`, `import_views.py`, D-047). defusedxml protects the Excel reader.
 9. First-login setup: units and "add items".
 10. Browser tests, learning doc, demo script.
 
@@ -61,10 +61,10 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
   ```
 - Install the git hook once, so checks run before each commit: `uv run pre-commit install`.
 - **Operator account:** `docker compose exec web python manage.py createsuperuser --noinput` (from `DJANGO_SUPERUSER_*` in `.env`). Sign in at `/sign-in/`; `/operator/` then asks you to set up two-step sign-in. Keep the recovery codes somewhere safe.
-- After pulling changes that add a package, rebuild: `docker compose up --build`.
+- After pulling changes that add a package, rebuild: `docker compose up --build`. Step 8 added defusedxml, so rebuild once.
 
 ## Next steps
-1. Phase 3 step 8: import items and opening stock (defusedxml).
+1. Phase 3 step 9: first-login setup gets units (in the language step) and an "add items" step; the Home checklist gains "Add your items".
 2. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 
 ## Open questions for Rudra

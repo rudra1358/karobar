@@ -348,3 +348,35 @@ class StockMovement(TenantModel):
 
     def delete(self, *args, **kwargs):
         raise ValueError("Stock movements are never deleted (D-040). Record a reversal.")
+
+
+class ImportJob(TenantModel):
+    """One upload of items or opening stock, between "preview" and "confirm" (D-042).
+
+    The file itself isn't kept: `data` holds the column headers and, per row, what was
+    in it, the checked values and any problems. Confirming adds the good rows once
+    (the job row is locked, and only a job in preview can be confirmed)."""
+
+    class Kind(models.TextChoices):
+        ITEMS = "items", _("Items")
+        OPENING_STOCK = "opening_stock", _("Opening stock")
+
+    class Status(models.TextChoices):
+        PREVIEW = "preview", _("Waiting for you to check")
+        DONE = "done", _("Added")
+        CANCELLED = "cancelled", _("Cancelled")
+
+    kind = models.CharField(max_length=20, choices=Kind.choices)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PREVIEW)
+    file_name = models.CharField(max_length=200)
+    data = models.JSONField(default=dict)
+    good_count = models.PositiveIntegerField(default=0)
+    bad_count = models.PositiveIntegerField(default=0)
+    added_count = models.PositiveIntegerField(default=0)  # after confirming
+    finished_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["business", "-created_at"], name="importjob_business_time")]
+
+    def __str__(self) -> str:
+        return self.file_name

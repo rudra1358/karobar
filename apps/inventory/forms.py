@@ -14,7 +14,7 @@ from apps.core.forms import NumberField, number_input
 from apps.gst.models import GstRate
 
 from .item_list import Filters
-from .models import Category, Location, MovementKind, Unit
+from .models import Category, ImportJob, Location, MovementKind, Unit
 from .units import SYSTEM_UNITS
 
 
@@ -547,3 +547,36 @@ class TransferForm(StockForm):
 
 class UndoForm(OnceForm):
     note = _note_field(_("Why undo it?"), help_text=_("For example: typed 100 instead of 10."))
+
+
+# --- Import -----------------------------------------------------------------------------
+
+
+class ImportForm(forms.Form):
+    kind = forms.ChoiceField(
+        label=_("What are you adding?"),
+        widget=forms.RadioSelect,
+        error_messages={"required": _("Choose what the file has in it")},
+    )
+    file = forms.FileField(
+        label=_("File"),
+        help_text=_("Excel (.xlsx) or CSV, up to 5 MB and 2,000 rows."),
+        widget=forms.FileInput(attrs={"class": "input input--file", "accept": ".xlsx,.csv"}),
+        error_messages={
+            "required": _("Choose the file to upload"),
+            "empty": _("The file is empty."),
+        },
+    )
+
+    def __init__(self, *args, allow_stock: bool, **kwargs):
+        super().__init__(*args, **kwargs)
+        choices = [(ImportJob.Kind.ITEMS, _("New items (with how many are in stock, if you like)"))]
+        if allow_stock:
+            choices.append(
+                (ImportJob.Kind.OPENING_STOCK, _("Opening stock for items already in the list"))
+            )
+        self.fields["kind"].choices = choices
+        if len(choices) == 1:
+            self.fields["kind"].widget = forms.HiddenInput()
+        if not self.is_bound:
+            self.initial["kind"] = ImportJob.Kind.ITEMS

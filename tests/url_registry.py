@@ -146,6 +146,18 @@ def _archived_item(business):
     return _item(business, archived=True)
 
 
+def _import_job(business):
+    """An items import waiting on its preview page, with one good row."""
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from apps.inventory import importing
+    from apps.inventory.tests.factories import unit
+
+    unit(business)
+    upload = SimpleUploadedFile("items.csv", b"Item name,Unit\nPVC pipe,pcs\n")
+    return importing.create_job(business=business, by=None, kind="items", upload=upload)
+
+
 def _category(business, archived=False):
     from apps.inventory import catalogue
 
@@ -244,6 +256,17 @@ URLS: dict[str, Spec] = {
     ),
     "inventory:item_history": TenantObject(perm="stock.view", make=_item),
     "inventory:item_export": Tenant(perm="items.view", url_kwargs={"file_type": "csv"}),
+    # Import (items.manage; opening stock also needs stock.adjust, checked in the view)
+    "inventory:import_start": Tenant(perm="items.manage", methods=("GET", "POST")),
+    "inventory:import_template": Tenant(perm="items.manage", url_kwargs={"kind": "items"}),
+    "inventory:import_preview": TenantObject(perm="items.manage", make=_import_job),
+    "inventory:import_confirm": TenantObject(
+        perm="items.manage", methods=("POST",), ok_status=302, make=_import_job
+    ),
+    "inventory:import_cancel": TenantObject(
+        perm="items.manage", methods=("POST",), ok_status=302, make=_import_job
+    ),
+    "inventory:import_bad_rows": TenantObject(perm="items.manage", make=_import_job),
     # Stock pages: without ?item= they show the item picker
     "inventory:stock_in": Tenant(perm="stock.adjust", methods=("GET", "POST")),
     "inventory:stock_out": Tenant(perm="stock.adjust", methods=("GET", "POST")),
