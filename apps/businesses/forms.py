@@ -8,6 +8,7 @@ from django_scopes import scope
 from phonenumber_field.formfields import PhoneNumberField
 
 from apps.accounts.models import Language, User
+from apps.core.forms import money_field
 from apps.gst.states import state_choices
 
 from . import permissions
@@ -355,3 +356,58 @@ class BusinessSettingsForm(BusinessDetailsForm):
             **BusinessDetailsForm.Meta.widgets,
             "default_language": forms.RadioSelect(attrs={"class": "radio"}),
         }
+
+
+class PurchaseSettingsForm(forms.ModelForm):
+    """The "Purchase orders" part of the Settings page (brief 8.9)."""
+
+    po_approval_limit = money_field(
+        _("Orders that need approval (₹)"),
+        help_text=_(
+            "Orders with a total at or above this wait for the owner, or someone allowed "
+            "to approve. Leave empty if no order needs approval."
+        ),
+    )
+
+    class Meta:
+        model = Business
+        fields = (
+            "po_prefix",
+            "grn_prefix",
+            "po_approval_limit",
+            "allow_over_receiving",
+            "round_off_totals",
+            "po_terms",
+        )
+        labels = {
+            "po_prefix": _("Start of purchase order numbers"),
+            "grn_prefix": _("Start of goods receipt numbers"),
+            "allow_over_receiving": _("Allow receiving more than ordered"),
+            "round_off_totals": _("Round order totals to the nearest rupee"),
+            "po_terms": _("Terms printed on every purchase order"),
+        }
+        help_texts = {
+            "po_prefix": _("PO gives numbers like PO/2026-27/0001."),
+            "grn_prefix": _("GRN gives numbers like GRN/2026-27/0001."),
+            "allow_over_receiving": _(
+                "When it's off, nobody can receive more than is still due on an order. "
+                "When it's on, they must give a reason."
+            ),
+            "round_off_totals": _("Adds a Round off line, like Indian invoices."),
+            "po_terms": _("For example: delivery within 7 days, payment in 30 days."),
+        }
+        error_messages = {
+            "po_prefix": {"required": _("Enter the start of the number, like PO")},
+            "grn_prefix": {"required": _("Enter the start of the number, like GRN")},
+        }
+        widgets = {
+            "po_prefix": forms.TextInput(attrs={"class": "input input--short"}),
+            "grn_prefix": forms.TextInput(attrs={"class": "input input--short"}),
+            "po_terms": forms.Textarea(attrs={"class": "textarea", "rows": 3}),
+        }
+
+    def clean_po_prefix(self):
+        return self.cleaned_data["po_prefix"].strip().upper()
+
+    def clean_grn_prefix(self):
+        return self.cleaned_data["grn_prefix"].strip().upper()

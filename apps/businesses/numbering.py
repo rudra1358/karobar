@@ -7,7 +7,11 @@ number. Call it inside the transaction that saves the document, so a document th
 fails to save gives its number back (the whole transaction rolls back).
 """
 
+from datetime import date
+from zoneinfo import ZoneInfo
+
 from django.db import transaction
+from django.utils import timezone
 from django_scopes import scope
 
 from .models import DocumentSequence
@@ -33,3 +37,28 @@ def take_number(business, doc_type: str, financial_year: str = "") -> int:
         sequence.next_number = number + 1
         sequence.save(update_fields=["next_number", "updated_at"])
     return number
+
+
+def financial_year(day: date, start_month: int = 4) -> str:
+    """The financial year a day falls in, as printed in numbers: "2026-27".
+
+    India's runs April to March, so 15 March 2027 is still in 2026-27. A business whose
+    year starts in January gets a plain "2027".
+    """
+    if not 1 <= start_month <= 12:
+        raise ValueError("start_month must be 1 to 12")
+    if start_month == 1:
+        return str(day.year)
+    first = day.year if day.month >= start_month else day.year - 1
+    return f"{first}-{(first + 1) % 100:02d}"
+
+
+def business_today(business) -> date:
+    """Today's date where the business is (Asia/Kolkata unless set otherwise)."""
+    return timezone.localdate(timezone=ZoneInfo(business.timezone))
+
+
+def format_number(prefix: str, year: str, number: int) -> str:
+    """("PO", "2026-27", 1) -> "PO/2026-27/0001". At least four digits; more if needed."""
+    parts = [prefix, year, f"{number:04d}"]
+    return "/".join(part for part in parts if part)

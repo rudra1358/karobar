@@ -223,6 +223,9 @@ URLS: dict[str, Spec] = {
         perm="team.manage", methods=("POST",), ok_status=302, make=_archived_role
     ),
     "businesses:settings": Tenant(perm="settings.manage", methods=("GET", "POST")),
+    "businesses:purchase_settings": Tenant(
+        perm="settings.manage", methods=("POST",), ok_status=400
+    ),
     "businesses:team": Tenant(perm="team.manage"),
     "businesses:team_invite": Tenant(perm="team.manage", methods=("GET", "POST")),
     "businesses:team_member": TenantObject(perm="team.manage", make=_staff_member),

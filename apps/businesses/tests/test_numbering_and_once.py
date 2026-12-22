@@ -1,12 +1,13 @@
 """Document numbers and the double-submit guard (D-011)."""
 
 import uuid
+from datetime import date
 
 import pytest
 from django.db import transaction
 
 from apps.businesses.idempotency import AlreadySaved, OnceForm, claim
-from apps.businesses.numbering import take_number
+from apps.businesses.numbering import financial_year, format_number, take_number
 from apps.businesses.tests.factories import make_business
 from tests.concurrency import run_at_once
 
@@ -85,3 +86,29 @@ def test_once_form_gives_each_new_form_its_own_key():
     bound = OnceForm(data={"form_key": str(first.initial["form_key"])})
     assert bound.is_valid()
     assert bound.cleaned_data["form_key"] == first.initial["form_key"]
+
+
+@pytest.mark.parametrize(
+    ("day", "start", "label"),
+    [
+        (date(2026, 4, 1), 4, "2026-27"),
+        (date(2027, 3, 31), 4, "2026-27"),
+        (date(2027, 4, 1), 4, "2027-28"),
+        (date(2099, 12, 31), 4, "2099-00"),
+        (date(2026, 12, 22), 1, "2026"),
+        (date(2026, 6, 30), 7, "2025-26"),
+    ],
+)
+def test_financial_year(day, start, label):
+    assert financial_year(day, start) == label
+
+
+def test_financial_year_refuses_a_month_that_does_not_exist():
+    with pytest.raises(ValueError):
+        financial_year(date(2026, 1, 1), 13)
+
+
+def test_document_number_format():
+    assert format_number("PO", "2026-27", 1) == "PO/2026-27/0001"
+    assert format_number("GRN", "2026-27", 12345) == "GRN/2026-27/12345"
+    assert format_number("", "2026", 7) == "2026/0007"

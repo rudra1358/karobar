@@ -37,6 +37,7 @@ from .forms import (
     InviteForm,
     JoinForm,
     LanguageForm,
+    PurchaseSettingsForm,
     RoleForm,
 )
 from .idempotency import AlreadySaved
@@ -478,4 +479,36 @@ def business_settings(request: HttpRequest) -> HttpResponse:
     from apps.inventory.forms import StockRulesForm
 
     stock_form = StockRulesForm(initial={"allow_negative_stock": business.allow_negative_stock})
-    return render(request, "businesses/settings.html", {"form": form, "stock_form": stock_form})
+    purchase_form = PurchaseSettingsForm(instance=Business.objects.get(pk=business.pk))
+    return render(
+        request,
+        "businesses/settings.html",
+        {"form": form, "stock_form": stock_form, "purchase_form": purchase_form},
+    )
+
+
+@require_POST
+@permission_required("settings.manage")
+def purchase_settings(request: HttpRequest) -> HttpResponse:
+    """The "Purchase orders" part of the Settings page posts here."""
+    business = request.business
+    form = PurchaseSettingsForm(request.POST, instance=Business.objects.get(pk=business.pk))
+    if form.is_valid():
+        fields = {name: form.cleaned_data[name] for name in form.Meta.fields}
+        services.set_purchase_rules(business=business, by=request.user, **fields)
+        messages.success(request, _("The purchase order settings are saved."))
+        return redirect(reverse("businesses:settings") + "#purchase-h")
+    from apps.inventory.forms import StockRulesForm
+
+    return render(
+        request,
+        "businesses/settings.html",
+        {
+            "form": BusinessSettingsForm(instance=Business.objects.get(pk=business.pk)),
+            "stock_form": StockRulesForm(
+                initial={"allow_negative_stock": business.allow_negative_stock}
+            ),
+            "purchase_form": form,
+        },
+        status=400,
+    )

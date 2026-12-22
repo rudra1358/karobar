@@ -265,7 +265,7 @@ def location_create(request: HttpRequest) -> HttpResponse:
 @permission_required("settings.manage")
 def location_detail(request: HttpRequest, public_id) -> HttpResponse:
     location = _location(request, public_id)
-    initial = {"name": location.name, "address": location.address}
+    initial = {"name": location.name, "address": location.address, "state": location.state}
     form = LocationForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         saved = _save_or_errors(

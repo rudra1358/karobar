@@ -10,6 +10,7 @@
     {% csrf_token %}
     {% include "components/field.html" with field=form.name %}
     {% include "components/field.html" with field=form.address %}
+    {% include "components/field.html" with field=form.state %}
     <button class="button button--primary" type="submit">{% if location %}{% translate "Save location" %}{% else %}{% translate "Add location" %}{% endif %}</button>
   </form>
 

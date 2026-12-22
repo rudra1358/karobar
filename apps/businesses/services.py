@@ -11,6 +11,8 @@ business's owner rows first (`select_for_update()`): the second request waits un
 the first has finished, then sees the real count.
 """
 
+from decimal import Decimal
+
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -298,7 +300,8 @@ def update_business(*, business: Business, by, **fields) -> Business:
 
 
 def _plain(value):
-    """A value as the Activity log can store it (JSON): phone numbers become text."""
+    """A value as the Activity log can store it (JSON): phone numbers and amounts
+    become text."""
     if value is None or isinstance(value, bool | int | str):
         return value
     return str(value)
@@ -359,4 +362,47 @@ def set_stock_rules(*, business: Business, by, allow_negative_stock: bool) -> Bu
             label=business.name,
             changes={"allow_negative_stock": [not allow_negative_stock, allow_negative_stock]},
         )
+    return business
+
+
+PURCHASE_FIELDS = (
+    "po_prefix",
+    "grn_prefix",
+    "po_approval_limit",
+    "allow_over_receiving",
+    "round_off_totals",
+    "po_terms",
+)
+
+
+@transaction.atomic
+def set_purchase_rules(*, business: Business, by, **fields) -> Business:
+    """The "Purchase orders" part of Settings: number prefixes, approval limit,
+    over-receiving, round-off and default terms (brief 8.9)."""
+    unknown = set(fields) - set(PURCHASE_FIELDS)
+    if unknown:
+        raise ValueError(f"Can't change {sorted(unknown)} here.")
+    business = Business.objects.select_for_update().get(pk=business.pk)
+    if fields.get("po_approval_limit") is not None:
+        fields["po_approval_limit"] = Decimal(fields["po_approval_limit"]).quantize(Decimal("0.01"))
+    before = {name: getattr(business, name) for name in fields}
+    for name, value in fields.items():
+        setattr(business, name, value)
+    business.full_clean()
+    changes = {
+        name: [_plain(before[name]), _plain(getattr(business, name))]
+        for name in fields
+        if before[name] != getattr(business, name)
+    }
+    if changes:
+        business.save(update_fields=list(changes))
+        with scope(business=business):
+            audit.record(
+                business,
+                by,
+                "business.updated",
+                target=business,
+                label=business.name,
+                changes=changes,
+            )
     return business

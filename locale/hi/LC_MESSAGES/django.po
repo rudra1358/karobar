@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:23+0530\n"
+"POT-Creation-Date: 2026-12-22 17:26+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -75,7 +75,7 @@ msgid "Enter your email"
 msgstr "अपना ईमेल लिखें"
 
 #: apps/accounts/forms.py:95 apps/accounts/forms.py:149
-#: apps/businesses/forms.py:172
+#: apps/businesses/forms.py:173
 msgid "Enter an email address, like name@example.com"
 msgstr "ईमेल पता लिखें, जैसे name@example.com"
 
@@ -83,20 +83,20 @@ msgstr "ईमेल पता लिखें, जैसे name@example.com"
 msgid "New password"
 msgstr "नया पासवर्ड"
 
-#: apps/accounts/forms.py:110 apps/businesses/forms.py:92
+#: apps/accounts/forms.py:110 apps/businesses/forms.py:93
 msgid "At least 8 characters. Not just numbers, and not easy to guess."
 msgstr "कम से कम 8 अक्षर। सिर्फ़ अंक नहीं, और आसानी से अंदाज़ा न लगे ऐसा।"
 
-#: apps/accounts/forms.py:112 apps/businesses/forms.py:91
-#: apps/businesses/forms.py:94
+#: apps/accounts/forms.py:112 apps/businesses/forms.py:92
+#: apps/businesses/forms.py:95
 msgid "Choose a password"
 msgstr "पासवर्ड चुनें"
 
-#: apps/accounts/forms.py:140 apps/businesses/forms.py:85
+#: apps/accounts/forms.py:140 apps/businesses/forms.py:86
 msgid "Your full name"
 msgstr "आपका पूरा नाम"
 
-#: apps/accounts/forms.py:142 apps/businesses/forms.py:98
+#: apps/accounts/forms.py:142 apps/businesses/forms.py:99
 #: templates/accounts/sign_in.html:18 templates/core/more.html:20
 msgid "Language"
 msgstr "भाषा"
@@ -105,7 +105,7 @@ msgstr "भाषा"
 msgid "Optional. Lets you get a link by email if you forget your password."
 msgstr "वैकल्पिक। पासवर्ड भूल जाएँ तो ईमेल से लिंक पा सकते हैं।"
 
-#: apps/accounts/forms.py:148 apps/businesses/forms.py:87
+#: apps/accounts/forms.py:148 apps/businesses/forms.py:88
 msgid "Enter your name"
 msgstr "अपना नाम लिखें"
 
@@ -129,7 +129,7 @@ msgstr "आपका पासवर्ड"
 msgid "That isn't your password."
 msgstr "यह आपका पासवर्ड नहीं है।"
 
-#: apps/accounts/models.py:64 apps/businesses/models.py:308
+#: apps/accounts/models.py:64 apps/businesses/models.py:334
 msgid "mobile number"
 msgstr "मोबाइल नंबर"
 
@@ -230,433 +230,457 @@ msgstr "आप हर दूसरे फ़ोन और कंप्यूट�
 msgid "Two-step sign-in is off."
 msgstr "दो-चरण साइन इन बंद है।"
 
-#: apps/businesses/audit.py:23
+#: apps/businesses/audit.py:24
 msgid "Created the business"
 msgstr "व्यवसाय बनाया"
 
-#: apps/businesses/audit.py:24
+#: apps/businesses/audit.py:25
 msgid "Changed the business details"
 msgstr "व्यवसाय की जानकारी बदली"
 
-#: apps/businesses/audit.py:25
+#: apps/businesses/audit.py:26
 msgid "Paused the business"
 msgstr "व्यवसाय रोका"
 
-#: apps/businesses/audit.py:26
+#: apps/businesses/audit.py:27
 msgid "Turned the business back on"
 msgstr "व्यवसाय फिर से चालू किया"
 
-#: apps/businesses/audit.py:27
+#: apps/businesses/audit.py:28
 msgid "Changed the team size limit"
 msgstr "टीम में कितने लोग हो सकते हैं, यह बदला"
 
-#: apps/businesses/audit.py:28
+#: apps/businesses/audit.py:29
 #, python-format
 msgid "Added %(target)s to the team"
 msgstr "%(target)s को टीम में जोड़ा"
 
-#: apps/businesses/audit.py:29
+#: apps/businesses/audit.py:30
 #, python-format
 msgid "Turned %(target)s back on"
 msgstr "%(target)s को फिर से चालू किया"
 
-#: apps/businesses/audit.py:30
+#: apps/businesses/audit.py:31
 #, python-format
 msgid "Turned off %(target)s"
 msgstr "%(target)s को बंद किया"
 
-#: apps/businesses/audit.py:31
+#: apps/businesses/audit.py:32
 #, python-format
 msgid "Changed the role of %(target)s"
 msgstr "%(target)s की भूमिका बदली"
 
-#: apps/businesses/audit.py:32
+#: apps/businesses/audit.py:33
 #, python-format
 msgid "Made a sign-in link for %(target)s"
 msgstr "%(target)s के लिए साइन-इन लिंक बनाई"
 
-#: apps/businesses/audit.py:33
+#: apps/businesses/audit.py:34
 #, python-format
 msgid "Invited %(target)s"
 msgstr "%(target)s को न्योता दिया"
 
-#: apps/businesses/audit.py:34
+#: apps/businesses/audit.py:35
 #, python-format
 msgid "Cancelled the invite for %(target)s"
 msgstr "%(target)s का न्योता रद्द किया"
 
-#: apps/businesses/audit.py:35
+#: apps/businesses/audit.py:36
 #, python-format
 msgctxt "audit"
 msgid "%(target)s joined using an invite"
 msgstr "%(target)s न्योते से जुड़े"
 
-#: apps/businesses/audit.py:36
+#: apps/businesses/audit.py:37
 #, python-format
 msgid "Created the role %(target)s"
 msgstr "%(target)s भूमिका बनाई"
 
-#: apps/businesses/audit.py:37
+#: apps/businesses/audit.py:38
 #, python-format
 msgid "Changed the role %(target)s"
 msgstr "%(target)s भूमिका बदली"
 
-#: apps/businesses/audit.py:38
+#: apps/businesses/audit.py:39
 #, python-format
 msgid "Archived the role %(target)s"
 msgstr "%(target)s भूमिका आर्काइव की"
 
-#: apps/businesses/audit.py:39
+#: apps/businesses/audit.py:40
 #, python-format
 msgid "Restored the role %(target)s"
 msgstr "%(target)s भूमिका वापस लाई"
 
-#: apps/businesses/audit.py:40
+#: apps/businesses/audit.py:41
 #, python-format
 msgid "Added the item %(target)s"
 msgstr "%(target)s आइटम जोड़ा"
 
-#: apps/businesses/audit.py:41
+#: apps/businesses/audit.py:42
 #, python-format
 msgid "Changed the item %(target)s"
 msgstr "%(target)s आइटम बदला"
 
-#: apps/businesses/audit.py:42
+#: apps/businesses/audit.py:43
 #, python-format
 msgid "Archived the item %(target)s"
 msgstr "%(target)s आइटम आर्काइव किया"
 
-#: apps/businesses/audit.py:43
+#: apps/businesses/audit.py:44
 #, python-format
 msgid "Restored the item %(target)s"
 msgstr "%(target)s आइटम वापस लाया"
 
-#: apps/businesses/audit.py:44
+#: apps/businesses/audit.py:45
 #, python-format
 msgid "Recorded stock in: %(target)s"
 msgstr "स्टॉक जमा दर्ज किया: %(target)s"
 
-#: apps/businesses/audit.py:45
+#: apps/businesses/audit.py:46
 #, python-format
 msgid "Recorded opening stock: %(target)s"
 msgstr "शुरुआती स्टॉक दर्ज किया: %(target)s"
 
-#: apps/businesses/audit.py:46
+#: apps/businesses/audit.py:47
 #, python-format
 msgid "Recorded stock out: %(target)s"
 msgstr "स्टॉक बाहर दर्ज किया: %(target)s"
 
-#: apps/businesses/audit.py:47
+#: apps/businesses/audit.py:48
 #, python-format
 msgid "Corrected the count of %(target)s"
 msgstr "%(target)s की गिनती सुधारी"
 
-#: apps/businesses/audit.py:48
+#: apps/businesses/audit.py:49
 #, python-format
 msgid "Moved %(target)s to another location"
 msgstr "%(target)s दूसरी जगह ले जाया गया"
 
-#: apps/businesses/audit.py:49
+#: apps/businesses/audit.py:50
 #, python-format
 msgid "Undid a stock entry for %(target)s"
 msgstr "%(target)s की स्टॉक एंट्री रद्द की"
 
-#: apps/businesses/audit.py:50
+#: apps/businesses/audit.py:51
 #, python-format
 msgid "Repaired the stock balance of %(target)s"
 msgstr "%(target)s का स्टॉक बैलेंस ठीक किया"
 
-#: apps/businesses/audit.py:51
+#: apps/businesses/audit.py:52
 #, python-format
 msgid "Imported items from %(target)s"
 msgstr "%(target)s से आइटम जोड़े"
 
-#: apps/businesses/audit.py:52
+#: apps/businesses/audit.py:53
 #, python-format
 msgid "Imported opening stock from %(target)s"
 msgstr "%(target)s से शुरुआती स्टॉक जोड़ा"
 
-#: apps/businesses/audit.py:53
+#: apps/businesses/audit.py:54
 #, python-format
 msgid "Added the unit %(target)s"
 msgstr "%(target)s इकाई जोड़ी"
 
-#: apps/businesses/audit.py:54
+#: apps/businesses/audit.py:55
 #, python-format
 msgid "Changed the unit %(target)s"
 msgstr "%(target)s इकाई बदली"
 
-#: apps/businesses/audit.py:55
+#: apps/businesses/audit.py:56
 #, python-format
 msgid "Archived the unit %(target)s"
 msgstr "%(target)s इकाई आर्काइव की"
 
-#: apps/businesses/audit.py:56
+#: apps/businesses/audit.py:57
 #, python-format
 msgid "Restored the unit %(target)s"
 msgstr "%(target)s इकाई वापस लाई"
 
-#: apps/businesses/audit.py:57
+#: apps/businesses/audit.py:58
 #, python-format
 msgid "Added the category %(target)s"
 msgstr "%(target)s कैटेगरी जोड़ी"
 
-#: apps/businesses/audit.py:58
+#: apps/businesses/audit.py:59
 #, python-format
 msgid "Changed the category %(target)s"
 msgstr "%(target)s कैटेगरी बदली"
 
-#: apps/businesses/audit.py:59
+#: apps/businesses/audit.py:60
 #, python-format
 msgid "Archived the category %(target)s"
 msgstr "%(target)s कैटेगरी आर्काइव की"
 
-#: apps/businesses/audit.py:60
+#: apps/businesses/audit.py:61
 #, python-format
 msgid "Restored the category %(target)s"
 msgstr "%(target)s कैटेगरी वापस लाई"
 
-#: apps/businesses/audit.py:61
+#: apps/businesses/audit.py:62
 #, python-format
 msgid "Added the location %(target)s"
 msgstr "%(target)s जगह जोड़ी"
 
-#: apps/businesses/audit.py:62
+#: apps/businesses/audit.py:63
 #, python-format
 msgid "Changed the location %(target)s"
 msgstr "%(target)s जगह बदली"
 
-#: apps/businesses/audit.py:63
+#: apps/businesses/audit.py:64
 #, python-format
 msgid "Archived the location %(target)s"
 msgstr "%(target)s जगह आर्काइव की"
 
-#: apps/businesses/audit.py:64
+#: apps/businesses/audit.py:65
 #, python-format
 msgid "Restored the location %(target)s"
 msgstr "%(target)s जगह वापस लाई"
 
-#: apps/businesses/audit.py:108 apps/businesses/forms.py:253
-#: apps/businesses/forms.py:291 templates/businesses/team_member.html:13
+#: apps/businesses/audit.py:109 apps/businesses/forms.py:254
+#: apps/businesses/forms.py:292 templates/businesses/team_member.html:13
 msgid "Role"
 msgstr "भूमिका"
 
-#: apps/businesses/audit.py:109 templates/operator/business_detail.html:22
+#: apps/businesses/audit.py:110 templates/operator/business_detail.html:22
 msgid "Team size"
 msgstr "टीम का आकार"
 
-#: apps/businesses/audit.py:110 apps/businesses/forms.py:151
+#: apps/businesses/audit.py:111 apps/businesses/forms.py:152
 #: apps/operator/forms.py:14
 msgid "Business name"
 msgstr "व्यवसाय का नाम"
 
-#: apps/businesses/audit.py:111 apps/businesses/forms.py:153
+#: apps/businesses/audit.py:112 apps/businesses/forms.py:154
 msgid "Legal name"
 msgstr "कानूनी नाम"
 
-#: apps/businesses/audit.py:112 apps/businesses/models.py:61
+#: apps/businesses/audit.py:113 apps/businesses/models.py:66
 msgid "GST registered"
 msgstr "GST पंजीकृत"
 
-#: apps/businesses/audit.py:113 apps/businesses/forms.py:152
-#: apps/businesses/models.py:62
+#: apps/businesses/audit.py:114 apps/businesses/forms.py:153
+#: apps/businesses/models.py:67
 msgid "GSTIN"
 msgstr "GSTIN"
 
-#: apps/businesses/audit.py:114 apps/businesses/forms.py:154
-#: apps/operator/forms.py:26
+#: apps/businesses/audit.py:115 apps/businesses/forms.py:155
+#: apps/inventory/forms.py:90 apps/operator/forms.py:26
 msgid "State"
 msgstr "राज्य"
 
-#: apps/businesses/audit.py:115 apps/businesses/forms.py:155
+#: apps/businesses/audit.py:116 apps/businesses/forms.py:156
 #: apps/operator/forms.py:20
 msgid "City or town"
 msgstr "शहर या कस्बा"
 
-#: apps/businesses/audit.py:116 apps/businesses/forms.py:156
-#: apps/inventory/forms.py:82
+#: apps/businesses/audit.py:117 apps/businesses/forms.py:157
+#: apps/inventory/forms.py:84
 msgid "Address"
 msgstr "पता"
 
-#: apps/businesses/audit.py:117 apps/businesses/forms.py:157
-#: apps/businesses/models.py:60
+#: apps/businesses/audit.py:118 apps/businesses/forms.py:158
+#: apps/businesses/models.py:65
 msgid "PIN code"
 msgstr "पिन कोड"
 
-#: apps/businesses/audit.py:118
+#: apps/businesses/audit.py:119
 msgid "Phone"
 msgstr "फ़ोन"
 
-#: apps/businesses/audit.py:119 templates/businesses/team_member.html:15
+#: apps/businesses/audit.py:120 templates/businesses/team_member.html:15
 msgid "Email"
 msgstr "ईमेल"
 
-#: apps/businesses/audit.py:120 apps/operator/forms.py:31
+#: apps/businesses/audit.py:121 apps/operator/forms.py:31
 msgid "Language of the business"
 msgstr "व्यवसाय की भाषा"
 
-#: apps/businesses/audit.py:121 apps/businesses/forms.py:308
+#: apps/businesses/audit.py:122 apps/businesses/forms.py:309
 msgid "Role name"
 msgstr "भूमिका का नाम"
 
-#: apps/businesses/audit.py:122 apps/inventory/export.py:43
-#: apps/inventory/forms.py:167 apps/inventory/forms.py:618
+#: apps/businesses/audit.py:123 apps/inventory/export.py:43
+#: apps/inventory/forms.py:166 apps/inventory/forms.py:617
 #: apps/inventory/importing.py:65 apps/inventory/tests/test_export.py:155
 msgid "Item name"
 msgstr "आइटम का नाम"
 
-#: apps/businesses/audit.py:123 apps/inventory/export.py:44
-#: apps/inventory/forms.py:174 apps/inventory/importing.py:66
+#: apps/businesses/audit.py:124 apps/inventory/export.py:44
+#: apps/inventory/forms.py:173 apps/inventory/importing.py:66
 msgid "Name in Gujarati or Hindi"
 msgstr "गुजराती या हिंदी में नाम"
 
-#: apps/businesses/audit.py:124 apps/inventory/export.py:42
-#: apps/inventory/forms.py:201 apps/inventory/forms.py:375
+#: apps/businesses/audit.py:125 apps/inventory/export.py:42
+#: apps/inventory/forms.py:200 apps/inventory/forms.py:374
 #: apps/inventory/importing.py:69
 msgid "Item code"
 msgstr "आइटम कोड"
 
-#: apps/businesses/audit.py:125 apps/inventory/export.py:45
-#: apps/inventory/forms.py:192 apps/inventory/forms.py:328
+#: apps/businesses/audit.py:126 apps/inventory/export.py:45
+#: apps/inventory/forms.py:191 apps/inventory/forms.py:327
 #: apps/inventory/importing.py:75 templates/inventory/item_detail.html:60
 #: templates/inventory/item_list.html:53
 msgid "Category"
 msgstr "कैटेगरी"
 
-#: apps/businesses/audit.py:126 apps/inventory/export.py:46
-#: apps/inventory/forms.py:181 apps/inventory/forms.py:624
+#: apps/businesses/audit.py:127 apps/inventory/export.py:46
+#: apps/inventory/forms.py:180 apps/inventory/forms.py:623
 #: apps/inventory/importing.py:72 templates/inventory/item_detail.html:59
 msgid "Unit"
 msgstr "इकाई"
 
-#: apps/businesses/audit.py:127 apps/inventory/export.py:70
-#: apps/inventory/forms.py:225 apps/inventory/importing.py:78
-#: apps/inventory/models.py:183 templates/inventory/item_detail.html:68
+#: apps/businesses/audit.py:128 apps/inventory/export.py:70
+#: apps/inventory/forms.py:224 apps/inventory/importing.py:78
+#: apps/inventory/models.py:192 templates/inventory/item_detail.html:68
 msgid "HSN code"
 msgstr "HSN कोड"
 
-#: apps/businesses/audit.py:128 apps/gst/models.py:24 apps/gst/models.py:31
-#: apps/inventory/forms.py:234 apps/inventory/models.py:190
+#: apps/businesses/audit.py:129 apps/gst/models.py:24 apps/gst/models.py:31
+#: apps/inventory/forms.py:233 apps/inventory/models.py:199
 #: templates/inventory/item_detail.html:69
 msgid "GST rate"
 msgstr "GST दर"
 
-#: apps/businesses/audit.py:129 apps/inventory/export.py:64
+#: apps/businesses/audit.py:130 apps/inventory/export.py:64
 #: apps/inventory/importing.py:82 templates/inventory/item_detail.html:64
 msgid "Usual purchase price"
 msgstr "सामान्य खरीद भाव"
 
-#: apps/businesses/audit.py:130 apps/inventory/export.py:59
-#: apps/inventory/forms.py:218 apps/inventory/importing.py:85
+#: apps/businesses/audit.py:131 apps/inventory/export.py:59
+#: apps/inventory/forms.py:217 apps/inventory/importing.py:85
 #: templates/inventory/item_detail.html:61
 #: templates/inventory/item_list.html:56
 msgid "Reorder level"
 msgstr "दोबारा ऑर्डर का स्तर"
 
-#: apps/businesses/audit.py:131 apps/inventory/export.py:60
-#: apps/inventory/forms.py:222 apps/inventory/importing.py:86
+#: apps/businesses/audit.py:132 apps/inventory/export.py:60
+#: apps/inventory/forms.py:221 apps/inventory/importing.py:86
 #: templates/inventory/item_detail.html:62
 msgid "Usual order quantity"
 msgstr "सामान्य ऑर्डर मात्रा"
 
-#: apps/businesses/audit.py:132 apps/inventory/export.py:72
-#: apps/inventory/forms.py:243 apps/inventory/importing.py:92
+#: apps/businesses/audit.py:133 apps/inventory/export.py:72
+#: apps/inventory/forms.py:242 apps/inventory/importing.py:92
 #: templates/inventory/item_detail.html:70
 msgid "Notes"
 msgstr "नोट"
 
-#: apps/businesses/audit.py:133 apps/core/forms.py:51
-#: apps/inventory/forms.py:484 apps/inventory/forms.py:507
-#: apps/inventory/forms.py:553 apps/inventory/importing.py:102
+#: apps/businesses/audit.py:134 apps/core/forms.py:82
+#: apps/inventory/forms.py:483 apps/inventory/forms.py:506
+#: apps/inventory/forms.py:552 apps/inventory/importing.py:102
 #: templates/core/styleguide.html:122
 msgid "Quantity"
 msgstr "मात्रा"
 
-#: apps/businesses/audit.py:134
+#: apps/businesses/audit.py:135
 msgid "Rows added"
 msgstr "जोड़ी गई लाइनें"
 
-#: apps/businesses/audit.py:135
+#: apps/businesses/audit.py:136
 msgid "Rows skipped"
 msgstr "छोड़ी गई लाइनें"
 
-#: apps/businesses/audit.py:136
+#: apps/businesses/audit.py:137
 msgid "Name"
 msgstr "नाम"
 
-#: apps/businesses/audit.py:137 apps/inventory/forms.py:30
+#: apps/businesses/audit.py:138 apps/inventory/forms.py:32
 #: templates/inventory/unit_form.html:20
 msgid "Short name"
 msgstr "छोटा नाम"
 
-#: apps/businesses/audit.py:138
+#: apps/businesses/audit.py:139
 msgid "Part quantities allowed"
 msgstr "आधी-अधूरी मात्रा चलती है"
 
-#: apps/businesses/audit.py:139
+#: apps/businesses/audit.py:140
 msgid "Allow stock below zero"
 msgstr "स्टॉक शून्य से कम होने दें"
 
-#: apps/businesses/audit.py:140 apps/inventory/forms.py:342
+#: apps/businesses/audit.py:141 apps/businesses/forms.py:383
+msgid "Start of purchase order numbers"
+msgstr "खरीद ऑर्डर के नंबर की शुरुआत"
+
+#: apps/businesses/audit.py:142 apps/businesses/forms.py:384
+msgid "Start of goods receipt numbers"
+msgstr "माल मिलने की रसीद के नंबर की शुरुआत"
+
+#: apps/businesses/audit.py:143
+msgid "Orders that need approval"
+msgstr "मंज़ूरी वाले ऑर्डर"
+
+#: apps/businesses/audit.py:144 apps/businesses/forms.py:385
+msgid "Allow receiving more than ordered"
+msgstr "ऑर्डर से ज़्यादा माल लेने की छूट दें"
+
+#: apps/businesses/audit.py:145
+msgid "Round order totals"
+msgstr "ऑर्डर का कुल जोड़ राउंड करें"
+
+#: apps/businesses/audit.py:146
+msgid "Purchase order terms"
+msgstr "खरीद ऑर्डर की शर्तें"
+
+#: apps/businesses/audit.py:147 apps/inventory/forms.py:341
 #: apps/inventory/importing.py:105
 msgid "Location"
 msgstr "जगह"
 
-#: apps/businesses/audit.py:141
+#: apps/businesses/audit.py:148
 msgid "Now allowed"
 msgstr "अब अनुमति है"
 
-#: apps/businesses/audit.py:142
+#: apps/businesses/audit.py:149
 msgid "No longer allowed"
 msgstr "अब अनुमति नहीं"
 
-#: apps/businesses/audit.py:152 apps/businesses/forms.py:116
+#: apps/businesses/audit.py:159 apps/businesses/forms.py:117
 #: apps/inventory/importing.py:655
 msgid "Yes"
 msgstr "हाँ"
 
-#: apps/businesses/audit.py:152 apps/businesses/forms.py:116
+#: apps/businesses/audit.py:159 apps/businesses/forms.py:117
 #: apps/inventory/importing.py:655
 msgid "No"
 msgstr "नहीं"
 
-#: apps/businesses/forms.py:17
+#: apps/businesses/forms.py:18
 msgid "Everything"
 msgstr "सब कुछ"
 
-#: apps/businesses/forms.py:18 apps/core/navigation.py:59
+#: apps/businesses/forms.py:19 apps/core/navigation.py:59
 #: templates/businesses/role_list.html:4 templates/businesses/team.html:3
 #: templates/businesses/team.html:4 templates/businesses/team_invite.html:4
 #: templates/businesses/team_member.html:4
 msgid "Team"
 msgstr "टीम"
 
-#: apps/businesses/forms.py:19
+#: apps/businesses/forms.py:20
 msgid "Invites"
 msgstr "न्योते"
 
-#: apps/businesses/forms.py:20 templates/businesses/role_form.html:4
+#: apps/businesses/forms.py:21 templates/businesses/role_form.html:4
 #: templates/businesses/role_list.html:3 templates/businesses/role_list.html:5
 #: templates/businesses/role_system.html:4
 msgid "Roles"
 msgstr "भूमिकाएँ"
 
-#: apps/businesses/forms.py:21 apps/businesses/setup.py:36
+#: apps/businesses/forms.py:22 apps/businesses/setup.py:36
 #: templates/businesses/settings.html:7
 msgid "Business details"
 msgstr "व्यवसाय की जानकारी"
 
-#: apps/businesses/forms.py:22
+#: apps/businesses/forms.py:23
 msgid "Items, units and categories"
 msgstr "आइटम, इकाइयाँ और कैटेगरी"
 
-#: apps/businesses/forms.py:23 apps/core/navigation.py:42
-#: apps/inventory/forms.py:336 templates/businesses/settings.html:29
+#: apps/businesses/forms.py:24 apps/core/navigation.py:42
+#: apps/inventory/forms.py:335 templates/businesses/settings.html:29
 #: templates/core/home.html:28 templates/core/styleguide.html:225
 msgid "Stock"
 msgstr "स्टॉक"
 
-#: apps/businesses/forms.py:24 apps/inventory/importing.py:669
+#: apps/businesses/forms.py:25 apps/inventory/importing.py:669
 #: templates/businesses/settings.html:31
 #: templates/inventory/location_form.html:4
 #: templates/inventory/location_list.html:3
@@ -664,85 +688,85 @@ msgstr "स्टॉक"
 msgid "Locations"
 msgstr "जगहें"
 
-#: apps/businesses/forms.py:39
+#: apps/businesses/forms.py:40
 msgid "Person"
 msgstr "व्यक्ति"
 
-#: apps/businesses/forms.py:42
+#: apps/businesses/forms.py:43
 msgid "What changed"
 msgstr "क्या बदला"
 
-#: apps/businesses/forms.py:48
+#: apps/businesses/forms.py:49
 msgid "From"
 msgstr "से"
 
-#: apps/businesses/forms.py:51 apps/businesses/forms.py:57
+#: apps/businesses/forms.py:52 apps/businesses/forms.py:58
 msgid "Enter a date, like 31/03/2026"
 msgstr "तारीख लिखें, जैसे 31/03/2026"
 
-#: apps/businesses/forms.py:54
+#: apps/businesses/forms.py:55
 msgid "To"
 msgstr "तक"
 
-#: apps/businesses/forms.py:69
+#: apps/businesses/forms.py:70
 msgid "Everyone"
 msgstr "सभी"
 
-#: apps/businesses/forms.py:77
+#: apps/businesses/forms.py:78
 msgid "The end date must be on or after the start date"
 msgstr "आखिरी तारीख शुरू की तारीख के बाद की या वही होनी चाहिए"
 
-#: apps/businesses/forms.py:129
+#: apps/businesses/forms.py:130
 msgid "Are you GST registered?"
 msgstr "क्या आप GST रजिस्टर्ड हैं?"
 
-#: apps/businesses/forms.py:133
+#: apps/businesses/forms.py:134
 msgid "Choose Yes or No"
 msgstr "हाँ या नहीं चुनें"
 
-#: apps/businesses/forms.py:158
+#: apps/businesses/forms.py:159
 msgid "Business phone"
 msgstr "व्यवसाय का फ़ोन"
 
-#: apps/businesses/forms.py:159
+#: apps/businesses/forms.py:160
 msgid "Business email"
 msgstr "व्यवसाय का ईमेल"
 
-#: apps/businesses/forms.py:162
+#: apps/businesses/forms.py:163
 msgid "The name your customers and suppliers know."
 msgstr "वह नाम जिससे आपके ग्राहक और सप्लायर जानते हैं।"
 
-#: apps/businesses/forms.py:164
+#: apps/businesses/forms.py:165
 msgid ""
 "15 letters and numbers, starting with your state code. It's on your GST "
 "certificate."
 msgstr "15 अक्षर और अंक, आपके राज्य कोड से शुरू। यह आपके GST प्रमाणपत्र पर है।"
 
-#: apps/businesses/forms.py:167
+#: apps/businesses/forms.py:168
 msgid "As on the GST certificate, if it's different."
 msgstr "GST प्रमाणपत्र पर जैसा है, अगर अलग है तो।"
 
-#: apps/businesses/forms.py:168
+#: apps/businesses/forms.py:169
 msgid "Where the business is registered. It decides which GST applies."
 msgstr "जहाँ व्यवसाय रजिस्टर्ड है। इससे तय होता है कि कौन-सा GST लगेगा।"
 
-#: apps/businesses/forms.py:171 apps/operator/forms.py:17
+#: apps/businesses/forms.py:172 apps/operator/forms.py:17
 msgid "Enter the business name"
 msgstr "व्यवसाय का नाम लिखें"
 
-#: apps/businesses/forms.py:173
+#: apps/businesses/forms.py:174
 msgid "Enter a phone number, like 98765 43210"
 msgstr "फ़ोन नंबर लिखें, जैसे 98765 43210"
 
-#: apps/businesses/forms.py:206 apps/operator/forms.py:54
+#: apps/businesses/forms.py:207 apps/operator/forms.py:54
 msgid "Choose a state"
 msgstr "राज्य चुनें"
 
-#: apps/businesses/forms.py:217 apps/businesses/forms.py:345
+#: apps/businesses/forms.py:218 apps/businesses/forms.py:346
 msgid "Language for messages and documents"
 msgstr "संदेशों और दस्तावेज़ों की भाषा"
 
-#: apps/businesses/forms.py:219 apps/businesses/forms.py:350
+#: apps/businesses/forms.py:220 apps/businesses/forms.py:351
 msgid ""
 "Used for invite messages and, later, purchase orders you send. Everyone still"
 " chooses their own language for the app."
@@ -750,51 +774,103 @@ msgstr ""
 "न्योते के संदेशों और, आगे चलकर, आपके भेजे खरीद ऑर्डर के लिए। ऐप के लिए हर कोई"
 " अपनी भाषा खुद चुनता है।"
 
-#: apps/businesses/forms.py:237
+#: apps/businesses/forms.py:238
 msgid "Their name"
 msgstr "उनका नाम"
 
-#: apps/businesses/forms.py:240
+#: apps/businesses/forms.py:241
 msgid "Enter their name"
 msgstr "उनका नाम लिखें"
 
-#: apps/businesses/forms.py:243
+#: apps/businesses/forms.py:244
 msgid "Their mobile number"
 msgstr "उनका मोबाइल नंबर"
 
-#: apps/businesses/forms.py:244
+#: apps/businesses/forms.py:245
 msgid "They will sign in with this number."
 msgstr "वे इस नंबर से साइन इन करेंगे।"
 
-#: apps/businesses/forms.py:248
+#: apps/businesses/forms.py:249
 msgid "Enter their mobile number"
 msgstr "उनका मोबाइल नंबर लिखें"
 
-#: apps/businesses/forms.py:249 apps/operator/forms.py:48
+#: apps/businesses/forms.py:250 apps/operator/forms.py:48
 msgid "Enter a 10-digit mobile number, like 98765 43210"
 msgstr "10 अंकों का मोबाइल नंबर लिखें, जैसे 98765 43210"
 
-#: apps/businesses/forms.py:257 apps/businesses/forms.py:295
+#: apps/businesses/forms.py:258 apps/businesses/forms.py:296
 msgid "Choose a role"
 msgstr "भूमिका चुनें"
 
-#: apps/businesses/forms.py:310
+#: apps/businesses/forms.py:311
 msgid "For example: Godown in-charge, Counter staff."
 msgstr "उदाहरण: गोदाम इंचार्ज, काउंटर स्टाफ़।"
 
-#: apps/businesses/forms.py:311 apps/businesses/roles.py:26
+#: apps/businesses/forms.py:312 apps/businesses/roles.py:26
 msgid "Enter a name for the role"
 msgstr "भूमिका का नाम लिखें"
 
-#: apps/businesses/forms.py:315 templates/businesses/role_system.html:9
+#: apps/businesses/forms.py:316 templates/businesses/role_system.html:9
 msgid "What this role can do"
 msgstr "यह भूमिका क्या कर सकती है"
+
+#: apps/businesses/forms.py:365
+msgid "Orders that need approval (₹)"
+msgstr "मंज़ूरी वाले ऑर्डर (₹)"
+
+#: apps/businesses/forms.py:367
+msgid ""
+"Orders with a total at or above this wait for the owner, or someone allowed "
+"to approve. Leave empty if no order needs approval."
+msgstr ""
+"इतने या इससे ज़्यादा कुल रकम वाले ऑर्डर मालिक या मंज़ूरी दे सकने वाले व्यक्ति"
+" का इंतज़ार करते हैं. किसी ऑर्डर को मंज़ूरी नहीं चाहिए तो खाली छोड़ें."
+
+#: apps/businesses/forms.py:386
+msgid "Round order totals to the nearest rupee"
+msgstr "ऑर्डर का कुल जोड़ नज़दीकी रुपये तक राउंड करें"
+
+#: apps/businesses/forms.py:387
+msgid "Terms printed on every purchase order"
+msgstr "हर खरीद ऑर्डर पर छपने वाली शर्तें"
+
+#: apps/businesses/forms.py:390
+msgid "PO gives numbers like PO/2026-27/0001."
+msgstr "PO से PO/2026-27/0001 जैसे नंबर बनते हैं."
+
+#: apps/businesses/forms.py:391
+msgid "GRN gives numbers like GRN/2026-27/0001."
+msgstr "GRN से GRN/2026-27/0001 जैसे नंबर बनते हैं."
+
+#: apps/businesses/forms.py:393
+msgid ""
+"When it's off, nobody can receive more than is still due on an order. When "
+"it's on, they must give a reason."
+msgstr ""
+"बंद होने पर, ऑर्डर में जितना बाकी है उससे ज़्यादा माल कोई नहीं ले सकता. चालू "
+"होने पर, कारण लिखना होता है."
+
+#: apps/businesses/forms.py:396
+msgid "Adds a Round off line, like Indian invoices."
+msgstr "भारतीय बिल की तरह, राउंड ऑफ़ की लाइन जोड़ता है."
+
+#: apps/businesses/forms.py:397
+msgid "For example: delivery within 7 days, payment in 30 days."
+msgstr "उदाहरण: 7 दिन में डिलीवरी, 30 दिन में पेमेंट."
+
+#: apps/businesses/forms.py:400
+msgid "Enter the start of the number, like PO"
+msgstr "नंबर की शुरुआत लिखें, जैसे PO"
+
+#: apps/businesses/forms.py:401
+msgid "Enter the start of the number, like GRN"
+msgstr "नंबर की शुरुआत लिखें, जैसे GRN"
 
 #: apps/businesses/invites.py:49
 msgid "Someone with this mobile number is already in the team."
 msgstr "इस मोबाइल नंबर वाला व्यक्ति पहले से टीम में है।"
 
-#: apps/businesses/invites.py:63 apps/businesses/services.py:146
+#: apps/businesses/invites.py:63 apps/businesses/services.py:147
 #, python-format
 msgid ""
 "This business can have %(limit)s people, counting invites not yet used. "
@@ -824,104 +900,133 @@ msgstr ""
 msgid "A PIN code has 6 digits and doesn't start with 0."
 msgstr "पिन कोड में 6 अंक होते हैं और यह 0 से शुरू नहीं होता।"
 
-#: apps/businesses/models.py:45
+#: apps/businesses/models.py:42
+msgid "Use up to 10 letters, digits or dashes, like PO or SG-PO."
+msgstr ""
+"ज़्यादा से ज़्यादा 10 अक्षर, अंक या डैश इस्तेमाल करें, जैसे PO या SG-PO."
+
+#: apps/businesses/models.py:50
 msgid "Waiting for approval"
 msgstr "मंज़ूरी का इंतज़ार"
 
-#: apps/businesses/models.py:46 templates/businesses/team_member.html:9
+#: apps/businesses/models.py:51 templates/businesses/team_member.html:9
 #: templates/operator/status_tag.html:1
 msgid "Active"
 msgstr "चालू"
 
-#: apps/businesses/models.py:47 templates/operator/status_tag.html:1
+#: apps/businesses/models.py:52 templates/operator/status_tag.html:1
 msgid "Paused"
 msgstr "रोका गया"
 
-#: apps/businesses/models.py:48
+#: apps/businesses/models.py:53
 msgid "Closing"
 msgstr "बंद हो रहा है"
 
-#: apps/businesses/models.py:51
+#: apps/businesses/models.py:56
 msgid "business name"
 msgstr "व्यवसाय का नाम"
 
-#: apps/businesses/models.py:53
+#: apps/businesses/models.py:58
 msgid "legal name"
 msgstr "कानूनी नाम"
 
-#: apps/businesses/models.py:53
+#: apps/businesses/models.py:58
 msgid "As on the GST certificate."
 msgstr "GST प्रमाणपत्र में जैसा है वैसा।"
 
-#: apps/businesses/models.py:55
+#: apps/businesses/models.py:60
 msgid "phone"
 msgstr "फ़ोन"
 
-#: apps/businesses/models.py:56
+#: apps/businesses/models.py:61
 msgid "email"
 msgstr "ईमेल"
 
-#: apps/businesses/models.py:57 apps/inventory/models.py:41
+#: apps/businesses/models.py:62 apps/inventory/models.py:42
 msgid "address"
 msgstr "पता"
 
-#: apps/businesses/models.py:58
+#: apps/businesses/models.py:63
 msgid "city or town"
 msgstr "शहर या कस्बा"
 
-#: apps/businesses/models.py:59
+#: apps/businesses/models.py:64 apps/inventory/models.py:45
 msgid "state"
 msgstr "राज्य"
 
-#: apps/businesses/models.py:65
+#: apps/businesses/models.py:70
 msgid "default language"
 msgstr "डिफ़ॉल्ट भाषा"
 
-#: apps/businesses/models.py:80
+#: apps/businesses/models.py:85
 msgid "allow stock below zero"
 msgstr "स्टॉक शून्य से कम होने दें"
 
-#: apps/businesses/models.py:91
+#: apps/businesses/models.py:90
+msgid "purchase order prefix"
+msgstr "खरीद ऑर्डर का प्रीफ़िक्स"
+
+#: apps/businesses/models.py:93
+msgid "goods receipt prefix"
+msgstr "माल मिलने की रसीद का प्रीफ़िक्स"
+
+#: apps/businesses/models.py:96
+msgid "approval needed from"
+msgstr "इतने से मंज़ूरी चाहिए"
+
+#: apps/businesses/models.py:99
+msgid "allow receiving more than ordered"
+msgstr "ऑर्डर से ज़्यादा माल लेने की छूट"
+
+#: apps/businesses/models.py:101
+msgid "round totals to the rupee"
+msgstr "कुल जोड़ रुपये तक राउंड करें"
+
+#: apps/businesses/models.py:102
+msgid "terms on every purchase order"
+msgstr "हर खरीद ऑर्डर की शर्तें"
+
+#: apps/businesses/models.py:113
 msgid "business"
 msgstr "व्यवसाय"
 
-#: apps/businesses/models.py:92
+#: apps/businesses/models.py:114
 msgid "businesses"
 msgstr "व्यवसाय"
 
-#: apps/businesses/models.py:97 apps/businesses/models.py:115
+#: apps/businesses/models.py:119 apps/businesses/models.py:141
 msgid "Enter the GSTIN, or choose No"
 msgstr "GSTIN लिखें, या नहीं चुनें"
 
-#: apps/businesses/models.py:130
+#: apps/businesses/models.py:156
 msgid "role name"
 msgstr "भूमिका का नाम"
 
-#: apps/businesses/models.py:146 apps/businesses/roles.py:35
+#: apps/businesses/models.py:172 apps/businesses/roles.py:35
 msgid "A role with this name already exists."
 msgstr "इस नाम की भूमिका पहले से है।"
 
-#: apps/businesses/models.py:172
+#: apps/businesses/models.py:198
 msgid "Only the Owner role can manage the team."
 msgstr "सिर्फ़ मालिक की भूमिका टीम संभाल सकती है।"
 
-#: apps/businesses/models.py:301
+#: apps/businesses/models.py:327
 msgid "Waiting"
 msgstr "इंतज़ार में"
 
-#: apps/businesses/models.py:302 templates/businesses/team_member.html:16
+#: apps/businesses/models.py:328 templates/businesses/team_member.html:16
 msgid "Joined"
 msgstr "जुड़ गए"
 
-#: apps/businesses/models.py:303 apps/inventory/models.py:367
+#: apps/businesses/models.py:329 apps/inventory/models.py:376
 msgid "Cancelled"
 msgstr "रद्द"
 
-#: apps/businesses/models.py:304
+#: apps/businesses/models.py:330
 msgid "Expired"
 msgstr "समय खत्म"
 
-#: apps/businesses/models.py:307 apps/inventory/models.py:40
+#: apps/businesses/models.py:333 apps/inventory/models.py:41
 msgid "name"
 msgstr "नाम"
 
@@ -933,7 +1038,7 @@ msgstr "आइटम और स्टॉक"
 msgid "Suppliers"
 msgstr "सप्लायर"
 
-#: apps/businesses/permissions.py:35
+#: apps/businesses/permissions.py:35 templates/businesses/settings.html:43
 msgid "Purchase orders"
 msgstr "खरीद ऑर्डर"
 
@@ -1110,25 +1215,25 @@ msgstr ""
 "कुछ लोगों के पास यह भूमिका है, या इसके साथ कोई न्योता बाकी है। पहले उन्हें "
 "दूसरी भूमिका दें, या न्योता रद्द करें।"
 
-#: apps/businesses/services.py:73
+#: apps/businesses/services.py:74
 #, python-format
 msgid "This business can have %(limit)s people. Deactivate someone first."
 msgstr "इस व्यवसाय में %(limit)s लोग हो सकते हैं। पहले किसी को बंद करें।"
 
-#: apps/businesses/services.py:183
+#: apps/businesses/services.py:184
 msgid "Turn them back on first."
 msgstr "पहले उन्हें फिर से चालू करें।"
 
-#: apps/businesses/services.py:185
+#: apps/businesses/services.py:186
 msgid "Owners choose a new password themselves, with “Forgot your password?”."
 msgstr "मालिक “पासवर्ड भूल गए?” से खुद नया पासवर्ड चुनते हैं।"
 
-#: apps/businesses/services.py:187
+#: apps/businesses/services.py:188
 #, python-format
 msgid "Only %(product)s support can reset this account."
 msgstr "सिर्फ़ %(product)s सपोर्ट इस अकाउंट को रीसेट कर सकता है।"
 
-#: apps/businesses/services.py:197
+#: apps/businesses/services.py:198
 #, python-format
 msgid ""
 "%(name)s also belongs to another business, so only they or %(product)s "
@@ -1137,15 +1242,15 @@ msgstr ""
 "%(name)s किसी दूसरे व्यवसाय में भी हैं, इसलिए सिर्फ़ वे या %(product)s सपोर्ट"
 " उनका पासवर्ड बदल सकते हैं।"
 
-#: apps/businesses/services.py:233
+#: apps/businesses/services.py:234
 msgid "Choose one of this business's roles."
 msgstr "इस व्यवसाय की कोई एक भूमिका चुनें।"
 
-#: apps/businesses/services.py:249
+#: apps/businesses/services.py:250
 msgid "A business needs at least one Owner. Make someone else an Owner first."
 msgstr "व्यवसाय में कम से कम एक मालिक चाहिए। पहले किसी और को मालिक बनाएँ।"
 
-#: apps/businesses/services.py:328
+#: apps/businesses/services.py:330
 #, python-format
 msgid ""
 "This business already has %(count)s active people. The limit can't be lower."
@@ -1180,36 +1285,36 @@ msgstr "स्टॉक में रखे जाने वाले आइट�
 msgid "Invite the people who work with you"
 msgstr "अपने साथ काम करने वालों को न्योता दें"
 
-#: apps/businesses/views.py:157
+#: apps/businesses/views.py:158
 #, python-format
 msgid "You have joined %(business)s."
 msgstr "आप %(business)s में जुड़ गए।"
 
-#: apps/businesses/views.py:242
+#: apps/businesses/views.py:244
 msgid "Enter at least one item, or skip this step."
 msgstr "कम से कम एक आइटम लिखें, या यह चरण छोड़ दें."
 
-#: apps/businesses/views.py:379
+#: apps/businesses/views.py:381
 #, python-format
 msgid "%(name)s is now %(role)s."
 msgstr "%(name)s अब %(role)s हैं।"
 
-#: apps/businesses/views.py:396
+#: apps/businesses/views.py:398
 #, python-format
 msgid "%(name)s can't open this business any more."
 msgstr "%(name)s अब यह व्यवसाय नहीं खोल सकते।"
 
-#: apps/businesses/views.py:411
+#: apps/businesses/views.py:413
 #, python-format
 msgid "%(name)s can open this business again."
 msgstr "%(name)s फिर से यह व्यवसाय खोल सकते हैं।"
 
-#: apps/businesses/views.py:430
+#: apps/businesses/views.py:432
 #, python-format
 msgid "The invite for %(name)s was cancelled. Its link no longer works."
 msgstr "%(name)s का न्योता रद्द हो गया। उसकी लिंक अब नहीं चलती।"
 
-#: apps/businesses/views.py:450
+#: apps/businesses/views.py:452
 #, python-format
 msgid ""
 "Hello %(name)s, open this link to choose a new password for %(product)s. It "
@@ -1218,51 +1323,76 @@ msgstr ""
 "नमस्ते %(name)s, %(product)s के लिए नया पासवर्ड चुनने को यह लिंक खोलें। यह एक"
 " ही बार, 3 दिन के अंदर चलती है: %(url)s"
 
-#: apps/businesses/views.py:474
+#: apps/businesses/views.py:476
 msgid "The business details are saved."
 msgstr "व्यवसाय की जानकारी सहेज ली गई।"
 
-#: apps/core/forms.py:45
+#: apps/businesses/views.py:499
+msgid "The purchase order settings are saved."
+msgstr "खरीद ऑर्डर की सेटिंग सेव हो गई."
+
+#: apps/core/forms.py:46
+msgid "Enter a number, like 12 or 12.5"
+msgstr "संख्या लिखें, जैसे 12 या 12.5"
+
+#: apps/core/forms.py:47 apps/inventory/forms.py:410
+msgid "Enter 0 or more"
+msgstr "0 या उससे ज़्यादा लिखें"
+
+#: apps/core/forms.py:48 apps/core/forms.py:54 apps/core/forms.py:55
+#: apps/inventory/stock.py:388
+msgid "This number is too big"
+msgstr "यह अंक बहुत बड़ा है"
+
+#: apps/core/forms.py:50
+msgid "Use at most 2 digits after the point, for paise"
+msgstr "पैसे के लिए दशमलव के बाद ज़्यादा से ज़्यादा 2 अंक लिखें"
+
+#: apps/core/forms.py:52 apps/inventory/stock.py:386
+msgid "Use at most 3 digits after the point"
+msgstr "दशमलव के बाद ज़्यादा से ज़्यादा 3 अंक लिखें"
+
+#: apps/core/forms.py:76
 msgid "Supplier"
 msgstr "सप्लायर"
 
-#: apps/core/forms.py:48
+#: apps/core/forms.py:79
 msgid "Enter the supplier's name"
 msgstr "सप्लायर का नाम लिखें"
 
-#: apps/core/forms.py:52
+#: apps/core/forms.py:83
 msgid "In bags. You can use decimals, like 12.5"
 msgstr "बैग में. दशमलव भी चलेगा, जैसे 12.5"
 
-#: apps/core/forms.py:58 apps/inventory/forms.py:410
+#: apps/core/forms.py:89 apps/inventory/forms.py:409
 msgid "Enter the quantity"
 msgstr "मात्रा लिखें"
 
-#: apps/core/forms.py:59
+#: apps/core/forms.py:90
 msgid "Quantity must be a number, like 12 or 12.5"
 msgstr "मात्रा अंकों में लिखें, जैसे 12 या 12.5"
 
-#: apps/core/forms.py:60
+#: apps/core/forms.py:91
 msgid "Quantity must be more than 0"
 msgstr "मात्रा 0 से ज़्यादा होनी चाहिए"
 
-#: apps/core/forms.py:64
+#: apps/core/forms.py:95
 msgid "Rate per bag"
 msgstr "एक बैग का रेट"
 
-#: apps/core/forms.py:70
+#: apps/core/forms.py:101
 msgid "Enter the rate"
 msgstr "रेट लिखें"
 
-#: apps/core/forms.py:71
+#: apps/core/forms.py:102
 msgid "Rate must be an amount in rupees, like 395 or 395.50"
 msgstr "रेट रुपये में लिखें, जैसे 395 या 395.50"
 
-#: apps/core/forms.py:75
+#: apps/core/forms.py:106
 msgid "Note for the supplier"
 msgstr "सप्लायर के लिए नोट"
 
-#: apps/core/forms.py:80
+#: apps/core/forms.py:111
 msgid "Share the order on WhatsApp after saving"
 msgstr "सेव करने के बाद ऑर्डर WhatsApp पर भेजें"
 
@@ -1534,11 +1664,27 @@ msgstr "लद्दाख"
 msgid "Other Territory"
 msgstr "अन्य क्षेत्र"
 
-#: apps/inventory/catalogue.py:78 apps/inventory/forms.py:27
+#: apps/gst/tax.py:39
+msgid "CGST + SGST"
+msgstr "CGST + SGST"
+
+#: apps/gst/tax.py:40
+msgid "CGST + UTGST"
+msgstr "CGST + UTGST"
+
+#: apps/gst/tax.py:41
+msgid "IGST"
+msgstr "IGST"
+
+#: apps/gst/tax.py:42
+msgid "No GST"
+msgstr "GST नहीं"
+
+#: apps/inventory/catalogue.py:78 apps/inventory/forms.py:29
 msgid "Enter a name for the unit"
 msgstr "इकाई का नाम लिखें"
 
-#: apps/inventory/catalogue.py:86 apps/inventory/models.py:98
+#: apps/inventory/catalogue.py:86 apps/inventory/models.py:107
 msgid "A unit with this name already exists."
 msgstr "इस नाम की इकाई पहले से है।"
 
@@ -1546,20 +1692,20 @@ msgstr "इस नाम की इकाई पहले से है।"
 msgid "Standard units can't be changed. You can archive them."
 msgstr "सामान्य इकाइयाँ बदली नहीं जा सकतीं। आप उन्हें आर्काइव कर सकते हैं।"
 
-#: apps/inventory/catalogue.py:126 apps/inventory/forms.py:150
+#: apps/inventory/catalogue.py:126 apps/inventory/forms.py:149
 msgid "Tick at least one unit"
 msgstr "कम से कम एक इकाई पर टिक करें"
 
-#: apps/inventory/catalogue.py:143 apps/inventory/forms.py:49
+#: apps/inventory/catalogue.py:143 apps/inventory/forms.py:51
 msgid "Enter a name for the category"
 msgstr "कैटेगरी का नाम लिखें"
 
-#: apps/inventory/catalogue.py:148 apps/inventory/models.py:144
+#: apps/inventory/catalogue.py:148 apps/inventory/models.py:153
 msgid "A category with this name already exists."
 msgstr "इस नाम की कैटेगरी पहले से है।"
 
-#: apps/inventory/catalogue.py:151 apps/inventory/forms.py:57
-#: apps/inventory/forms.py:198 apps/inventory/items.py:69
+#: apps/inventory/catalogue.py:151 apps/inventory/forms.py:59
+#: apps/inventory/forms.py:197 apps/inventory/items.py:69
 msgid "Choose a category from the list"
 msgstr "सूची से कैटेगरी चुनें"
 
@@ -1587,15 +1733,15 @@ msgstr ""
 msgid "Restore %(parent)s first."
 msgstr "पहले %(parent)s वापस लाएँ।"
 
-#: apps/inventory/catalogue.py:204 apps/inventory/forms.py:79
+#: apps/inventory/catalogue.py:204 apps/inventory/forms.py:81
 msgid "Enter a name for the location"
 msgstr "जगह का नाम लिखें"
 
-#: apps/inventory/catalogue.py:209 apps/inventory/models.py:52
+#: apps/inventory/catalogue.py:209 apps/inventory/models.py:56
 msgid "A location with this name already exists."
 msgstr "इस नाम की जगह पहले से है।"
 
-#: apps/inventory/catalogue.py:232 templates/inventory/location_form.html:20
+#: apps/inventory/catalogue.py:232 templates/inventory/location_form.html:21
 msgid "The main location can't be archived."
 msgstr "मुख्य जगह आर्काइव नहीं हो सकती।"
 
@@ -1696,7 +1842,7 @@ msgid "Low"
 msgstr "कम"
 
 #: apps/inventory/export.py:118 apps/inventory/importing.py:649
-#: apps/inventory/models.py:361 templates/core/styleguide.html:118
+#: apps/inventory/models.py:370 templates/core/styleguide.html:118
 #: templates/core/styleguide.html:226 templates/inventory/import_preview.html:4
 #: templates/inventory/import_start.html:4
 #: templates/inventory/item_detail.html:4 templates/inventory/item_form.html:4
@@ -1705,62 +1851,74 @@ msgstr "कम"
 msgid "Items"
 msgstr "आइटम"
 
-#: apps/inventory/forms.py:23
+#: apps/inventory/forms.py:25
 msgid "Unit name"
 msgstr "इकाई का नाम"
 
-#: apps/inventory/forms.py:26
+#: apps/inventory/forms.py:28
 msgid "For example: Tin, Carton, Sheet."
 msgstr "जैसे: डिब्बा, कार्टन, शीट।"
 
-#: apps/inventory/forms.py:34 apps/inventory/models.py:77
+#: apps/inventory/forms.py:36 apps/inventory/models.py:86
 msgid "Shown after quantities, like “10 tin”. Leave empty to use the name."
 msgstr ""
 "मात्रा के बाद दिखता है, जैसे “10 डिब्बे”। खाली छोड़ें तो नाम इस्तेमाल होगा।"
 
-#: apps/inventory/forms.py:37
+#: apps/inventory/forms.py:39
 msgid "Allow part quantities, like 2.5"
 msgstr "आधी-अधूरी मात्रा चले, जैसे 2.5"
 
-#: apps/inventory/forms.py:39
+#: apps/inventory/forms.py:41
 msgid "Tick for things weighed or measured. Leave empty for things counted."
 msgstr ""
 "तौलकर या नापकर बिकने वाली चीज़ों के लिए टिक करें। गिनकर बिकने वाली चीज़ों के "
 "लिए खाली छोड़ें।"
 
-#: apps/inventory/forms.py:45
+#: apps/inventory/forms.py:47
 msgid "Category name"
 msgstr "कैटेगरी का नाम"
 
-#: apps/inventory/forms.py:48
+#: apps/inventory/forms.py:50
 msgid "For example: Pipes, Cement, Electrical."
 msgstr "जैसे: पाइप, सीमेंट, इलेक्ट्रिकल।"
 
-#: apps/inventory/forms.py:52
+#: apps/inventory/forms.py:54
 msgid "Inside another category"
 msgstr "किसी और कैटेगरी के अंदर"
 
-#: apps/inventory/forms.py:55
+#: apps/inventory/forms.py:57
 msgid "No, at the top"
 msgstr "नहीं, सबसे ऊपर"
 
-#: apps/inventory/forms.py:75
+#: apps/inventory/forms.py:77
 msgid "Location name"
 msgstr "जगह का नाम"
 
-#: apps/inventory/forms.py:78
+#: apps/inventory/forms.py:80
 msgid "For example: Shop, Godown, Branch on MG Road."
 msgstr "जैसे: दुकान, गोदाम, एम.जी. रोड ब्रांच।"
 
-#: apps/inventory/forms.py:85
+#: apps/inventory/forms.py:87
 msgid "Goes on purchase orders delivered here."
 msgstr "यहाँ पहुँचने वाले खरीद ऑर्डर पर छपता है।"
 
-#: apps/inventory/forms.py:91
+#: apps/inventory/forms.py:94
+msgid ""
+"Only if it's in a different state from the business. It decides which GST "
+"applies."
+msgstr ""
+"सिर्फ़ अगर यह बिज़नेस से अलग राज्य में है. कौन-सा GST लगेगा, यह इससे तय होता "
+"है."
+
+#: apps/inventory/forms.py:99
+msgid "Same as the business"
+msgstr "बिज़नेस जैसा ही"
+
+#: apps/inventory/forms.py:104
 msgid "Allow stock to go below zero"
 msgstr "स्टॉक को शून्य से कम होने दें"
 
-#: apps/inventory/forms.py:94
+#: apps/inventory/forms.py:107
 msgid ""
 "Leave this off unless you sell before you record stock coming in. When it's "
 "off, nobody can record more going out than the app shows in stock."
@@ -1768,90 +1926,69 @@ msgstr ""
 "स्टॉक जमा दर्ज करने से पहले बेचते हों तभी इसे चालू करें। बंद होने पर कोई भी, "
 "ऐप में दिख रहे स्टॉक से ज़्यादा बाहर दर्ज नहीं कर सकता।"
 
-#: apps/inventory/forms.py:105
-msgid "Enter a number, like 12 or 12.5"
-msgstr "संख्या लिखें, जैसे 12 या 12.5"
-
-#: apps/inventory/forms.py:106 apps/inventory/forms.py:411
-msgid "Enter 0 or more"
-msgstr "0 या उससे ज़्यादा लिखें"
-
-#: apps/inventory/forms.py:108
-msgid "Use at most 2 digits after the point, for paise"
-msgstr "पैसे के लिए दशमलव के बाद ज़्यादा से ज़्यादा 2 अंक लिखें"
-
-#: apps/inventory/forms.py:110 apps/inventory/stock.py:386
-msgid "Use at most 3 digits after the point"
-msgstr "दशमलव के बाद ज़्यादा से ज़्यादा 3 अंक लिखें"
-
-#: apps/inventory/forms.py:112 apps/inventory/forms.py:113
-#: apps/inventory/stock.py:388
-msgid "This number is too big"
-msgstr "यह अंक बहुत बड़ा है"
-
-#: apps/inventory/forms.py:145
+#: apps/inventory/forms.py:144
 msgid "Units you use"
 msgstr "आपकी इकाइयाँ"
 
-#: apps/inventory/forms.py:146
+#: apps/inventory/forms.py:145
 msgid "Only these are offered when you add an item. You can change them later."
 msgstr "आइटम जोड़ते समय सिर्फ़ यही दिखेंगी. आप इन्हें बाद में बदल सकते हैं."
 
-#: apps/inventory/forms.py:170
+#: apps/inventory/forms.py:169
 msgid "As you say it at the counter, like “PVC pipe 1 inch”."
 msgstr "जैसे आप काउंटर पर बोलते हैं, जैसे “PVC पाइप 1 इंच”।"
 
-#: apps/inventory/forms.py:171 apps/inventory/forms.py:621
+#: apps/inventory/forms.py:170 apps/inventory/forms.py:620
 #: apps/inventory/items.py:57
 msgid "Enter the item's name"
 msgstr "आइटम का नाम लिखें"
 
-#: apps/inventory/forms.py:178
+#: apps/inventory/forms.py:177
 msgid "Search finds the item by either name."
 msgstr "खोज में आइटम दोनों में से किसी भी नाम से मिल जाता है।"
 
-#: apps/inventory/forms.py:184 apps/inventory/forms.py:187
+#: apps/inventory/forms.py:183 apps/inventory/forms.py:186
 #: apps/inventory/items.py:64
 msgid "Choose a unit"
 msgstr "इकाई चुनें"
 
-#: apps/inventory/forms.py:188 apps/inventory/forms.py:629
+#: apps/inventory/forms.py:187 apps/inventory/forms.py:628
 msgid "Choose a unit from the list"
 msgstr "सूची से इकाई चुनें"
 
-#: apps/inventory/forms.py:196 templates/inventory/item_detail.html:60
+#: apps/inventory/forms.py:195 templates/inventory/item_detail.html:60
 msgid "No category"
 msgstr "कोई कैटेगरी नहीं"
 
-#: apps/inventory/forms.py:205 apps/inventory/importing.py:70
-#: apps/inventory/models.py:170
+#: apps/inventory/forms.py:204 apps/inventory/importing.py:70
+#: apps/inventory/models.py:179
 msgid "Leave empty and we'll make one, like ITEM-0012."
 msgstr "खाली छोड़ें तो हम बना देंगे, जैसे ITEM-0012."
 
-#: apps/inventory/forms.py:208
+#: apps/inventory/forms.py:207
 msgid "Usual purchase price (₹)"
 msgstr "सामान्य खरीद कीमत (₹)"
 
-#: apps/inventory/forms.py:214 apps/inventory/models.py:198
+#: apps/inventory/forms.py:213 apps/inventory/models.py:207
 msgid "Per unit, before GST. Used to fill in new purchase orders."
 msgstr "एक इकाई का, GST के बिना। नए खरीद ऑर्डर में अपने-आप भरेगा।"
 
-#: apps/inventory/forms.py:219
+#: apps/inventory/forms.py:218
 msgid ""
 "When stock falls to this or below, the item shows as Low. Leave empty for "
 "never."
 msgstr ""
 "स्टॉक इतना या इससे कम होने पर आइटम कम दिखेगा। कभी नहीं के लिए खाली छोड़ें।"
 
-#: apps/inventory/forms.py:222 apps/inventory/models.py:214
+#: apps/inventory/forms.py:221 apps/inventory/models.py:223
 msgid "How much you usually order when it runs low."
 msgstr "कम होने पर आप आम तौर पर कितना मँगाते हैं।"
 
-#: apps/inventory/forms.py:231
+#: apps/inventory/forms.py:230
 msgid "4, 6 or 8 digits, from your supplier's bill."
 msgstr "4, 6 या 8 अंक, सप्लायर के बिल से।"
 
-#: apps/inventory/forms.py:237 templates/inventory/item_detail.html:61
+#: apps/inventory/forms.py:236 templates/inventory/item_detail.html:61
 #: templates/inventory/item_detail.html:62
 #: templates/inventory/item_detail.html:64
 #: templates/inventory/item_detail.html:68
@@ -1859,236 +1996,236 @@ msgstr "4, 6 या 8 अंक, सप्लायर के बिल से�
 msgid "Not set"
 msgstr "तय नहीं"
 
-#: apps/inventory/forms.py:239
+#: apps/inventory/forms.py:238
 msgid "The rate on your supplier's bill. Purchase orders use it."
 msgstr "सप्लायर के बिल पर लिखी दर। खरीद ऑर्डर में इस्तेमाल होती है।"
 
-#: apps/inventory/forms.py:240
+#: apps/inventory/forms.py:239
 msgid "Choose a GST rate from the list"
 msgstr "सूची से GST दर चुनें"
 
-#: apps/inventory/forms.py:292 apps/inventory/forms.py:631
+#: apps/inventory/forms.py:291 apps/inventory/forms.py:630
 #: apps/inventory/importing.py:89
 msgid "In stock now"
 msgstr "अभी स्टॉक में"
 
-#: apps/inventory/forms.py:293
+#: apps/inventory/forms.py:292
 msgid "How many you have today. Saved as opening stock. Leave empty if none."
 msgstr ""
 "आज आपके पास कितना है। शुरुआती स्टॉक के रूप में सेव होगा। न हो तो खाली छोड़ें।"
 
-#: apps/inventory/forms.py:307
+#: apps/inventory/forms.py:306
 msgid "All items"
 msgstr "सभी आइटम"
 
-#: apps/inventory/forms.py:308
+#: apps/inventory/forms.py:307
 msgid "Low or out of stock"
 msgstr "कम स्टॉक या स्टॉक खत्म"
 
-#: apps/inventory/forms.py:309
+#: apps/inventory/forms.py:308
 msgid "Out of stock only"
 msgstr "सिर्फ़ स्टॉक खत्म"
 
-#: apps/inventory/forms.py:311
+#: apps/inventory/forms.py:310
 msgid "Items in use"
 msgstr "इस्तेमाल में आइटम"
 
-#: apps/inventory/forms.py:311 apps/inventory/item_views.py:106
+#: apps/inventory/forms.py:310 apps/inventory/item_views.py:106
 msgid "Archived items"
 msgstr "आर्काइव किए गए आइटम"
 
-#: apps/inventory/forms.py:314 templates/core/styleguide.html:75
+#: apps/inventory/forms.py:313 templates/core/styleguide.html:75
 #: templates/inventory/item_list.html:25 templates/inventory/pick_item.html:15
 msgid "Search"
 msgstr "खोजें"
 
-#: apps/inventory/forms.py:325
+#: apps/inventory/forms.py:324
 msgid "Name, Gujarati or Hindi name, or code"
 msgstr "नाम, गुजराती या हिंदी नाम, या कोड"
 
-#: apps/inventory/forms.py:332
+#: apps/inventory/forms.py:331
 msgid "All categories"
 msgstr "सभी कैटेगरी"
 
-#: apps/inventory/forms.py:346
+#: apps/inventory/forms.py:345
 msgid "All locations"
 msgstr "सभी जगहें"
 
-#: apps/inventory/forms.py:350
+#: apps/inventory/forms.py:349
 msgid "Sort by"
 msgstr "क्रम"
 
-#: apps/inventory/forms.py:355 templates/businesses/activity.html:17
+#: apps/inventory/forms.py:354 templates/businesses/activity.html:17
 #: templates/components/field.html:36
 msgid "Show"
 msgstr "दिखाएँ"
 
-#: apps/inventory/forms.py:375
+#: apps/inventory/forms.py:374
 msgid "Name, or best match when searching"
 msgstr "नाम, खोजते समय सबसे मिलता-जुलता"
 
-#: apps/inventory/forms.py:377
+#: apps/inventory/forms.py:376
 msgid "Least in stock first"
 msgstr "सबसे कम स्टॉक पहले"
 
-#: apps/inventory/forms.py:379
+#: apps/inventory/forms.py:378
 msgid "Highest stock value first"
 msgstr "सबसे ज़्यादा स्टॉक मूल्य पहले"
 
-#: apps/inventory/forms.py:380
+#: apps/inventory/forms.py:379
 msgid "Newest first"
 msgstr "नए पहले"
 
-#: apps/inventory/forms.py:411
+#: apps/inventory/forms.py:410
 msgid "Enter more than 0"
 msgstr "0 से ज़्यादा लिखें"
 
-#: apps/inventory/forms.py:426 apps/inventory/importing.py:113
+#: apps/inventory/forms.py:425 apps/inventory/importing.py:113
 msgid "Note"
 msgstr "नोट"
 
-#: apps/inventory/forms.py:443
+#: apps/inventory/forms.py:442
 msgid "Choose a location"
 msgstr "जगह चुनें"
 
-#: apps/inventory/forms.py:444
+#: apps/inventory/forms.py:443
 msgid "Choose a location from the list"
 msgstr "सूची से जगह चुनें"
 
-#: apps/inventory/forms.py:485
+#: apps/inventory/forms.py:484
 msgid "Where it went"
 msgstr "कहाँ रखा"
 
-#: apps/inventory/forms.py:487 apps/inventory/importing.py:110
+#: apps/inventory/forms.py:486 apps/inventory/importing.py:110
 msgid "Cost per unit"
 msgstr "प्रति इकाई लागत"
 
-#: apps/inventory/forms.py:493
+#: apps/inventory/forms.py:492
 msgid ""
 "Before GST. Leave empty if you don't know: the average cost stays as it is."
 msgstr "GST से पहले। पता न हो तो खाली छोड़ें: औसत लागत वैसी ही रहेगी।"
 
-#: apps/inventory/forms.py:496
+#: apps/inventory/forms.py:495
 msgid "Where it came from, a bill number, anything useful."
 msgstr "कहाँ से आया, बिल नंबर, कुछ भी काम का।"
 
-#: apps/inventory/forms.py:500 apps/inventory/forms.py:518
-#: apps/inventory/forms.py:560
+#: apps/inventory/forms.py:499 apps/inventory/forms.py:517
+#: apps/inventory/forms.py:559
 #, python-format
 msgid "Quantity in %(unit)s"
 msgstr "मात्रा (%(unit)s)"
 
-#: apps/inventory/forms.py:501
+#: apps/inventory/forms.py:500
 #, python-format
 msgid "Cost per %(unit)s"
 msgstr "प्रति %(unit)s लागत"
 
-#: apps/inventory/forms.py:508
+#: apps/inventory/forms.py:507
 msgid "Taken from"
 msgstr "कहाँ से लिया"
 
-#: apps/inventory/forms.py:510
+#: apps/inventory/forms.py:509
 msgid "Why did it go out?"
 msgstr "बाहर क्यों गया?"
 
-#: apps/inventory/forms.py:512 apps/inventory/stock.py:151
+#: apps/inventory/forms.py:511 apps/inventory/stock.py:151
 msgid "Choose why the stock went out"
 msgstr "स्टॉक क्यों बाहर गया, चुनें"
 
-#: apps/inventory/forms.py:514
+#: apps/inventory/forms.py:513
 msgid "Who took it, which job, a bill number: anything useful."
 msgstr "कौन ले गया, कौन सा काम, बिल नंबर: कुछ भी काम का।"
 
-#: apps/inventory/forms.py:521
+#: apps/inventory/forms.py:520
 msgid "Used in work"
 msgstr "काम में इस्तेमाल हुआ"
 
-#: apps/inventory/forms.py:522 apps/inventory/models.py:289
+#: apps/inventory/forms.py:521 apps/inventory/models.py:298
 msgid "Sold"
 msgstr "बिका"
 
-#: apps/inventory/forms.py:523 apps/inventory/models.py:290
+#: apps/inventory/forms.py:522 apps/inventory/models.py:299
 msgid "Damaged or wasted"
 msgstr "खराब या बर्बाद"
 
-#: apps/inventory/forms.py:524
+#: apps/inventory/forms.py:523
 msgid "Returned to the supplier"
 msgstr "सप्लायर को वापस किया"
 
-#: apps/inventory/forms.py:525
+#: apps/inventory/forms.py:524
 msgid "Other (say why in the note)"
 msgstr "अन्य (कारण नोट में लिखें)"
 
-#: apps/inventory/forms.py:533 templates/inventory/stock_count.html:9
+#: apps/inventory/forms.py:532 templates/inventory/stock_count.html:9
 msgid "Location counted"
 msgstr "गिनती की जगह"
 
-#: apps/inventory/forms.py:534
+#: apps/inventory/forms.py:533
 msgid "Counted quantity"
 msgstr "गिनी गई मात्रा"
 
-#: apps/inventory/forms.py:537
+#: apps/inventory/forms.py:536
 msgid "Reason"
 msgstr "कारण"
 
-#: apps/inventory/forms.py:537
+#: apps/inventory/forms.py:536
 msgid "For example: found 2 broken, or a sale wasn't recorded."
 msgstr "जैसे: 2 टूटे मिले, या बिक्री दर्ज नहीं हुई थी।"
 
-#: apps/inventory/forms.py:542
+#: apps/inventory/forms.py:541
 #, python-format
 msgid "How many %(unit)s did you count?"
 msgstr "आपने कितने %(unit)s गिने?"
 
-#: apps/inventory/forms.py:554
+#: apps/inventory/forms.py:553
 msgid "Move from"
 msgstr "कहाँ से"
 
-#: apps/inventory/forms.py:555
+#: apps/inventory/forms.py:554
 msgid "Move to"
 msgstr "कहाँ"
 
-#: apps/inventory/forms.py:570 apps/inventory/stock.py:185
+#: apps/inventory/forms.py:569 apps/inventory/stock.py:185
 msgid "Choose a different location to move it to"
 msgstr "ले जाने के लिए दूसरी जगह चुनें"
 
-#: apps/inventory/forms.py:575
+#: apps/inventory/forms.py:574
 msgid "Why undo it?"
 msgstr "रद्द क्यों कर रहे हैं?"
 
-#: apps/inventory/forms.py:575
+#: apps/inventory/forms.py:574
 msgid "For example: typed 100 instead of 10."
 msgstr "जैसे: 10 की जगह 100 लिख दिया।"
 
-#: apps/inventory/forms.py:583
+#: apps/inventory/forms.py:582
 msgid "What are you adding?"
 msgstr "आप क्या जोड़ रहे हैं?"
 
-#: apps/inventory/forms.py:585
+#: apps/inventory/forms.py:584
 msgid "Choose what the file has in it"
 msgstr "फ़ाइल में क्या है, चुनें"
 
-#: apps/inventory/forms.py:588
+#: apps/inventory/forms.py:587
 msgid "File"
 msgstr "फ़ाइल"
 
-#: apps/inventory/forms.py:589
+#: apps/inventory/forms.py:588
 msgid "Excel (.xlsx) or CSV, up to 5 MB and 2,000 rows."
 msgstr "Excel (.xlsx) या CSV, 5 MB और 2,000 लाइनों तक."
 
-#: apps/inventory/forms.py:592
+#: apps/inventory/forms.py:591
 msgid "Choose the file to upload"
 msgstr "अपलोड करने के लिए फ़ाइल चुनें"
 
-#: apps/inventory/forms.py:593 apps/inventory/importing.py:472
+#: apps/inventory/forms.py:592 apps/inventory/importing.py:472
 msgid "The file is empty."
 msgstr "फ़ाइल खाली है."
 
-#: apps/inventory/forms.py:599
+#: apps/inventory/forms.py:598
 msgid "New items (with how many are in stock, if you like)"
 msgstr "नए आइटम (चाहें तो, स्टॉक में कितने हैं उसके साथ)"
 
-#: apps/inventory/forms.py:602
+#: apps/inventory/forms.py:601
 msgid "Opening stock for items already in the list"
 msgstr "सूची में पहले से मौजूद आइटम का शुरुआती स्टॉक"
 
@@ -2304,8 +2441,8 @@ msgstr "फ़ाइल में कॉलम के नाम हैं पर
 msgid "Not added: %(reason)s"
 msgstr "नहीं जुड़ा: %(reason)s"
 
-#: apps/inventory/importing.py:649 apps/inventory/models.py:285
-#: apps/inventory/models.py:362
+#: apps/inventory/importing.py:649 apps/inventory/models.py:294
+#: apps/inventory/models.py:371
 msgid "Opening stock"
 msgstr "शुरुआती स्टॉक"
 
@@ -2368,7 +2505,7 @@ msgstr "%(name)s फिर से आइटम की सूची में ह
 msgid "This unit is archived. Choose another one."
 msgstr "यह इकाई आर्काइव है। दूसरी चुनें।"
 
-#: apps/inventory/items.py:77 apps/inventory/models.py:233
+#: apps/inventory/items.py:77 apps/inventory/models.py:242
 msgid "An item with this name already exists."
 msgstr "इस नाम का आइटम पहले से है।"
 
@@ -2377,7 +2514,7 @@ msgid "An archived item has this name. Restore it, or choose another name."
 msgstr ""
 "आर्काइव किए गए एक आइटम का यही नाम है। उसे वापस लाएँ, या दूसरा नाम चुनें।"
 
-#: apps/inventory/items.py:83 apps/inventory/models.py:227
+#: apps/inventory/items.py:83 apps/inventory/models.py:236
 msgid "Another item already has this code."
 msgstr "यह कोड किसी और आइटम का है।"
 
@@ -2400,125 +2537,125 @@ msgstr "%(unit)s पूरे अंकों में गिने जात�
 msgid "Main"
 msgstr "मुख्य"
 
-#: apps/inventory/models.py:72
+#: apps/inventory/models.py:81
 msgid "unit name"
 msgstr "इकाई का नाम"
 
-#: apps/inventory/models.py:74
+#: apps/inventory/models.py:83
 msgid "short name"
 msgstr "छोटा नाम"
 
-#: apps/inventory/models.py:80
+#: apps/inventory/models.py:89
 msgid "allow part quantities"
 msgstr "आधी-अधूरी मात्रा चले"
 
-#: apps/inventory/models.py:82
+#: apps/inventory/models.py:91
 msgid "Yes for things weighed or measured, like 2.5 kg. No for things counted."
 msgstr ""
 "तौलकर या नापकर बिकने वाली चीज़ों के लिए हाँ, जैसे 2.5 kg. गिनकर बिकने वाली "
 "चीज़ों के लिए नहीं।"
 
-#: apps/inventory/models.py:126
+#: apps/inventory/models.py:135
 msgid "category name"
 msgstr "कैटेगरी का नाम"
 
-#: apps/inventory/models.py:133
+#: apps/inventory/models.py:142
 msgid "inside"
 msgstr "किसके अंदर"
 
-#: apps/inventory/models.py:138
+#: apps/inventory/models.py:147
 msgid "categories"
 msgstr "कैटेगरी"
 
-#: apps/inventory/models.py:160
+#: apps/inventory/models.py:169
 msgid "item name"
 msgstr "आइटम का नाम"
 
-#: apps/inventory/models.py:162
+#: apps/inventory/models.py:171
 msgid "name in Gujarati or Hindi"
 msgstr "गुजराती या हिंदी में नाम"
 
-#: apps/inventory/models.py:165
+#: apps/inventory/models.py:174
 msgid "Optional. Search finds the item by either name."
 msgstr "चाहें तो। खोज में दोनों में से किसी भी नाम से आइटम मिलेगा।"
 
-#: apps/inventory/models.py:168
+#: apps/inventory/models.py:177
 msgid "item code"
 msgstr "आइटम कोड"
 
-#: apps/inventory/models.py:178
+#: apps/inventory/models.py:187
 msgid "category"
 msgstr "कैटेगरी"
 
-#: apps/inventory/models.py:181
+#: apps/inventory/models.py:190
 msgid "unit"
 msgstr "इकाई"
 
-#: apps/inventory/models.py:193
+#: apps/inventory/models.py:202
 msgid "usual purchase price"
 msgstr "सामान्य खरीद भाव"
 
-#: apps/inventory/models.py:203
+#: apps/inventory/models.py:212
 msgid "reorder level"
 msgstr "दोबारा ऑर्डर का स्तर"
 
-#: apps/inventory/models.py:207
+#: apps/inventory/models.py:216
 msgid ""
 "When stock falls to this or below, the item shows as low. 0 means never."
 msgstr ""
 "स्टॉक इतना या इससे कम होने पर आइटम ‘कम स्टॉक’ दिखाएगा। 0 का मतलब कभी नहीं।"
 
-#: apps/inventory/models.py:210
+#: apps/inventory/models.py:219
 msgid "usual order quantity"
 msgstr "सामान्य ऑर्डर मात्रा"
 
-#: apps/inventory/models.py:216
+#: apps/inventory/models.py:225
 msgid "notes"
 msgstr "नोट"
 
-#: apps/inventory/models.py:286
+#: apps/inventory/models.py:295
 msgid "Goods received"
 msgstr "माल मिला"
 
-#: apps/inventory/models.py:287 apps/inventory/stock_views.py:131
+#: apps/inventory/models.py:296 apps/inventory/stock_views.py:131
 #: apps/inventory/stock_views.py:157 templates/core/home.html:32
 #: templates/inventory/item_detail.html:36
 msgid "Stock in"
 msgstr "स्टॉक जमा"
 
-#: apps/inventory/models.py:288
+#: apps/inventory/models.py:297
 msgid "Used"
 msgstr "इस्तेमाल हुआ"
 
-#: apps/inventory/models.py:291
+#: apps/inventory/models.py:300
 msgid "Returned to supplier"
 msgstr "सप्लायर को लौटाया"
 
-#: apps/inventory/models.py:292
+#: apps/inventory/models.py:301
 msgid "Stock out (other)"
 msgstr "स्टॉक बाहर (अन्य)"
 
-#: apps/inventory/models.py:293
+#: apps/inventory/models.py:302
 msgid "Count corrected"
 msgstr "गिनती सुधारी"
 
-#: apps/inventory/models.py:294
+#: apps/inventory/models.py:303
 msgid "Moved in"
 msgstr "यहाँ लाया गया"
 
-#: apps/inventory/models.py:295
+#: apps/inventory/models.py:304
 msgid "Moved out"
 msgstr "यहाँ से ले जाया गया"
 
-#: apps/inventory/models.py:296 templates/inventory/ledger_rows.html:12
+#: apps/inventory/models.py:305 templates/inventory/ledger_rows.html:12
 msgid "Undone"
 msgstr "रद्द किया"
 
-#: apps/inventory/models.py:365
+#: apps/inventory/models.py:374
 msgid "Waiting for you to check"
 msgstr "आपके जाँचने का इंतज़ार"
 
-#: apps/inventory/models.py:366
+#: apps/inventory/models.py:375
 msgid "Added"
 msgstr "जोड़ा गया"
 
@@ -3515,6 +3652,10 @@ msgstr "कैटेगरी"
 msgid "Save stock rule"
 msgstr "स्टॉक का नियम सेव करें"
 
+#: templates/businesses/settings.html:53
+msgid "Save purchase order settings"
+msgstr "खरीद ऑर्डर की सेटिंग सेव करें"
+
 #: templates/businesses/setup.html:4
 #, python-format
 msgid "Step %(number)s of %(total)s"
@@ -4365,19 +4506,19 @@ msgstr "%(left)s %(unit)s बचे"
 msgid "New location"
 msgstr "नई जगह"
 
-#: templates/inventory/location_form.html:13
+#: templates/inventory/location_form.html:14
 msgid "Save location"
 msgstr "जगह सेव करें"
 
-#: templates/inventory/location_form.html:13
+#: templates/inventory/location_form.html:14
 msgid "Add location"
 msgstr "जगह जोड़ें"
 
-#: templates/inventory/location_form.html:18
+#: templates/inventory/location_form.html:19
 msgid "Archive this location"
 msgstr "यह जगह आर्काइव करें"
 
-#: templates/inventory/location_form.html:22
+#: templates/inventory/location_form.html:23
 msgid ""
 "Only a location with no stock left can be archived. Its history stays. You "
 "can restore it later."
@@ -4385,7 +4526,7 @@ msgstr ""
 "जिसमें स्टॉक बाकी न हो वही जगह आर्काइव हो सकती है। उसका इतिहास रहता है। बाद "
 "में वापस ला सकते हैं।"
 
-#: templates/inventory/location_form.html:25
+#: templates/inventory/location_form.html:26
 msgid "Archive location"
 msgstr "जगह आर्काइव करें"
 

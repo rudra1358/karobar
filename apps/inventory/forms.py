@@ -11,7 +11,9 @@ from django_scopes import scope
 
 from apps.businesses.idempotency import OnceForm
 from apps.core.forms import NumberField, number_input
+from apps.core.forms import number_errors as _number_errors
 from apps.gst.models import GstRate
+from apps.gst.states import state_choices
 
 from .item_list import Filters
 from .models import Category, ImportJob, Location, MovementKind, Unit
@@ -84,6 +86,19 @@ class LocationForm(forms.Form):
         widget=forms.Textarea(attrs={"class": "textarea", "rows": 3}),
         help_text=_("Goes on purchase orders delivered here."),
     )
+    state = forms.ChoiceField(
+        label=_("State"),
+        required=False,
+        choices=(),
+        widget=forms.Select(attrs={"class": "select"}),
+        help_text=_(
+            "Only if it's in a different state from the business. It decides which GST applies."
+        ),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["state"].choices = [("", _("Same as the business")), *state_choices()]
 
 
 class StockRulesForm(forms.Form):
@@ -98,20 +113,6 @@ class StockRulesForm(forms.Form):
 
 
 # --- Items ------------------------------------------------------------------------------
-
-
-def _number_errors(places: int) -> dict:
-    return {
-        "invalid": _("Enter a number, like 12 or 12.5"),
-        "min_value": _("Enter 0 or more"),
-        "max_decimal_places": (
-            _("Use at most 2 digits after the point, for paise")
-            if places == 2
-            else _("Use at most 3 digits after the point")
-        ),
-        "max_digits": _("This number is too big"),
-        "max_whole_digits": _("This number is too big"),
-    }
 
 
 def _quantity_field(label, help_text, **kwargs) -> NumberField:

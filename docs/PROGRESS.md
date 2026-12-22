@@ -1,8 +1,24 @@
 # Progress
 
-_Last updated: 2026-12-22 (Phase 3 done; Phase 4 planning)_
+_Last updated: 2026-12-22 (Phase 4 in progress: step 1)_
 
 ## Current phase
+
+**Phase 4: Suppliers and purchasing. In progress.** Plan approved by Rudra on 2026-12-22 (D-049: bill photo now, line discounts only, 30-day share links, Undo receipt). One review at the end of the phase; each step is pushed with CI green. Exit (brief Section 16): full PO-lifecycle tests pass; PDFs checked visually in all three languages.
+
+Steps:
+1. ✅ Foundations: GST arithmetic in one module (`apps/gst/tax.py`, D-050), amount in words (`apps/core/amount_words.py`), financial year and number format (`apps/businesses/numbering.py`), purchase order settings on the Settings page (D-051), a location's own state.
+2. Suppliers: list, add, change, archive, detail with dues; preferred supplier on items; supplier import.
+3. Purchase order models and services: drafts, lines, totals, numbers, approval, revisions, cancel, close short.
+4. Purchase order pages: list, phone-first create/edit with live totals, detail and actions.
+5. PDF in English, Gujarati and Hindi, checked as images.
+6. Sharing: Web Share, WhatsApp link with a signed 30-day PDF link, turning links off.
+7. Receiving goods (from an order or walk-in), over-receiving rule, bill photo, Undo receipt, concurrency tests.
+8. Supplier payments and dues.
+9. Reorder from low stock; Home additions; "Create PO" on an item.
+10. Browser tests, learning docs, demo data.
+
+## Phase 3 (done)
 
 **Phase 3: Items and stock. Done: reviewed by Rudra on 2026-12-22.** Plan approved by Rudra on 2026-12-22 (decisions D-037 to D-042). One review at the end of the phase, like Phase 2: each step was pushed with CI green. Decisions D-043 to D-048, made during the build, were confirmed in the review.
 
@@ -77,12 +93,12 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
 - **Demo data:** put a password (10+ characters) in `DEV_SEED_PASSWORD` in `.env`, then `docker compose run --rm web python manage.py seed_dev_data`.
 
 ## Next steps
-1. **Phase 4: suppliers and purchase orders.** Plan first, then wait for Rudra's approval.
+1. **Phase 4 step 2: suppliers.**
 2. Optional Phase 3 exercises in `docs/learning/phase-3-stock.md`, on `exercise/*` branches.
 3. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 
 ## Open questions for Rudra
-None block Phase 3. Most matter before pilots or the first deploy. Question 4 (more than one location) no longer blocks: Phase 3 builds locations either way, hidden until a business adds a second one.
+None block Phase 4. Question 3 (GST registration and composition among pilots) matters for testing purchase orders with them. Most matter before pilots or the first deploy. Question 4 (more than one location) no longer blocks: Phase 3 builds locations either way, hidden until a business adds a second one.
 
 **Product and pilots**
 1. Product name, and a domain to buy (`.in`?). The working name "Karobar" sits in the `PRODUCT_NAME` setting.

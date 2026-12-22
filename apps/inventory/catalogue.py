@@ -211,18 +211,18 @@ def _check_location_name(business, name: str, location=None) -> str:
 
 
 @transaction.atomic
-def create_location(*, business, by, name: str, address: str = ""):
+def create_location(*, business, by, name: str, address: str = "", state: str = ""):
     with scope(business=business):
         name = _check_location_name(business, name)
-        location = Location(name=name, address=address.strip())
+        location = Location(name=name, address=address.strip(), state=state)
         return _save_new(business, by, location, "location.created")
 
 
 @transaction.atomic
-def update_location(*, location: Location, by, name: str, address: str = ""):
+def update_location(*, location: Location, by, name: str, address: str = "", state: str = ""):
     with scope(business=location.business):
         name = _check_location_name(location.business, name, location)
-        fields = {"name": name, "address": address.strip()}
+        fields = {"name": name, "address": address.strip(), "state": state}
         return _save_changes(location, by, fields, "location.updated")
 
 

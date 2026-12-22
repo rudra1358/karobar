@@ -40,6 +40,37 @@ class NumberField(forms.DecimalField):
         return super().to_python(value)
 
 
+def number_errors(places: int) -> dict:
+    """Plain error messages for a NumberField with `places` digits after the point."""
+    return {
+        "invalid": _("Enter a number, like 12 or 12.5"),
+        "min_value": _("Enter 0 or more"),
+        "max_value": _("This number is too big"),
+        "max_decimal_places": (
+            _("Use at most 2 digits after the point, for paise")
+            if places == 2
+            else _("Use at most 3 digits after the point")
+        ),
+        "max_digits": _("This number is too big"),
+        "max_whole_digits": _("This number is too big"),
+    }
+
+
+def money_field(label, *, required=False, help_text="", **kwargs) -> NumberField:
+    """Rupees and paise, 0 or more."""
+    return NumberField(
+        label=label,
+        required=required,
+        help_text=help_text,
+        max_digits=14,
+        decimal_places=2,
+        min_value=Decimal(0),
+        widget=number_input("input--short"),
+        error_messages=number_errors(2),
+        **kwargs,
+    )
+
+
 class StyleguideDemoForm(forms.Form):
     supplier = forms.CharField(
         label=_("Supplier"),

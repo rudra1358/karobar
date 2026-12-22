@@ -36,6 +36,11 @@ from .tenancy import TenantModel
 PIN_CODE = RegexValidator(
     re.compile(r"^[1-9]\d{5}$"), _("A PIN code has 6 digits and doesn't start with 0.")
 )
+# "PO" in PO/2026-27/0001. No "/": it separates the parts of the number.
+DOC_PREFIX = RegexValidator(
+    re.compile(r"^[A-Za-z0-9-]{1,10}$"),
+    _("Use up to 10 letters, digits or dashes, like PO or SG-PO."),
+)
 
 
 class Business(models.Model):
@@ -78,6 +83,23 @@ class Business(models.Model):
     setup_hidden = models.BooleanField(default=False)  # the owner dismissed the checklist
     # Stock rules (Settings). Off by default: stock out can't take more than is there.
     allow_negative_stock = models.BooleanField(_("allow stock below zero"), default=False)
+    # Purchase order rules (Settings, brief 8.9). The approval limit is blank when no
+    # order needs approval; at or above it, an order from someone who can't approve
+    # waits for someone who can.
+    po_prefix = models.CharField(
+        _("purchase order prefix"), max_length=10, default="PO", validators=[DOC_PREFIX]
+    )
+    grn_prefix = models.CharField(
+        _("goods receipt prefix"), max_length=10, default="GRN", validators=[DOC_PREFIX]
+    )
+    po_approval_limit = models.DecimalField(
+        _("approval needed from"), max_digits=14, decimal_places=2, null=True, blank=True
+    )
+    allow_over_receiving = models.BooleanField(
+        _("allow receiving more than ordered"), default=False
+    )
+    round_off_totals = models.BooleanField(_("round totals to the rupee"), default=True)
+    po_terms = models.TextField(_("terms on every purchase order"), max_length=1000, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -99,6 +121,10 @@ class Business(models.Model):
             models.CheckConstraint(
                 condition=Q(financial_year_start_month__gte=1, financial_year_start_month__lte=12),
                 name="business_fy_start_month_valid",
+            ),
+            models.CheckConstraint(
+                condition=Q(po_approval_limit__isnull=True) | Q(po_approval_limit__gte=0),
+                name="business_po_approval_limit_not_negative",
             ),
         ]
 

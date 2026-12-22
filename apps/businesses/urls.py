@@ -11,6 +11,7 @@ urlpatterns = [
     path("setup/", views.setup_wizard, name="setup"),
     path("setup/hide/", views.setup_hide, name="setup_hide"),
     path("settings/", views.business_settings, name="settings"),
+    path("settings/purchase-orders/", views.purchase_settings, name="purchase_settings"),
     path("team/", views.team, name="team"),
     path("team/invite/", views.team_invite, name="team_invite"),
     path("team/<uuid:public_id>/", views.team_member, name="team_member"),

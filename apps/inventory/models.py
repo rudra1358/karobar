@@ -26,6 +26,7 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.businesses.tenancy import TenantModel
 from apps.core.search import normalize
+from apps.gst.states import state_choices
 
 from . import units
 
@@ -39,6 +40,9 @@ class Location(TenantModel):
 
     name = models.CharField(_("name"), max_length=80)
     address = models.TextField(_("address"), blank=True)
+    # Blank means the business's own state. It decides CGST + SGST or IGST on orders
+    # delivered here (apps/gst/tax.py).
+    state = models.CharField(_("state"), max_length=2, choices=state_choices, blank=True)
     is_default = models.BooleanField(default=False, editable=False)
     is_archived = models.BooleanField(default=False, editable=False)
 
@@ -62,6 +66,11 @@ class Location(TenantModel):
 
     def __str__(self) -> str:
         return self.name
+
+    @property
+    def delivery_state(self) -> str:
+        """The state goods delivered here arrive in: its own, or the business's."""
+        return self.state or self.business.state
 
 
 class Unit(TenantModel):

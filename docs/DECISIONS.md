@@ -413,3 +413,28 @@ Everything else stays as in the brief.
 - **Add your items:** up to five rows of name, unit and "In stock now", all added together or none (a row with a problem shows it and nothing is saved). A double tap adds them once. A link offers the Excel import instead; once the business has any item, the step counts as done and the wizard moves on.
 - **Checklist:** "Choose the language and the units you use" counts as done only after units were chosen, so owners who finished setup before Phase 3, and owners who set the language on the Settings page, still see it. "Add the items you keep in stock" is done as soon as the business has an item, however it was added.
 - **Status:** Accepted (Claude, 2026-12-22, Phase 3 step 9); confirmed by Rudra in the Phase 3 review, 2026-12-22.
+
+## D-049 · Phase 4 scope choices
+- **Bill or challan photo** on goods receipts is built in Phase 4, with one private upload path (size and type checked, images re-saved without location data, served only to signed-in members with permission). Phase 5 task photos reuse it.
+- **Discounts** are per line only (a percentage). There is no whole-order discount, so tax stays exact per line.
+- **Shared PDF links** work for 30 days. The owner can turn a link off sooner, and sending a new revision turns off the old revision's links.
+- **A wrong goods receipt** is fixed with **Undo receipt**: cancelling stock entries (D-040), the order's received quantities go back, and the Activity log keeps both. Nothing is edited or deleted.
+- **Status:** Accepted (Rudra, 2026-12-22, Phase 4 plan).
+
+## D-050 · How GST is worked out on purchase orders
+- All GST arithmetic is in `apps/gst/tax.py`: plain functions on `Decimal`, rounded half-up.
+- **No GST** when the business isn't GST registered, or the supplier is unregistered or under the composition scheme.
+- **Which GST** compares the supplier's state with the delivery state (the delivery location's own state, or the business's): same state → CGST + SGST; same union territory without a legislature (Chandigarh, Ladakh, Lakshadweep, Andaman and Nicobar, Dadra and Nagar Haveli and Daman and Diu) → CGST + UTGST; different states → IGST.
+- **Assumption, to check with a CA:** "Other Territory" (code 97) on either side is treated as IGST. If a supplier's state is unknown, the whole rate is shown as IGST (the total is the same either way).
+- **Per line:** gross = quantity × rate, rounded to paise; discount = gross × discount %, rounded; taxable = gross − discount. CGST and SGST are each rounded on the line, so they are always equal; IGST is rounded on the line. The order totals are sums of the rounded lines (brief 6.6).
+- **Round off** (on by default, a Settings choice) rounds the grand total to the nearest rupee, half-up, shown as its own line between −₹0.50 and +₹0.50.
+- **Tax by rate:** the PDF lists taxable value and tax per GST rate.
+- **Amount in words** uses the Indian system (thousand, lakh, crore; "Two Thousand Crore" above 99 crore): "Rupees One Lakh Twenty Five Thousand and Fifty Paise Only". English in every language until native review of number words (D-013).
+- **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 1); the code-97 rule needs Rudra's or a CA's check.
+
+## D-051 · Purchase order settings and numbers
+- On the Settings page (owner, `settings.manage`): start of PO numbers (default `PO`), start of goods receipt numbers (default `GRN`), approval limit (empty = no approval), allow receiving more than ordered (off), round totals to the rupee (on), and terms printed on every PO.
+- Prefixes are up to 10 letters, digits or dashes, saved in capitals. No `/`, which separates the parts of a number.
+- Numbers are `PO/2026-27/0001`: prefix, financial year, at least four digits, counted per business, per kind and per financial year. The year follows `Business.financial_year_start_month` (April); a business whose year starts in January gets `PO/2027/0001`. Changing the prefix affects only numbers given out afterwards.
+- A location can have its own state (blank = the business's state); it decides the GST on orders delivered there.
+- **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 1).

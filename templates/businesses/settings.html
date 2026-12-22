@@ -38,5 +38,20 @@
       <button class="button" type="submit">{% translate "Save stock rule" %}</button>
     </form>
   </section>
+
+  <section class="section" aria-labelledby="purchase-h">
+    <h2 id="purchase-h">{% translate "Purchase orders" %}</h2>
+    {% include "components/error_summary.html" with form=purchase_form %}
+    <form method="post" action="{% url 'businesses:purchase_settings' %}" novalidate>
+      {% csrf_token %}
+      {% include "components/field.html" with field=purchase_form.po_prefix %}
+      {% include "components/field.html" with field=purchase_form.grn_prefix %}
+      {% include "components/field.html" with field=purchase_form.po_approval_limit %}
+      {% include "components/field.html" with field=purchase_form.allow_over_receiving %}
+      {% include "components/field.html" with field=purchase_form.round_off_totals %}
+      {% include "components/field.html" with field=purchase_form.po_terms %}
+      <button class="button" type="submit">{% translate "Save purchase order settings" %}</button>
+    </form>
+  </section>
 </div>
 {% endblock %}

@@ -11,6 +11,7 @@ from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
 
 from apps.accounts.models import Language
+from apps.core.formatting import format_inr
 from apps.core.request_id import current_client
 from apps.gst.states import get_state
 
@@ -137,6 +138,12 @@ _FIELD_LABELS = {
     "symbol": _("Short name"),
     "allows_decimal": _("Part quantities allowed"),
     "allow_negative_stock": _("Allow stock below zero"),
+    "po_prefix": _("Start of purchase order numbers"),
+    "grn_prefix": _("Start of goods receipt numbers"),
+    "po_approval_limit": _("Orders that need approval"),
+    "allow_over_receiving": _("Allow receiving more than ordered"),
+    "round_off_totals": _("Round order totals"),
+    "po_terms": _("Purchase order terms"),
     "location": _("Location"),
     "added": _("Now allowed"),
     "removed": _("No longer allowed"),
@@ -154,6 +161,8 @@ def _show(field: str, value) -> str:
         return str(SystemRole.LABELS[value])
     if field == "state" and (state := get_state(value)):
         return str(state.name)
+    if field == "po_approval_limit":
+        return format_inr(value)
     if field == "default_language":
         return str(dict(Language.choices).get(value, value))
     return str(value)
