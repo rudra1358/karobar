@@ -11,7 +11,7 @@ from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.translation import gettext, ngettext
 
-from apps.core.formatting import format_indian, format_inr, format_phone
+from apps.core.formatting import format_indian, format_inr, format_phone, format_quantity
 
 register = template.Library()
 
@@ -58,6 +58,14 @@ def indian(value, places: int = 0) -> str:
     if value is None or value == "":
         return ""
     return format_indian(value, int(places))
+
+
+@register.filter
+def qty(value) -> str:
+    """{{ level.quantity|qty }} -> 1,250.5 (a stock quantity: no trailing zeros)."""
+    if value is None or value == "":
+        return ""
+    return format_quantity(value)
 
 
 @register.simple_tag

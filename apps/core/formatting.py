@@ -70,6 +70,15 @@ def format_inr(value: Decimal | int | str, places: int = 2) -> str:
     return f"{RUPEE}{text}"
 
 
+def format_quantity(value: Decimal | int | str) -> str:
+    """A stock quantity as people write it: Indian grouping, at most 3 decimals, and
+    no trailing zeros. 2.500 kg -> "2.5", 1250.000 pcs -> "1,250", -3 -> "-3"."""
+    text = format_indian(value, 3)
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
+    return "0" if text == "-0" else text
+
+
 def format_phone(number) -> str:
     """A PhoneNumber as people write it: Indian numbers as "98123 00050" (no +91 or
     leading 0), others in international form ("+44 20 7946 0000")."""

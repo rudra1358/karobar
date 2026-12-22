@@ -324,3 +324,40 @@ Everything else stays as in the brief.
 - **"Two-step sign-in"**, not "2FA" or "TOTP", everywhere a person reads it (glossary row `two_step`).
 - **One password field with Show**, not "type it twice": the Show button lets people check what they typed, and a second field doubles the typing on a phone.
 - **Status:** Accepted (Claude, inside the approved Phase 2 plan, 2026-12-20)
+
+## D-037 · Phase 3 scope: item photos in Phase 5; preferred supplier and supplier import in Phase 4
+- **Item photos** need a private upload path: resize, strip EXIF/GPS, and serve only to members of that business. Phase 5 needs exactly that for task photos, so it's built once, there, and the item photo field arrives with it.
+- **Preferred supplier** (an Item field) and **supplier import** need the Supplier model, which arrives in Phase 4.
+- **Status:** Accepted (Rudra, 2026-12-22, Phase 3 plan)
+
+## D-038 · Who manages units, categories and locations
+- **Units and categories:** `items.manage` (Owner and Manager by default). Managers add items, and they need a new category or unit while doing it. The brief lists them under Settings (8.9); the Settings area links to them.
+- **Locations** and **"Allow stock below zero"**: `settings.manage` (Owner only), as in the brief.
+- **Status:** Accepted (Rudra, 2026-12-22, Phase 3 plan)
+
+## D-039 · Average cost: formula, precision, and reversals
+- **Weighted average per item, across all locations.** For stock coming in with a cost: `new = (Q × A + q × c) ÷ (Q + q)`, where Q and A are the quantity and average before, and q and c are what came in. If Q ≤ 0 (nothing in stock, or below zero), `new = c`: the old average describes stock that isn't there.
+- Stock in **without** a cost leaves the average unchanged. Stock **out** records the current average as its unit cost, so wastage and stock value can be reported later.
+- **Undoing an "in"** takes it back out at its own cost (`(Q × A − q × c) ÷ (Q − q)`) when stock stays above zero; otherwise the average stays as it is.
+- Stored as Decimal(14,2), rounded half-up, like all money (CLAUDE.md).
+- **Status:** Accepted (Rudra, 2026-12-22, Phase 3 plan)
+
+## D-040 · Stock movements are protected by the database, and each posting is one Activity entry
+- `StockMovement.save()` and `delete()` refuse changes, and a PostgreSQL trigger blocks `UPDATE` and `DELETE` on the table for every role. Mistakes are fixed with a reversing movement ("Undo this entry"), which can happen only once per movement.
+- One action (a stock in, a transfer with its two rows, an import) writes **one** Activity log entry. The movements themselves are the detailed ledger.
+- **Status:** Accepted (Rudra, 2026-12-22, Phase 3 plan)
+
+## D-041 · Smaller Phase 3 choices
+- **Categories are one level deep:** a category can have a parent, but a parent can't have one. Shops rarely need more, and deep trees are hard on a phone.
+- **System units** keep a `system_key` and show a translated name (like system roles); owners can add their own units and archive the ones they don't use.
+- **Low stock** means the item's total quantity is at or below its reorder level, and the reorder level is above zero. **Out of stock** means zero or less.
+- **Double submit:** the guard table is called `SubmittedForm` (D-011's "idempotency key"); `apps/businesses/idempotency.py`.
+- **D-014's `show_trgm()` check** on Render's PostgreSQL moves to Phase 8, when Render exists. Phase 3 checks it on the local PostgreSQL 18.
+- **Status:** Accepted (Rudra, 2026-12-22, Phase 3 plan)
+
+## D-042 · Import: good rows in, bad rows skipped, file not kept
+- Accepts `.xlsx` and `.csv`, up to 5 MB and 2,000 rows. The template has English, Gujarati or Hindi column headers; any of the three is recognised on upload.
+- The preview lists every bad row with a plain reason. Confirming adds the good rows and skips the bad ones; the button says how many of each, and the bad rows can be downloaded to fix and upload again. An item whose name or code already exists is a bad row (no updating through import in v1).
+- The uploaded file isn't stored: the parsed rows and errors are kept on the `ImportJob` as JSON until it's confirmed or cancelled. No file storage is needed before Phase 5.
+- **defusedxml** becomes a runtime dependency, so openpyxl reads `.xlsx` files (zipped XML) with protection against XML attacks.
+- **Status:** Accepted (Rudra, 2026-12-22, Phase 3 plan)

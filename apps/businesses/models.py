@@ -76,6 +76,8 @@ class Business(models.Model):
     setup_step = models.CharField(max_length=20, blank=True, default="details")
     setup_done = ArrayField(models.CharField(max_length=20), default=list, blank=True)
     setup_hidden = models.BooleanField(default=False)  # the owner dismissed the checklist
+    # Stock rules (Settings). Off by default: stock out can't take more than is there.
+    allow_negative_stock = models.BooleanField(_("allow stock below zero"), default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -92,7 +94,7 @@ class Business(models.Model):
             models.CheckConstraint(
                 condition=Q(gst_registered=False) | ~Q(gstin=""),
                 name="business_gstin_when_registered",
-                violation_error_message=_("Enter the GSTIN, or untick “GST registered”."),
+                violation_error_message=_("Enter the GSTIN, or choose No"),
             ),
             models.CheckConstraint(
                 condition=Q(financial_year_start_month__gte=1, financial_year_start_month__lte=12),
@@ -247,6 +249,44 @@ class Membership(TenantModel):
     @property
     def is_owner(self) -> bool:
         return self.role.is_owner
+
+
+class SubmittedForm(TenantModel):
+    """A form that has been saved once, by its hidden one-time key (D-011).
+
+    Phones on slow networks double-submit: the person taps Save, nothing seems to
+    happen, they tap again. Each form carries a random key; the service saves the key
+    in the same transaction as the work. A second request with the same key hits the
+    unique constraint and is recognised as a repeat, so stock is never added twice.
+    See apps/businesses/idempotency.py.
+    """
+
+    key = models.UUIDField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["business", "key"], name="submittedform_key_once")
+        ]
+
+
+class DocumentSequence(TenantModel):
+    """The next number for one kind of document in one business (brief 6.5).
+
+    Item codes (ITEM-0001) now; PO/2026-27/0001 and GRN numbers from Phase 4, with
+    `financial_year` set. apps/businesses/numbering.py locks the row while taking a
+    number, so two people saving at the same moment never get the same one.
+    """
+
+    doc_type = models.CharField(max_length=20)
+    financial_year = models.CharField(max_length=7, blank=True)  # "2026-27", or "" for none
+    next_number = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["business", "doc_type", "financial_year"], name="docsequence_one_per_kind"
+            )
+        ]
 
 
 class Invite(TenantModel):

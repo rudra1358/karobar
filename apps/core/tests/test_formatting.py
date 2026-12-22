@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 from django.template import Context, Template
 
-from apps.core.formatting import format_indian, format_inr, group_indian
+from apps.core.formatting import format_indian, format_inr, format_quantity, group_indian
 
 
 @pytest.mark.parametrize(
@@ -93,3 +93,28 @@ def test_last_active_in_plain_words():
     assert last_active(now - timedelta(days=3)) == "Last active 3 days ago"
     old = now - timedelta(days=45)
     assert last_active(old) == f"Last active on {old:%d/%m/%Y}"
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (Decimal("0"), "0"),
+        (Decimal("0.000"), "0"),
+        (Decimal("2.500"), "2.5"),
+        (Decimal("2.125"), "2.125"),
+        (Decimal("1250.000"), "1,250"),
+        (Decimal("125000.75"), "1,25,000.75"),
+        (Decimal("-3.000"), "-3"),
+        (Decimal("0.0004"), "0"),  # below the 3 decimals quantities have
+        (7, "7"),
+    ],
+)
+def test_format_quantity(value, expected):
+    assert format_quantity(value) == expected
+
+
+def test_qty_filter():
+    rendered = Template("{% load core %}{{ a|qty }}|{{ b|qty }}").render(
+        Context({"a": Decimal("1250.500"), "b": None})
+    )
+    assert rendered == "1,250.5|"

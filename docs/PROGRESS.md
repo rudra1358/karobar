@@ -1,10 +1,24 @@
 # Progress
 
-_Last updated: 2026-12-21 (end of Phase 2, waiting for Rudra's review)_
+_Last updated: 2026-12-22 (Phase 3, step 1 of 10)_
 
 ## Current phase
 
-**Phase 2: Accounts, businesses, team and permissions. Built; waiting for Rudra's review.** Rudra chose "one review at the end", so each step was pushed with CI green, and the phase counts as done once Rudra has reviewed it (try `docs/learning/phase-2-demo.md`). Next is **Phase 3** (items, units, locations, stock), which starts with `/plan`.
+**Phase 3: Items and stock. In progress.** Plan approved by Rudra on 2026-12-22 (decisions D-037 to D-042). One review at the end of the phase, like Phase 2: each step is pushed with CI green.
+
+Steps:
+1. ✅ Foundations: GST rates as data (`apps/gst/models.py`, seeded per D-018), HSN check, search text normalising (`apps/core/search.py`), the `qty` filter, document numbers (`apps/businesses/numbering.py`), the double-submit guard (`apps/businesses/idempotency.py`), `Business.allow_negative_stock`.
+2. Inventory models: locations, units, categories, items, stock levels, the movement ledger (protected by a database trigger), default "Main" location and units.
+3. The stock service, `check_stock`, unit and concurrency tests.
+4. Units, categories and locations pages; "Allow stock below zero" in Settings.
+5. Items list (search, filters, low stock) and add / edit / archive.
+6. Item detail, ledger, stock in / out / count / transfer / undo, Home quick actions.
+7. Export to CSV / XLSX.
+8. Import items and opening stock.
+9. First-login setup: units and "add items".
+10. Browser tests, learning doc, demo script.
+
+**Phase 2** (accounts, businesses, team, permissions) is done: reviewed by Rudra on 2026-12-22.
 
 ## Phase 2 exit check (brief Section 16: "isolation and permission tests cover every URL")
 - **Every URL is in the harness.** `tests/url_registry.py` lists all 41 URLs: 6 public, 8 for any signed-in person, 8 operator-only, 10 tenant pages with a permission, and 9 tenant object pages. `tests/test_url_registry.py` fails if a URL is missing, a tenant URL names no permission, or an object URL can't build its object.
@@ -50,12 +64,11 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
 - After pulling changes that add a package, rebuild: `docker compose up --build`.
 
 ## Next steps
-1. Rudra reviews Phase 2: run the demo, read the learning doc, and check D-026 to D-036, especially **D-033** (who can get a sign-in link). D-027 is approved: the brief now says units and "add items" join setup in Phase 3.
-2. Optional exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
-3. Start Phase 3 with `/plan`.
+1. Phase 3 step 2: the inventory models.
+2. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 
 ## Open questions for Rudra
-None block Phase 3. Most matter before pilots or the first deploy.
+None block Phase 3. Most matter before pilots or the first deploy. Question 4 (more than one location) no longer blocks: Phase 3 builds locations either way, hidden until a business adds a second one.
 
 **Product and pilots**
 1. Product name, and a domain to buy (`.in`?). The working name "Karobar" sits in the `PRODUCT_NAME` setting.
@@ -80,7 +93,6 @@ None block Phase 3. Most matter before pilots or the first deploy.
 ## Known issues
 - Gujarati and Hindi UI text is an unreviewed draft (header comment in each `.po` file). Reviewers should check names joined with a suffix, such as "Ramesh Solankiને".
 - The only Owner sees a "Turn off" button on their own page; pressing it is refused with a message. Hiding it is exercise 3.
-- The database rule behind "GST registered needs a GSTIN" still says "untick" in its message. People never see it, because the form check runs first; fix it with the next `businesses` migration.
 - Copying Hindi conjunct text out of a PDF gives garbled characters (the PDF's text layer). The printed page is correct. To check with pilots in Phase 4.
 - The styleguide's own explanatory headings are English-only on purpose (developer page).
 - HSTS preload is off until the product domain exists (Phase 8).
