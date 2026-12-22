@@ -10,6 +10,7 @@ from django.contrib import messages
 from django.contrib.postgres.search import TrigramWordSimilarity
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
+from django.db.models import Count, Q
 from django.db.models.functions import Collate
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -29,6 +30,7 @@ from .forms import NewSupplierForm, SupplierFilterForm, SupplierForm
 from .models import Supplier
 
 PER_PAGE = 50
+RECENT_ORDERS = 10
 
 
 def _can(request, code: str) -> bool:
@@ -70,6 +72,9 @@ def supplier_list(request: HttpRequest) -> HttpResponse:
     form = SupplierFilterForm(request.GET or None)
     search, archived = form.values()
     found = find(business, search, archived=archived, language=get_language() or "en")
+    show_orders = _can(request, "purchasing.po.view")
+    if show_orders:
+        found = found.annotate(open_orders=_open_orders())
     page = Paginator(found, PER_PAGE).get_page(request.GET.get("page"))
     query = request.GET.copy()
     query.pop("page", None)
@@ -82,8 +87,18 @@ def supplier_list(request: HttpRequest) -> HttpResponse:
         "has_suppliers": bool(page.object_list) or Supplier.objects.for_business(business).exists(),
         "can_manage": _can(request, "suppliers.manage"),
         "show_due": _can(request, "payments.view"),
+        "show_orders": show_orders,
     }
     return render(request, "suppliers/supplier_list.html", context)
+
+
+def _open_orders():
+    """How many of the supplier's orders are still waiting for goods (or approval)."""
+    from apps.purchasing.models import OPEN_STATUSES, OrderStatus
+
+    return Count(
+        "orders", filter=Q(orders__status__in=(OrderStatus.PENDING_APPROVAL, *OPEN_STATUSES))
+    )
 
 
 @permission_required("suppliers.manage")
@@ -177,6 +192,10 @@ def supplier_restore(request: HttpRequest, public_id) -> HttpResponse:
 def supplier_detail(request: HttpRequest, public_id) -> HttpResponse:
     supplier = _supplier(request, public_id)
     number = supplier.whatsapp_number
+    show_orders = _can(request, "purchasing.po.view")
+    recent = []
+    if show_orders:
+        recent = list(supplier.orders.order_by("-order_date", "-created_at")[:RECENT_ORDERS])
     return render(
         request,
         "suppliers/supplier_detail.html",
@@ -186,6 +205,10 @@ def supplier_detail(request: HttpRequest, public_id) -> HttpResponse:
             "show_due": _can(request, "payments.view"),
             "chat_link": whatsapp.chat_link(number) if number else "",
             "state_warning": state_warning(supplier) if supplier.state_mismatch else "",
+            "show_orders": show_orders,
+            "recent_orders": recent,
+            "recent_limit": RECENT_ORDERS,
+            "can_order": _can(request, "purchasing.po.manage") and not supplier.is_archived,
         },
     )
 

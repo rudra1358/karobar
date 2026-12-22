@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{{ title }}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:order_detail' order.public_id %}">{% icon "arrow-left" %}<span>{{ order.number|default:_("Draft order") }}</span></a>{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% include "components/error_summary.html" with form=form %}
+  <p><span lang="{{ order.supplier.name|lang_of }}">{{ order.supplier.name }}</span> · {{ order.grand_total|inr }}</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.reason %}
+    <div class="button-row">
+      <button class="button {% if danger %}button--danger{% else %}button--primary{% endif %}" type="submit">{{ button }}</button>
+      <a class="button" href="{% url 'purchasing:order_detail' order.public_id %}">{% translate "Go back" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

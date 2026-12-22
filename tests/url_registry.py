@@ -152,6 +152,34 @@ def _supplier(business):
     return services.create_supplier(business=business, by=None, name="Patel Hardware")
 
 
+def _order(business, status="draft"):
+    """A purchase order of one line: a draft, or moved on to `status`."""
+    from decimal import Decimal
+
+    from apps.businesses import services
+    from apps.purchasing import orders
+    from apps.purchasing.tests.factories import line, make_order
+
+    if status == "pending_approval":
+        services.set_purchase_rules(business=business, by=None, po_approval_limit=Decimal(1))
+        business.refresh_from_db()
+    order = make_order(business, _supplier(business), [line(_item(business), "5", "100")])
+    if status == "pending_approval":
+        orders.submit_for_approval(order=order, by=None)
+    elif status == "sent":
+        orders.mark_sent(order=order, by=None, can_approve=True)
+    order.refresh_from_db()
+    return order
+
+
+def _pending_order(business):
+    return _order(business, "pending_approval")
+
+
+def _sent_order(business):
+    return _order(business, "sent")
+
+
 def _supplier_import(business):
     """A suppliers import waiting on its preview page, with one good row."""
     from django.core.files.uploadedfile import SimpleUploadedFile
@@ -309,6 +337,33 @@ URLS: dict[str, Spec] = {
         perm="suppliers.manage", methods=("POST",), ok_status=302, make=_supplier_import
     ),
     "suppliers:import_bad_rows": TenantObject(perm="suppliers.manage", make=_supplier_import),
+    # Purchase orders
+    "purchasing:order_list": Tenant(perm="purchasing.po.view"),
+    "purchasing:order_create": Tenant(perm="purchasing.po.manage", methods=("GET", "POST")),
+    "purchasing:order_items": Tenant(perm="purchasing.po.manage"),
+    "purchasing:order_totals": Tenant(perm="purchasing.po.manage", methods=("POST",)),
+    "purchasing:order_detail": TenantObject(perm="purchasing.po.view", make=_order),
+    "purchasing:order_edit": TenantObject(
+        perm="purchasing.po.manage", methods=("GET", "POST"), make=_order
+    ),
+    "purchasing:order_send": TenantObject(
+        perm="purchasing.po.manage", methods=("POST",), ok_status=302, make=_order
+    ),
+    "purchasing:order_approve": TenantObject(
+        perm="purchasing.po.approve", methods=("POST",), ok_status=302, make=_pending_order
+    ),
+    "purchasing:order_send_back": TenantObject(
+        perm="purchasing.po.approve", methods=("GET", "POST"), make=_pending_order
+    ),
+    "purchasing:order_cancel": TenantObject(
+        perm="purchasing.po.manage", methods=("GET", "POST"), make=_sent_order
+    ),
+    "purchasing:order_close": TenantObject(
+        perm="purchasing.po.manage", methods=("GET", "POST"), make=_sent_order
+    ),
+    "purchasing:order_delete": TenantObject(
+        perm="purchasing.po.manage", methods=("POST",), ok_status=302, make=_order
+    ),
     # Stock pages: without ?item= they show the item picker
     "inventory:stock_in": Tenant(perm="stock.adjust", methods=("GET", "POST")),
     "inventory:stock_out": Tenant(perm="stock.adjust", methods=("GET", "POST")),

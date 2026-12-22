@@ -459,3 +459,15 @@ Everything else stays as in the brief.
 - **Cancel** needs a reason and only works if nothing was received. **Close short** ("the rest won't come") needs a reason and only works on a partly received order.
 - **Lines:** at most 200. Quantities in whole-number units (pieces, bags, boxes) must be whole. The GST rate defaults to the item's; a line may use any rate in use now, or keep the rate it already had. The rate filled in for a new line is the last rate the item was ordered at on a placed order, else its usual purchase price.
 - **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 3).
+
+## D-054 · Purchase order pages
+- **Pages** (`/orders/`, Purchases section with an Orders / Suppliers sub-navigation): the list, a new order, change, the order's page, and pages for send back, cancel and close short (each asks for a reason). Every URL is in the isolation harness.
+- **The list** shows open orders by default (waiting for approval, approved, sent, partly received), with Drafts, Finished and All as filters, search by order number or supplier, and `?supplier=` from a supplier's page. Someone who can approve sees "N orders are waiting for your approval" at the top.
+- **A new order starts with the supplier** (search, brief 8.5), then one page with numbered steps: Supplier ✓, items, delivery, check the total (the "Counter" mockup). Each line is a bordered block showing stock in hand and the last rate; the rate is filled in from it. Discount and GST sit under "Discount and GST". A sticky bar shows the total with "Save draft" and "Send to supplier" (or "Send for approval" when the total needs it).
+- **Live totals** come from the server (htmx posts the form; `editor.work_out` uses the one GST module), so what is shown is what is saved. The form also works without JavaScript: Find, Add, Remove and Enter are ordinary buttons that send the page back.
+- **Keyboard (desktop):** Enter in a line's box moves to "Add an item"; Enter there adds the first item found.
+- **"Send to supplier" marks the order as sent** and gives it its number. Sharing the PDF (Web Share, WhatsApp link) comes on the order's page in step 6.
+- **Changing the supplier of a draft** goes back to the supplier search; changes to the lines that weren't saved yet are lost (the page says "Change" next to the supplier, not next to the lines). A sent order can't change supplier (D-053).
+- **Prices on orders:** anyone who can see purchase orders (`purchasing.po.view`) sees their rates and totals; an order is a priced document. To keep prices from someone, don't give them purchase orders. Staff receive goods without prices (step 7). Confirmed by Rudra, 2026-12-22.
+- **A draft that was never sent** can only be deleted, not cancelled.
+- **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 4); prices on orders confirmed by Rudra the same day.

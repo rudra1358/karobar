@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n core %}
 {% block title %}{% translate "Suppliers" %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
 {% block heading %}{% translate "Suppliers" %}{% endblock %}
 {% block primary_action %}{% if can_manage %}<a class="button button--primary" href="{% url 'suppliers:supplier_create' %}">{% icon "plus" %}<span>{% translate "Add a supplier" %}</span></a>{% endif %}{% endblock %}
 {% block content %}
@@ -46,6 +47,7 @@
         <th scope="col">{% translate "Phone" %}</th>
         <th scope="col">{% translate "City or town" %}</th>
         <th scope="col">{% translate "GSTIN" %}</th>
+        {% if show_orders %}<th scope="col" class="num">{% translate "Open orders" %}</th>{% endif %}
         {% if show_due %}<th scope="col" class="num">{% translate "Amount due" %}</th>{% endif %}
       </tr>
     </thead>
@@ -56,6 +58,7 @@
         <td>{% if supplier.phone %}<a href="tel:{{ supplier.phone.as_e164 }}">{{ supplier.phone|phone }}</a>{% endif %}</td>
         <td>{{ supplier.city }}</td>
         <td><span translate="no">{{ supplier.gstin }}</span></td>
+        {% if show_orders %}<td class="num">{% if supplier.open_orders %}<a href="{% url 'purchasing:order_list' %}?supplier={{ supplier.public_id }}">{{ supplier.open_orders }}</a>{% else %}0{% endif %}</td>{% endif %}
         {% if show_due %}<td class="num">{{ supplier.opening_balance|inr }}</td>{% endif %}
       </tr>
       {% endfor %}
@@ -69,7 +72,7 @@
     <a class="list-row" href="{% url 'suppliers:supplier_detail' supplier.public_id %}">
       <span class="list-row__main">
         <span class="list-row__title" lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</span>
-        <span class="list-row__meta">{% if supplier.city %}{{ supplier.city }}{% endif %}{% if supplier.city and supplier.phone %} · {% endif %}{% if supplier.phone %}{{ supplier.phone|phone }}{% endif %}</span>
+        <span class="list-row__meta">{% if supplier.city %}{{ supplier.city }}{% endif %}{% if supplier.city and supplier.phone %} · {% endif %}{% if supplier.phone %}{{ supplier.phone|phone }}{% endif %}{% if show_orders and supplier.open_orders %} · {% blocktranslate count counter=supplier.open_orders %}{{ counter }} open order{% plural %}{{ counter }} open orders{% endblocktranslate %}{% endif %}</span>
       </span>
       {% if show_due %}<span class="list-row__end">{{ supplier.opening_balance|inr }}</span>{% endif %}
     </a>

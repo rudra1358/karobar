@@ -401,6 +401,13 @@ def test_cancel_needs_a_reason_and_nothing_received(shop, cement):
     assert "Close it short instead" in error.value.messages[0]
 
 
+def test_a_draft_never_sent_is_deleted_not_cancelled(shop, cement):
+    draft = make_order(shop, gst_supplier(shop), [line(cement, "1", "1")])
+    with pytest.raises(ValidationError) as error:
+        orders.cancel(order=draft, by=None, reason="Not needed")
+    assert error.value.messages == ["This draft was never sent. Delete it instead."]
+
+
 def test_close_short_only_when_partly_received(shop, cement):
     order = _sent(shop, line(cement, "10", "372"))
     with pytest.raises(ValidationError):

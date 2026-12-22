@@ -1,0 +1,6 @@
+{% load i18n access %}{% comment %}The Purchases section's pages. Receive goods and Payments join in later steps.{% endcomment %}
+{% can "purchasing.po.view" as can_see_orders %}{% can "suppliers.view" as can_see_suppliers %}
+<nav class="sub-nav" aria-label="{% translate 'Purchases' %}">
+  {% if can_see_orders %}<a href="{% url 'purchasing:order_list' %}"{% if request.resolver_match.namespace == "purchasing" %} aria-current="page"{% endif %}>{% translate "Orders" %}</a>{% endif %}
+  {% if can_see_suppliers %}<a href="{% url 'suppliers:supplier_list' %}"{% if request.resolver_match.namespace == "suppliers" %} aria-current="page"{% endif %}>{% translate "Suppliers" %}</a>{% endif %}
+</nav>

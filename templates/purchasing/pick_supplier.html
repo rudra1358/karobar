@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% if order %}{% translate "Choose another supplier" %}{% else %}{% translate "New purchase order" %}{% endif %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}{% if order %}<a class="back-link" href="{% url 'purchasing:order_edit' order.public_id %}">{% icon "arrow-left" %}<span>{% translate "Back to the order" %}</span></a>{% else %}<a class="back-link" href="{% url 'purchasing:order_list' %}">{% icon "arrow-left" %}<span>{% translate "Purchase orders" %}</span></a>{% endif %}{% endblock %}
+{% block heading %}{% if order %}{% translate "Choose another supplier" %}{% else %}{% translate "New purchase order" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% if not has_suppliers %}
+  <div class="empty-state">
+    {% icon "truck" %}
+    <h2>{% translate "Add a supplier first" %}</h2>
+    {% if can_add %}
+    <p>{% translate "An order goes to a supplier. Add the people and firms you buy from." %}</p>
+    <div class="button-row"><a class="button button--primary" href="{% url 'suppliers:supplier_create' %}">{% icon "plus" %}<span>{% translate "Add a supplier" %}</span></a></div>
+    {% else %}
+    <p>{% translate "An order goes to a supplier. Ask the owner or a manager to add your suppliers." %}</p>
+    {% endif %}
+  </div>
+  {% else %}
+  <form method="get" role="search" novalidate>
+    {% if order %}<input type="hidden" name="pick" value="1">{% endif %}
+    <div class="field">
+      <label class="field__label" for="pick-q">{% translate "Who are you buying from?" %}</label>
+      <span class="field__hint" id="pick-q-hint">{% translate "Type the supplier's name, or choose from the list." %}</span>
+      <div class="search-row">
+        <input class="input" type="search" id="pick-q" name="q" value="{{ query }}" autocomplete="off" enterkeyhint="search" aria-describedby="pick-q-hint" aria-controls="pick-results"
+               hx-get="{{ request.path }}" hx-trigger="input changed delay:300ms, search" hx-target="#pick-results" hx-swap="outerHTML" hx-include="closest form">
+        <button class="button" type="submit">{% icon "search" %}<span>{% translate "Search" %}</span></button>
+      </div>
+    </div>
+  </form>
+  {% partialdef results inline %}
+  <div id="pick-results" aria-live="polite">
+    {% if found %}
+    <ul class="list-rows">
+      {% for supplier in found %}
+      <li>
+        <a class="list-row" href="{% if order %}{% url 'purchasing:order_edit' order.public_id %}{% else %}{% url 'purchasing:order_create' %}{% endif %}?supplier={{ supplier.public_id }}">
+          <span class="list-row__main">
+            <span class="list-row__title" lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</span>
+            <span class="list-row__meta">{% if supplier.city %}{{ supplier.city }}{% endif %}{% if supplier.city and supplier.contact_person %} · {% endif %}{{ supplier.contact_person }}</span>
+          </span>
+          <span class="list-row__end">{% icon "chevron-right" %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if found|length == limit %}<p class="meta section-tight">{% blocktranslate %}Showing the first {{ limit }}. Type more of the name to find others.{% endblocktranslate %}</p>{% endif %}
+    {% elif query %}
+    <p>{% blocktranslate %}No supplier matches “{{ query }}”. Check the spelling.{% endblocktranslate %}</p>
+    {% endif %}
+  </div>
+  {% endpartialdef %}
+  {% endif %}
+</div>
+{% endblock %}

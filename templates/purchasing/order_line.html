@@ -1,0 +1,37 @@
+{% load i18n core access %}{% comment %}
+One line of the order form: a bordered block with labelled boxes (DESIGN.md, Forms).
+Used by order_form.html for each line, and on its own when htmx adds a line.
+"row" is an editor.Row. Its boxes are named l-<key>-<field>; "row" lists the keys.
+{% endcomment %}{% can "stock.view" as show_stock %}
+<section class="order-line{% if row.error or row.form.errors %} order-line--error{% endif %}" id="{{ row.prefix }}" data-order-line aria-labelledby="{{ row.prefix }}-name">
+  <input type="hidden" name="row" value="{{ row.key }}">
+  {{ row.form.item }}{{ row.form.line }}
+  <div class="order-line__top">
+    <h3 class="order-line__name" id="{{ row.prefix }}-name">
+      {% if row.item %}<span lang="{{ row.item.name|lang_of }}">{{ row.item.name }}</span>{% if row.item.local_name %}<small lang="{{ row.item.local_name|lang_of }}">{{ row.item.local_name }}</small>{% endif %}{% else %}{% translate "Item not found" %}{% endif %}
+    </h3>
+    {% if not row.line.received %}
+    <button class="button button--small" type="submit" name="remove" value="{{ row.key }}" formnovalidate data-remove-line aria-describedby="{{ row.prefix }}-name">{% icon "x" %}<span>{% translate "Remove" %}</span></button>
+    {% endif %}
+  </div>
+  {% if row.error %}<p class="field__error">{% icon "circle-x" %}<span><span class="visually-hidden">{% translate "Error:" %} </span>{{ row.error }}</span></p>{% endif %}
+  {% if row.item %}
+  <p class="order-line__facts">
+    {% if show_stock %}{% include "inventory/stock_tag.html" with status=row.stock_status %}<span class="tag tag--neutral">{% blocktranslate with quantity=row.item.in_stock|qty unit=row.item.unit.short %}{{ quantity }} {{ unit }} in stock{% endblocktranslate %}</span>{% endif %}
+    {% if row.last_rate is not None %}<span class="tag tag--neutral">{% blocktranslate with rate=row.last_rate|inr %}Last rate {{ rate }}{% endblocktranslate %}</span>{% endif %}
+    {% if row.line.received %}<span class="tag tag--neutral">{% icon "truck" %}{% blocktranslate with quantity=row.line.received|qty unit=row.item.unit.short %}{{ quantity }} {{ unit }} came{% endblocktranslate %}</span>{% endif %}
+  </p>
+  {% endif %}
+  <div class="order-line__two">
+    {% include "components/field.html" with field=row.form.quantity %}
+    {% include "components/field.html" with field=row.form.rate %}
+  </div>
+  <details class="order-line__more"{% if row.form.discount.errors or row.form.gst.errors or row.form.discount.value and row.form.discount.value != "0" %} open{% endif %}>
+    <summary>{% translate "Discount and GST" %}{% icon "chevron-down" %}</summary>
+    <div class="order-line__two">
+      {% include "components/field.html" with field=row.form.discount %}
+      {% include "components/field.html" with field=row.form.gst %}
+    </div>
+  </details>
+  {% include "purchasing/line_result.html" %}
+</section>

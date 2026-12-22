@@ -68,6 +68,18 @@ def qty(value) -> str:
     return format_quantity(value)
 
 
+@register.filter
+def gst_rate(value) -> str:
+    """{{ line.gst_rate|gst_rate }} -> 18%, 0.25% (no trailing zeros)."""
+    from decimal import Decimal
+
+    from apps.gst.models import format_rate
+
+    if value is None or value == "":
+        return ""
+    return f"{format_rate(Decimal(value))}%"
+
+
 @register.simple_tag
 def field_widget(field):
     """Render a form field's input, linked to its hint and error message for screen readers.

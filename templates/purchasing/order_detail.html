@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{{ order.number|default:_("Draft order") }}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:order_list' %}">{% icon "arrow-left" %}<span>{% translate "Purchase orders" %}</span></a>{% endblock %}
+{% block heading %}{% if order.number %}<span translate="no">{{ order.number }}</span>{% else %}{% translate "Draft order" %}{% endif %}{% endblock %}
+{% block primary_action %}{% if can_edit %}<a class="button" href="{% url 'purchasing:order_edit' order.public_id %}">{% if order.status == "sent" or order.status == "partly_received" %}{% translate "Change order" %}{% else %}{% translate "Change details" %}{% endif %}</a>{% endif %}{% endblock %}
+{% block content %}
+<p class="order-status section-tight">
+  {% include "purchasing/status_tag.html" with order=order %}
+  {% if order.revision %}<span class="tag tag--neutral">{% blocktranslate with number=order.revision %}Revision {{ number }}{% endblocktranslate %}</span>{% endif %}
+</p>
+
+{% if order.status_reason %}
+<p class="callout callout--warning" role="note">{% icon "info" %}<span>
+  {% if order.status == "draft" %}{% translate "Sent back:" %}{% elif order.status == "cancelled" %}{% translate "Why it was cancelled:" %}{% elif order.status == "closed" %}{% translate "Why it was closed short:" %}{% endif %}
+  {{ order.status_reason }}</span></p>
+{% endif %}
+
+{% if can_approve %}
+<section class="panel section-tight" aria-labelledby="approve-h">
+  <h2 id="approve-h">{% translate "This order needs your approval" %}</h2>
+  <p>{% blocktranslate with limit=limit|inr %}Orders of {{ limit }} or more are approved before they go to the supplier.{% endblocktranslate %}</p>
+  <div class="button-row">
+    <form method="post" action="{% url 'purchasing:order_approve' order.public_id %}">{% csrf_token %}<button class="button button--primary" type="submit">{% icon "check" %}<span>{% translate "Approve order" %}</span></button></form>
+    <a class="button" href="{% url 'purchasing:order_send_back' order.public_id %}">{% translate "Send back with a note" %}</a>
+  </div>
+</section>
+{% elif order.status == "pending_approval" %}
+<p class="callout callout--warning" role="note">{% icon "clock" %}<span>{% translate "Waiting for someone who can approve orders. You can still change it; it then goes back to Draft." %}</span></p>
+{% endif %}
+
+{% if can_send %}
+<section class="panel section-tight" aria-labelledby="send-h">
+  <h2 id="send-h">{% if send_needs_approval %}{% translate "Send for approval" %}{% else %}{% translate "Send to the supplier" %}{% endif %}</h2>
+  <p>{% if send_needs_approval %}{% blocktranslate with limit=limit|inr %}Orders of {{ limit }} or more need approval first. The order gets its number now.{% endblocktranslate %}{% else %}{% translate "Mark the order as sent once the supplier has it. The order gets its number now, if it has none yet." %}{% endif %}</p>
+  <form method="post" action="{% url 'purchasing:order_send' order.public_id %}">{% csrf_token %}<button class="button button--primary" type="submit">{% icon "send" %}<span>{% if send_needs_approval %}{% translate "Send for approval" %}{% else %}{% translate "Mark as sent" %}{% endif %}</span></button></form>
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="details-h">
+  <h2 id="details-h">{% translate "Details" %}</h2>
+  <dl class="facts">
+    <dt>{% translate "Supplier" %}</dt><dd><a href="{% url 'suppliers:supplier_detail' order.supplier.public_id %}" lang="{{ order.supplier.name|lang_of }}">{{ order.supplier.name }}</a></dd>
+    <dt>{% translate "Order date" %}</dt><dd>{{ order.order_date|date:"d/m/Y" }}</dd>
+    <dt>{% translate "Expected by" %}</dt><dd>{% if order.expected_date %}{{ order.expected_date|date:"d/m/Y" }}{% else %}{% translate "Not set" %}{% endif %}</dd>
+    <dt>{% translate "Deliver to" %}</dt><dd>{{ order.deliver_to.name }}</dd>
+    <dt>{% translate "Language of the order" %}</dt><dd>{{ order.get_language_display }}</dd>
+    {% if order.approved_by %}<dt>{% translate "Approved by" %}</dt><dd>{{ order.approved_by.full_name }}, {{ order.approved_at|date:"d/m/Y" }}</dd>{% endif %}
+    {% if order.sent_at %}<dt>{% translate "Sent on" %}</dt><dd>{{ order.sent_at|date:"d/m/Y" }}</dd>{% endif %}
+  </dl>
+</section>
+
+<section class="section" aria-labelledby="lines-h">
+  <h2 id="lines-h">{% translate "Items" %}</h2>
+  <div class="table-wrap wide-only">
+    <table class="table">
+      <caption class="visually-hidden">{% translate "Items" %}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Item" %}</th>
+          <th scope="col" class="num">{% translate "Quantity" %}</th>
+          {% if show_received %}<th scope="col" class="num">{% translate "Came" %}</th>{% endif %}
+          <th scope="col" class="num">{% translate "Rate" %}</th>
+          <th scope="col" class="num">{% translate "Discount" %}</th>
+          <th scope="col" class="num">{% translate "GST" %}</th>
+          <th scope="col" class="num">{% translate "Total" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for line in lines %}
+        <tr>
+          <td><span lang="{{ line.description|lang_of }}">{{ line.description }}</span>{% if line.hsn_code %}<span class="cell-sub">{% translate "HSN" %} {{ line.hsn_code }}</span>{% endif %}</td>
+          <td class="num">{{ line.quantity|qty }} {{ line.unit.short }}</td>
+          {% if show_received %}<td class="num">{{ line.received|qty }} {{ line.unit.short }}</td>{% endif %}
+          <td class="num">{{ line.rate|inr }}</td>
+          <td class="num">{% if line.discount_percent %}{{ line.discount_percent|gst_rate }}{% endif %}</td>
+          <td class="num">{{ line.gst_rate|gst_rate }}</td>
+          <td class="num">{{ line.total|inr }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <ul class="list-rows narrow-only">
+    {% for line in lines %}
+    <li>
+      <div class="list-row">
+        <span class="list-row__main">
+          <span class="list-row__title" lang="{{ line.description|lang_of }}">{{ line.description }}</span>
+          <span class="list-row__meta">{{ line.quantity|qty }} {{ line.unit.short }} × {{ line.rate|inr }}{% if line.discount_percent %} − {{ line.discount_percent|gst_rate }}{% endif %} · {% translate "GST" %} {{ line.gst_rate|gst_rate }}{% if show_received %} · {% blocktranslate with quantity=line.received|qty unit=line.unit.short %}{{ quantity }} {{ unit }} came{% endblocktranslate %}{% endif %}</span>
+        </span>
+        <span class="list-row__end num">{{ line.total|inr }}</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section narrow" aria-labelledby="total-h">
+  <h2 id="total-h">{% translate "Total" %}</h2>
+  {% include "purchasing/sum_table.html" with line_count=lines|length %}
+  <p class="meta section-tight">{% include "purchasing/tax_note.html" %} {% translate "Tax shown is an estimate; the supplier's tax invoice is final." %}</p>
+</section>
+
+{% if order.notes or order.terms %}
+<section class="section" aria-labelledby="notes-h">
+  <h2 id="notes-h">{% translate "Notes and terms" %}</h2>
+  <dl class="facts">
+    {% if order.notes %}<dt>{% translate "Note for the supplier" %}</dt><dd>{{ order.notes|linebreaksbr }}</dd>{% endif %}
+    {% if order.terms %}<dt>{% translate "Terms" %}</dt><dd>{{ order.terms|linebreaksbr }}</dd>{% endif %}
+  </dl>
+</section>
+{% endif %}
+
+{% if revisions %}
+<section class="section" aria-labelledby="revisions-h">
+  <h2 id="revisions-h">{% translate "Earlier versions" %}</h2>
+  <ul class="list-rows">
+    {% for revision in revisions %}
+    <li><div class="list-row"><span class="list-row__main">
+      <span class="list-row__title">{% blocktranslate with number=revision.revision %}Revision {{ number }}{% endblocktranslate %} · {{ revision.snapshot.totals.grand_total|inr }}</span>
+      <span class="list-row__meta">{% blocktranslate with date=revision.created_at|date:"d/m/Y" %}Replaced on {{ date }}{% endblocktranslate %}{% if revision.created_by %} · {{ revision.created_by.full_name }}{% endif %}{% if revision.reason %} · {{ revision.reason }}{% endif %}</span>
+    </span></div></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if can_cancel or can_close or can_delete %}
+<section class="section" aria-labelledby="end-h">
+  <h2 id="end-h">{% translate "End this order" %}</h2>
+  <div class="button-row">
+    {% if can_close %}<a class="button button--danger" href="{% url 'purchasing:order_close' order.public_id %}">{% translate "Close order short" %}</a>{% endif %}
+    {% if can_cancel %}<a class="button button--danger" href="{% url 'purchasing:order_cancel' order.public_id %}">{% translate "Cancel order" %}</a>{% endif %}
+    {% if can_delete %}
+    <button class="button button--danger" type="button" data-open-dialog="delete-order">{% translate "Delete draft" %}</button>
+    <dialog id="delete-order" class="dialog" aria-labelledby="delete-order-h">
+      <h2 id="delete-order-h">{% translate "Delete this draft?" %}</h2>
+      <p>{% translate "The draft and its lines are deleted. It never went to the supplier, so nothing else changes." %}</p>
+      <form method="post" action="{% url 'purchasing:order_delete' order.public_id %}" class="button-row">
+        {% csrf_token %}
+        <button class="button button--danger" type="submit">{% translate "Delete draft" %}</button>
+        <button class="button" type="button" data-close-dialog autofocus>{% translate "Keep it" %}</button>
+      </form>
+    </dialog>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

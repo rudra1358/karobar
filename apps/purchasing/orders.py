@@ -332,6 +332,8 @@ def cancel(*, order: PurchaseOrder, by, reason: str) -> PurchaseOrder:
         order = _locked(order)
         if order.status in FINISHED_STATUSES:
             raise ValidationError(_("This order is already finished."))
+        if not order.number:
+            raise ValidationError(_("This draft was never sent. Delete it instead."))
         if any(line.received > 0 for line in order.lines.all()):
             raise ValidationError(
                 _(

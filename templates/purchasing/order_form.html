@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% if order.number %}{% blocktranslate with number=order.number %}Change {{ number }}{% endblocktranslate %}{% elif order %}{% translate "Change the draft order" %}{% else %}{% translate "New purchase order" %}{% endif %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}{% if order %}<a class="back-link" href="{% url 'purchasing:order_detail' order.public_id %}">{% icon "arrow-left" %}<span>{{ order.number|default:_("Draft order") }}</span></a>{% else %}<a class="back-link" href="{% url 'purchasing:order_list' %}">{% icon "arrow-left" %}<span>{% translate "Purchase orders" %}</span></a>{% endif %}{% endblock %}
+{% block heading %}{% if order.number %}{% blocktranslate with number=order.number %}Change {{ number }}{% endblocktranslate %}{% elif order %}{% translate "Change the draft order" %}{% else %}{% translate "New purchase order" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="order-form">
+  {% include "components/error_summary.html" with form=form %}
+  {% if line_errors %}
+  <div class="error-summary" role="alert" tabindex="-1" data-error-summary>
+    <h2>{% icon "triangle-alert" %}<span>{% translate "Some lines need fixing" %}</span></h2>
+    <ul>{% for error in line_errors %}<li><a href="#{{ error.anchor }}">{{ error.text }}</a></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  {% if revising %}<p class="callout callout--warning" role="note">{% icon "triangle-alert" %}<span>{% blocktranslate with number=order.number %}The supplier already has {{ number }}. Saving makes revision {{ next_revision }}; share the new version with them.{% endblocktranslate %}</span></p>{% endif %}
+
+  <form id="order-form" method="post" novalidate
+        hx-post="{% url 'purchasing:order_totals' %}" hx-trigger="input delay:400ms from:#order-lines, change from:#order-lines, change from:#id_deliver_to, lines-changed"
+        hx-target="#order-check" hx-swap="outerHTML" hx-sync="this:queue last" hx-disinherit="*">
+    {% csrf_token %}
+    {# Enter in a box presses the first button: make that one just refresh the page. #}
+    <button type="submit" name="refresh" value="1" hidden>{% translate "Refresh" %}</button>
+    {% if form.form_key %}{{ form.form_key }}{% endif %}
+    {{ form.supplier }}
+    {% if order %}<input type="hidden" name="order" value="{{ order.public_id }}">{% endif %}
+
+    <section class="step" aria-labelledby="step-supplier">
+      <h2 class="step__title" id="step-supplier"><span class="step__n step__n--done">{% icon "check" %}<span class="visually-hidden">{% translate "Done:" %}</span></span>{% translate "Supplier" %}
+        {% if not revising %}<a class="step__change" href="{% if order %}{% url 'purchasing:order_edit' order.public_id %}?pick=1{% else %}{% url 'purchasing:order_create' %}{% endif %}">{% translate "Change" %}<span class="visually-hidden"> {% translate "supplier" %}</span></a>{% endif %}
+      </h2>
+      <dl class="facts step__body">
+        <dt>{% translate "Name" %}</dt><dd lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</dd>
+        {% if supplier.city or supplier.state %}<dt>{% translate "Place" %}</dt><dd>{{ supplier.city }}{% if supplier.city and supplier.state %}, {% endif %}{{ supplier.get_state_display }}</dd>{% endif %}
+        {% if supplier.payment_days is not None %}<dt>{% translate "Pays in" %}</dt><dd>{% blocktranslate count days=supplier.payment_days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}</dd>{% endif %}
+      </dl>
+    </section>
+
+    <section class="step" aria-labelledby="step-items">
+      <h2 class="step__title" id="step-items"><span class="step__n">2</span>{% translate "What do you want to order?" %}</h2>
+      <div class="step__body">
+        <div id="order-lines" class="order-lines">
+          {% for row in rows %}{% include "purchasing/order_line.html" %}{% endfor %}
+        </div>
+        <div class="field add-line">
+          <label class="field__label" for="item-q">{% translate "Add an item" %}</label>
+          <span class="field__hint" id="item-q-hint">{% translate "Type 2 or more letters of the name, the Gujarati or Hindi name, or the code." %}</span>
+          <div class="search-row">
+            <input class="input" type="search" id="item-q" name="q" value="{{ query }}" autocomplete="off" enterkeyhint="search" aria-describedby="item-q-hint" aria-controls="item-results" data-item-search
+                   hx-get="{% url 'purchasing:order_items' %}" hx-trigger="input changed delay:300ms, search" hx-target="#item-results" hx-swap="outerHTML" hx-sync="this:queue last">
+            <button class="button" type="submit" name="find" value="1" formnovalidate>{% icon "search" %}<span>{% translate "Find" %}</span></button>
+          </div>
+          {% partialdef item-results inline %}
+          <div id="item-results" class="item-results" aria-live="polite">
+            {% if results %}
+            <ul class="list-rows">
+              {% for item in results %}
+              <li>
+                <button class="list-row list-row--button" type="submit" name="add_item" value="{{ item.public_id }}" formnovalidate data-add-item
+                        hx-get="{% url 'purchasing:order_items' %}?item={{ item.public_id }}" hx-target="#order-lines" hx-swap="beforeend">
+                  <span class="list-row__main">
+                    <span class="list-row__title" lang="{{ item.name|lang_of }}">{{ item.name }}</span>
+                    <span class="list-row__meta">{% if item.local_name %}<span lang="{{ item.local_name|lang_of }}">{{ item.local_name }}</span> · {% endif %}{{ item.code }} · {% blocktranslate with quantity=item.in_stock|qty unit=item.unit.short %}{{ quantity }} {{ unit }} in stock{% endblocktranslate %}</span>
+                  </span>
+                  <span class="list-row__end">{% icon "plus" %}<span class="visually-hidden">{% translate "Add" %}</span></span>
+                </button>
+              </li>
+              {% endfor %}
+            </ul>
+            {% if results|length == limit %}<p class="meta section-tight">{% blocktranslate %}Showing the first {{ limit }}. Type more of the name to find others.{% endblocktranslate %}</p>{% endif %}
+            {% elif query|length >= 2 %}
+            <p>{% blocktranslate %}No item matches “{{ query }}”. Check the spelling, or try the code.{% endblocktranslate %}</p>
+            {% endif %}
+          </div>
+          {% endpartialdef %}
+        </div>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="step-delivery">
+      <h2 class="step__title" id="step-delivery"><span class="step__n">3</span>{% translate "Delivery" %}</h2>
+      <div class="step__body">
+        {% if one_place %}
+        <div hidden>{{ form.deliver_to }}</div>
+        <dl class="facts"><dt>{% translate "Deliver to" %}</dt><dd>{% for place in form.fields.deliver_to.queryset %}{{ place.name }}{% endfor %}</dd></dl>
+        {% else %}
+        {% include "components/field.html" with field=form.deliver_to %}
+        {% endif %}
+        {% include "components/field.html" with field=form.expected_date %}
+        {% include "components/field.html" with field=form.notes %}
+        <details class="filters__more"{% if form.terms.errors or form.language.errors %} open{% endif %}>
+          <summary>{% translate "Terms and language" %}{% icon "chevron-down" %}</summary>
+          {% include "components/field.html" with field=form.terms %}
+          {% include "components/field.html" with field=form.language %}
+        </details>
+        {% if form.reason %}{% include "components/field.html" with field=form.reason %}{% endif %}
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="step-check">
+      <h2 class="step__title" id="step-check"><span class="step__n">4</span>{% translate "Check the total" %}</h2>
+      <div class="step__body">{% include "purchasing/order_totals.html" with oob=False %}</div>
+    </section>
+
+    <div class="sticky-bar">
+      <p class="sticky-bar__sum"><span>{% translate "Total" %}</span><b id="order-total" class="sticky-bar__amount">{{ totals.grand_total|inr }}</b></p>
+      <div class="sticky-bar__buttons">
+        {% if revising %}
+        <button class="button button--primary" type="submit" name="action" value="save">{% translate "Save changes" %}</button>
+        {% else %}
+        <button class="button" type="submit" name="action" value="save">{% translate "Save draft" %}</button>
+        <button class="button button--primary" type="submit" name="action" value="send">{% icon "send" %}<span id="order-send-label">{% if needs_approval %}{% translate "Send for approval" %}{% else %}{% translate "Send to supplier" %}{% endif %}</span></button>
+        {% endif %}
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

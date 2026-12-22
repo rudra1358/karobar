@@ -8,6 +8,7 @@ import { initDensity } from "./density.js";
 import { initPasswordToggles } from "./password-toggle.js";
 import { initCopyButtons } from "./copy.js";
 import { initShowIf } from "./show-if.js";
+import { initOrderForm } from "./order-form.js";
 
 initDialogs(document);
 initToasts(document);
@@ -15,6 +16,7 @@ initDensity(document);
 initPasswordToggles(document);
 initCopyButtons(document);
 initShowIf(document);
+initOrderForm(document);
 
 // After htmx swaps new HTML in, wire up anything inside it too.
 document.body.addEventListener("htmx:afterSwap", (event) => {

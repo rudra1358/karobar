@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n core %}
 {% block title %}{% if supplier %}{% blocktranslate with name=supplier.name %}Change {{ name }}{% endblocktranslate %}{% else %}{% translate "Add a supplier" %}{% endif %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
 {% block breadcrumbs %}{% if supplier %}<a class="back-link" href="{% url 'suppliers:supplier_detail' supplier.public_id %}">{% icon "arrow-left" %}<span>{{ supplier.name }}</span></a>{% else %}<a class="back-link" href="{% url 'suppliers:supplier_list' %}">{% icon "arrow-left" %}<span>{% translate "Suppliers" %}</span></a>{% endif %}{% endblock %}
 {% block heading %}{% if supplier %}{% blocktranslate with name=supplier.name %}Change {{ name }}{% endblocktranslate %}{% else %}{% translate "Add a supplier" %}{% endif %}{% endblock %}
 {% block content %}

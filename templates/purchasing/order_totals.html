@@ -1,0 +1,14 @@
+{% load i18n core %}{% comment %}
+Step 4 of the order form, "Check the total". htmx asks for it again while the boxes
+change (views.order_totals); then it also sends, out of band, each line's result, the
+total in the sticky bar and the send button's words.
+{% endcomment %}
+<div id="order-check" class="order-check">
+  {% include "purchasing/sum_table.html" %}
+  <p class="meta section-tight">{% include "purchasing/tax_note.html" %} {% translate "Tax shown is an estimate; the supplier's tax invoice is final." %}</p>
+</div>
+{% if oob %}
+<b id="order-total" class="sticky-bar__amount" hx-swap-oob="true">{{ totals.grand_total|inr }}</b>
+{% if not revising %}<span id="order-send-label" hx-swap-oob="true">{% if needs_approval %}{% translate "Send for approval" %}{% else %}{% translate "Send to supplier" %}{% endif %}</span>{% endif %}
+{% for row in rows %}{% include "purchasing/line_result.html" %}{% endfor %}
+{% endif %}

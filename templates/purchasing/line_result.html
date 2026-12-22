@@ -1,0 +1,9 @@
+{% load i18n core %}{% comment %}A line's tax and total. Sent again with hx-swap-oob as the boxes change.{% endcomment %}
+<p class="order-line__result" id="{{ row.prefix }}-result"{% if oob %} hx-swap-oob="true"{% endif %}>
+  {% if row.figures %}
+  <span class="meta">{% if row.figures.tax %}{% blocktranslate with rate=row.figures.gst_rate|gst_rate amount=row.figures.tax|inr %}+ GST {{ rate }}: {{ amount }}{% endblocktranslate %}{% elif row.figures.discount %}{% blocktranslate with amount=row.figures.discount|inr %}Discount {{ amount }}{% endblocktranslate %}{% endif %}</span>
+  <b class="num">{{ row.figures.total|inr }}</b>
+  {% else %}
+  <span class="meta">{% translate "Fill in the quantity and rate to see the total." %}</span>
+  {% endif %}
+</p>

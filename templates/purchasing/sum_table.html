@@ -1,0 +1,19 @@
+{% load i18n core %}{% comment %}
+The totals of an order: on the form (live) and on the order's page.
+Needs: totals (taxable, discount, cgst, sgst, igst, round_off, grand_total), mode, line_count.
+{% endcomment %}
+<table class="sum-table">
+  <caption class="visually-hidden">{% translate "Totals" %}</caption>
+  <tbody>
+    <tr><th scope="row">{% blocktranslate count counter=line_count %}Taxable value ({{ counter }} item){% plural %}Taxable value ({{ counter }} items){% endblocktranslate %}</th><td>{{ totals.taxable|inr }}</td></tr>
+    {% if totals.discount %}<tr class="sum-table__note"><th scope="row">{% translate "Discount included above" %}</th><td>{{ totals.discount|inr }}</td></tr>{% endif %}
+    {% if mode == "cgst_sgst" or mode == "cgst_utgst" %}
+    <tr><th scope="row">{% translate "CGST" %}</th><td>{{ totals.cgst|inr }}</td></tr>
+    <tr><th scope="row">{% if mode == "cgst_utgst" %}{% translate "UTGST" %}{% else %}{% translate "SGST" %}{% endif %}</th><td>{{ totals.sgst|inr }}</td></tr>
+    {% elif mode == "igst" %}
+    <tr><th scope="row">{% translate "IGST" %}</th><td>{{ totals.igst|inr }}</td></tr>
+    {% endif %}
+    {% if totals.round_off %}<tr><th scope="row">{% translate "Round off" %}</th><td>{{ totals.round_off|inr }}</td></tr>{% endif %}
+    <tr class="sum-table__total"><th scope="row">{% translate "Total" %}</th><td>{{ totals.grand_total|inr }}</td></tr>
+  </tbody>
+</table>
