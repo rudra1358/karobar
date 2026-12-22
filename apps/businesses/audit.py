@@ -37,6 +37,10 @@ ACTIONS = {
     "role.updated": _("Changed the role %(target)s"),
     "role.archived": _("Archived the role %(target)s"),
     "role.restored": _("Restored the role %(target)s"),
+    "item.created": _("Added the item %(target)s"),
+    "item.updated": _("Changed the item %(target)s"),
+    "item.archived": _("Archived the item %(target)s"),
+    "item.restored": _("Restored the item %(target)s"),
 }
 
 _SECRET_WORDS = ("password", "token", "secret", "otp", "recovery")
@@ -94,6 +98,17 @@ _FIELD_LABELS = {
     "email": _("Email"),
     "default_language": _("Language of the business"),
     "role_name": _("Role name"),
+    "item_name": _("Item name"),
+    "local_name": _("Name in Gujarati or Hindi"),
+    "code": _("Item code"),
+    "category": _("Category"),
+    "unit": _("Unit"),
+    "hsn_code": _("HSN code"),
+    "gst_rate": _("GST rate"),
+    "purchase_price": _("Usual purchase price"),
+    "reorder_level": _("Reorder level"),
+    "reorder_quantity": _("Usual order quantity"),
+    "notes": _("Notes"),
     "added": _("Now allowed"),
     "removed": _("No longer allowed"),
 }

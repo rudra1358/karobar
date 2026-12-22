@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 00:23+0530\n"
+"POT-Creation-Date: 2026-12-22 14:30+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -130,7 +130,7 @@ msgstr "તમારો પાસવર્ડ"
 msgid "That isn't your password."
 msgstr "તે તમારો પાસવર્ડ નથી."
 
-#: apps/accounts/models.py:64 apps/businesses/models.py:268
+#: apps/accounts/models.py:64 apps/businesses/models.py:308
 msgid "mobile number"
 msgstr "મોબાઇલ નંબર"
 
@@ -186,12 +186,16 @@ msgstr "યુઝર્સ"
 msgid "Someone already uses this email address."
 msgstr "આ ઇમેઇલ સરનામું કોઈ બીજું વાપરે છે."
 
-#: apps/accounts/views.py:115
+#: apps/accounts/tests/test_account.py:38 apps/accounts/views.py:281
+msgid "Your details are saved."
+msgstr "તમારી વિગતો સચવાઈ ગઈ."
+
+#: apps/accounts/views.py:116
 msgid ""
 "That code didn't work. Codes change every 30 seconds: use the newest one."
 msgstr "આ કોડ ચાલ્યો નહીં. કોડ દર 30 સેકન્ડે બદલાય છે: સૌથી નવો કોડ વાપરો."
 
-#: apps/accounts/views.py:147
+#: apps/accounts/views.py:148
 #, python-format
 msgid ""
 "That code didn't work. Check the app shows %(product)s, then type the newest "
@@ -199,31 +203,27 @@ msgid ""
 msgstr ""
 "આ કોડ ચાલ્યો નહીં. ઍપમાં %(product)s દેખાય છે તે તપાસો, પછી સૌથી નવો કોડ લખો."
 
-#: apps/accounts/views.py:170
+#: apps/accounts/views.py:171
 msgid "QR code for your authenticator app"
 msgstr "તમારી ઑથેન્ટિકેટર ઍપ માટે QR કોડ"
 
-#: apps/accounts/views.py:228
+#: apps/accounts/views.py:229
 msgid "The email couldn't be sent just now. Try again in a few minutes."
 msgstr "અત્યારે ઇમેઇલ મોકલી શકાયો નહીં. થોડી મિનિટમાં ફરી પ્રયત્ન કરો."
 
-#: apps/accounts/views.py:256
+#: apps/accounts/views.py:258
 msgid "Your new password is saved."
 msgstr "તમારો નવો પાસવર્ડ સચવાઈ ગયો."
 
-#: apps/accounts/views.py:277
-msgid "Your details are saved."
-msgstr "તમારી વિગતો સચવાઈ ગઈ."
-
-#: apps/accounts/views.py:294
+#: apps/accounts/views.py:298
 msgid "Your password is changed. Other devices have been signed out."
 msgstr "તમારો પાસવર્ડ બદલાઈ ગયો. બીજાં ઉપકરણો પરથી સાઇન આઉટ થઈ ગયું છે."
 
-#: apps/accounts/views.py:304
+#: apps/accounts/views.py:308
 msgid "You are signed out on every other phone and computer."
 msgstr "બીજા દરેક ફોન અને કમ્પ્યુટર પરથી તમે સાઇન આઉટ થઈ ગયા."
 
-#: apps/accounts/views.py:335
+#: apps/accounts/views.py:339
 msgid "Two-step sign-in is off."
 msgstr "બે-પગલાંનું સાઇન ઇન બંધ છે."
 
@@ -308,81 +308,146 @@ msgstr "%(target)s ભૂમિકા આર્કાઇવ કરી"
 msgid "Restored the role %(target)s"
 msgstr "%(target)s ભૂમિકા પાછી લાવ્યા"
 
-#: apps/businesses/audit.py:83 apps/businesses/forms.py:241
+#: apps/businesses/audit.py:40
+#, python-format
+msgid "Added the item %(target)s"
+msgstr "%(target)s આઇટમ ઉમેરી"
+
+#: apps/businesses/audit.py:41
+#, python-format
+msgid "Changed the item %(target)s"
+msgstr "%(target)s આઇટમ બદલી"
+
+#: apps/businesses/audit.py:42
+#, python-format
+msgid "Archived the item %(target)s"
+msgstr "%(target)s આઇટમ આર્કાઇવ કરી"
+
+#: apps/businesses/audit.py:43
+#, python-format
+msgid "Restored the item %(target)s"
+msgstr "%(target)s આઇટમ પાછી લાવ્યા"
+
+#: apps/businesses/audit.py:87 apps/businesses/forms.py:241
 #: apps/businesses/forms.py:279 templates/businesses/team_member.html:13
 msgid "Role"
 msgstr "ભૂમિકા"
 
-#: apps/businesses/audit.py:84 templates/operator/business_detail.html:22
+#: apps/businesses/audit.py:88 templates/operator/business_detail.html:22
 msgid "Team size"
 msgstr "ટીમનું કદ"
 
-#: apps/businesses/audit.py:85 apps/businesses/forms.py:139
+#: apps/businesses/audit.py:89 apps/businesses/forms.py:139
 #: apps/operator/forms.py:14
 msgid "Business name"
 msgstr "વ્યવસાયનું નામ"
 
-#: apps/businesses/audit.py:86 apps/businesses/forms.py:141
+#: apps/businesses/audit.py:90 apps/businesses/forms.py:141
 msgid "Legal name"
 msgstr "કાનૂની નામ"
 
-#: apps/businesses/audit.py:87 apps/businesses/models.py:61
+#: apps/businesses/audit.py:91 apps/businesses/models.py:61
 msgid "GST registered"
 msgstr "GST નોંધાયેલ"
 
-#: apps/businesses/audit.py:88 apps/businesses/forms.py:140
+#: apps/businesses/audit.py:92 apps/businesses/forms.py:140
 #: apps/businesses/models.py:62
 msgid "GSTIN"
 msgstr "GSTIN"
 
-#: apps/businesses/audit.py:89 apps/businesses/forms.py:142
+#: apps/businesses/audit.py:93 apps/businesses/forms.py:142
 #: apps/operator/forms.py:26
 msgid "State"
 msgstr "રાજ્ય"
 
-#: apps/businesses/audit.py:90 apps/businesses/forms.py:143
+#: apps/businesses/audit.py:94 apps/businesses/forms.py:143
 #: apps/operator/forms.py:20
 msgid "City or town"
 msgstr "શહેર અથવા ગામ"
 
-#: apps/businesses/audit.py:91 apps/businesses/forms.py:144
+#: apps/businesses/audit.py:95 apps/businesses/forms.py:144
 msgid "Address"
 msgstr "સરનામું"
 
-#: apps/businesses/audit.py:92 apps/businesses/forms.py:145
+#: apps/businesses/audit.py:96 apps/businesses/forms.py:145
 #: apps/businesses/models.py:60
 msgid "PIN code"
 msgstr "પિન કોડ"
 
-#: apps/businesses/audit.py:93
+#: apps/businesses/audit.py:97
 msgid "Phone"
 msgstr "ફોન"
 
-#: apps/businesses/audit.py:94 templates/businesses/team_member.html:15
+#: apps/businesses/audit.py:98 templates/businesses/team_member.html:15
 msgid "Email"
 msgstr "ઇમેઇલ"
 
-#: apps/businesses/audit.py:95 apps/operator/forms.py:31
+#: apps/businesses/audit.py:99 apps/operator/forms.py:31
 msgid "Language of the business"
 msgstr "વ્યવસાયની ભાષા"
 
-#: apps/businesses/audit.py:96 apps/businesses/forms.py:296
+#: apps/businesses/audit.py:100 apps/businesses/forms.py:296
 msgid "Role name"
 msgstr "ભૂમિકાનું નામ"
 
-#: apps/businesses/audit.py:97
+#: apps/businesses/audit.py:101
+msgid "Item name"
+msgstr "આઇટમનું નામ"
+
+#: apps/businesses/audit.py:102
+msgid "Name in Gujarati or Hindi"
+msgstr "ગુજરાતી કે હિન્દીમાં નામ"
+
+#: apps/businesses/audit.py:103
+msgid "Item code"
+msgstr "આઇટમ કોડ"
+
+#: apps/businesses/audit.py:104
+msgid "Category"
+msgstr "કેટેગરી"
+
+#: apps/businesses/audit.py:105
+msgid "Unit"
+msgstr "એકમ"
+
+#: apps/businesses/audit.py:106 apps/inventory/models.py:183
+msgid "HSN code"
+msgstr "HSN કોડ"
+
+#: apps/businesses/audit.py:107 apps/gst/models.py:24 apps/gst/models.py:31
+#: apps/inventory/models.py:190
+msgid "GST rate"
+msgstr "GST દર"
+
+#: apps/businesses/audit.py:108
+msgid "Usual purchase price"
+msgstr "સામાન્ય ખરીદ ભાવ"
+
+#: apps/businesses/audit.py:109
+msgid "Reorder level"
+msgstr "ફરી ઓર્ડર કરવાનું સ્તર"
+
+#: apps/businesses/audit.py:110
+msgid "Usual order quantity"
+msgstr "સામાન્ય ઓર્ડર જથ્થો"
+
+#: apps/businesses/audit.py:111
+msgid "Notes"
+msgstr "નોંધ"
+
+#: apps/businesses/audit.py:112
 msgid "Now allowed"
 msgstr "હવે મંજૂર"
 
-#: apps/businesses/audit.py:98
+#: apps/businesses/audit.py:113
 msgid "No longer allowed"
 msgstr "હવે મંજૂર નથી"
 
-#: apps/businesses/audit.py:108 apps/businesses/forms.py:104
+#: apps/businesses/audit.py:123 apps/businesses/forms.py:104
 msgid "Yes"
 msgstr "હા"
 
-#: apps/businesses/audit.py:108 apps/businesses/forms.py:104
+#: apps/businesses/audit.py:123 apps/businesses/forms.py:104
 msgid "No"
 msgstr "ના"
 
@@ -390,7 +455,7 @@ msgstr "ના"
 msgid "Everything"
 msgstr "બધું"
 
-#: apps/businesses/forms.py:18 apps/core/navigation.py:50
+#: apps/businesses/forms.py:18 apps/core/navigation.py:49
 #: templates/businesses/role_list.html:4 templates/businesses/team.html:3
 #: templates/businesses/team.html:4 templates/businesses/team_invite.html:4
 #: templates/businesses/team_member.html:4
@@ -487,11 +552,11 @@ msgstr "ફોન નંબર લખો, જેમ કે 98765 43210"
 msgid "Choose a state"
 msgstr "રાજ્ય પસંદ કરો"
 
-#: apps/businesses/forms.py:205 apps/businesses/forms.py:331
+#: apps/businesses/forms.py:205 apps/businesses/forms.py:333
 msgid "Language for messages and documents"
 msgstr "સંદેશા અને દસ્તાવેજોની ભાષા"
 
-#: apps/businesses/forms.py:207 apps/businesses/forms.py:336
+#: apps/businesses/forms.py:207 apps/businesses/forms.py:338
 msgid ""
 "Used for invite messages and, later, purchase orders you send. Everyone still"
 " chooses their own language for the app."
@@ -543,7 +608,7 @@ msgstr "આ ભૂમિકા શું કરી શકે"
 msgid "Someone with this mobile number is already in the team."
 msgstr "આ મોબાઇલ નંબર વાળી વ્યક્તિ પહેલેથી ટીમમાં છે."
 
-#: apps/businesses/invites.py:63 apps/businesses/services.py:141
+#: apps/businesses/invites.py:63 apps/businesses/services.py:146
 #, python-format
 msgid ""
 "This business can have %(limit)s people, counting invites not yet used. "
@@ -610,7 +675,7 @@ msgstr "ફોન"
 msgid "email"
 msgstr "ઈમેલ"
 
-#: apps/businesses/models.py:57
+#: apps/businesses/models.py:57 apps/inventory/models.py:41
 msgid "address"
 msgstr "સરનામું"
 
@@ -626,51 +691,51 @@ msgstr "રાજ્ય"
 msgid "default language"
 msgstr "મૂળ ભાષા"
 
-#: apps/businesses/models.py:89
+#: apps/businesses/models.py:80
+msgid "allow stock below zero"
+msgstr "સ્ટોક શૂન્યથી ઓછો થવા દો"
+
+#: apps/businesses/models.py:91
 msgid "business"
 msgstr "વ્યવસાય"
 
-#: apps/businesses/models.py:90
+#: apps/businesses/models.py:92
 msgid "businesses"
 msgstr "વ્યવસાયો"
 
-#: apps/businesses/models.py:95
-msgid "Enter the GSTIN, or untick “GST registered”."
-msgstr "GSTIN લખો, અથવા “GST નોંધાયેલ” પરથી ટિક કાઢો."
-
-#: apps/businesses/models.py:113
+#: apps/businesses/models.py:97 apps/businesses/models.py:115
 msgid "Enter the GSTIN, or choose No"
 msgstr "GSTIN લખો, અથવા ના પસંદ કરો"
 
-#: apps/businesses/models.py:128
+#: apps/businesses/models.py:130
 msgid "role name"
 msgstr "ભૂમિકાનું નામ"
 
-#: apps/businesses/models.py:144 apps/businesses/roles.py:35
+#: apps/businesses/models.py:146 apps/businesses/roles.py:35
 msgid "A role with this name already exists."
 msgstr "આ નામની ભૂમિકા પહેલેથી છે."
 
-#: apps/businesses/models.py:170
+#: apps/businesses/models.py:172
 msgid "Only the Owner role can manage the team."
 msgstr "ફક્ત માલિકની ભૂમિકા ટીમ સંભાળી શકે છે."
 
-#: apps/businesses/models.py:261
+#: apps/businesses/models.py:301
 msgid "Waiting"
 msgstr "રાહ જુએ છે"
 
-#: apps/businesses/models.py:262 templates/businesses/team_member.html:16
+#: apps/businesses/models.py:302 templates/businesses/team_member.html:16
 msgid "Joined"
 msgstr "જોડાયા"
 
-#: apps/businesses/models.py:263
+#: apps/businesses/models.py:303
 msgid "Cancelled"
 msgstr "રદ"
 
-#: apps/businesses/models.py:264
+#: apps/businesses/models.py:304
 msgid "Expired"
 msgstr "સમય પૂરો"
 
-#: apps/businesses/models.py:267
+#: apps/businesses/models.py:307 apps/inventory/models.py:40
 msgid "name"
 msgstr "નામ"
 
@@ -843,15 +908,15 @@ msgstr "“%(name)s” ભૂમિકા દરેક વ્યવસાયમ�
 msgid "Only the Owner can manage the team."
 msgstr "ફક્ત માલિક જ ટીમ સંભાળી શકે."
 
-#: apps/businesses/roles.py:67
+#: apps/businesses/roles.py:65
 msgid "The standard roles can't be changed."
 msgstr "મૂળ ભૂમિકાઓ બદલી શકાતી નથી."
 
-#: apps/businesses/roles.py:107
+#: apps/businesses/roles.py:105
 msgid "The standard roles can't be archived."
 msgstr "મૂળ ભૂમિકાઓ આર્કાઇવ થઈ શકતી નથી."
 
-#: apps/businesses/roles.py:113
+#: apps/businesses/roles.py:111
 msgid ""
 "People have this role, or an invite with it is waiting. Give them another "
 "role, or cancel the invite, first."
@@ -859,25 +924,25 @@ msgstr ""
 "કેટલાક લોકો પાસે આ ભૂમિકા છે, અથવા તેની સાથેનું આમંત્રણ બાકી છે. પહેલાં તેમને"
 " બીજી ભૂમિકા આપો, અથવા આમંત્રણ રદ કરો."
 
-#: apps/businesses/services.py:68
+#: apps/businesses/services.py:73
 #, python-format
 msgid "This business can have %(limit)s people. Deactivate someone first."
 msgstr "આ વ્યવસાયમાં %(limit)s લોકો હોઈ શકે. પહેલાં કોઈને બંધ કરો."
 
-#: apps/businesses/services.py:178
+#: apps/businesses/services.py:183
 msgid "Turn them back on first."
 msgstr "પહેલાં તેમને ફરી ચાલુ કરો."
 
-#: apps/businesses/services.py:180
+#: apps/businesses/services.py:185
 msgid "Owners choose a new password themselves, with “Forgot your password?”."
 msgstr "માલિકો “પાસવર્ડ ભૂલી ગયા?” વડે જાતે નવો પાસવર્ડ પસંદ કરે છે."
 
-#: apps/businesses/services.py:182
+#: apps/businesses/services.py:187
 #, python-format
 msgid "Only %(product)s support can reset this account."
 msgstr "ફક્ત %(product)s સપોર્ટ આ એકાઉન્ટ રીસેટ કરી શકે."
 
-#: apps/businesses/services.py:192
+#: apps/businesses/services.py:197
 #, python-format
 msgid ""
 "%(name)s also belongs to another business, so only they or %(product)s "
@@ -886,15 +951,15 @@ msgstr ""
 "%(name)s બીજા વ્યવસાયમાં પણ છે, તેથી ફક્ત તેઓ અથવા %(product)s સપોર્ટ તેમનો "
 "પાસવર્ડ બદલી શકે."
 
-#: apps/businesses/services.py:228
+#: apps/businesses/services.py:233
 msgid "Choose one of this business's roles."
 msgstr "આ વ્યવસાયની કોઈ એક ભૂમિકા પસંદ કરો."
 
-#: apps/businesses/services.py:244
+#: apps/businesses/services.py:249
 msgid "A business needs at least one Owner. Make someone else an Owner first."
 msgstr "વ્યવસાયમાં ઓછામાં ઓછો એક માલિક જોઈએ. પહેલાં બીજા કોઈને માલિક બનાવો."
 
-#: apps/businesses/services.py:323
+#: apps/businesses/services.py:328
 #, python-format
 msgid ""
 "This business already has %(count)s active people. The limit can't be lower."
@@ -917,32 +982,32 @@ msgstr "સંદેશા અને દસ્તાવેજોની ભાષ
 msgid "Invite the people who work with you"
 msgstr "તમારી સાથે કામ કરતા લોકોને આમંત્રણ આપો"
 
-#: apps/businesses/views.py:150
+#: apps/businesses/views.py:151
 #, python-format
 msgid "You have joined %(business)s."
 msgstr "તમે %(business)sમાં જોડાઈ ગયા."
 
-#: apps/businesses/views.py:331
+#: apps/businesses/views.py:332
 #, python-format
 msgid "%(name)s is now %(role)s."
 msgstr "%(name)s હવે %(role)s છે."
 
-#: apps/businesses/views.py:348
+#: apps/businesses/views.py:349
 #, python-format
 msgid "%(name)s can't open this business any more."
 msgstr "%(name)s હવે આ વ્યવસાય ખોલી શકશે નહીં."
 
-#: apps/businesses/views.py:363
+#: apps/businesses/views.py:364
 #, python-format
 msgid "%(name)s can open this business again."
 msgstr "%(name)s ફરી આ વ્યવસાય ખોલી શકે છે."
 
-#: apps/businesses/views.py:382
+#: apps/businesses/views.py:383
 #, python-format
 msgid "The invite for %(name)s was cancelled. Its link no longer works."
 msgstr "%(name)s માટેનું આમંત્રણ રદ થયું. તેની લિંક હવે ચાલતી નથી."
 
-#: apps/businesses/views.py:402
+#: apps/businesses/views.py:403
 #, python-format
 msgid ""
 "Hello %(name)s, open this link to choose a new password for %(product)s. It "
@@ -951,7 +1016,7 @@ msgstr ""
 "નમસ્તે %(name)s, %(product)s માટે નવો પાસવર્ડ પસંદ કરવા આ લિંક ખોલો. તે એક જ "
 "વાર, 3 દિવસમાં ચાલે છે: %(url)s"
 
-#: apps/businesses/views.py:426
+#: apps/businesses/views.py:427
 msgid "The business details are saved."
 msgstr "વ્યવસાયની વિગતો સચવાઈ ગઈ."
 
@@ -1017,16 +1082,16 @@ msgstr "સ્ટોક"
 msgid "Purchases"
 msgstr "ખરીદી"
 
-#: apps/core/navigation.py:52 templates/businesses/settings.html:3
+#: apps/core/navigation.py:50 templates/businesses/settings.html:3
 #: templates/businesses/settings.html:4
 msgid "Settings"
 msgstr "સેટિંગ્સ"
 
-#: apps/core/navigation.py:61
+#: apps/core/navigation.py:59
 msgid "Orders"
 msgstr "ઓર્ડર"
 
-#: apps/core/navigation.py:68 templates/core/more.html:3
+#: apps/core/navigation.py:66 templates/core/more.html:3
 #: templates/core/more.html:4
 msgid "More"
 msgstr "વધુ"
@@ -1044,26 +1109,26 @@ msgstr "ઓછો સ્ટોક"
 msgid "Out of stock"
 msgstr "સ્ટોક ખતમ"
 
-#: apps/core/templatetags/core.py:102
+#: apps/core/templatetags/core.py:110
 msgid "Hasn't opened the business yet"
 msgstr "હજી વ્યવસાય ખોલ્યો નથી"
 
-#: apps/core/templatetags/core.py:106
+#: apps/core/templatetags/core.py:114
 msgid "Last active today"
 msgstr "આજે સક્રિય"
 
-#: apps/core/templatetags/core.py:108
+#: apps/core/templatetags/core.py:116
 msgid "Last active yesterday"
 msgstr "ગઈકાલે સક્રિય"
 
-#: apps/core/templatetags/core.py:110
+#: apps/core/templatetags/core.py:118
 #, python-format
 msgid "Last active %(days)s day ago"
 msgid_plural "Last active %(days)s days ago"
 msgstr[0] "%(days)s દિવસ પહેલાં સક્રિય"
 msgstr[1] "%(days)s દિવસ પહેલાં સક્રિય"
 
-#: apps/core/templatetags/core.py:113
+#: apps/core/templatetags/core.py:121
 #, python-format
 msgid "Last active on %(date)s"
 msgstr "છેલ્લે %(date)sએ સક્રિય"
@@ -1109,6 +1174,15 @@ msgid ""
 "The last character doesn't match the rest. Check the GSTIN for a typing "
 "mistake."
 msgstr "છેલ્લો અક્ષર બાકીના સાથે મેળ ખાતો નથી. GSTIN માં ટાઇપિંગની ભૂલ તપાસો."
+
+#: apps/gst/hsn.py:23
+msgid "An HSN code has only digits."
+msgstr "HSN કોડમાં ફક્ત અંકો હોય છે."
+
+#: apps/gst/hsn.py:26
+#, python-format
+msgid "An HSN code has 4, 6 or 8 digits. This one has %(count)s."
+msgstr "HSN કોડમાં 4, 6 કે 8 અંક હોય છે. આમાં %(count)s છે."
 
 #: apps/gst/states.py:30
 msgid "Jammu and Kashmir"
@@ -1261,6 +1335,346 @@ msgstr "લદ્દાખ"
 #: apps/gst/states.py:69
 msgid "Other Territory"
 msgstr "અન્ય પ્રદેશ"
+
+#: apps/inventory/items.py:53
+msgid "Enter the item's name"
+msgstr "આઇટમનું નામ લખો"
+
+#: apps/inventory/items.py:60
+msgid "Choose a unit"
+msgstr "એકમ પસંદ કરો"
+
+#: apps/inventory/items.py:62
+msgid "This unit is archived. Choose another one."
+msgstr "આ એકમ આર્કાઇવ થયેલું છે. બીજું પસંદ કરો."
+
+#: apps/inventory/items.py:65
+msgid "Choose a category from the list"
+msgstr "યાદીમાંથી કેટેગરી પસંદ કરો"
+
+#: apps/inventory/items.py:73 apps/inventory/models.py:233
+msgid "An item with this name already exists."
+msgstr "આ નામની આઇટમ પહેલેથી છે."
+
+#: apps/inventory/items.py:74
+msgid "An archived item has this name. Restore it, or choose another name."
+msgstr ""
+"આર્કાઇવ થયેલી એક આઇટમનું આ નામ છે. તેને પાછી લાવો, અથવા બીજું નામ પસંદ કરો."
+
+#: apps/inventory/items.py:79 apps/inventory/models.py:227
+msgid "Another item already has this code."
+msgstr "આ કોડ બીજી આઇટમનો છે."
+
+#: apps/inventory/items.py:80
+msgid "An archived item has this code. Restore it, or choose another code."
+msgstr ""
+"આર્કાઇવ થયેલી એક આઇટમનો આ કોડ છે. તેને પાછી લાવો, અથવા બીજો કોડ પસંદ કરો."
+
+#: apps/inventory/items.py:87
+msgid "This GST rate is no longer used. Choose another."
+msgstr "આ GST દર હવે વપરાતો નથી. બીજો પસંદ કરો."
+
+#: apps/inventory/migrations/0003_default_location_and_units.py:27
+#: apps/inventory/services.py:22 templates/base.html:28 templates/base.html:74
+msgid "Main"
+msgstr "મુખ્ય"
+
+#: apps/inventory/models.py:52
+msgid "A location with this name already exists."
+msgstr "આ નામની જગ્યા પહેલેથી છે."
+
+#: apps/inventory/models.py:72
+msgid "unit name"
+msgstr "એકમનું નામ"
+
+#: apps/inventory/models.py:74
+msgid "short name"
+msgstr "ટૂંકું નામ"
+
+#: apps/inventory/models.py:77
+msgid "Shown after quantities, like “10 tin”. Leave empty to use the name."
+msgstr "જથ્થા પછી દેખાય છે, જેમ કે “10 ડબ્બા”. ખાલી રાખશો તો નામ વપરાશે."
+
+#: apps/inventory/models.py:80
+msgid "allow part quantities"
+msgstr "અડધો-પડધો જથ્થો ચાલે"
+
+#: apps/inventory/models.py:82
+msgid "Yes for things weighed or measured, like 2.5 kg. No for things counted."
+msgstr ""
+"તોલીને કે માપીને વેચાતી વસ્તુ માટે હા, જેમ કે 2.5 kg. ગણીને વેચાતી વસ્તુ માટે"
+" ના."
+
+#: apps/inventory/models.py:98
+msgid "A unit with this name already exists."
+msgstr "આ નામનું એકમ પહેલેથી છે."
+
+#: apps/inventory/models.py:126
+msgid "category name"
+msgstr "કેટેગરીનું નામ"
+
+#: apps/inventory/models.py:133
+msgid "inside"
+msgstr "જેની અંદર"
+
+#: apps/inventory/models.py:138
+msgid "categories"
+msgstr "કેટેગરી"
+
+#: apps/inventory/models.py:144
+msgid "A category with this name already exists."
+msgstr "આ નામની કેટેગરી પહેલેથી છે."
+
+#: apps/inventory/models.py:160
+msgid "item name"
+msgstr "આઇટમનું નામ"
+
+#: apps/inventory/models.py:162
+msgid "name in Gujarati or Hindi"
+msgstr "ગુજરાતી કે હિન્દીમાં નામ"
+
+#: apps/inventory/models.py:165
+msgid "Optional. Search finds the item by either name."
+msgstr "ઇચ્છા હોય તો. શોધમાં બંનેમાંથી કોઈ પણ નામથી આઇટમ મળશે."
+
+#: apps/inventory/models.py:168
+msgid "item code"
+msgstr "આઇટમ કોડ"
+
+#: apps/inventory/models.py:170
+msgid "Leave empty and we'll make one, like ITEM-0012."
+msgstr "ખાલી રાખો તો અમે બનાવી દઈશું, જેમ કે ITEM-0012."
+
+#: apps/inventory/models.py:178
+msgid "category"
+msgstr "કેટેગરી"
+
+#: apps/inventory/models.py:181
+msgid "unit"
+msgstr "એકમ"
+
+#: apps/inventory/models.py:193
+msgid "usual purchase price"
+msgstr "સામાન્ય ખરીદ ભાવ"
+
+#: apps/inventory/models.py:198
+msgid "Per unit, before GST. Used to fill in new purchase orders."
+msgstr "એક એકમનો, GST વગર. નવા ખરીદ ઓર્ડરમાં ભરાઈ જશે."
+
+#: apps/inventory/models.py:203
+msgid "reorder level"
+msgstr "ફરી ઓર્ડર કરવાનું સ્તર"
+
+#: apps/inventory/models.py:207
+msgid ""
+"When stock falls to this or below, the item shows as low. 0 means never."
+msgstr ""
+"સ્ટોક આટલો કે તેથી ઓછો થાય ત્યારે આઇટમ ‘ઓછો સ્ટોક’ બતાવશે. 0 એટલે ક્યારેય "
+"નહીં."
+
+#: apps/inventory/models.py:210
+msgid "usual order quantity"
+msgstr "સામાન્ય ઓર્ડર જથ્થો"
+
+#: apps/inventory/models.py:214
+msgid "How much you usually order when it runs low."
+msgstr "ઓછું થાય ત્યારે તમે સામાન્ય રીતે કેટલું મંગાવો છો."
+
+#: apps/inventory/models.py:216
+msgid "notes"
+msgstr "નોંધ"
+
+#: apps/inventory/models.py:285
+msgid "Opening stock"
+msgstr "શરૂઆતનો સ્ટોક"
+
+#: apps/inventory/models.py:286
+msgid "Goods received"
+msgstr "માલ મળ્યો"
+
+#: apps/inventory/models.py:287
+msgid "Stock in"
+msgstr "સ્ટોક જમા"
+
+#: apps/inventory/models.py:288
+msgid "Used"
+msgstr "વપરાયો"
+
+#: apps/inventory/models.py:289
+msgid "Sold"
+msgstr "વેચાયો"
+
+#: apps/inventory/models.py:290
+msgid "Damaged or wasted"
+msgstr "ખરાબ કે બગડ્યો"
+
+#: apps/inventory/models.py:291
+msgid "Returned to supplier"
+msgstr "સપ્લાયરને પાછો આપ્યો"
+
+#: apps/inventory/models.py:292
+msgid "Stock out (other)"
+msgstr "સ્ટોક બહાર (બીજું)"
+
+#: apps/inventory/models.py:293
+msgid "Count corrected"
+msgstr "ગણતરી સુધારી"
+
+#: apps/inventory/models.py:294
+msgid "Moved in"
+msgstr "અહીં લાવ્યા"
+
+#: apps/inventory/models.py:295
+msgid "Moved out"
+msgstr "અહીંથી લઈ ગયા"
+
+#: apps/inventory/models.py:296
+msgid "Undone"
+msgstr "રદ કર્યું"
+
+#: apps/inventory/units.py:28
+msgid "Pieces"
+msgstr "નંગ"
+
+#: apps/inventory/units.py:28
+msgctxt "unit symbol"
+msgid "pcs"
+msgstr "નંગ"
+
+#: apps/inventory/units.py:29
+msgid "Kilogram"
+msgstr "કિલોગ્રામ"
+
+#: apps/inventory/units.py:29
+msgctxt "unit symbol"
+msgid "kg"
+msgstr "kg"
+
+#: apps/inventory/units.py:30
+msgid "Gram"
+msgstr "ગ્રામ"
+
+#: apps/inventory/units.py:30
+msgctxt "unit symbol"
+msgid "g"
+msgstr "g"
+
+#: apps/inventory/units.py:31
+msgid "Litre"
+msgstr "લિટર"
+
+#: apps/inventory/units.py:31
+msgctxt "unit symbol"
+msgid "litre"
+msgstr "લિટર"
+
+#: apps/inventory/units.py:32
+msgid "Millilitre"
+msgstr "મિલીલિટર"
+
+#: apps/inventory/units.py:32
+msgctxt "unit symbol"
+msgid "ml"
+msgstr "ml"
+
+#: apps/inventory/units.py:33
+msgid "Metre"
+msgstr "મીટર"
+
+#: apps/inventory/units.py:33
+msgctxt "unit symbol"
+msgid "metre"
+msgstr "મીટર"
+
+#: apps/inventory/units.py:34
+msgid "Box"
+msgstr "બોક્સ"
+
+#: apps/inventory/units.py:34
+msgctxt "unit symbol"
+msgid "box"
+msgstr "બોક્સ"
+
+#: apps/inventory/units.py:35
+msgid "Packet"
+msgstr "પેકેટ"
+
+#: apps/inventory/units.py:35
+msgctxt "unit symbol"
+msgid "packet"
+msgstr "પેકેટ"
+
+#: apps/inventory/units.py:36
+msgid "Dozen"
+msgstr "ડઝન"
+
+#: apps/inventory/units.py:36
+msgctxt "unit symbol"
+msgid "dozen"
+msgstr "ડઝન"
+
+#: apps/inventory/units.py:37
+msgid "Bag"
+msgstr "થેલી"
+
+#: apps/inventory/units.py:37
+msgctxt "unit symbol"
+msgid "bag"
+msgstr "થેલી"
+
+#: apps/inventory/units.py:38
+msgid "Bundle"
+msgstr "બંડલ"
+
+#: apps/inventory/units.py:38
+msgctxt "unit symbol"
+msgid "bundle"
+msgstr "બંડલ"
+
+#: apps/inventory/units.py:39
+msgid "Roll"
+msgstr "રોલ"
+
+#: apps/inventory/units.py:39
+msgctxt "unit symbol"
+msgid "roll"
+msgstr "રોલ"
+
+#: apps/inventory/units.py:40
+msgid "Set"
+msgstr "સેટ"
+
+#: apps/inventory/units.py:40
+msgctxt "unit symbol"
+msgid "set"
+msgstr "સેટ"
+
+#: apps/inventory/units.py:41
+msgid "Pair"
+msgstr "જોડી"
+
+#: apps/inventory/units.py:41
+msgctxt "unit symbol"
+msgid "pair"
+msgstr "જોડી"
+
+#: apps/inventory/units.py:42
+msgid "Quintal"
+msgstr "ક્વિન્ટલ"
+
+#: apps/inventory/units.py:42
+msgctxt "unit symbol"
+msgid "quintal"
+msgstr "ક્વિન્ટલ"
+
+#: apps/inventory/units.py:43
+msgid "Tonne"
+msgstr "ટન"
+
+#: apps/inventory/units.py:43
+msgctxt "unit symbol"
+msgid "ton"
+msgstr "ટન"
 
 #: apps/operator/forms.py:37
 msgid "Owner's name"
@@ -1682,10 +2096,6 @@ msgstr "સાઇન આઉટ કરો"
 #: templates/base.html:23
 msgid "Skip to main content"
 msgstr "મુખ્ય ભાગ પર જાઓ"
-
-#: templates/base.html:28 templates/base.html:74
-msgid "Main"
-msgstr "મુખ્ય"
 
 #: templates/base.html:39
 msgid "Language:"
@@ -2436,6 +2846,9 @@ msgstr "વ્યવસાય બનાવો, પછી તેના માલ�
 #: templates/operator/owner_invite.html:5
 msgid "Owner invite"
 msgstr "માલિક માટે આમંત્રણ"
+
+#~ msgid "Enter the GSTIN, or untick “GST registered”."
+#~ msgstr "GSTIN લખો, અથવા “GST નોંધાયેલ” પરથી ટિક કાઢો."
 
 #, python-format
 #~ msgid "Last active %(ago)s ago"

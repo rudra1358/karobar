@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2026-12-22 (Phase 3, step 1 of 10)_
+_Last updated: 2026-12-22 (Phase 3, step 2 of 10)_
 
 ## Current phase
 
@@ -8,7 +8,7 @@ _Last updated: 2026-12-22 (Phase 3, step 1 of 10)_
 
 Steps:
 1. ✅ Foundations: GST rates as data (`apps/gst/models.py`, seeded per D-018), HSN check, search text normalising (`apps/core/search.py`), the `qty` filter, document numbers (`apps/businesses/numbering.py`), the double-submit guard (`apps/businesses/idempotency.py`), `Business.allow_negative_stock`.
-2. Inventory models: locations, units, categories, items, stock levels, the movement ledger (protected by a database trigger), default "Main" location and units.
+2. ✅ Inventory models: locations, units, categories, items, stock levels, the movement ledger (protected by a database trigger), default "Main" location and units.
 3. The stock service, `check_stock`, unit and concurrency tests.
 4. Units, categories and locations pages; "Allow stock below zero" in Settings.
 5. Items list (search, filters, low stock) and add / edit / archive.
@@ -64,7 +64,7 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
 - After pulling changes that add a package, rebuild: `docker compose up --build`.
 
 ## Next steps
-1. Phase 3 step 2: the inventory models.
+1. Phase 3 step 3: the stock service.
 2. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 
 ## Open questions for Rudra

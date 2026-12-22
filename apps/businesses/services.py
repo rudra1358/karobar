@@ -38,6 +38,11 @@ def create_business(*, name: str, created_by=None, **fields) -> Business:
             permissions=sorted(DEFAULT_PERMISSIONS[key]),
             created_by=created_by,
         )
+    # Its "Main" location and standard units (Phase 3). An explicit call, not a signal,
+    # so the whole setup of a new business reads top to bottom here.
+    from apps.inventory.services import prepare_business  # inventory imports businesses
+
+    prepare_business(business, by=created_by)
     audit.record(business, created_by, "business.created", target=business, label=business.name)
     return business
 

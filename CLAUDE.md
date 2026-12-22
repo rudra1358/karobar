@@ -29,7 +29,7 @@ docker compose exec web python manage.py createsuperuser --noinput       # the o
 docker compose exec web python manage.py reset_2fa "+91 98765 43210"     # someone lost their phone and recovery codes: check who is asking first
 docker compose exec web python manage.py axes_reset                      # clear every sign-in lockout
 uv run --frozen pre-commit run --all-files      # ruff, format, uv.lock, whitespace, secrets
-uv run --frozen pip-audit                       # known vulnerabilities
+uv run --frozen pip-audit --ignore-vuln CVE-2026-137940   # known vulnerabilities (D-043)
 ```
 
 Check production settings: `docker compose run --rm -e DJANGO_SETTINGS_MODULE=config.settings.prod -e DJANGO_ALLOWED_HOSTS=karobar.example -e DJANGO_ADMIN_URL=ops-check/ web python manage.py check --deploy --fail-level WARNING`.

@@ -34,7 +34,8 @@ jobs:
       - name: pre-commit (ruff, format, uv.lock, whitespace, secrets)
         run: uv run --frozen pre-commit run --all-files --show-diff-on-failure
       - name: Known vulnerabilities in dependencies
-        run: uv run --frozen pip-audit --progress-spinner off
+        # --ignore-vuln: see D-043 (no fixed Pillow yet; we never call ImageMath).
+        run: uv run --frozen pip-audit --progress-spinner off --ignore-vuln CVE-2026-137940
 
   test:
     runs-on: ubuntu-24.04

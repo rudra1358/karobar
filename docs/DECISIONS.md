@@ -361,3 +361,9 @@ Everything else stays as in the brief.
 - The uploaded file isn't stored: the parsed rows and errors are kept on the `ImportJob` as JSON until it's confirmed or cancelled. No file storage is needed before Phase 5.
 - **defusedxml** becomes a runtime dependency, so openpyxl reads `.xlsx` files (zipped XML) with protection against XML attacks.
 - **Status:** Accepted (Rudra, 2026-12-22, Phase 3 plan)
+
+## D-043 · pip-audit ignores CVE-2026-137940 (Pillow ImageMath) until a fix ships
+- Pillow 13.0.0, the newest release on 2026-12-22, has no fixed version yet. The flaw crashes the process when `ImageMath` divides or takes the modulo of a crafted 32-bit TIFF image by −1.
+- We never call `ImageMath` (Pillow is used by WeasyPrint for PDFs, and by photo resizing from Phase 5). So CI and the local command ignore this one ID: `pip-audit --ignore-vuln CVE-2026-137940`.
+- **Remove the flag** as soon as Pillow publishes a fix (Dependabot will open the update), and before the first deploy at the latest.
+- **Status:** Accepted (Claude, 2026-12-22). Tell Rudra.

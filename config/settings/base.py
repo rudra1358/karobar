@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.gst",
     "apps.businesses",
+    "apps.inventory",
     "apps.operator",
 ]
 
