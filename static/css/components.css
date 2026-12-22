@@ -303,6 +303,8 @@
 .checkbox { display: flex; align-items: flex-start; gap: var(--s-3); min-height: var(--touch-min); }
 .checkbox input { flex: none; width: 1.75rem; height: 1.75rem; margin: 0.25rem 0 0; accent-color: var(--primary); }
 .checkbox label { flex: 1; min-height: var(--touch-min); padding-top: 0.25rem; }
+/* A checkbox hint sits under the label text, not under the box. */
+.field__hint--checkbox { margin-inline-start: calc(1.75rem + var(--s-3)); }
 fieldset.field { border: 0; padding: 0; min-width: 0; }
 fieldset.field--error { padding-inline-start: var(--s-3); }
 
@@ -371,6 +373,8 @@ fieldset.field--error { padding-inline-start: var(--s-3); }
   border-radius: var(--r);
 }
 .list-rows > li + li { border-top: var(--rule) solid var(--border); }
+/* A category inside another: indented under its parent. */
+.list-rows__child .list-row { padding-inline-start: calc(var(--s-4) + var(--s-6)); }
 .list-row {
   display: flex;
   align-items: center;

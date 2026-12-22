@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Categories" %}{% endblock %}
+{% block heading %}{% translate "Categories" %}{% endblock %}
+{% block primary_action %}<a class="button button--primary" href="{% url 'inventory:category_create' %}">{% icon "plus" %}<span>{% translate "New category" %}</span></a>{% endblock %}
+{% block content %}
+<p>{% translate "Groups of items, like Pipes or Cement. They make the items list easier to filter." %}</p>
+{% if rows %}
+<ul class="list-rows section-tight">
+  {% for c, inside in rows %}
+  <li{% if inside %} class="list-rows__child"{% endif %}>
+    <a class="list-row" href="{% url 'inventory:category_detail' c.public_id %}">
+      <span class="list-row__main">
+        <span class="list-row__title">{% if inside %}<span class="visually-hidden">{% blocktranslate with parent=c.parent.name %}Inside {{ parent }}:{% endblocktranslate %} </span>{% endif %}{{ c.name }}</span>
+        <span class="list-row__meta">{% blocktranslate count items=c.item_count %}{{ items }} item{% plural %}{{ items }} items{% endblocktranslate %}</span>
+      </span>
+      <span class="list-row__end">{% icon "chevron-right" %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state section-tight">
+  <p>{% translate "No categories yet. Items work fine without them; add some when the list gets long." %}</p>
+</div>
+{% endif %}
+{% include "inventory/archived_list.html" with archived=archived heading=_("Archived categories") restore_url="inventory:category_restore" note=_("These aren't offered for items. Items in one keep it.") %}
+{% endblock %}

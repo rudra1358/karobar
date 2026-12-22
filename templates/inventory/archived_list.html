@@ -1,0 +1,24 @@
+{% load i18n %}{% comment %}
+The "Archived ..." section at the bottom of a list page, with a Restore button per row.
+Usage: {% include "inventory/archived_list.html" with archived=archived heading=... restore_url="inventory:unit_restore" note=... %}
+Each object needs `public_id` and `label` (or a string form).
+{% endcomment %}
+{% if archived %}
+<section class="section" aria-labelledby="archived-h">
+  <h2 id="archived-h">{{ heading }}</h2>
+  {% if note %}<p class="meta">{{ note }}</p>{% endif %}
+  <ul class="list-rows">
+    {% for obj in archived %}
+    <li>
+      <div class="list-row">
+        <span class="list-row__main"><span class="list-row__title">{{ obj.label|default:obj }}</span></span>
+        <form class="list-row__end" method="post" action="{% url restore_url obj.public_id %}">
+          {% csrf_token %}
+          <button class="button" type="submit">{% translate "Restore" %}<span class="visually-hidden"> {{ obj.label|default:obj }}</span></button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% if location %}{{ location.name }}{% else %}{% translate "New location" %}{% endif %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'inventory:location_list' %}">{% icon "arrow-left" %}<span>{% translate "Locations" %}</span></a>{% endblock %}
+{% block heading %}{% if location %}{{ location.name }}{% else %}{% translate "New location" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.name %}
+    {% include "components/field.html" with field=form.address %}
+    <button class="button button--primary" type="submit">{% if location %}{% translate "Save location" %}{% else %}{% translate "Add location" %}{% endif %}</button>
+  </form>
+
+  {% if location and not location.is_archived %}
+  <section class="section" aria-labelledby="archive-h">
+    <h2 id="archive-h">{% translate "Archive this location" %}</h2>
+    {% if location.is_default %}
+    <p class="meta">{% translate "The main location can't be archived." %}</p>
+    {% else %}
+    <p>{% translate "Only a location with no stock left can be archived. Its history stays. You can restore it later." %}</p>
+    <form method="post" action="{% url 'inventory:location_archive' location.public_id %}">
+      {% csrf_token %}
+      <button class="button button--danger" type="submit">{% translate "Archive location" %}</button>
+    </form>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

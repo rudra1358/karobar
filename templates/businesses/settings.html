@@ -24,5 +24,19 @@
     {% include "components/field.html" with field=form.default_language lang_options=True %}
     <button class="button button--primary" type="submit">{% translate "Save details" %}</button>
   </form>
+
+  <section class="section" aria-labelledby="stock-h">
+    <h2 id="stock-h">{% translate "Stock" %}</h2>
+    <ul class="link-list">
+      <li><a href="{% url 'inventory:location_list' %}">{% icon "warehouse" %}<span>{% translate "Locations" %}</span>{% icon "chevron-right" %}</a></li>
+      <li><a href="{% url 'inventory:unit_list' %}">{% icon "ruler" %}<span>{% translate "Units" %}</span>{% icon "chevron-right" %}</a></li>
+      <li><a href="{% url 'inventory:category_list' %}">{% icon "folder" %}<span>{% translate "Categories" %}</span>{% icon "chevron-right" %}</a></li>
+    </ul>
+    <form class="section-tight" method="post" action="{% url 'inventory:stock_rules' %}" novalidate>
+      {% csrf_token %}
+      {% include "components/field.html" with field=stock_form.allow_negative_stock %}
+      <button class="button" type="submit">{% translate "Save stock rule" %}</button>
+    </form>
+  </section>
 </div>
 {% endblock %}

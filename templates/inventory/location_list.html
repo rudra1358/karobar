@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Locations" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'businesses:settings' %}">{% icon "arrow-left" %}<span>{% translate "Settings" %}</span></a>{% endblock %}
+{% block heading %}{% translate "Locations" %}{% endblock %}
+{% block primary_action %}<a class="button button--primary" href="{% url 'inventory:location_create' %}">{% icon "plus" %}<span>{% translate "New location" %}</span></a>{% endblock %}
+{% block content %}
+<p>{% translate "Places where you keep stock, like the shop and a godown." %}</p>
+{% if current|length < 2 %}<p class="meta">{% translate "With one location, stock pages don't ask where. Add a second one and they will, and you can move stock between them." %}</p>{% endif %}
+<ul class="list-rows section-tight">
+  {% for loc in current %}
+  <li>
+    <a class="list-row" href="{% url 'inventory:location_detail' loc.public_id %}">
+      <span class="list-row__main">
+        <span class="list-row__title">{{ loc.name }}</span>
+        {% if loc.is_default %}<span class="list-row__meta">{% translate "Main location: used when nobody chooses one" %}</span>{% endif %}
+        {% if loc.address %}<span class="list-row__meta">{{ loc.address|linebreaksbr }}</span>{% endif %}
+      </span>
+      <span class="list-row__end">{% icon "chevron-right" %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% include "inventory/archived_list.html" with archived=archived heading=_("Archived locations") restore_url="inventory:location_restore" %}
+{% endblock %}

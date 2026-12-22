@@ -6,6 +6,6 @@ script, run it, and commit the result. No CDN is used at runtime.
 | File | Source | Licence | npm integrity of the source tarball | SHA-256 of the file |
 |---|---|---|---|---|
 | `static/vendor/htmx-2.0.11.min.js` | htmx.org@2.0.11 | 0BSD | `sha512-Thx/WtpeOQqSrqBCw/A1cwGJGg4UrVa3+sW0GmrM3p4gJgO89ecH4qtbnyzDDWFvBTqjnIMCgELTNt636dtamA==` | `d6fdc75f204e6bdefa99b69bf1e6d4ac69b8a364f77929f45c13476b4000f717` |
-| `static/icons/sprite.svg` | lucide-static@1.94.0 | ISC | `sha512-g/BZwgqPboPZwtf7CUJgHCK//zBBzVB4xbFRSBEgY6vad5fFY+YkgIWvRtsxQHnW8QM1WlAkrL/wD48xk8QmuQ==` | `636020feee371520f21ea31bf8a8ada317cd3221c4a777bc5d039a811aa547a1` |
+| `static/icons/sprite.svg` | lucide-static@1.94.0 | ISC | `sha512-g/BZwgqPboPZwtf7CUJgHCK//zBBzVB4xbFRSBEgY6vad5fFY+YkgIWvRtsxQHnW8QM1WlAkrL/wD48xk8QmuQ==` | `5510ed69825dba37fb362b0650204326b687906af05505f3d57fa4e7831c0e6a` |
 
-Icons in the sprite (27): house, package, clipboard-list, square-check, chart-column, users, settings, menu, search, x, arrow-left, chevron-right, chevron-down, check, circle-check, triangle-alert, circle-x, info, clock, plus, minus, download, languages, list-filter, truck, log-out, inbox.
+Icons in the sprite (37): house, package, clipboard-list, square-check, chart-column, users, settings, menu, search, x, arrow-left, chevron-right, chevron-down, check, circle-check, triangle-alert, circle-x, info, clock, plus, minus, download, languages, list-filter, truck, log-out, inbox, warehouse, ruler, folder, package-plus, package-minus, clipboard-check, arrow-right-left, undo-2, upload, file-spreadsheet.

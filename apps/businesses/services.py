@@ -341,3 +341,22 @@ def set_member_limit(*, business: Business, limit: int, by) -> Business:
             changes={"max_members": [before, limit]},
         )
     return business
+
+
+@transaction.atomic
+def set_stock_rules(*, business: Business, by, allow_negative_stock: bool) -> Business:
+    """The stock rule on the Settings page: may stock go below zero? (brief 8.3)"""
+    if business.allow_negative_stock == allow_negative_stock:
+        return business
+    business.allow_negative_stock = allow_negative_stock
+    business.save(update_fields=["allow_negative_stock"])
+    with scope(business=business):
+        audit.record(
+            business,
+            by,
+            "business.updated",
+            target=business,
+            label=business.name,
+            changes={"allow_negative_stock": [not allow_negative_stock, allow_negative_stock]},
+        )
+    return business

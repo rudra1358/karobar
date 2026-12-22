@@ -69,6 +69,17 @@ ICONS = [
     "truck",  # receive goods
     "log-out",
     "inbox",  # empty states
+    # Phase 3: items and stock
+    "warehouse",  # locations
+    "ruler",  # units
+    "folder",  # categories
+    "package-plus",  # stock in
+    "package-minus",  # stock out
+    "clipboard-check",  # correct count
+    "arrow-right-left",  # move between locations
+    "undo-2",  # undo an entry
+    "upload",  # import
+    "file-spreadsheet",  # template, export
 ]
 
 SVG_NS = "http://www.w3.org/2000/svg"

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Units" %}{% endblock %}
+{% block heading %}{% translate "Units" %}{% endblock %}
+{% block primary_action %}<a class="button button--primary" href="{% url 'inventory:unit_create' %}">{% icon "plus" %}<span>{% translate "New unit" %}</span></a>{% endblock %}
+{% block content %}
+<p>{% translate "How each item is counted or measured. Archive the units you never use, so they stay out of the way." %}</p>
+<ul class="list-rows section-tight">
+  {% for u in current %}
+  <li>
+    <a class="list-row" href="{% url 'inventory:unit_detail' u.public_id %}">
+      <span class="list-row__main">
+        <span class="list-row__title">{{ u.label }}{% if u.short != u.label %} <span class="meta">({{ u.short }})</span>{% endif %}</span>
+        <span class="list-row__meta">{% if u.allows_decimal %}{% translate "Part quantities allowed, like 2.5" %}{% else %}{% translate "Whole numbers only" %}{% endif %}</span>
+        <span class="list-row__meta">{% blocktranslate count items=u.item_count %}{{ items }} item{% plural %}{{ items }} items{% endblocktranslate %}</span>
+      </span>
+      <span class="list-row__end">{% icon "chevron-right" %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% include "inventory/archived_list.html" with archived=archived heading=_("Archived units") restore_url="inventory:unit_restore" note=_("These aren't offered for new items. Items that use one keep it.") %}
+{% endblock %}

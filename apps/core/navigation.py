@@ -29,13 +29,23 @@ class NavItem:
     permission: str | None = None
     # Other pages that belong to this section, by URL name prefix ("businesses:role").
     also: tuple[str, ...] = ()
+    # Pages in one of `namespaces` that belong to another section instead.
+    exclude: tuple[str, ...] = ()
 
 
 # Desktop top bar, in order. URL names for later phases are listed now on purpose:
 # each item appears automatically once its app defines that URL.
 PRIMARY = (
     NavItem("home", _("Home"), "house", "core:home"),
-    NavItem("stock", _("Stock"), "package", "inventory:item_list", ("inventory",), "items.view"),
+    NavItem(
+        "stock",
+        _("Stock"),
+        "package",
+        "inventory:item_list",
+        ("inventory",),
+        "items.view",
+        exclude=("inventory:location", "inventory:stock_rules"),
+    ),
     NavItem(
         "purchases",
         _("Purchases"),
@@ -47,7 +57,15 @@ PRIMARY = (
     NavItem("tasks", _("Tasks"), "square-check", "tasks:task_list", ("tasks",)),
     NavItem("reports", _("Reports"), "chart-column", "reports:index", ("reports",), "reports.view"),
     NavItem("team", _("Team"), "users", "businesses:team", (), "team.manage", ("businesses:role",)),
-    NavItem("settings", _("Settings"), "settings", "businesses:settings", (), "settings.manage"),
+    NavItem(
+        "settings",
+        _("Settings"),
+        "settings",
+        "businesses:settings",
+        (),
+        "settings.manage",
+        ("inventory:location", "inventory:stock_rules"),
+    ),
 )
 
 # Mobile bottom bar. "Orders" is the short mobile name for Purchases.
@@ -93,6 +111,8 @@ def _is_current(item: NavItem, request: HttpRequest) -> bool:
     # "businesses:team" is also current on "businesses:team_member" and the like.
     if match.view_name == item.url_name or match.view_name.startswith(f"{item.url_name}_"):
         return True
+    if any(match.view_name.startswith(prefix) for prefix in item.exclude):
+        return False
     if any(match.view_name.startswith(prefix) for prefix in item.also):
         return True
     return bool(item.namespaces) and match.namespace in item.namespaces

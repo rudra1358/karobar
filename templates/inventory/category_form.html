@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% if category %}{{ category.name }}{% else %}{% translate "New category" %}{% endif %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'inventory:category_list' %}">{% icon "arrow-left" %}<span>{% translate "Categories" %}</span></a>{% endblock %}
+{% block heading %}{% if category %}{{ category.name }}{% else %}{% translate "New category" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% include "components/error_summary.html" with form=form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/field.html" with field=form.name %}
+    {% if form.parent %}{% include "components/field.html" with field=form.parent %}{% else %}<p class="meta">{% translate "This category has categories inside it, so it stays at the top." %}</p>{% endif %}
+    <button class="button button--primary" type="submit">{% if category %}{% translate "Save category" %}{% else %}{% translate "Add category" %}{% endif %}</button>
+  </form>
+
+  {% if category and not category.is_archived %}
+  <section class="section" aria-labelledby="archive-h">
+    <h2 id="archive-h">{% translate "Archive this category" %}</h2>
+    <p>{% translate "It won't be offered for items. Items in it keep it. You can restore it later." %}</p>
+    <form method="post" action="{% url 'inventory:category_archive' category.public_id %}">
+      {% csrf_token %}
+      <button class="button button--danger" type="submit">{% translate "Archive category" %}</button>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -19,7 +19,13 @@ AREAS = [
     ("invite", _("Invites")),
     ("role", _("Roles")),
     ("business", _("Business details")),
+    ("item", _("Items, units and categories")),
+    ("stock", _("Stock")),
+    ("location", _("Locations")),
 ]
+
+# Areas whose actions start with more than one prefix ("item" also covers units).
+AREA_PREFIXES = {"item": ("item.", "unit.", "category.")}
 
 
 class ActivityFilterForm(forms.Form):

@@ -2,6 +2,8 @@
 the Team page."""
 
 from datetime import datetime, time, timedelta
+from functools import reduce
+from operator import or_
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
@@ -11,6 +13,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
+from django.db.models import Q
 from django.db.models.functions import Lower
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -27,6 +30,7 @@ from apps.core.ratelimit import ratelimit
 from . import audit, invites, services, setup
 from .decorators import permission_required
 from .forms import (
+    AREA_PREFIXES,
     ActivityFilterForm,
     BusinessDetailsForm,
     BusinessSettingsForm,
@@ -75,7 +79,8 @@ def activity(request: HttpRequest) -> HttpResponse:
         if data["person"]:
             events = events.filter(created_by__public_id=data["person"])
         if data["area"]:
-            events = events.filter(action__startswith=f"{data['area']}.")
+            prefixes = AREA_PREFIXES.get(data["area"], (f"{data['area']}.",))
+            events = events.filter(reduce(or_, (Q(action__startswith=p) for p in prefixes)))
         # Dates are days in the business's own time zone, not the server's.
         if data["since"]:
             start = datetime.combine(data["since"], time.min, tzinfo=zone)
@@ -426,4 +431,8 @@ def business_settings(request: HttpRequest) -> HttpResponse:
         setup.complete(business, setup.LANGUAGE)
         messages.success(request, _("The business details are saved."))
         return redirect("businesses:settings")
-    return render(request, "businesses/settings.html", {"form": form})
+    # The Stock part posts to inventory:stock_rules (apps/inventory/catalogue_views.py).
+    from apps.inventory.forms import StockRulesForm
+
+    stock_form = StockRulesForm(initial={"allow_negative_stock": business.allow_negative_stock})
+    return render(request, "businesses/settings.html", {"form": form, "stock_form": stock_form})

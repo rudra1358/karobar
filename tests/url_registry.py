@@ -102,6 +102,45 @@ def _archived_role(business):
     return _custom_role(business, archived=True)
 
 
+def _custom_unit(business, archived=False):
+    from apps.inventory import catalogue
+
+    unit = catalogue.create_unit(business=business, by=None, name="Tin")
+    if archived:
+        catalogue.archive_unit(unit=unit, by=None)
+    return unit
+
+
+def _archived_unit(business):
+    return _custom_unit(business, archived=True)
+
+
+def _category(business, archived=False):
+    from apps.inventory import catalogue
+
+    category = catalogue.create_category(business=business, by=None, name="Pipes")
+    if archived:
+        catalogue.archive_category(category=category, by=None)
+    return category
+
+
+def _archived_category(business):
+    return _category(business, archived=True)
+
+
+def _location(business, archived=False):
+    from apps.inventory import catalogue
+
+    location = catalogue.create_location(business=business, by=None, name="Godown")
+    if archived:
+        catalogue.archive_location(location=location, by=None)
+    return location
+
+
+def _archived_location(business):
+    return _location(business, archived=True)
+
+
 URLS: dict[str, Spec] = {
     "accounts:login": Public(methods=("GET", "POST")),
     # POST only; signing out when not signed in is harmless.
@@ -161,6 +200,42 @@ URLS: dict[str, Spec] = {
         perm="team.manage", methods=("POST",), ok_status=302, make=_waiting_invite
     ),
     "core:home": Tenant(perm=MEMBER),
+    # Phase 3: units and categories (items.manage, D-038)
+    "inventory:unit_list": Tenant(perm="items.manage"),
+    "inventory:unit_create": Tenant(perm="items.manage", methods=("GET", "POST")),
+    "inventory:unit_detail": TenantObject(
+        perm="items.manage", methods=("GET", "POST"), make=_custom_unit
+    ),
+    "inventory:unit_archive": TenantObject(
+        perm="items.manage", methods=("POST",), ok_status=302, make=_custom_unit
+    ),
+    "inventory:unit_restore": TenantObject(
+        perm="items.manage", methods=("POST",), ok_status=302, make=_archived_unit
+    ),
+    "inventory:category_list": Tenant(perm="items.manage"),
+    "inventory:category_create": Tenant(perm="items.manage", methods=("GET", "POST")),
+    "inventory:category_detail": TenantObject(
+        perm="items.manage", methods=("GET", "POST"), make=_category
+    ),
+    "inventory:category_archive": TenantObject(
+        perm="items.manage", methods=("POST",), ok_status=302, make=_category
+    ),
+    "inventory:category_restore": TenantObject(
+        perm="items.manage", methods=("POST",), ok_status=302, make=_archived_category
+    ),
+    # Locations and the stock rule: the Owner (settings.manage)
+    "inventory:location_list": Tenant(perm="settings.manage"),
+    "inventory:location_create": Tenant(perm="settings.manage", methods=("GET", "POST")),
+    "inventory:location_detail": TenantObject(
+        perm="settings.manage", methods=("GET", "POST"), make=_location
+    ),
+    "inventory:location_archive": TenantObject(
+        perm="settings.manage", methods=("POST",), ok_status=302, make=_location
+    ),
+    "inventory:location_restore": TenantObject(
+        perm="settings.manage", methods=("POST",), ok_status=302, make=_archived_location
+    ),
+    "inventory:stock_rules": Tenant(perm="settings.manage", methods=("POST",), ok_status=302),
     "core:more": Tenant(perm=MEMBER),
     "core:styleguide": Operator(),
     "operator:business_list": Operator(),
