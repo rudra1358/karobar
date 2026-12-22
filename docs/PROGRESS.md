@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2026-12-22 (Phase 4 in progress: step 8)_
+_Last updated: 2026-12-22 (Phase 4 in progress: step 9)_
 
 ## Current phase
 
@@ -15,7 +15,7 @@ Steps:
 6. ✅ Sharing (`apps/purchasing/sharing.py`, D-056): "Share PDF" through the phone's share menu, a WhatsApp message with a signed 30-day link to the PDF, one working link per order, turned off by hand or when the order is revised, cancelled or closed short; link tokens are cut out of the logs.
 7. ✅ Receiving goods (`apps/purchasing/receiving.py`, D-057): from an order (all or a part) or without one, into stock and the average cost in one transaction; the over-receiving rule; the supplier's bill with a photo (private uploads, `apps/core/uploads.py`), also filled in later; Undo receipt; staff see no prices. Tested with two people at once: the last 5 bags, a double tap, receive against cancel, the same items in opposite order, undo twice.
 8. ✅ Supplier payments and dues (`apps/purchasing/payments.py`, D-058): record and undo a payment, for an order or on account; what is owed to each supplier in one query; an order's payment status; a supplier's account line by line.
-9. Reorder from low stock; Home additions; "Create PO" on an item.
+9. ✅ "Order what is low" (`apps/purchasing/reorder.py`, D-059): one draft per supplier with suggested quantities; approvals and deliveries due on Home; "Create order" and "On order" on an item's page. Fixed: saving an item could put back an old average cost.
 10. Browser tests, learning docs, demo data.
 
 ## Phase 3 (done)
@@ -93,7 +93,7 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
 - **Demo data:** put a password (10+ characters) in `DEV_SEED_PASSWORD` in `.env`, then `docker compose run --rm web python manage.py seed_dev_data`.
 
 ## Next steps
-1. **Phase 4 step 9: reorder from low stock, Home additions, "Create order" on an item.**
+1. **Phase 4 step 10: the browser journey of a whole order, learning docs, demo data, exit checks.**
 2. Optional Phase 3 exercises in `docs/learning/phase-3-stock.md`, on `exercise/*` branches.
 3. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 

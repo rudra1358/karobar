@@ -30,7 +30,17 @@ def home(request: HttpRequest) -> HttpResponse:
         if setup.wizard_due(request.business):
             return redirect("businesses:setup")
         checklist = setup.checklist(request.business)
-    return render(request, "core/home.html", {"checklist": checklist, **_stock_today(request)})
+    return render(
+        request,
+        "core/home.html",
+        {"checklist": checklist, **_stock_today(request), **_purchases_today(request)},
+    )
+
+
+def _purchases_today(request) -> dict:
+    from apps.purchasing.views import home_figures
+
+    return {"purchases": home_figures(request)}
 
 
 def _stock_today(request) -> dict:
@@ -46,6 +56,7 @@ def _stock_today(request) -> dict:
         "show_stock_part": True,
         "has_items": has_items,
         "can_adjust": has_items and membership.has_perm("stock.adjust"),
+        "can_reorder": has_items and membership.has_perm("purchasing.po.manage"),
         "can_receive": has_items and membership.has_perm("purchasing.receive"),
         "can_add_items": membership.has_perm("items.manage"),
         "low_count": (

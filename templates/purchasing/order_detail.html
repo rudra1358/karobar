@@ -30,6 +30,9 @@
 <p class="callout callout--warning" role="note">{% icon "clock" %}<span>{% translate "Waiting for someone who can approve orders. You can still change it; it then goes back to Draft." %}</span></p>
 {% endif %}
 
+{% if no_rate %}
+<p class="callout callout--warning" role="note">{% icon "triangle-alert" %}<span>{% blocktranslate count counter=no_rate %}{{ counter }} item has a rate of ₹0. Fill it in before you send the order.{% plural %}{{ counter }} items have a rate of ₹0. Fill them in before you send the order.{% endblocktranslate %}</span></p>
+{% endif %}
 {% if can_send %}
 <section class="panel section-tight" aria-labelledby="send-h">
   <h2 id="send-h">{% if send_needs_approval %}{% translate "Send for approval" %}{% else %}{% translate "Send to the supplier" %}{% endif %}</h2>

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Karobar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 23:19+0530\n"
+"POT-Creation-Date: 2026-12-22 23:32+0530\n"
 "PO-Revision-Date: 2026-12-20 20:30+0530\n"
 "Last-Translator: Claude (draft)\n"
 "Language-Team: DRAFT - not native-reviewed\n"
@@ -637,7 +637,7 @@ msgid "Supplier name"
 msgstr "सप्लायर का नाम"
 
 #: apps/businesses/audit.py:147 apps/inventory/forms.py:245
-#: templates/inventory/item_detail.html:70
+#: templates/inventory/item_detail.html:88
 msgid "Usual supplier"
 msgstr "हमेशा वाला सप्लायर"
 
@@ -663,10 +663,10 @@ msgstr "कैसे चुकाया"
 #: apps/inventory/models.py:381 templates/core/styleguide.html:118
 #: templates/core/styleguide.html:226 templates/inventory/item_detail.html:4
 #: templates/inventory/item_form.html:4 templates/inventory/item_list.html:3
-#: templates/inventory/item_list.html:4 templates/inventory/item_list.html:49
+#: templates/inventory/item_list.html:4 templates/inventory/item_list.html:52
 #: templates/inventory/pick_item.html:4
-#: templates/purchasing/order_detail.html:62
 #: templates/purchasing/order_detail.html:65
+#: templates/purchasing/order_detail.html:68
 msgid "Items"
 msgstr "आइटम"
 
@@ -695,7 +695,7 @@ msgid "Photo of the bill added"
 msgstr "बिल की फ़ोटो जोड़ी"
 
 #: apps/businesses/audit.py:158 apps/inventory/forms.py:559
-#: apps/purchasing/forms.py:199
+#: apps/purchasing/forms.py:200
 msgid "Reason"
 msgstr "कारण"
 
@@ -743,52 +743,52 @@ msgstr "आइटम कोड"
 
 #: apps/businesses/audit.py:167 apps/inventory/export.py:45
 #: apps/inventory/forms.py:194 apps/inventory/forms.py:350
-#: apps/inventory/importing.py:82 templates/inventory/item_detail.html:60
-#: templates/inventory/item_list.html:53
+#: apps/inventory/importing.py:82 templates/inventory/item_detail.html:78
+#: templates/inventory/item_list.html:56
 msgid "Category"
 msgstr "कैटेगरी"
 
 #: apps/businesses/audit.py:168 apps/inventory/export.py:46
 #: apps/inventory/forms.py:183 apps/inventory/forms.py:642
-#: apps/inventory/importing.py:79 templates/inventory/item_detail.html:59
+#: apps/inventory/importing.py:79 templates/inventory/item_detail.html:77
 #: templates/purchasing/po_pdf.html:120
 msgid "Unit"
 msgstr "इकाई"
 
 #: apps/businesses/audit.py:169 apps/inventory/export.py:70
 #: apps/inventory/forms.py:227 apps/inventory/importing.py:85
-#: apps/inventory/models.py:192 templates/inventory/item_detail.html:68
+#: apps/inventory/models.py:192 templates/inventory/item_detail.html:86
 msgid "HSN code"
 msgstr "HSN कोड"
 
 #: apps/businesses/audit.py:170 apps/gst/models.py:24 apps/gst/models.py:31
 #: apps/inventory/forms.py:236 apps/inventory/models.py:199
-#: templates/inventory/item_detail.html:69
+#: templates/inventory/item_detail.html:87
 msgid "GST rate"
 msgstr "GST दर"
 
 #: apps/businesses/audit.py:171 apps/inventory/export.py:64
-#: apps/inventory/importing.py:89 templates/inventory/item_detail.html:64
+#: apps/inventory/importing.py:89 templates/inventory/item_detail.html:82
 msgid "Usual purchase price"
 msgstr "सामान्य खरीद भाव"
 
 #: apps/businesses/audit.py:172 apps/inventory/export.py:59
 #: apps/inventory/forms.py:220 apps/inventory/importing.py:92
-#: templates/inventory/item_detail.html:61
-#: templates/inventory/item_list.html:56
+#: templates/inventory/item_detail.html:79
+#: templates/inventory/item_list.html:59
 msgid "Reorder level"
 msgstr "दोबारा ऑर्डर का स्तर"
 
 #: apps/businesses/audit.py:173 apps/inventory/export.py:60
 #: apps/inventory/forms.py:224 apps/inventory/importing.py:93
-#: templates/inventory/item_detail.html:62
+#: templates/inventory/item_detail.html:80
 msgid "Usual order quantity"
 msgstr "सामान्य ऑर्डर मात्रा"
 
 #: apps/businesses/audit.py:174 apps/inventory/export.py:72
 #: apps/inventory/forms.py:255 apps/inventory/importing.py:99
 #: apps/suppliers/forms.py:76 apps/suppliers/importing.py:61
-#: templates/inventory/item_detail.html:71
+#: templates/inventory/item_detail.html:89
 #: templates/suppliers/supplier_detail.html:88
 msgid "Notes"
 msgstr "नोट"
@@ -797,7 +797,8 @@ msgstr "नोट"
 #: apps/inventory/forms.py:506 apps/inventory/forms.py:529
 #: apps/inventory/forms.py:575 apps/inventory/importing.py:109
 #: apps/purchasing/forms.py:116 apps/purchasing/receive_forms.py:209
-#: templates/core/styleguide.html:122 templates/purchasing/order_detail.html:69
+#: apps/purchasing/reorder_views.py:29 templates/core/styleguide.html:122
+#: templates/purchasing/order_detail.html:72
 msgid "Quantity"
 msgstr "मात्रा"
 
@@ -905,7 +906,7 @@ msgstr "आइटम, इकाइयाँ और कैटेगरी"
 
 #: apps/businesses/forms.py:24 apps/core/navigation.py:42
 #: apps/inventory/forms.py:358 templates/businesses/settings.html:29
-#: templates/core/home.html:28 templates/core/styleguide.html:225
+#: templates/core/home.html:37 templates/core/styleguide.html:225
 msgid "Stock"
 msgstr "स्टॉक"
 
@@ -920,7 +921,8 @@ msgstr "जगहें"
 #: apps/businesses/forms.py:26 apps/businesses/permissions.py:34
 #: apps/inventory/import_views.py:57 apps/inventory/import_views.py:68
 #: apps/inventory/models.py:383 apps/suppliers/importing.py:205
-#: templates/core/more.html:16 templates/purchasing/sub_nav.html:8
+#: templates/core/more.html:16 templates/purchasing/reorder.html:20
+#: templates/purchasing/sub_nav.html:8
 #: templates/suppliers/supplier_detail.html:5
 #: templates/suppliers/supplier_form.html:5
 #: templates/suppliers/supplier_list.html:3
@@ -937,12 +939,13 @@ msgstr "सप्लायर"
 #: templates/purchasing/order_list.html:5
 #: templates/purchasing/order_list.html:49
 #: templates/purchasing/pick_supplier.html:5
+#: templates/purchasing/reorder.html:5
 #: templates/suppliers/supplier_detail.html:32
 msgid "Purchase orders"
 msgstr "खरीद ऑर्डर"
 
 #: apps/businesses/forms.py:28 apps/inventory/models.py:304
-#: templates/purchasing/order_detail.html:115
+#: templates/purchasing/order_detail.html:118
 #: templates/purchasing/receipt_detail.html:5
 #: templates/purchasing/receipt_list.html:3
 #: templates/purchasing/receipt_list.html:6 templates/purchasing/sub_nav.html:7
@@ -1101,7 +1104,7 @@ msgid ""
 "to approve. Leave empty if no order needs approval."
 msgstr ""
 "इतने या इससे ज़्यादा कुल रकम वाले ऑर्डर मालिक या मंज़ूरी दे सकने वाले व्यक्ति"
-" का इंतज़ार करते हैं. किसी ऑर्डर को मंज़ूरी नहीं चाहिए तो खाली छोड़ें."
+" का इंतज़ार करते हैं। किसी ऑर्डर को मंज़ूरी नहीं चाहिए तो खाली छोड़ें।"
 
 #: apps/businesses/forms.py:391
 msgid "Round order totals to the nearest rupee"
@@ -1113,27 +1116,27 @@ msgstr "हर खरीद ऑर्डर पर छपने वाली श
 
 #: apps/businesses/forms.py:395
 msgid "PO gives numbers like PO/2026-27/0001."
-msgstr "PO से PO/2026-27/0001 जैसे नंबर बनते हैं."
+msgstr "PO से PO/2026-27/0001 जैसे नंबर बनते हैं।"
 
 #: apps/businesses/forms.py:396
 msgid "GRN gives numbers like GRN/2026-27/0001."
-msgstr "GRN से GRN/2026-27/0001 जैसे नंबर बनते हैं."
+msgstr "GRN से GRN/2026-27/0001 जैसे नंबर बनते हैं।"
 
 #: apps/businesses/forms.py:398
 msgid ""
 "When it's off, nobody can receive more than is still due on an order. When "
 "it's on, they must give a reason."
 msgstr ""
-"बंद होने पर, ऑर्डर में जितना बाकी है उससे ज़्यादा माल कोई नहीं ले सकता. चालू "
-"होने पर, कारण लिखना होता है."
+"बंद होने पर, ऑर्डर में जितना बाकी है उससे ज़्यादा माल कोई नहीं ले सकता। चालू "
+"होने पर, कारण लिखना होता है।"
 
 #: apps/businesses/forms.py:401
 msgid "Adds a Round off line, like Indian invoices."
-msgstr "भारतीय बिल की तरह, राउंड ऑफ़ की लाइन जोड़ता है."
+msgstr "भारतीय बिल की तरह, राउंड ऑफ़ की लाइन जोड़ता है।"
 
 #: apps/businesses/forms.py:402
 msgid "For example: delivery within 7 days, payment in 30 days."
-msgstr "उदाहरण: 7 दिन में डिलीवरी, 30 दिन में पेमेंट."
+msgstr "उदाहरण: 7 दिन में डिलीवरी, 30 दिन में पेमेंट।"
 
 #: apps/businesses/forms.py:405
 msgid "Enter the start of the number, like PO"
@@ -1371,7 +1374,7 @@ msgstr "खरीद ऑर्डर बनाएँ और बदलें"
 msgid "Approve purchase orders"
 msgstr "खरीद ऑर्डर को मंज़ूरी दें"
 
-#: apps/businesses/permissions.py:54 templates/core/home.html:36
+#: apps/businesses/permissions.py:54 templates/core/home.html:45
 #: templates/purchasing/order_detail.html:7
 #: templates/purchasing/pick_supplier.html:5
 #: templates/purchasing/receipt_list.html:5
@@ -1569,7 +1572,7 @@ msgstr "आप %(business)s में जुड़ गए।"
 
 #: apps/businesses/views.py:244
 msgid "Enter at least one item, or skip this step."
-msgstr "कम से कम एक आइटम लिखें, या यह चरण छोड़ दें."
+msgstr "कम से कम एक आइटम लिखें, या यह चरण छोड़ दें।"
 
 #: apps/businesses/views.py:381
 #, python-format
@@ -1606,7 +1609,7 @@ msgstr "व्यवसाय की जानकारी सहेज ली �
 
 #: apps/businesses/views.py:499
 msgid "The purchase order settings are saved."
-msgstr "खरीद ऑर्डर की सेटिंग सेव हो गई."
+msgstr "खरीद ऑर्डर की सेटिंग सेव हो गई।"
 
 #: apps/core/forms.py:46
 msgid "Enter a number, like 12 or 12.5"
@@ -1631,7 +1634,8 @@ msgstr "पैसे के लिए दशमलव के बाद ज़्
 msgid "Use at most 3 digits after the point"
 msgstr "दशमलव के बाद ज़्यादा से ज़्यादा 3 अंक लिखें"
 
-#: apps/core/forms.py:76 templates/purchasing/order_detail.html:51
+#: apps/core/forms.py:76 apps/purchasing/reorder_views.py:38
+#: templates/purchasing/order_detail.html:54
 #: templates/purchasing/order_form.html:30
 #: templates/purchasing/order_list.html:53
 #: templates/purchasing/payment_detail.html:11
@@ -1641,6 +1645,7 @@ msgstr "दशमलव के बाद ज़्यादा से ज़्�
 #: templates/purchasing/receipt_detail.html:33
 #: templates/purchasing/receive_new.html:16
 #: templates/purchasing/receive_order.html:16
+#: templates/purchasing/reorder.html:50
 #: templates/suppliers/supplier_list.html:46
 msgid "Supplier"
 msgstr "सप्लायर"
@@ -1652,10 +1657,11 @@ msgstr "सप्लायर का नाम लिखें"
 
 #: apps/core/forms.py:83
 msgid "In bags. You can use decimals, like 12.5"
-msgstr "बैग में. दशमलव भी चलेगा, जैसे 12.5"
+msgstr "बैग में। दशमलव भी चलेगा, जैसे 12.5"
 
 #: apps/core/forms.py:89 apps/inventory/forms.py:432
 #: apps/purchasing/forms.py:123 apps/purchasing/receive_forms.py:138
+#: apps/purchasing/reorder_views.py:70
 msgid "Enter the quantity"
 msgstr "मात्रा लिखें"
 
@@ -1680,7 +1686,7 @@ msgid "Rate must be an amount in rupees, like 395 or 395.50"
 msgstr "रेट रुपये में लिखें, जैसे 395 या 395.50"
 
 #: apps/core/forms.py:106 apps/purchasing/forms.py:73
-#: templates/purchasing/order_detail.html:138
+#: templates/purchasing/order_detail.html:141
 #: templates/purchasing/po_pdf.html:198
 msgid "Note for the supplier"
 msgstr "सप्लायर के लिए नोट"
@@ -1695,7 +1701,8 @@ msgstr "सेव करने के बाद ऑर्डर WhatsApp पर 
 msgid "Home"
 msgstr "होम"
 
-#: apps/core/navigation.py:51 templates/purchasing/sub_nav.html:5
+#: apps/core/navigation.py:51 templates/core/home.html:28
+#: templates/purchasing/sub_nav.html:5
 msgid "Purchases"
 msgstr "खरीद"
 
@@ -1716,7 +1723,7 @@ msgstr "और"
 
 #: apps/core/styleguide_data.py:91 apps/inventory/export.py:52
 #: templates/inventory/item_detail.html:24
-#: templates/inventory/item_list.html:55
+#: templates/inventory/item_list.html:58
 msgid "In stock"
 msgstr "स्टॉक में है"
 
@@ -1761,17 +1768,17 @@ msgstr "पेज नहीं मिला"
 
 #: apps/core/uploads.py:56
 msgid "This file is over 10 MB. Take a smaller photo."
-msgstr "यह फ़ाइल 10 MB से बड़ी है. छोटी फ़ोटो लें."
+msgstr "यह फ़ाइल 10 MB से बड़ी है। छोटी फ़ोटो लें।"
 
 #: apps/core/uploads.py:67
 msgid "This photo is too large. Take a smaller one."
-msgstr "यह फ़ोटो बहुत बड़ी है. छोटी फ़ोटो लें."
+msgstr "यह फ़ोटो बहुत बड़ी है। छोटी फ़ोटो लें।"
 
 #: apps/core/uploads.py:81
 msgid "This file can't be opened. Add a photo (JPG, PNG or WebP) or a PDF."
-msgstr "यह फ़ाइल नहीं खुल रही. फ़ोटो (JPG, PNG या WebP) या PDF जोड़ें."
+msgstr "यह फ़ाइल नहीं खुल रही। फ़ोटो (JPG, PNG या WebP) या PDF जोड़ें।"
 
-#: apps/core/views.py:87 templates/core/styleguide.html:202
+#: apps/core/views.py:98 templates/core/styleguide.html:202
 msgid "Order saved as draft."
 msgstr "ऑर्डर ड्राफ्ट के रूप में सेव हो गया।"
 
@@ -2102,7 +2109,7 @@ msgstr "%(name)s कैटेगरी फिर से चुनी जा स�
 msgid "%(name)s is added. Stock pages now ask which location."
 msgstr "%(name)s जुड़ गई। अब स्टॉक के पेज पूछेंगे कि कौन सी जगह।"
 
-#: apps/inventory/catalogue_views.py:278 apps/inventory/item_views.py:181
+#: apps/inventory/catalogue_views.py:278 apps/inventory/item_views.py:182
 #: apps/suppliers/views.py:145
 #, python-format
 msgid "%(name)s is saved."
@@ -2122,7 +2129,7 @@ msgstr "%(name)s फिर से इस्तेमाल हो सकेग�
 msgid "The stock rule is saved."
 msgstr "स्टॉक का नियम सेव हो गया।"
 
-#: apps/inventory/export.py:50 templates/inventory/item_list.html:55
+#: apps/inventory/export.py:50 templates/inventory/item_list.html:58
 #, python-format
 msgid "In stock at %(place)s"
 msgstr "%(place)s में स्टॉक"
@@ -2131,12 +2138,12 @@ msgstr "%(place)s में स्टॉक"
 msgid "Stock status"
 msgstr "स्टॉक की स्थिति"
 
-#: apps/inventory/export.py:65 templates/inventory/item_detail.html:65
+#: apps/inventory/export.py:65 templates/inventory/item_detail.html:83
 msgid "Average cost"
 msgstr "औसत लागत"
 
-#: apps/inventory/export.py:68 templates/inventory/item_detail.html:66
-#: templates/inventory/item_list.html:58
+#: apps/inventory/export.py:68 templates/inventory/item_detail.html:84
+#: templates/inventory/item_list.html:61
 msgid "Stock value"
 msgstr "स्टॉक का मूल्य"
 
@@ -2193,7 +2200,7 @@ msgstr "जगह का नाम"
 
 #: apps/inventory/forms.py:81
 msgid "For example: Shop, Godown, Branch on MG Road."
-msgstr "जैसे: दुकान, गोदाम, एम.जी. रोड ब्रांच।"
+msgstr "जैसे: दुकान, गोदाम, एम.जी। रोड ब्रांच।"
 
 #: apps/inventory/forms.py:88
 msgid "Goes on purchase orders delivered here."
@@ -2204,8 +2211,8 @@ msgid ""
 "Only if it's in a different state from the business. It decides which GST "
 "applies."
 msgstr ""
-"सिर्फ़ अगर यह बिज़नेस से अलग राज्य में है. कौन-सा GST लगेगा, यह इससे तय होता "
-"है."
+"सिर्फ़ अगर यह बिज़नेस से अलग राज्य में है। कौन-सा GST लगेगा, यह इससे तय होता "
+"है।"
 
 #: apps/inventory/forms.py:102
 msgid "Same as the business"
@@ -2229,7 +2236,7 @@ msgstr "आपकी इकाइयाँ"
 
 #: apps/inventory/forms.py:148
 msgid "Only these are offered when you add an item. You can change them later."
-msgstr "आइटम जोड़ते समय सिर्फ़ यही दिखेंगी. आप इन्हें बाद में बदल सकते हैं."
+msgstr "आइटम जोड़ते समय सिर्फ़ यही दिखेंगी। आप इन्हें बाद में बदल सकते हैं।"
 
 #: apps/inventory/forms.py:172
 msgid "As you say it at the counter, like “PVC pipe 1 inch”."
@@ -2253,7 +2260,7 @@ msgstr "इकाई चुनें"
 msgid "Choose a unit from the list"
 msgstr "सूची से इकाई चुनें"
 
-#: apps/inventory/forms.py:198 templates/inventory/item_detail.html:60
+#: apps/inventory/forms.py:198 templates/inventory/item_detail.html:78
 msgid "No category"
 msgstr "कोई कैटेगरी नहीं"
 
@@ -2286,13 +2293,13 @@ msgid "4, 6 or 8 digits, from your supplier's bill."
 msgstr "4, 6 या 8 अंक, सप्लायर के बिल से।"
 
 #: apps/inventory/forms.py:239 apps/inventory/forms.py:249
-#: templates/inventory/item_detail.html:61
-#: templates/inventory/item_detail.html:62
-#: templates/inventory/item_detail.html:64
-#: templates/inventory/item_detail.html:68
-#: templates/inventory/item_detail.html:69
-#: templates/inventory/item_detail.html:70
-#: templates/purchasing/order_detail.html:53
+#: templates/inventory/item_detail.html:79
+#: templates/inventory/item_detail.html:80
+#: templates/inventory/item_detail.html:82
+#: templates/inventory/item_detail.html:86
+#: templates/inventory/item_detail.html:87
+#: templates/inventory/item_detail.html:88
+#: templates/purchasing/order_detail.html:56
 #: templates/purchasing/receipt_detail.html:46
 #: templates/purchasing/receipt_detail.html:47
 #: templates/purchasing/receipt_detail.html:49
@@ -2313,11 +2320,11 @@ msgstr "सूची से GST दर चुनें"
 
 #: apps/inventory/forms.py:251
 msgid "Reordering from low stock puts this item on an order to them."
-msgstr "कम स्टॉक से दोबारा ऑर्डर करने पर यह आइटम उनके ऑर्डर में जाता है."
+msgstr "कम स्टॉक से दोबारा ऑर्डर करने पर यह आइटम उनके ऑर्डर में जाता है।"
 
 #: apps/inventory/forms.py:252 apps/inventory/items.py:73
 #: apps/purchasing/orders.py:435 apps/purchasing/payments.py:72
-#: apps/purchasing/receiving.py:234
+#: apps/purchasing/receiving.py:234 apps/purchasing/reorder_views.py:44
 msgid "Choose a supplier from the list"
 msgstr "सूची से सप्लायर चुनें"
 
@@ -2347,7 +2354,7 @@ msgstr "सिर्फ़ स्टॉक खत्म"
 msgid "Items in use"
 msgstr "इस्तेमाल में आइटम"
 
-#: apps/inventory/forms.py:333 apps/inventory/item_views.py:107
+#: apps/inventory/forms.py:333 apps/inventory/item_views.py:108
 msgid "Archived items"
 msgstr "आर्काइव किए गए आइटम"
 
@@ -2356,7 +2363,7 @@ msgstr "आर्काइव किए गए आइटम"
 #: templates/inventory/pick_item.html:15
 #: templates/purchasing/order_list.html:30
 #: templates/purchasing/payment_list.html:20
-#: templates/purchasing/pick_supplier.html:29
+#: templates/purchasing/pick_supplier.html:30
 #: templates/purchasing/receipt_list.html:20
 #: templates/purchasing/receive_home.html:17
 #: templates/suppliers/supplier_list.html:26
@@ -2379,7 +2386,7 @@ msgstr "सभी जगहें"
 msgid "Sort by"
 msgstr "क्रम"
 
-#: apps/inventory/forms.py:377 apps/purchasing/forms.py:185
+#: apps/inventory/forms.py:377 apps/purchasing/forms.py:186
 #: apps/suppliers/forms.py:173 templates/businesses/activity.html:17
 #: templates/components/field.html:36
 msgid "Show"
@@ -2515,7 +2522,7 @@ msgstr "कहाँ"
 msgid "Choose a different location to move it to"
 msgstr "ले जाने के लिए दूसरी जगह चुनें"
 
-#: apps/inventory/forms.py:597 apps/purchasing/payment_views.py:249
+#: apps/inventory/forms.py:597 apps/purchasing/payment_views.py:247
 #: apps/purchasing/receive_views.py:403
 msgid "Why undo it?"
 msgstr "रद्द क्यों कर रहे हैं?"
@@ -2538,7 +2545,7 @@ msgstr "फ़ाइल"
 
 #: apps/inventory/forms.py:611
 msgid "Excel (.xlsx) or CSV, up to 5 MB and 2,000 rows."
-msgstr "Excel (.xlsx) या CSV, 5 MB और 2,000 लाइनों तक."
+msgstr "Excel (.xlsx) या CSV, 5 MB और 2,000 लाइनों तक।"
 
 #: apps/inventory/forms.py:614
 msgid "Choose the file to upload"
@@ -2547,7 +2554,7 @@ msgstr "अपलोड करने के लिए फ़ाइल चुन�
 #: apps/inventory/forms.py:615 apps/inventory/importing.py:522
 #: apps/purchasing/receive_forms.py:61
 msgid "The file is empty."
-msgstr "फ़ाइल खाली है."
+msgstr "फ़ाइल खाली है।"
 
 #: apps/inventory/import_views.py:47
 msgid "Go to items"
@@ -2558,8 +2565,8 @@ msgid ""
 "Add many items at once from an Excel or CSV file. You check every row before "
 "anything is added."
 msgstr ""
-"Excel या CSV फ़ाइल से एक साथ कई आइटम जोड़ें. कुछ भी जुड़ने से पहले आप हर लाइन"
-" जाँचते हैं."
+"Excel या CSV फ़ाइल से एक साथ कई आइटम जोड़ें। कुछ भी जुड़ने से पहले आप हर लाइन"
+" जाँचते हैं।"
 
 #: apps/inventory/import_views.py:58
 msgid "Go to suppliers"
@@ -2570,8 +2577,8 @@ msgid ""
 "Add many suppliers at once from an Excel or CSV file. You check every row "
 "before anything is added."
 msgstr ""
-"Excel या CSV फ़ाइल से एक साथ कई सप्लायर जोड़ें. कुछ भी जुड़ने से पहले आप हर "
-"लाइन जाँचते हैं."
+"Excel या CSV फ़ाइल से एक साथ कई सप्लायर जोड़ें। कुछ भी जुड़ने से पहले आप हर "
+"लाइन जाँचते हैं।"
 
 #: apps/inventory/import_views.py:66
 msgid "New items (with how many are in stock, if you like)"
@@ -2595,27 +2602,27 @@ msgstr "सप्लायर के लिए टेम्पलेट"
 
 #: apps/inventory/import_views.py:176
 msgid "No row can be added. Fix the file and upload it again."
-msgstr "एक भी लाइन नहीं जोड़ी जा सकती. फ़ाइल ठीक करके फिर से अपलोड करें."
+msgstr "एक भी लाइन नहीं जोड़ी जा सकती। फ़ाइल ठीक करके फिर से अपलोड करें।"
 
 #: apps/inventory/import_views.py:185
 msgid "The import is cancelled. Nothing was added."
-msgstr "फ़ाइल लाना रद्द किया. कुछ नहीं जुड़ा."
+msgstr "फ़ाइल लाना रद्द किया। कुछ नहीं जुड़ा।"
 
 #: apps/inventory/importing.py:72
 msgid "As you say it at the counter."
-msgstr "जैसे आप काउंटर पर बोलते हैं."
+msgstr "जैसे आप काउंटर पर बोलते हैं।"
 
 #: apps/inventory/importing.py:79
 msgid "One of the units listed below."
-msgstr "नीचे दी गई इकाइयों में से एक."
+msgstr "नीचे दी गई इकाइयों में से एक।"
 
 #: apps/inventory/importing.py:83
 msgid "A new category name is added as a new category."
-msgstr "नया कैटेगरी नाम नई कैटेगरी के रूप में जुड़ जाएगा."
+msgstr "नया कैटेगरी नाम नई कैटेगरी के रूप में जुड़ जाएगा।"
 
 #: apps/inventory/importing.py:85
 msgid "4, 6 or 8 digits."
-msgstr "4, 6 या 8 अंक."
+msgstr "4, 6 या 8 अंक।"
 
 #: apps/inventory/importing.py:86
 msgid "Like 18 or 5."
@@ -2623,11 +2630,11 @@ msgstr "जैसे 18 या 5."
 
 #: apps/inventory/importing.py:90
 msgid "Per unit, before GST."
-msgstr "एक इकाई का, GST से पहले."
+msgstr "एक इकाई का, GST से पहले।"
 
 #: apps/inventory/importing.py:97
 msgid "Saved as opening stock at the main location."
-msgstr "मुख्य जगह पर शुरुआती स्टॉक के रूप में सेव होगा."
+msgstr "मुख्य जगह पर शुरुआती स्टॉक के रूप में सेव होगा।"
 
 #: apps/inventory/importing.py:105
 msgid "Item code or name"
@@ -2635,15 +2642,15 @@ msgstr "आइटम कोड या नाम"
 
 #: apps/inventory/importing.py:107
 msgid "The item must already be in the items list."
-msgstr "आइटम पहले से आइटम की सूची में होना चाहिए."
+msgstr "आइटम पहले से आइटम की सूची में होना चाहिए।"
 
 #: apps/inventory/importing.py:113
 msgid "Leave empty for the main location."
-msgstr "मुख्य जगह के लिए खाली छोड़ें."
+msgstr "मुख्य जगह के लिए खाली छोड़ें।"
 
 #: apps/inventory/importing.py:118
 msgid "Before GST. Sets the item's average cost."
-msgstr "GST से पहले. आइटम की औसत लागत इससे तय होती है."
+msgstr "GST से पहले। आइटम की औसत लागत इससे तय होती है।"
 
 #: apps/inventory/importing.py:156 apps/inventory/models.py:303
 #: apps/inventory/models.py:382
@@ -2652,32 +2659,32 @@ msgstr "शुरुआती स्टॉक"
 
 #: apps/inventory/importing.py:188
 msgid "The file is bigger than 5 MB. Split it into smaller files."
-msgstr "फ़ाइल 5 MB से बड़ी है. इसे छोटी फ़ाइलों में बाँटें."
+msgstr "फ़ाइल 5 MB से बड़ी है। इसे छोटी फ़ाइलों में बाँटें।"
 
 #: apps/inventory/importing.py:194
 msgid "Upload an Excel file (.xlsx) or a CSV file."
-msgstr "Excel फ़ाइल (.xlsx) या CSV फ़ाइल अपलोड करें."
+msgstr "Excel फ़ाइल (.xlsx) या CSV फ़ाइल अपलोड करें।"
 
 #: apps/inventory/importing.py:204
 #, python-format
 msgid "The file has more than %(limit)s rows. Split it into smaller files."
 msgstr ""
-"फ़ाइल में %(limit)s से ज़्यादा लाइनें हैं. इसे छोटी फ़ाइलों में बाँटें."
+"फ़ाइल में %(limit)s से ज़्यादा लाइनें हैं। इसे छोटी फ़ाइलों में बाँटें।"
 
 #: apps/inventory/importing.py:218
 msgid ""
 "This file can't be read as Excel. Save it again as .xlsx, or as CSV UTF-8."
 msgstr ""
-"यह फ़ाइल Excel के रूप में पढ़ी नहीं जा सकती. इसे फिर से .xlsx या CSV UTF-8 के"
-" रूप में सेव करें."
+"यह फ़ाइल Excel के रूप में पढ़ी नहीं जा सकती। इसे फिर से .xlsx या CSV UTF-8 के"
+" रूप में सेव करें।"
 
 #: apps/inventory/importing.py:228
 msgid ""
 "This CSV file isn't UTF-8. In Excel, save it as “CSV UTF-8” and upload it "
 "again."
 msgstr ""
-"यह CSV फ़ाइल UTF-8 नहीं है. Excel में इसे “CSV UTF-8” के रूप में सेव करके फिर"
-" से अपलोड करें."
+"यह CSV फ़ाइल UTF-8 नहीं है। Excel में इसे “CSV UTF-8” के रूप में सेव करके फिर"
+" से अपलोड करें।"
 
 #: apps/inventory/importing.py:263
 msgid "enter a number, like 12 or 12.5"
@@ -2716,12 +2723,12 @@ msgstr "इकाई लिखें"
 #: apps/inventory/importing.py:361
 #, python-format
 msgid "“%(text)s” isn't one of your units. Use one of: %(units)s"
-msgstr "“%(text)s” आपकी इकाइयों में नहीं है. इनमें से एक लिखें: %(units)s"
+msgstr "“%(text)s” आपकी इकाइयों में नहीं है। इनमें से एक लिखें: %(units)s"
 
 #: apps/inventory/importing.py:375
 #, python-format
 msgid "“%(text)s” is archived. Restore it first, or leave this empty."
-msgstr "“%(text)s” आर्काइव की गई है. पहले वापस लाएँ, या इसे खाली छोड़ें."
+msgstr "“%(text)s” आर्काइव की गई है। पहले वापस लाएँ, या इसे खाली छोड़ें।"
 
 #: apps/inventory/importing.py:381
 #, python-format
@@ -2735,12 +2742,12 @@ msgstr "ज़्यादा से ज़्यादा 60 अक्षर �
 #: apps/inventory/importing.py:403
 #, python-format
 msgid "“%(text)s” isn't a GST rate. Use one of: %(rates)s"
-msgstr "“%(text)s” GST दर नहीं है. इनमें से एक लिखें: %(rates)s"
+msgstr "“%(text)s” GST दर नहीं है। इनमें से एक लिखें: %(rates)s"
 
 #: apps/inventory/importing.py:409
 #, python-format
 msgid "%(rate)s is no longer used. Use one of: %(rates)s"
-msgstr "%(rate)s अब इस्तेमाल नहीं होती. इनमें से एक लिखें: %(rates)s"
+msgstr "%(rate)s अब इस्तेमाल नहीं होती। इनमें से एक लिखें: %(rates)s"
 
 #: apps/inventory/importing.py:426
 msgid "enter the item's name"
@@ -2772,16 +2779,16 @@ msgstr "आइटम का कोड या नाम लिखें"
 msgid ""
 "no item has this code or name. Add the item first, or check the spelling."
 msgstr ""
-"इस कोड या नाम का कोई आइटम नहीं है. पहले आइटम जोड़ें, या स्पेलिंग जाँचें."
+"इस कोड या नाम का कोई आइटम नहीं है। पहले आइटम जोड़ें, या स्पेलिंग जाँचें।"
 
 #: apps/inventory/importing.py:472
 msgid "this item is archived. Restore it first."
-msgstr "यह आइटम आर्काइव किया गया है. पहले वापस लाएँ."
+msgstr "यह आइटम आर्काइव किया गया है। पहले वापस लाएँ।"
 
 #: apps/inventory/importing.py:482
 #, python-format
 msgid "“%(text)s” isn't one of your locations. Use one of: %(places)s"
-msgstr "“%(text)s” आपकी जगहों में नहीं है. इनमें से एक लिखें: %(places)s"
+msgstr "“%(text)s” आपकी जगहों में नहीं है। इनमें से एक लिखें: %(places)s"
 
 #: apps/inventory/importing.py:487
 msgid "enter the quantity"
@@ -2790,7 +2797,7 @@ msgstr "मात्रा लिखें"
 #: apps/inventory/importing.py:502
 #, python-format
 msgid "same item and location as row %(row)s. Put them in one row."
-msgstr "लाइन %(row)s जैसा ही आइटम और जगह. दोनों को एक लाइन में लिखें."
+msgstr "लाइन %(row)s जैसा ही आइटम और जगह। दोनों को एक लाइन में लिखें।"
 
 #: apps/inventory/importing.py:531
 #, python-format
@@ -2798,12 +2805,12 @@ msgid ""
 "The file has no “%(column)s” column. Download the template and copy your rows"
 " into it."
 msgstr ""
-"फ़ाइल में “%(column)s” कॉलम नहीं है. टेम्पलेट डाउनलोड करके अपनी लाइनें उसमें "
-"कॉपी करें."
+"फ़ाइल में “%(column)s” कॉलम नहीं है। टेम्पलेट डाउनलोड करके अपनी लाइनें उसमें "
+"कॉपी करें।"
 
 #: apps/inventory/importing.py:537
 msgid "The file has column names but no rows under them."
-msgstr "फ़ाइल में कॉलम के नाम हैं पर नीचे कोई लाइन नहीं है."
+msgstr "फ़ाइल में कॉलम के नाम हैं पर नीचे कोई लाइन नहीं है।"
 
 #: apps/inventory/importing.py:591
 #, python-format
@@ -2836,7 +2843,7 @@ msgid "In stock now: %(quantity)s"
 msgstr "अभी स्टॉक में: %(quantity)s"
 
 #: apps/inventory/importing.py:772 templates/businesses/settings.html:32
-#: templates/inventory/item_list.html:135 templates/inventory/unit_form.html:4
+#: templates/inventory/item_list.html:138 templates/inventory/unit_form.html:4
 #: templates/inventory/unit_list.html:3 templates/inventory/unit_list.html:4
 msgid "Units"
 msgstr "इकाइयाँ"
@@ -2845,22 +2852,22 @@ msgstr "इकाइयाँ"
 msgid "GST rates"
 msgstr "GST दरें"
 
-#: apps/inventory/item_views.py:140
+#: apps/inventory/item_views.py:141
 msgid "This item was already added."
 msgstr "यह आइटम पहले ही जुड़ चुका था।"
 
-#: apps/inventory/item_views.py:143 apps/suppliers/views.py:127
+#: apps/inventory/item_views.py:144 apps/suppliers/views.py:127
 #, python-format
 msgid "%(name)s is added."
 msgstr "%(name)s जुड़ गया।"
 
-#: apps/inventory/item_views.py:194
+#: apps/inventory/item_views.py:195
 #, python-format
 msgid "%(name)s is archived. Its history is kept, and you can restore it."
 msgstr ""
 "%(name)s आर्काइव हो गया। इसका इतिहास रखा गया है, और आप इसे वापस ला सकते हैं।"
 
-#: apps/inventory/item_views.py:205
+#: apps/inventory/item_views.py:206
 #, python-format
 msgid "%(name)s is back in the items list."
 msgstr "%(name)s फिर से आइटम की सूची में है।"
@@ -2893,6 +2900,7 @@ msgstr "यह GST दर अब इस्तेमाल नहीं होत
 
 #: apps/inventory/items.py:102 apps/inventory/stock.py:447
 #: apps/purchasing/orders.py:485 apps/purchasing/receiving.py:482
+#: apps/purchasing/reorder_views.py:77
 #, python-format
 msgid "%(unit)s are counted in whole numbers. Enter a number like 3."
 msgstr "%(unit)s पूरे अंकों में गिने जाते हैं। 3 जैसा अंक लिखें।"
@@ -2983,7 +2991,7 @@ msgid "notes"
 msgstr "नोट"
 
 #: apps/inventory/models.py:305 apps/inventory/stock_views.py:131
-#: apps/inventory/stock_views.py:157 templates/core/home.html:33
+#: apps/inventory/stock_views.py:157 templates/core/home.html:42
 #: templates/inventory/item_detail.html:36
 msgid "Stock in"
 msgstr "स्टॉक जमा"
@@ -3092,7 +3100,7 @@ msgstr ""
 "सिर्फ़ %(amount)s स्टॉक है। पहले स्टॉक जमा करें, या मालिक से सेटिंग्स में "
 "शून्य से कम स्टॉक चालू करने को कहें।"
 
-#: apps/inventory/stock_views.py:89 apps/purchasing/payment_views.py:212
+#: apps/inventory/stock_views.py:89 apps/purchasing/payment_views.py:210
 #: apps/purchasing/receive_views.py:152
 msgid "This was already saved."
 msgstr "यह पहले ही सेव हो चुका था।"
@@ -3108,7 +3116,7 @@ msgid "Recorded %(amount)s in."
 msgstr "%(amount)s जमा दर्ज हुआ।"
 
 #: apps/inventory/stock_views.py:164 apps/inventory/stock_views.py:187
-#: templates/core/home.html:34 templates/inventory/item_detail.html:37
+#: templates/core/home.html:43 templates/inventory/item_detail.html:37
 msgid "Stock out"
 msgstr "स्टॉक बाहर"
 
@@ -3332,6 +3340,7 @@ msgid "Enter 500 or less"
 msgstr "500 या कम लिखें"
 
 #: apps/purchasing/editor.py:70 apps/purchasing/receive_forms.py:224
+#: apps/purchasing/reorder_views.py:52
 #, python-format
 msgid "Quantity (%(unit)s)"
 msgstr "मात्रा (%(unit)s)"
@@ -3348,9 +3357,9 @@ msgstr "सूची से चीज़ चुनें"
 
 #: apps/purchasing/editor.py:139 apps/purchasing/orders.py:467
 msgid "This line isn't on this order."
-msgstr "यह लाइन इस ऑर्डर में नहीं है."
+msgstr "यह लाइन इस ऑर्डर में नहीं है।"
 
-#: apps/purchasing/forms.py:56 templates/purchasing/order_detail.html:54
+#: apps/purchasing/forms.py:56 templates/purchasing/order_detail.html:57
 #: templates/purchasing/order_form.html:64 templates/purchasing/po_pdf.html:106
 msgid "Deliver to"
 msgstr "कहाँ पहुँचाना है"
@@ -3359,7 +3368,7 @@ msgstr "कहाँ पहुँचाना है"
 msgid "Choose where the goods should go"
 msgstr "माल कहाँ जाना चाहिए, यह चुनें"
 
-#: apps/purchasing/forms.py:67 templates/purchasing/order_detail.html:53
+#: apps/purchasing/forms.py:67 templates/purchasing/order_detail.html:56
 #: templates/purchasing/order_list.html:55 templates/purchasing/po_pdf.html:90
 msgid "Expected by"
 msgstr "कब तक आने की उम्मीद"
@@ -3371,24 +3380,24 @@ msgstr "तारीख लिखें, जैसे 31/12/2026"
 
 #: apps/purchasing/forms.py:76
 msgid "Printed on the order."
-msgstr "ऑर्डर पर छपता है."
+msgstr "ऑर्डर पर छपता है।"
 
-#: apps/purchasing/forms.py:80 templates/purchasing/order_detail.html:139
+#: apps/purchasing/forms.py:80 templates/purchasing/order_detail.html:142
 #: templates/purchasing/po_pdf.html:199
 msgid "Terms"
 msgstr "शर्तें"
 
 #: apps/purchasing/forms.py:83
 msgid "Printed at the end of the order. The usual terms come from Settings."
-msgstr "ऑर्डर के अंत में छपती हैं. सामान्य शर्तें सेटिंग्स से आती हैं."
+msgstr "ऑर्डर के अंत में छपती हैं। सामान्य शर्तें सेटिंग्स से आती हैं।"
 
-#: apps/purchasing/forms.py:87 templates/purchasing/order_detail.html:55
+#: apps/purchasing/forms.py:87 templates/purchasing/order_detail.html:58
 msgid "Language of the order"
 msgstr "ऑर्डर की भाषा"
 
 #: apps/purchasing/forms.py:89
 msgid "The language the supplier reads the order in."
-msgstr "जिस भाषा में सप्लायर ऑर्डर पढ़ते हैं."
+msgstr "जिस भाषा में सप्लायर ऑर्डर पढ़ते हैं।"
 
 #: apps/purchasing/forms.py:93
 msgid "What changed, for the record"
@@ -3396,10 +3405,10 @@ msgstr "क्या बदला, रिकॉर्ड के लिए"
 
 #: apps/purchasing/forms.py:96
 msgid "The supplier already has this order. Saving makes a new revision."
-msgstr "सप्लायर के पास यह ऑर्डर पहुँच चुका है. सेव करने से नया संशोधन बनता है."
+msgstr "सप्लायर के पास यह ऑर्डर पहुँच चुका है। सेव करने से नया संशोधन बनता है।"
 
 #: apps/purchasing/forms.py:128 apps/purchasing/receive_forms.py:211
-#: templates/core/styleguide.html:123 templates/purchasing/order_detail.html:71
+#: templates/core/styleguide.html:123 templates/purchasing/order_detail.html:74
 #: templates/purchasing/po_pdf.html:121
 msgid "Rate"
 msgstr "रेट"
@@ -3413,8 +3422,8 @@ msgid "Enter a discount from 0 to 100%"
 msgstr "0 से 100% तक की छूट लिखें"
 
 #: apps/purchasing/forms.py:149 apps/suppliers/forms.py:69
-#: templates/purchasing/order_detail.html:73
-#: templates/purchasing/order_detail.html:98
+#: templates/purchasing/order_detail.html:76
+#: templates/purchasing/order_detail.html:101
 #: templates/purchasing/po_pdf.html:124 templates/purchasing/po_pdf.html:157
 #: templates/suppliers/supplier_detail.html:82
 #: templates/suppliers/supplier_form.html:19
@@ -3426,26 +3435,30 @@ msgid "Open orders"
 msgstr "खुले ऑर्डर"
 
 #: apps/purchasing/forms.py:166
+msgid "Deliveries due"
+msgstr "आने वाली डिलीवरी"
+
+#: apps/purchasing/forms.py:167
 msgid "Drafts"
 msgstr "ड्राफ्ट"
 
-#: apps/purchasing/forms.py:167
+#: apps/purchasing/forms.py:168
 msgid "Finished"
 msgstr "पूरे हुए"
 
-#: apps/purchasing/forms.py:168
+#: apps/purchasing/forms.py:169
 msgid "All orders"
 msgstr "सभी ऑर्डर"
 
-#: apps/purchasing/forms.py:171 templates/purchasing/receive_home.html:13
+#: apps/purchasing/forms.py:172 templates/purchasing/receive_home.html:13
 msgid "Search orders"
 msgstr "ऑर्डर खोजें"
 
-#: apps/purchasing/forms.py:174 templates/purchasing/receive_home.html:14
+#: apps/purchasing/forms.py:175 templates/purchasing/receive_home.html:14
 msgid "Order number or supplier"
 msgstr "ऑर्डर नंबर या सप्लायर"
 
-#: apps/purchasing/forms.py:210
+#: apps/purchasing/forms.py:211
 msgid "Enter a reason"
 msgstr "कारण लिखें"
 
@@ -3506,7 +3519,8 @@ msgstr "सप्लायर के लिए नोट"
 msgid "terms"
 msgstr "शर्तें"
 
-#: apps/purchasing/models.py:128 apps/purchasing/views.py:650
+#: apps/purchasing/models.py:128 apps/purchasing/views.py:686
+#: templates/inventory/item_detail.html:54
 #: templates/purchasing/order_detail.html:3
 #: templates/purchasing/order_detail.html:6
 #: templates/purchasing/order_form.html:5
@@ -3578,13 +3592,13 @@ msgstr "कैसे चुकाया"
 msgid "reference"
 msgstr "रेफ़रेंस"
 
-#: apps/purchasing/orders.py:157 apps/purchasing/views.py:360
+#: apps/purchasing/orders.py:157 apps/purchasing/views.py:393
 msgid "This order is finished and can't be changed."
-msgstr "यह ऑर्डर पूरा हो चुका है और बदला नहीं जा सकता."
+msgstr "यह ऑर्डर पूरा हो चुका है और बदला नहीं जा सकता।"
 
 #: apps/purchasing/orders.py:163
 msgid "The supplier already has this order. Cancel it and make a new one."
-msgstr "सप्लायर के पास यह ऑर्डर पहुँच चुका है. इसे रद्द करके नया बनाएँ."
+msgstr "सप्लायर के पास यह ऑर्डर पहुँच चुका है। इसे रद्द करके नया बनाएँ।"
 
 #: apps/purchasing/orders.py:188
 #, python-format
@@ -3592,16 +3606,16 @@ msgid ""
 "Only someone who can approve orders can make this order %(limit)s or more."
 msgstr ""
 "सिर्फ़ ऑर्डर मंज़ूर कर सकने वाला व्यक्ति ही यह ऑर्डर %(limit)s या ज़्यादा का "
-"कर सकता है."
+"कर सकता है।"
 
 #: apps/purchasing/orders.py:228
 msgid ""
 "Only a draft that was never sent can be deleted. Cancel this order instead."
 msgstr ""
-"सिर्फ़ कभी न भेजा गया ड्राफ्ट ही हटाया जा सकता है. इसके बजाय यह ऑर्डर रद्द "
-"करें."
+"सिर्फ़ कभी न भेजा गया ड्राफ्ट ही हटाया जा सकता है। इसके बजाय यह ऑर्डर रद्द "
+"करें।"
 
-#: apps/purchasing/orders.py:274 apps/purchasing/views.py:617
+#: apps/purchasing/orders.py:274 apps/purchasing/views.py:653
 msgid "Say what needs to change"
 msgstr "क्या बदलना है, यह लिखें"
 
@@ -3609,65 +3623,65 @@ msgstr "क्या बदलना है, यह लिखें"
 #, python-format
 msgid "Orders of %(limit)s or more need approval first. Send it for approval."
 msgstr ""
-"%(limit)s या ज़्यादा के ऑर्डर को पहले मंज़ूरी चाहिए. इसे मंज़ूरी के लिए "
-"भेजें."
+"%(limit)s या ज़्यादा के ऑर्डर को पहले मंज़ूरी चाहिए। इसे मंज़ूरी के लिए "
+"भेजें।"
 
-#: apps/purchasing/orders.py:330 apps/purchasing/views.py:625
+#: apps/purchasing/orders.py:330 apps/purchasing/views.py:661
 msgid "Say why the order is cancelled"
 msgstr "ऑर्डर क्यों रद्द हुआ, यह लिखें"
 
 #: apps/purchasing/orders.py:335
 msgid "This order is already finished."
-msgstr "यह ऑर्डर पहले से पूरा हो चुका है."
+msgstr "यह ऑर्डर पहले से पूरा हो चुका है।"
 
 #: apps/purchasing/orders.py:337
 msgid "This draft was never sent. Delete it instead."
-msgstr "यह ड्राफ्ट कभी भेजा नहीं गया. इसके बजाय इसे हटाएँ."
+msgstr "यह ड्राफ्ट कभी भेजा नहीं गया। इसके बजाय इसे हटाएँ।"
 
 #: apps/purchasing/orders.py:341
 msgid ""
 "Some goods on this order were received, so it can't be cancelled. Close it "
 "short instead."
 msgstr ""
-"इस ऑर्डर का कुछ माल आ चुका है, इसलिए इसे रद्द नहीं किया जा सकता. इसके बजाय कम"
-" माल के साथ बंद करें."
+"इस ऑर्डर का कुछ माल आ चुका है, इसलिए इसे रद्द नहीं किया जा सकता। इसके बजाय कम"
+" माल के साथ बंद करें।"
 
-#: apps/purchasing/orders.py:367 apps/purchasing/views.py:635
+#: apps/purchasing/orders.py:367 apps/purchasing/views.py:671
 msgid "Say why the rest won't come"
 msgstr "बाकी माल क्यों नहीं आएगा, यह लिखें"
 
 #: apps/purchasing/orders.py:405
 msgid "This order isn't a draft any more."
-msgstr "यह ऑर्डर अब ड्राफ्ट नहीं है."
+msgstr "यह ऑर्डर अब ड्राफ्ट नहीं है।"
 
 #: apps/purchasing/orders.py:406
 msgid "This order isn't waiting for approval any more."
-msgstr "यह ऑर्डर अब मंज़ूरी का इंतज़ार नहीं कर रहा."
+msgstr "यह ऑर्डर अब मंज़ूरी का इंतज़ार नहीं कर रहा।"
 
 #: apps/purchasing/orders.py:407
 msgid "This order isn't waiting to be sent any more."
-msgstr "यह ऑर्डर अब भेजे जाने का इंतज़ार नहीं कर रहा."
+msgstr "यह ऑर्डर अब भेजे जाने का इंतज़ार नहीं कर रहा।"
 
 #: apps/purchasing/orders.py:408
 msgid "Only a partly received order can be closed short."
-msgstr "सिर्फ़ थोड़ा माल आया ऑर्डर ही कम माल के साथ बंद हो सकता है."
+msgstr "सिर्फ़ थोड़ा माल आया ऑर्डर ही कम माल के साथ बंद हो सकता है।"
 
 #: apps/purchasing/orders.py:420 apps/purchasing/orders.py:449
-#: apps/purchasing/views.py:260
+#: apps/purchasing/views.py:293
 msgid "Add at least one item to the order."
-msgstr "ऑर्डर में कम से कम एक चीज़ जोड़ें."
+msgstr "ऑर्डर में कम से कम एक चीज़ जोड़ें।"
 
 #: apps/purchasing/orders.py:422
 msgid "This supplier is archived. Restore them, or choose another."
-msgstr "यह सप्लायर आर्काइव है. उन्हें वापस लाएँ, या दूसरा चुनें."
+msgstr "यह सप्लायर आर्काइव है। उन्हें वापस लाएँ, या दूसरा चुनें।"
 
 #: apps/purchasing/orders.py:437 apps/purchasing/receiving.py:236
 msgid "This supplier is archived. Choose another."
-msgstr "यह सप्लायर आर्काइव है. दूसरा चुनें."
+msgstr "यह सप्लायर आर्काइव है। दूसरा चुनें।"
 
 #: apps/purchasing/orders.py:441
 msgid "This location is archived. Choose another."
-msgstr "यह जगह आर्काइव है. दूसरी चुनें."
+msgstr "यह जगह आर्काइव है। दूसरी चुनें।"
 
 #: apps/purchasing/orders.py:443
 msgid "Choose a date on or after the order date"
@@ -3676,25 +3690,25 @@ msgstr "ऑर्डर की तारीख या उसके बाद क
 #: apps/purchasing/orders.py:452
 #, python-format
 msgid "An order can have at most %(count)s lines."
-msgstr "एक ऑर्डर में ज़्यादा से ज़्यादा %(count)s लाइनें हो सकती हैं."
+msgstr "एक ऑर्डर में ज़्यादा से ज़्यादा %(count)s लाइनें हो सकती हैं।"
 
 #: apps/purchasing/orders.py:473 apps/purchasing/receiving.py:255
 msgid "This item is archived. Restore it first."
-msgstr "यह चीज़ आर्काइव है. पहले इसे वापस लाएँ."
+msgstr "यह चीज़ आर्काइव है। पहले इसे वापस लाएँ।"
 
 #: apps/purchasing/orders.py:476
 msgid "Goods already came for this line, so its item can't change."
-msgstr "इस लाइन का माल आ चुका है, इसलिए इसकी चीज़ बदली नहीं जा सकती."
+msgstr "इस लाइन का माल आ चुका है, इसलिए इसकी चीज़ बदली नहीं जा सकती।"
 
 #: apps/purchasing/orders.py:492
 #, python-format
 msgid "%(received)s already came. Order at least that much."
-msgstr "%(received)s आ चुका है. कम से कम इतना ऑर्डर करें."
+msgstr "%(received)s आ चुका है। कम से कम इतना ऑर्डर करें।"
 
 #: apps/purchasing/orders.py:514
 #, python-format
 msgid "Goods already came for %(item)s, so it can't be taken off the order."
-msgstr "%(item)s का माल आ चुका है, इसलिए इसे ऑर्डर से हटाया नहीं जा सकता."
+msgstr "%(item)s का माल आ चुका है, इसलिए इसे ऑर्डर से हटाया नहीं जा सकता।"
 
 #: apps/purchasing/payment_views.py:36
 #: templates/purchasing/payment_undo.html:15
@@ -3742,7 +3756,7 @@ msgstr "रेफ़रेंस"
 
 #: apps/purchasing/payment_views.py:69
 msgid "UPI or bank reference, or the cheque number."
-msgstr "UPI या बैंक का रेफ़रेंस, या चेक नंबर."
+msgstr "UPI या बैंक का रेफ़रेंस, या चेक नंबर।"
 
 #: apps/purchasing/payment_views.py:92
 msgid "Search payments"
@@ -3752,25 +3766,25 @@ msgstr "पेमेंट खोजें"
 msgid "Supplier, order number or reference"
 msgstr "सप्लायर, ऑर्डर नंबर या रेफ़रेंस"
 
-#: apps/purchasing/payment_views.py:217
+#: apps/purchasing/payment_views.py:215
 msgid "The payment is recorded."
-msgstr "पेमेंट दर्ज हो गया."
+msgstr "पेमेंट दर्ज हो गया।"
 
-#: apps/purchasing/payment_views.py:245 apps/purchasing/payments.py:125
+#: apps/purchasing/payment_views.py:243 apps/purchasing/payments.py:125
 msgid "This payment has already been undone."
-msgstr "यह पेमेंट पहले ही रद्द हो चुका है."
+msgstr "यह पेमेंट पहले ही रद्द हो चुका है।"
 
-#: apps/purchasing/payment_views.py:250
+#: apps/purchasing/payment_views.py:248
 msgid "For example: typed 50,000 instead of 5,000."
-msgstr "जैसे: 5,000 की जगह 50,000 लिखा गया."
+msgstr "जैसे: 5,000 की जगह 50,000 लिखा गया।"
 
-#: apps/purchasing/payment_views.py:251 apps/purchasing/payments.py:115
+#: apps/purchasing/payment_views.py:249 apps/purchasing/payments.py:115
 msgid "Say why the payment is undone"
 msgstr "पेमेंट क्यों रद्द कर रहे हैं, यह लिखें"
 
-#: apps/purchasing/payment_views.py:261
+#: apps/purchasing/payment_views.py:259
 msgid "The payment is undone. It no longer counts."
-msgstr "पेमेंट रद्द हो गया. अब यह नहीं गिना जाता."
+msgstr "पेमेंट रद्द हो गया। अब यह नहीं गिना जाता।"
 
 #: apps/purchasing/payments.py:76
 msgid "Enter an amount more than 0"
@@ -3778,7 +3792,7 @@ msgstr "0 से ज़्यादा रकम लिखें"
 
 #: apps/purchasing/payments.py:83
 msgid "A draft order can't be paid yet."
-msgstr "ड्राफ्ट ऑर्डर का पेमेंट अभी नहीं हो सकता."
+msgstr "ड्राफ्ट ऑर्डर का पेमेंट अभी नहीं हो सकता।"
 
 #: apps/purchasing/payments.py:87 apps/purchasing/receiving.py:415
 #: apps/purchasing/receiving.py:489
@@ -3800,7 +3814,7 @@ msgstr "माल आने की तारीख लिखें"
 
 #: apps/purchasing/receive_forms.py:54
 msgid "With GST. Leave it empty to use the amount worked out from the rates."
-msgstr "GST के साथ. रेट से निकाली गई रकम के लिए खाली छोड़ें."
+msgstr "GST के साथ। रेट से निकाली गई रकम के लिए खाली छोड़ें।"
 
 #: apps/purchasing/receive_forms.py:57
 #: templates/purchasing/receipt_detail.html:52
@@ -3810,11 +3824,11 @@ msgstr "बिल की फ़ोटो"
 
 #: apps/purchasing/receive_forms.py:59
 msgid "A photo or a PDF, up to 10 MB."
-msgstr "फ़ोटो या PDF, 10 MB तक."
+msgstr "फ़ोटो या PDF, 10 MB तक।"
 
 #: apps/purchasing/receive_forms.py:67
 msgid "For example: 2 bags were torn."
-msgstr "जैसे: 2 बोरी फटी हुई थीं."
+msgstr "जैसे: 2 बोरी फटी हुई थीं।"
 
 #: apps/purchasing/receive_forms.py:83
 #: templates/purchasing/receipt_detail.html:36
@@ -3832,7 +3846,7 @@ msgstr "माल आने की तारीख"
 
 #: apps/purchasing/receive_forms.py:98
 msgid "Only needed if a quantity is more than what is still due."
-msgstr "मात्रा बाकी से ज़्यादा हो तभी ज़रूरी."
+msgstr "मात्रा बाकी से ज़्यादा हो तभी ज़रूरी।"
 
 #: apps/purchasing/receive_forms.py:174
 msgid "Came now"
@@ -3854,12 +3868,12 @@ msgstr "रसीद नंबर, बिल नंबर, ऑर्डर न�
 #: apps/purchasing/receive_views.py:130
 #, python-format
 msgid "%(number)s is saved. The goods are in stock."
-msgstr "%(number)s सेव हो गई. माल स्टॉक में जुड़ गया."
+msgstr "%(number)s सेव हो गई। माल स्टॉक में जुड़ गया।"
 
 #: apps/purchasing/receive_views.py:132
 #, python-format
 msgid "Everything on %(order)s has come."
-msgstr "%(order)s का सारा माल आ गया."
+msgstr "%(order)s का सारा माल आ गया।"
 
 #: apps/purchasing/receive_views.py:144
 #, python-format
@@ -3867,13 +3881,13 @@ msgid ""
 "%(other)s from this supplier has the same bill number. If the goods were "
 "entered twice, undo one of them."
 msgstr ""
-"इस सप्लायर की %(other)s में भी यही बिल नंबर है. अगर माल दो बार दर्ज हुआ है, "
-"तो एक रसीद रद्द करें."
+"इस सप्लायर की %(other)s में भी यही बिल नंबर है। अगर माल दो बार दर्ज हुआ है, "
+"तो एक रसीद रद्द करें।"
 
 #: apps/purchasing/receive_views.py:166
 #, python-format
 msgid "%(number)s isn't waiting for goods."
-msgstr "%(number)s माल के इंतज़ार में नहीं है."
+msgstr "%(number)s माल के इंतज़ार में नहीं है।"
 
 #: apps/purchasing/receive_views.py:166
 msgid "This order"
@@ -3881,23 +3895,23 @@ msgstr "यह ऑर्डर"
 
 #: apps/purchasing/receive_views.py:255 apps/purchasing/receiving.py:238
 msgid "Add at least one item."
-msgstr "कम से कम एक आइटम जोड़ें."
+msgstr "कम से कम एक आइटम जोड़ें।"
 
 #: apps/purchasing/receive_views.py:351 apps/purchasing/receiving.py:306
 msgid "This receipt was undone, so it can't be changed."
-msgstr "यह रसीद रद्द हो चुकी है, इसलिए इसे बदला नहीं जा सकता."
+msgstr "यह रसीद रद्द हो चुकी है, इसलिए इसे बदला नहीं जा सकता।"
 
 #: apps/purchasing/receive_views.py:379
 msgid "The bill details are saved."
-msgstr "बिल की जानकारी सेव हो गई."
+msgstr "बिल की जानकारी सेव हो गई।"
 
 #: apps/purchasing/receive_views.py:399 apps/purchasing/receiving.py:355
 msgid "This receipt has already been undone."
-msgstr "यह रसीद पहले ही रद्द हो चुकी है."
+msgstr "यह रसीद पहले ही रद्द हो चुकी है।"
 
 #: apps/purchasing/receive_views.py:404
 msgid "For example: these goods were for another order."
-msgstr "जैसे: यह माल दूसरे ऑर्डर का था."
+msgstr "जैसे: यह माल दूसरे ऑर्डर का था।"
 
 #: apps/purchasing/receive_views.py:405 apps/purchasing/receiving.py:349
 msgid "Say why the receipt is undone"
@@ -3906,24 +3920,24 @@ msgstr "रसीद क्यों रद्द कर रहे हैं, �
 #: apps/purchasing/receive_views.py:417
 #, python-format
 msgid "%(number)s is undone. The goods are out of stock again."
-msgstr "%(number)s रद्द हो गई. माल स्टॉक से वापस निकाल दिया गया."
+msgstr "%(number)s रद्द हो गई। माल स्टॉक से वापस निकाल दिया गया।"
 
 #: apps/purchasing/receiving.py:141
 msgid "This order isn't waiting for goods any more."
-msgstr "यह ऑर्डर अब माल के इंतज़ार में नहीं है."
+msgstr "यह ऑर्डर अब माल के इंतज़ार में नहीं है।"
 
 #: apps/purchasing/receiving.py:151
 msgid "The order was changed: this line isn't on it any more."
-msgstr "ऑर्डर बदल गया है: यह लाइन अब उसमें नहीं है."
+msgstr "ऑर्डर बदल गया है: यह लाइन अब उसमें नहीं है।"
 
 #: apps/purchasing/receiving.py:158
 msgid ""
 "This item's unit was changed after it was ordered. Change it back first."
-msgstr "ऑर्डर देने के बाद इस आइटम की इकाई बदली गई है. पहले उसे वापस बदलें."
+msgstr "ऑर्डर देने के बाद इस आइटम की इकाई बदली गई है। पहले उसे वापस बदलें।"
 
 #: apps/purchasing/receiving.py:183
 msgid "Enter how much came for at least one item."
-msgstr "कम से कम एक आइटम के लिए लिखें कि कितना आया."
+msgstr "कम से कम एक आइटम के लिए लिखें कि कितना आया।"
 
 #: apps/purchasing/receiving.py:185
 msgid "Say why more came than was ordered"
@@ -3931,32 +3945,51 @@ msgstr "ऑर्डर से ज़्यादा क्यों आया, 
 
 #: apps/purchasing/receiving.py:205
 msgid "All of this item has already come."
-msgstr "इस आइटम का सारा माल आ चुका है."
+msgstr "इस आइटम का सारा माल आ चुका है।"
 
 #: apps/purchasing/receiving.py:207
 #, python-format
 msgid "Only %(amount)s still due on this order."
-msgstr "इस ऑर्डर में केवल %(amount)s बाकी है."
+msgstr "इस ऑर्डर में केवल %(amount)s बाकी है।"
 
 #: apps/purchasing/receiving.py:241
 #, python-format
 msgid "A receipt can have at most %(count)s lines."
-msgstr "एक रसीद में ज़्यादा से ज़्यादा %(count)s लाइनें हो सकती हैं."
+msgstr "एक रसीद में ज़्यादा से ज़्यादा %(count)s लाइनें हो सकती हैं।"
+
+#: apps/purchasing/reorder.py:118
+msgid "Tick at least one item."
+msgstr "कम से कम एक आइटम पर टिक करें।"
+
+#: apps/purchasing/reorder_views.py:42 apps/purchasing/reorder_views.py:81
+msgid "Choose a supplier"
+msgstr "सप्लायर चुनें"
+
+#: apps/purchasing/reorder_views.py:137
+msgid "These orders were already made."
+msgstr "ये ऑर्डर पहले ही बन चुके हैं।"
+
+#: apps/purchasing/reorder_views.py:147
+#, python-format
+msgid "%(count)s draft order is made. Check it, then send it."
+msgid_plural "%(count)s draft orders are made. Check each one, then send it."
+msgstr[0] "%(count)s ड्राफ्ट ऑर्डर बना। उसे जाँचें, फिर भेजें।"
+msgstr[1] "%(count)s ड्राफ्ट ऑर्डर बने। हर एक को जाँचें, फिर भेजें।"
 
 #: apps/purchasing/sharing.py:71
 msgid "Only an order that is sent to the supplier can be shared."
-msgstr "सप्लायर को भेजा गया ऑर्डर ही शेयर किया जा सकता है."
+msgstr "सप्लायर को भेजा गया ऑर्डर ही शेयर किया जा सकता है।"
 
 #: apps/purchasing/sharing.py:141
 #, python-format
 msgid ""
 "Hello %(supplier)s, this is purchase order %(number)s from %(business)s."
 msgstr ""
-"नमस्ते %(supplier)s, यह %(business)s की ओर से खरीद ऑर्डर %(number)s है."
+"नमस्ते %(supplier)s, यह %(business)s की ओर से खरीद ऑर्डर %(number)s है।"
 
 #: apps/purchasing/sharing.py:149
 msgid "It replaces the order we sent you earlier."
-msgstr "हमारे पहले भेजे गए ऑर्डर की जगह इसे मानें."
+msgstr "हमारे पहले भेजे गए ऑर्डर की जगह इसे मानें।"
 
 #: apps/purchasing/sharing.py:151
 #, python-format
@@ -3968,133 +4001,133 @@ msgstr[1] "%(count)s आइटम, कुल %(total)s"
 #: apps/purchasing/sharing.py:156
 #, python-format
 msgid "Please deliver by %(date)s."
-msgstr "कृपया %(date)s तक माल पहुँचाएँ."
+msgstr "कृपया %(date)s तक माल पहुँचाएँ।"
 
 #: apps/purchasing/sharing.py:159
 #, python-format
 msgid "PDF (opens until %(date)s): %(url)s"
 msgstr "PDF (%(date)s तक खुलेगी): %(url)s"
 
-#: apps/purchasing/views.py:184
+#: apps/purchasing/views.py:217
 #, python-format
 msgid "Line %(number)s: %(error)s"
 msgstr "लाइन %(number)s: %(error)s"
 
-#: apps/purchasing/views.py:227
+#: apps/purchasing/views.py:260
 #, python-format
 msgid ""
 "%(number)s is waiting for approval. Someone who can approve orders will see "
 "it."
 msgstr ""
-"%(number)s मंज़ूरी का इंतज़ार कर रहा है. ऑर्डर मंज़ूर कर सकने वाला व्यक्ति "
-"इसे देखेगा."
+"%(number)s मंज़ूरी का इंतज़ार कर रहा है। ऑर्डर मंज़ूर कर सकने वाला व्यक्ति "
+"इसे देखेगा।"
 
-#: apps/purchasing/views.py:232
+#: apps/purchasing/views.py:265
 #, python-format
 msgid "%(number)s is marked as sent."
-msgstr "%(number)s भेजा गया दर्ज हुआ."
+msgstr "%(number)s भेजा गया दर्ज हुआ।"
 
-#: apps/purchasing/views.py:290
+#: apps/purchasing/views.py:323
 msgid "This order was already saved."
-msgstr "यह ऑर्डर पहले से सेव है."
+msgstr "यह ऑर्डर पहले से सेव है।"
 
-#: apps/purchasing/views.py:344
+#: apps/purchasing/views.py:377
 msgid "The draft order is saved."
-msgstr "ड्राफ्ट ऑर्डर सेव हुआ."
+msgstr "ड्राफ्ट ऑर्डर सेव हुआ।"
 
-#: apps/purchasing/views.py:423
+#: apps/purchasing/views.py:456
 #, python-format
 msgid "%(number)s is changed. It is now revision %(revision)s."
-msgstr "%(number)s बदल गया. अब यह संशोधन %(revision)s है."
+msgstr "%(number)s बदल गया। अब यह संशोधन %(revision)s है।"
 
-#: apps/purchasing/views.py:429
+#: apps/purchasing/views.py:462
 msgid "The order is saved."
-msgstr "ऑर्डर सेव हुआ."
+msgstr "ऑर्डर सेव हुआ।"
 
-#: apps/purchasing/views.py:543
+#: apps/purchasing/views.py:579
 msgid "The link is turned off. It no longer opens the PDF."
-msgstr "लिंक बंद कर दी गई है. उससे अब PDF नहीं खुलेगी."
+msgstr "लिंक बंद कर दी गई है। उससे अब PDF नहीं खुलेगी।"
 
-#: apps/purchasing/views.py:593
+#: apps/purchasing/views.py:629
 #, python-format
 msgid "%(number)s is approved. It can be sent to the supplier now."
-msgstr "%(number)s मंज़ूर हो गया. अब इसे सप्लायर को भेजा जा सकता है."
+msgstr "%(number)s मंज़ूर हो गया। अब इसे सप्लायर को भेजा जा सकता है।"
 
-#: apps/purchasing/views.py:606
+#: apps/purchasing/views.py:642
 msgid "The draft order is deleted."
-msgstr "ड्राफ्ट ऑर्डर हटा दिया गया."
+msgstr "ड्राफ्ट ऑर्डर हटा दिया गया।"
 
-#: apps/purchasing/views.py:613
+#: apps/purchasing/views.py:649
 #, python-format
 msgid "Send back %(number)s"
 msgstr "%(number)s वापस भेजें"
 
-#: apps/purchasing/views.py:614
+#: apps/purchasing/views.py:650
 msgid "What needs to change?"
 msgstr "क्या बदलना है?"
 
-#: apps/purchasing/views.py:615
+#: apps/purchasing/views.py:651
 msgid "The person who made the order sees this. The order goes back to Draft."
-msgstr "ऑर्डर बनाने वाला यह देखेगा. ऑर्डर फिर से ड्राफ्ट बन जाता है."
+msgstr "ऑर्डर बनाने वाला यह देखेगा। ऑर्डर फिर से ड्राफ्ट बन जाता है।"
 
-#: apps/purchasing/views.py:616
+#: apps/purchasing/views.py:652
 msgid "Send back"
 msgstr "वापस भेजें"
 
-#: apps/purchasing/views.py:618
+#: apps/purchasing/views.py:654
 #, python-format
 msgid "%(number)s is sent back as a draft."
-msgstr "%(number)s ड्राफ्ट के रूप में वापस भेजा गया."
+msgstr "%(number)s ड्राफ्ट के रूप में वापस भेजा गया।"
 
-#: apps/purchasing/views.py:621
+#: apps/purchasing/views.py:657
 #, python-format
 msgid "Cancel %(number)s"
 msgstr "%(number)s रद्द करें"
 
-#: apps/purchasing/views.py:622
+#: apps/purchasing/views.py:658
 msgid "Why is it cancelled?"
 msgstr "क्यों रद्द हुआ?"
 
-#: apps/purchasing/views.py:623
+#: apps/purchasing/views.py:659
 msgid "If the supplier already has the order, tell them it's cancelled."
 msgstr ""
-"अगर सप्लायर के पास ऑर्डर पहुँच चुका है, तो उन्हें बताएँ कि यह रद्द हो गया है."
+"अगर सप्लायर के पास ऑर्डर पहुँच चुका है, तो उन्हें बताएँ कि यह रद्द हो गया है।"
 
-#: apps/purchasing/views.py:624 templates/core/styleguide.html:69
+#: apps/purchasing/views.py:660 templates/core/styleguide.html:69
 #: templates/core/styleguide.html:185 templates/core/styleguide.html:190
-#: templates/purchasing/order_detail.html:163
+#: templates/purchasing/order_detail.html:166
 msgid "Cancel order"
 msgstr "ऑर्डर रद्द करें"
 
-#: apps/purchasing/views.py:626
+#: apps/purchasing/views.py:662
 #, python-format
 msgid "%(number)s is cancelled."
-msgstr "%(number)s रद्द हो गया."
+msgstr "%(number)s रद्द हो गया।"
 
-#: apps/purchasing/views.py:629
+#: apps/purchasing/views.py:665
 #, python-format
 msgid "Close %(number)s short"
 msgstr "%(number)s कम माल के साथ बंद करें"
 
-#: apps/purchasing/views.py:630
+#: apps/purchasing/views.py:666
 msgid "Why won't the rest come?"
 msgstr "बाकी माल क्यों नहीं आएगा?"
 
-#: apps/purchasing/views.py:632
+#: apps/purchasing/views.py:668
 msgid ""
 "Use this when the rest of the goods will never arrive. What came stays in "
 "stock."
 msgstr ""
-"जब बाकी माल कभी नहीं आएगा तब इसका उपयोग करें. जो आया वह स्टॉक में रहता है."
+"जब बाकी माल कभी नहीं आएगा तब इसका उपयोग करें। जो आया वह स्टॉक में रहता है।"
 
-#: apps/purchasing/views.py:634 templates/purchasing/order_detail.html:162
+#: apps/purchasing/views.py:670 templates/purchasing/order_detail.html:165
 msgid "Close order short"
 msgstr "कम माल के साथ ऑर्डर बंद करें"
 
-#: apps/purchasing/views.py:636
+#: apps/purchasing/views.py:672
 #, python-format
 msgid "%(number)s is closed short."
-msgstr "%(number)s कम माल के साथ बंद हुआ."
+msgstr "%(number)s कम माल के साथ बंद हुआ।"
 
 #: apps/suppliers/forms.py:19
 msgid "Amount you owed them when you started (₹)"
@@ -4105,12 +4138,12 @@ msgid ""
 "From your old books, if anything was unpaid. Put a minus sign if they owed "
 "you, like -500."
 msgstr ""
-"आपकी पुरानी बही से, अगर कुछ चुकाना बाकी था. उन्हें आपको देना था तो माइनस "
+"आपकी पुरानी बही से, अगर कुछ चुकाना बाकी था। उन्हें आपको देना था तो माइनस "
 "लिखें, जैसे -500."
 
 #: apps/suppliers/forms.py:36
 msgid "How many days after delivery you usually pay. Like 30."
-msgstr "डिलीवरी के बाद आप आम तौर पर कितने दिनों में पेमेंट करते हैं. जैसे 30."
+msgstr "डिलीवरी के बाद आप आम तौर पर कितने दिनों में पेमेंट करते हैं। जैसे 30."
 
 #: apps/suppliers/forms.py:38
 msgid "Enter a whole number of days, like 30"
@@ -4122,19 +4155,19 @@ msgstr "ज़्यादा से ज़्यादा 365 दिन लि�
 
 #: apps/suppliers/forms.py:79 apps/suppliers/importing.py:32
 msgid "As it's on their bills."
-msgstr "जैसा उनके बिल पर है."
+msgstr "जैसा उनके बिल पर है।"
 
 #: apps/suppliers/forms.py:80
 msgid "15 letters and numbers, on their bills. We fill in the state from it."
-msgstr "15 अक्षर और अंक, उनके बिल पर. इससे हम राज्य भर देते हैं."
+msgstr "15 अक्षर और अंक, उनके बिल पर। इससे हम राज्य भर देते हैं।"
 
 #: apps/suppliers/forms.py:81
 msgid "Filled in from the GSTIN if you leave it empty."
-msgstr "खाली छोड़ें तो GSTIN से भर जाएगा."
+msgstr "खाली छोड़ें तो GSTIN से भर जाएगा।"
 
 #: apps/suppliers/forms.py:82
 msgid "Where they send goods from. It decides which GST applies."
-msgstr "वे जहाँ से माल भेजते हैं. कौन-सा GST लगेगा, यह इससे तय होता है."
+msgstr "वे जहाँ से माल भेजते हैं। कौन-सा GST लगेगा, यह इससे तय होता है।"
 
 #: apps/suppliers/forms.py:139 apps/suppliers/models.py:80
 #: apps/suppliers/services.py:74
@@ -4159,15 +4192,15 @@ msgstr "जैसे 98765 43210."
 
 #: apps/suppliers/importing.py:36
 msgid "If not the phone."
-msgstr "अगर फ़ोन नंबर से अलग हो."
+msgstr "अगर फ़ोन नंबर से अलग हो।"
 
 #: apps/suppliers/importing.py:41
 msgid "Leave empty if they aren't GST registered."
-msgstr "GST में रजिस्टर्ड न हों तो खाली छोड़ें."
+msgstr "GST में रजिस्टर्ड न हों तो खाली छोड़ें।"
 
 #: apps/suppliers/importing.py:46
 msgid "Its name, like Gujarat. Leave empty to take it from the GSTIN."
-msgstr "उसका नाम, जैसे Gujarat. GSTIN से लेने के लिए खाली छोड़ें."
+msgstr "उसका नाम, जैसे Gujarat. GSTIN से लेने के लिए खाली छोड़ें।"
 
 #: apps/suppliers/importing.py:54
 msgid "Like 30."
@@ -4175,7 +4208,7 @@ msgstr "जैसे 30."
 
 #: apps/suppliers/importing.py:59
 msgid "What you owed them when you started. Minus if they owed you."
-msgstr "शुरू करते समय आपको उन्हें देना था. उन्हें आपको देना था तो माइनस."
+msgstr "शुरू करते समय आपको उन्हें देना था। उन्हें आपको देना था तो माइनस।"
 
 #: apps/suppliers/importing.py:91
 msgid "enter a phone number, like 98765 43210"
@@ -4191,16 +4224,16 @@ msgstr "ज़्यादा से ज़्यादा 120 अक्षर �
 
 #: apps/suppliers/importing.py:106
 msgid "an archived supplier has this name. Restore them instead."
-msgstr "आर्काइव किए गए सप्लायर का यह नाम है. इसकी जगह उन्हें वापस लाएँ."
+msgstr "आर्काइव किए गए सप्लायर का यह नाम है। इसकी जगह उन्हें वापस लाएँ।"
 
 #: apps/suppliers/importing.py:108
 msgid "a supplier with this name already exists."
-msgstr "इस नाम का सप्लायर पहले से है."
+msgstr "इस नाम का सप्लायर पहले से है।"
 
 #: apps/suppliers/importing.py:113
 #, python-format
 msgid "same name as row %(row)s."
-msgstr "लाइन %(row)s जैसा ही नाम."
+msgstr "लाइन %(row)s जैसा ही नाम।"
 
 #: apps/suppliers/importing.py:122
 msgid "enter an email address, like name@example.com"
@@ -4239,7 +4272,7 @@ msgstr "संपर्क व्यक्ति"
 
 #: apps/suppliers/models.py:41
 msgid "Leave empty if it's the same as the phone."
-msgstr "फ़ोन जैसा ही हो तो खाली छोड़ें."
+msgstr "फ़ोन जैसा ही हो तो खाली छोड़ें।"
 
 #: apps/suppliers/models.py:57
 msgid "payment terms (days)"
@@ -4251,20 +4284,20 @@ msgstr "शुरुआत में बकाया राशि"
 
 #: apps/suppliers/models.py:75 apps/suppliers/services.py:67
 msgid "A supplier with this name already exists."
-msgstr "इस नाम का सप्लायर पहले से है."
+msgstr "इस नाम का सप्लायर पहले से है।"
 
 #: apps/suppliers/services.py:65
 msgid "An archived supplier has this name. Restore it, or choose another name."
 msgstr ""
-"आर्काइव किए गए सप्लायर का यह नाम है. उन्हें वापस लाएँ, या दूसरा नाम चुनें."
+"आर्काइव किए गए सप्लायर का यह नाम है। उन्हें वापस लाएँ, या दूसरा नाम चुनें।"
 
 #: apps/suppliers/services.py:86
 msgid "The PAN is part of the GSTIN (characters 3 to 12). They don't match."
-msgstr "PAN, GSTIN का हिस्सा है (अक्षर 3 से 12). दोनों मेल नहीं खाते."
+msgstr "PAN, GSTIN का हिस्सा है (अक्षर 3 से 12)। दोनों मेल नहीं खाते।"
 
 #: apps/suppliers/views.py:124
 msgid "This supplier was already added."
-msgstr "यह सप्लायर पहले ही जोड़ा जा चुका है."
+msgstr "यह सप्लायर पहले ही जोड़ा जा चुका है।"
 
 #: apps/suppliers/views.py:163
 #, python-format
@@ -4272,8 +4305,8 @@ msgid ""
 "The GSTIN is from %(gstin_state)s, but the state chosen is %(chosen)s. GST on"
 " orders follows the state chosen. Check which is right."
 msgstr ""
-"GSTIN %(gstin_state)s का है, पर चुना गया राज्य %(chosen)s है. ऑर्डर पर GST "
-"चुने गए राज्य के अनुसार लगता है. कौन-सा सही है, जाँचें."
+"GSTIN %(gstin_state)s का है, पर चुना गया राज्य %(chosen)s है। ऑर्डर पर GST "
+"चुने गए राज्य के अनुसार लगता है। कौन-सा सही है, जाँचें।"
 
 #: apps/suppliers/views.py:178
 #, python-format
@@ -4281,13 +4314,13 @@ msgid ""
 "%(name)s is archived. Their orders and payments are kept, and you can restore"
 " them."
 msgstr ""
-"%(name)s आर्काइव हो गए. उनके ऑर्डर और पेमेंट रखे गए हैं, और आप उन्हें वापस ला"
-" सकते हैं."
+"%(name)s आर्काइव हो गए। उनके ऑर्डर और पेमेंट रखे गए हैं, और आप उन्हें वापस ला"
+" सकते हैं।"
 
 #: apps/suppliers/views.py:190
 #, python-format
 msgid "%(name)s is back in the suppliers list."
-msgstr "%(name)s फिर से सप्लायर की सूची में है."
+msgstr "%(name)s फिर से सप्लायर की सूची में है।"
 
 #: templates/400.html:2 templates/400.html:3
 msgid "We couldn't read that request"
@@ -4698,7 +4731,7 @@ msgstr "इस व्यवसाय में किसने क्या ब�
 
 #: templates/businesses/activity.html:18 templates/core/styleguide.html:70
 #: templates/core/styleguide.html:109 templates/inventory/item_list.html:43
-#: templates/inventory/item_list.html:126
+#: templates/inventory/item_list.html:129
 #: templates/purchasing/order_list.html:43
 #: templates/purchasing/payment_list.html:26
 #: templates/purchasing/receipt_list.html:26
@@ -4718,7 +4751,7 @@ msgstr "अपने आप"
 
 #: templates/businesses/activity.html:39
 #: templates/inventory/item_history.html:11
-#: templates/inventory/item_list.html:115 templates/purchasing/dues.html:24
+#: templates/inventory/item_list.html:118 templates/purchasing/dues.html:24
 #: templates/purchasing/order_list.html:90
 #: templates/purchasing/payment_list.html:31
 #: templates/purchasing/receipt_list.html:31
@@ -4735,7 +4768,7 @@ msgstr "नए"
 
 #: templates/businesses/activity.html:41
 #: templates/inventory/item_history.html:13
-#: templates/inventory/item_list.html:117 templates/purchasing/dues.html:26
+#: templates/inventory/item_list.html:120 templates/purchasing/dues.html:26
 #: templates/purchasing/order_list.html:92
 #: templates/purchasing/payment_list.html:33
 #: templates/purchasing/receipt_list.html:33
@@ -4993,7 +5026,7 @@ msgstr "आपके व्यवसाय का नाम और GST नंब
 #: templates/inventory/category_form.html:4
 #: templates/inventory/category_list.html:3
 #: templates/inventory/category_list.html:4
-#: templates/inventory/item_list.html:136
+#: templates/inventory/item_list.html:139
 msgid "Categories"
 msgstr "कैटेगरी"
 
@@ -5031,16 +5064,16 @@ msgid ""
 "Suppliers and your team get messages in this language. Then tick the units "
 "you buy and sell in."
 msgstr ""
-"सप्लायर और आपकी टीम को इस भाषा में मैसेज मिलते हैं. फिर जिन इकाइयों में आप "
-"खरीदते और बेचते हैं, उन पर टिक करें."
+"सप्लायर और आपकी टीम को इस भाषा में मैसेज मिलते हैं। फिर जिन इकाइयों में आप "
+"खरीदते और बेचते हैं, उन पर टिक करें।"
 
 #: templates/businesses/setup.html:20
 msgid ""
 "Add a few things you keep in stock, with how many you have now. Add the rest "
 "later, one by one or from a file."
 msgstr ""
-"आप स्टॉक में जो रखते हैं उनमें से कुछ आइटम जोड़ें, अभी कितने हैं उसके साथ. "
-"बाकी बाद में जोड़ें, एक-एक करके या फ़ाइल से."
+"आप स्टॉक में जो रखते हैं उनमें से कुछ आइटम जोड़ें, अभी कितने हैं उसके साथ। "
+"बाकी बाद में जोड़ें, एक-एक करके या फ़ाइल से।"
 
 #: templates/businesses/setup.html:21
 msgid "Have a list in Excel? Import it instead"
@@ -5245,24 +5278,44 @@ msgstr "(हो गया)"
 msgid "Hide this list"
 msgstr "यह सूची छिपाएँ"
 
-#: templates/core/home.html:41
+#: templates/core/home.html:30 templates/purchasing/order_list.html:10
+#, python-format
+msgid "%(counter)s order is waiting for your approval"
+msgid_plural "%(counter)s orders are waiting for your approval"
+msgstr[0] "%(counter)s ऑर्डर आपकी मंज़ूरी का इंतज़ार कर रहा है"
+msgstr[1] "%(counter)s ऑर्डर आपकी मंज़ूरी का इंतज़ार कर रहे हैं"
+
+#: templates/core/home.html:31
+#, python-format
+msgid "%(counter)s delivery is due today or late"
+msgid_plural "%(counter)s deliveries are due today or late"
+msgstr[0] "%(counter)s डिलीवरी आज आनी है या देर से है"
+msgstr[1] "%(counter)s डिलीवरी आज आनी हैं या देर से हैं"
+
+#: templates/core/home.html:50
 #, python-format
 msgid "%(counter)s item is low or out of stock"
 msgid_plural "%(counter)s items are low or out of stock"
 msgstr[0] "%(counter)s आइटम का स्टॉक कम है या खत्म है"
 msgstr[1] "%(counter)s आइटम का स्टॉक कम है या खत्म है"
 
-#: templates/core/home.html:41
+#: templates/core/home.html:50 templates/purchasing/reorder.html:11
 msgid "No items are low on stock"
 msgstr "किसी आइटम का स्टॉक कम नहीं है"
 
-#: templates/core/home.html:45
+#: templates/core/home.html:51 templates/inventory/item_list.html:47
+#: templates/purchasing/order_list.html:6 templates/purchasing/reorder.html:3
+#: templates/purchasing/reorder.html:6
+msgid "Order what is low"
+msgstr "कम स्टॉक का ऑर्डर करें"
+
+#: templates/core/home.html:55
 msgid ""
 "Add the things you keep in stock to start recording what comes in and goes "
 "out."
 msgstr "क्या आया और क्या गया, यह दर्ज करने के लिए स्टॉक में रखी चीज़ें जोड़ें।"
 
-#: templates/core/home.html:46 templates/inventory/item_form.html:3
+#: templates/core/home.html:56 templates/inventory/item_form.html:3
 #: templates/inventory/item_form.html:5 templates/inventory/item_list.html:5
 #: templates/inventory/item_list.html:14
 #: templates/purchasing/order_form.html:47
@@ -5270,17 +5323,17 @@ msgstr "क्या आया और क्या गया, यह दर्�
 msgid "Add an item"
 msgstr "आइटम जोड़ें"
 
-#: templates/core/home.html:48
+#: templates/core/home.html:58
 msgid "No items yet. The owner or a manager adds them."
 msgstr "अभी कोई आइटम नहीं। मालिक या मैनेजर जोड़ते हैं।"
 
-#: templates/core/home.html:52
+#: templates/core/home.html:62
 #, python-format
 msgid ""
-"%(PRODUCT_NAME)s is being built. Purchase orders and tasks will appear here "
-"as each part is finished."
+"%(PRODUCT_NAME)s is being built. Tasks and reports will appear here as each "
+"part is finished."
 msgstr ""
-"%(PRODUCT_NAME)s बन रहा है। हर हिस्सा तैयार होने पर खरीद ऑर्डर और काम यहाँ "
+"%(PRODUCT_NAME)s बन रहा है। हर हिस्सा तैयार होने पर काम और रिपोर्ट यहाँ "
 "दिखेंगे।"
 
 #: templates/core/styleguide.html:12
@@ -5340,8 +5393,8 @@ msgstr "छोटी लाइनें"
 msgid "Refresh"
 msgstr "फिर से लोड करें"
 
-#: templates/core/styleguide.html:121 templates/inventory/item_list.html:52
-#: templates/purchasing/order_detail.html:68
+#: templates/core/styleguide.html:121 templates/inventory/item_list.html:55
+#: templates/purchasing/order_detail.html:71
 #: templates/purchasing/po_pdf.html:117
 msgid "Item"
 msgstr "आइटम"
@@ -5354,8 +5407,8 @@ msgstr "कीमत"
 msgid "Status"
 msgstr "स्थिति"
 
-#: templates/core/styleguide.html:140 templates/purchasing/order_detail.html:74
-#: templates/purchasing/order_detail.html:108
+#: templates/core/styleguide.html:140 templates/purchasing/order_detail.html:77
+#: templates/purchasing/order_detail.html:111
 #: templates/purchasing/order_form.html:85
 #: templates/purchasing/order_list.html:57 templates/purchasing/po_pdf.html:126
 #: templates/purchasing/sum_table.html:17
@@ -5408,7 +5461,7 @@ msgstr "सप्लायर जोड़ें"
 
 #: templates/core/styleguide.html:217 templates/inventory/import_start.html:3
 #: templates/inventory/import_start.html:5
-#: templates/inventory/item_list.html:15 templates/inventory/item_list.html:137
+#: templates/inventory/item_list.html:15 templates/inventory/item_list.html:140
 #: templates/suppliers/supplier_list.html:16
 msgid "Import from Excel"
 msgstr "Excel से लाएँ"
@@ -5513,15 +5566,15 @@ msgstr "फ़ाइल लाना रद्द हुआ"
 #, python-format
 msgid "%(count)s row is ready to add."
 msgid_plural "%(count)s rows are ready to add."
-msgstr[0] "%(count)s लाइन जोड़ने के लिए तैयार है."
-msgstr[1] "%(count)s लाइनें जोड़ने के लिए तैयार हैं."
+msgstr[0] "%(count)s लाइन जोड़ने के लिए तैयार है।"
+msgstr[1] "%(count)s लाइनें जोड़ने के लिए तैयार हैं।"
 
 #: templates/inventory/import_preview.html:12
 #, python-format
 msgid "%(count)s row has a problem and will be skipped."
 msgid_plural "%(count)s rows have problems and will be skipped."
-msgstr[0] "%(count)s लाइन में गड़बड़ी है, उसे छोड़ दिया जाएगा."
-msgstr[1] "%(count)s लाइनों में गड़बड़ी है, उन्हें छोड़ दिया जाएगा."
+msgstr[0] "%(count)s लाइन में गड़बड़ी है, उसे छोड़ दिया जाएगा।"
+msgstr[1] "%(count)s लाइनों में गड़बड़ी है, उन्हें छोड़ दिया जाएगा।"
 
 #: templates/inventory/import_preview.html:13
 msgid "These new categories will be added:"
@@ -5560,8 +5613,8 @@ msgstr "फ़ाइल लाना रद्द करें"
 #: templates/inventory/import_preview.html:25
 msgid "No row can be added. Fix the rows below and upload the file again."
 msgstr ""
-"एक भी लाइन नहीं जोड़ी जा सकती. नीचे की लाइनें ठीक करके फ़ाइल फिर से अपलोड "
-"करें."
+"एक भी लाइन नहीं जोड़ी जा सकती। नीचे की लाइनें ठीक करके फ़ाइल फिर से अपलोड "
+"करें।"
 
 #: templates/inventory/import_preview.html:27
 #: templates/inventory/import_preview.html:43
@@ -5572,29 +5625,29 @@ msgstr "फ़ाइल अपलोड करें"
 #, python-format
 msgid "Added %(count)s item."
 msgid_plural "Added %(count)s items."
-msgstr[0] "%(count)s आइटम जोड़ा."
-msgstr[1] "%(count)s आइटम जोड़े."
+msgstr[0] "%(count)s आइटम जोड़ा।"
+msgstr[1] "%(count)s आइटम जोड़े।"
 
 #: templates/inventory/import_preview.html:34
 #, python-format
 msgid "Added %(count)s supplier."
 msgid_plural "Added %(count)s suppliers."
-msgstr[0] "%(count)s सप्लायर जोड़ा."
-msgstr[1] "%(count)s सप्लायर जोड़े."
+msgstr[0] "%(count)s सप्लायर जोड़ा।"
+msgstr[1] "%(count)s सप्लायर जोड़े।"
 
 #: templates/inventory/import_preview.html:34
 #, python-format
 msgid "Added opening stock from %(count)s row."
 msgid_plural "Added opening stock from %(count)s rows."
-msgstr[0] "%(count)s लाइन से शुरुआती स्टॉक जोड़ा."
-msgstr[1] "%(count)s लाइनों से शुरुआती स्टॉक जोड़ा."
+msgstr[0] "%(count)s लाइन से शुरुआती स्टॉक जोड़ा।"
+msgstr[1] "%(count)s लाइनों से शुरुआती स्टॉक जोड़ा।"
 
 #: templates/inventory/import_preview.html:35
 #, python-format
 msgid "%(count)s row was skipped."
 msgid_plural "%(count)s rows were skipped."
-msgstr[0] "%(count)s लाइन छोड़ दी गई."
-msgstr[1] "%(count)s लाइनें छोड़ दी गईं."
+msgstr[0] "%(count)s लाइन छोड़ दी गई।"
+msgstr[1] "%(count)s लाइनें छोड़ दी गईं।"
 
 #: templates/inventory/import_preview.html:38
 msgid "Import another file"
@@ -5602,7 +5655,7 @@ msgstr "दूसरी फ़ाइल लाएँ"
 
 #: templates/inventory/import_preview.html:42
 msgid "Nothing from this file was added."
-msgstr "इस फ़ाइल से कुछ नहीं जुड़ा."
+msgstr "इस फ़ाइल से कुछ नहीं जुड़ा।"
 
 #: templates/inventory/import_preview.html:48
 msgid "Rows not added"
@@ -5624,7 +5677,7 @@ msgstr "लाइन %(number)s"
 
 #: templates/inventory/import_preview.html:60
 msgid "Only the first 200 are shown. The download has them all."
-msgstr "सिर्फ़ पहली 200 दिखाई गई हैं. डाउनलोड में सभी हैं."
+msgstr "सिर्फ़ पहली 200 दिखाई गई हैं। डाउनलोड में सभी हैं।"
 
 #: templates/inventory/import_preview.html:66
 msgid "Rows to add"
@@ -5632,23 +5685,23 @@ msgstr "जोड़ने वाली लाइनें"
 
 #: templates/inventory/import_preview.html:77
 msgid "Only the first 200 are shown. All of them will be added."
-msgstr "सिर्फ़ पहली 200 दिखाई गई हैं. सभी जोड़ी जाएँगी."
+msgstr "सिर्फ़ पहली 200 दिखाई गई हैं। सभी जोड़ी जाएँगी।"
 
 #: templates/inventory/import_start.html:10
 msgid ""
 "Download the template and copy your rows into it. Keep the first row: it has "
 "the column names."
 msgstr ""
-"टेम्पलेट डाउनलोड करें और अपनी लाइनें उसमें कॉपी करें. पहली लाइन रहने दें: "
-"उसमें कॉलम के नाम हैं."
+"टेम्पलेट डाउनलोड करें और अपनी लाइनें उसमें कॉपी करें। पहली लाइन रहने दें: "
+"उसमें कॉलम के नाम हैं।"
 
 #: templates/inventory/import_start.html:15
 msgid "Upload the file here."
-msgstr "फ़ाइल यहाँ अपलोड करें."
+msgstr "फ़ाइल यहाँ अपलोड करें।"
 
 #: templates/inventory/import_start.html:16
 msgid "Check the rows, then add them."
-msgstr "लाइनें जाँचें, फिर जोड़ें."
+msgstr "लाइनें जाँचें, फिर जोड़ें।"
 
 #: templates/inventory/import_start.html:24
 msgid "Upload and check"
@@ -5677,26 +5730,34 @@ msgstr "यह आइटम आइटम की सूची या फ़ॉर
 msgid "Restore item"
 msgstr "आइटम वापस लाएँ"
 
-#: templates/inventory/item_detail.html:46
+#: templates/inventory/item_detail.html:41
+msgid "Create order"
+msgstr "ऑर्डर बनाएँ"
+
+#: templates/inventory/item_detail.html:48
+msgid "On order"
+msgstr "ऑर्डर दिया हुआ माल"
+
+#: templates/inventory/item_detail.html:64
 msgid "Latest stock entries"
 msgstr "स्टॉक की ताज़ा एंट्री"
 
-#: templates/inventory/item_detail.html:49
+#: templates/inventory/item_detail.html:67
 msgid "See all stock entries"
 msgstr "स्टॉक की सभी एंट्री देखें"
 
-#: templates/inventory/item_detail.html:51
+#: templates/inventory/item_detail.html:69
 msgid "No stock entries yet."
 msgstr "अभी स्टॉक की कोई एंट्री नहीं।"
 
-#: templates/inventory/item_detail.html:57
-#: templates/purchasing/order_detail.html:49
+#: templates/inventory/item_detail.html:75
+#: templates/purchasing/order_detail.html:52
 #: templates/purchasing/receipt_detail.html:31
 #: templates/suppliers/supplier_detail.html:76
 msgid "Details"
 msgstr "विवरण"
 
-#: templates/inventory/item_detail.html:59
+#: templates/inventory/item_detail.html:77
 msgid "archived"
 msgstr "आर्काइव किया गया"
 
@@ -5797,27 +5858,27 @@ msgstr[1] "%(counter)s आइटम"
 msgid "Remove this filter"
 msgstr "यह फ़िल्टर हटाएँ"
 
-#: templates/inventory/item_list.html:80 templates/inventory/item_list.html:107
+#: templates/inventory/item_list.html:83 templates/inventory/item_list.html:110
 msgid "Total value, all pages"
 msgstr "कुल मूल्य, सभी पेज"
 
-#: templates/inventory/item_list.html:80 templates/inventory/item_list.html:107
+#: templates/inventory/item_list.html:83 templates/inventory/item_list.html:110
 msgid "Total value"
 msgstr "कुल मूल्य"
 
-#: templates/inventory/item_list.html:109
+#: templates/inventory/item_list.html:112
 msgid "Download this list:"
 msgstr "यह सूची डाउनलोड करें:"
 
-#: templates/inventory/item_list.html:110
+#: templates/inventory/item_list.html:113
 msgid "Excel"
 msgstr "Excel"
 
-#: templates/inventory/item_list.html:111
+#: templates/inventory/item_list.html:114
 msgid "CSV"
 msgstr "CSV"
 
-#: templates/inventory/item_list.html:116 templates/purchasing/dues.html:25
+#: templates/inventory/item_list.html:119 templates/purchasing/dues.html:25
 #: templates/purchasing/order_list.html:91
 #: templates/purchasing/payment_list.html:32
 #: templates/purchasing/receipt_list.html:32
@@ -5827,7 +5888,7 @@ msgstr "CSV"
 msgid "Previous"
 msgstr "पिछला"
 
-#: templates/inventory/item_list.html:118 templates/purchasing/dues.html:27
+#: templates/inventory/item_list.html:121 templates/purchasing/dues.html:27
 #: templates/purchasing/order_list.html:93
 #: templates/purchasing/payment_list.html:34
 #: templates/purchasing/receipt_list.html:34
@@ -5837,16 +5898,16 @@ msgstr "पिछला"
 msgid "Next"
 msgstr "अगला"
 
-#: templates/inventory/item_list.html:124
+#: templates/inventory/item_list.html:127
 msgid "No items match"
 msgstr "कोई आइटम नहीं मिला"
 
-#: templates/inventory/item_list.html:125
+#: templates/inventory/item_list.html:128
 #: templates/suppliers/supplier_list.html:94
 msgid "Check the spelling, try fewer words, or clear the filters."
 msgstr "वर्तनी जाँचें, कम शब्द लिखें, या फ़िल्टर हटाएँ।"
 
-#: templates/inventory/item_list.html:133
+#: templates/inventory/item_list.html:136
 msgid "Lists used by items"
 msgstr "आइटम में इस्तेमाल होने वाली सूचियाँ"
 
@@ -5929,7 +5990,7 @@ msgid "Undo entry"
 msgstr "एंट्री रद्द करें"
 
 #: templates/inventory/movement_undo.html:30
-#: templates/purchasing/order_detail.html:172
+#: templates/purchasing/order_detail.html:175
 #: templates/purchasing/payment_undo.html:22
 #: templates/purchasing/receipt_undo.html:21
 msgid "Keep it"
@@ -5948,7 +6009,7 @@ msgstr "नाम, गुजराती या हिंदी नाम, य�
 
 #: templates/inventory/pick_item.html:36
 #: templates/purchasing/item_results.html:21
-#: templates/purchasing/pick_supplier.html:49
+#: templates/purchasing/pick_supplier.html:50
 #, python-format
 msgid "Showing the first %(limit)s. Type more of the name to find others."
 msgstr "पहले %(limit)s दिखाए हैं। और खोजने के लिए नाम ज़्यादा लिखें।"
@@ -6148,14 +6209,14 @@ msgstr "मालिक के लिए न्योता"
 
 #: templates/purchasing/bill_fields.html:7
 msgid "Choose the photo again: it wasn't saved."
-msgstr "फ़ोटो फिर से चुनें: वह सेव नहीं हुई."
+msgstr "फ़ोटो फिर से चुनें: वह सेव नहीं हुई।"
 
 #: templates/purchasing/due.html:3
 #, python-format
 msgid "%(amount)s in advance"
 msgstr "%(amount)s एडवांस"
 
-#: templates/purchasing/dues.html:6 templates/purchasing/order_detail.html:130
+#: templates/purchasing/dues.html:6 templates/purchasing/order_detail.html:133
 #: templates/purchasing/payment_list.html:7
 #: templates/purchasing/payment_new.html:3
 #: templates/purchasing/payment_new.html:6
@@ -6170,7 +6231,7 @@ msgstr "पेमेंट दर्ज करें"
 msgid "You owe suppliers"
 msgstr "आपको सप्लायर को चुकाना है"
 
-#: templates/purchasing/dues.html:11 templates/purchasing/order_detail.html:129
+#: templates/purchasing/dues.html:11 templates/purchasing/order_detail.html:132
 #: templates/purchasing/supplier_account.html:15
 #: templates/suppliers/supplier_detail.html:67
 #, python-format
@@ -6178,10 +6239,10 @@ msgid "%(counter)s receipt has no bill amount yet, so it isn't counted here."
 msgid_plural ""
 "%(counter)s receipts have no bill amount yet, so they aren't counted here."
 msgstr[0] ""
-"%(counter)s रसीद में अभी बिल की रकम नहीं है, इसलिए वह यहाँ नहीं गिनी गई है."
+"%(counter)s रसीद में अभी बिल की रकम नहीं है, इसलिए वह यहाँ नहीं गिनी गई है।"
 msgstr[1] ""
 "%(counter)s रसीदों में अभी बिल की रकम नहीं है, इसलिए वे यहाँ नहीं गिनी गई "
-"हैं."
+"हैं।"
 
 #: templates/purchasing/dues.html:17
 #, python-format
@@ -6192,7 +6253,7 @@ msgstr[1] "%(days)s दिनों में भुगतान"
 
 #: templates/purchasing/dues.html:31
 msgid "Nothing is due. When goods come, their bills are added up here."
-msgstr "कुछ बाकी नहीं है. माल आने पर उसके बिलों का जोड़ यहाँ दिखेगा."
+msgstr "कुछ बाकी नहीं है। माल आने पर उसके बिलों का जोड़ यहाँ दिखेगा।"
 
 #: templates/purchasing/dues.html:37 templates/purchasing/payment_tag.html:2
 msgid "Paid in advance"
@@ -6209,6 +6270,7 @@ msgstr "सभी पेमेंट देखें"
 #: templates/purchasing/item_results.html:14
 #: templates/purchasing/order_line.html:20
 #: templates/purchasing/receive_line.html:17
+#: templates/purchasing/reorder.html:44
 #, python-format
 msgid "%(quantity)s %(unit)s in stock"
 msgstr "%(quantity)s %(unit)s स्टॉक में"
@@ -6229,7 +6291,7 @@ msgstr "छूट %(amount)s"
 
 #: templates/purchasing/line_result.html:8
 msgid "Fill in the quantity and rate to see the total."
-msgstr "कुल देखने के लिए मात्रा और भाव भरें."
+msgstr "कुल देखने के लिए मात्रा और भाव भरें।"
 
 #: templates/purchasing/link_unusable.html:3
 #: templates/purchasing/link_unusable.html:4
@@ -6241,19 +6303,19 @@ msgid ""
 "The order may have changed, or the link is too old. If you just received it, "
 "check that the whole link was copied."
 msgstr ""
-"हो सकता है ऑर्डर बदल गया हो, या लिंक बहुत पुरानी हो. अगर यह अभी मिली है, तो "
-"जाँचें कि पूरी लिंक कॉपी हुई है या नहीं."
+"हो सकता है ऑर्डर बदल गया हो, या लिंक बहुत पुरानी हो। अगर यह अभी मिली है, तो "
+"जाँचें कि पूरी लिंक कॉपी हुई है या नहीं।"
 
 #: templates/purchasing/link_unusable.html:8
 msgid "Ask the business that sent it for a new link."
-msgstr "जिस व्यापार ने इसे भेजा है, उनसे नई लिंक माँगें."
+msgstr "जिस व्यापार ने इसे भेजा है, उनसे नई लिंक माँगें।"
 
 #: templates/purchasing/order_detail.html:7
 msgid "Change order"
 msgstr "ऑर्डर बदलें"
 
 #: templates/purchasing/order_detail.html:11
-#: templates/purchasing/order_detail.html:150
+#: templates/purchasing/order_detail.html:153
 #, python-format
 msgid "Revision %(number)s"
 msgstr "संशोधन %(number)s"
@@ -6278,7 +6340,7 @@ msgstr "इस ऑर्डर को आपकी मंज़ूरी चा�
 #, python-format
 msgid ""
 "Orders of %(limit)s or more are approved before they go to the supplier."
-msgstr "%(limit)s या ज़्यादा के ऑर्डर सप्लायर को जाने से पहले मंज़ूर होते हैं."
+msgstr "%(limit)s या ज़्यादा के ऑर्डर सप्लायर को जाने से पहले मंज़ूर होते हैं।"
 
 #: templates/purchasing/order_detail.html:25
 msgid "Approve order"
@@ -6293,141 +6355,150 @@ msgid ""
 "Waiting for someone who can approve orders. You can still change it; it then "
 "goes back to Draft."
 msgstr ""
-"ऑर्डर मंज़ूर कर सकने वाले व्यक्ति का इंतज़ार है. आप अभी भी इसे बदल सकते हैं; "
-"फिर यह ड्राफ्ट बन जाता है."
+"ऑर्डर मंज़ूर कर सकने वाले व्यक्ति का इंतज़ार है। आप अभी भी इसे बदल सकते हैं; "
+"फिर यह ड्राफ्ट बन जाता है।"
 
-#: templates/purchasing/order_detail.html:35
-#: templates/purchasing/order_detail.html:37
+#: templates/purchasing/order_detail.html:34
+#, python-format
+msgid ""
+"%(counter)s item has a rate of ₹0. Fill it in before you send the order."
+msgid_plural ""
+"%(counter)s items have a rate of ₹0. Fill them in before you send the order."
+msgstr[0] "%(counter)s आइटम का रेट ₹0 है। ऑर्डर भेजने से पहले भरें।"
+msgstr[1] "%(counter)s आइटम के रेट ₹0 हैं। ऑर्डर भेजने से पहले भरें।"
+
+#: templates/purchasing/order_detail.html:38
+#: templates/purchasing/order_detail.html:40
 #: templates/purchasing/order_form.html:91
 #: templates/purchasing/order_totals.html:12
 msgid "Send for approval"
 msgstr "मंज़ूरी के लिए भेजें"
 
-#: templates/purchasing/order_detail.html:35
+#: templates/purchasing/order_detail.html:38
 msgid "Send to the supplier"
 msgstr "सप्लायर को भेजें"
 
-#: templates/purchasing/order_detail.html:36
+#: templates/purchasing/order_detail.html:39
 #, python-format
 msgid ""
 "Orders of %(limit)s or more need approval first. The order gets its number "
 "now."
 msgstr ""
-"%(limit)s या ज़्यादा के ऑर्डर को पहले मंज़ूरी चाहिए. ऑर्डर को अब नंबर मिलता "
-"है."
+"%(limit)s या ज़्यादा के ऑर्डर को पहले मंज़ूरी चाहिए। ऑर्डर को अब नंबर मिलता "
+"है।"
 
-#: templates/purchasing/order_detail.html:36
+#: templates/purchasing/order_detail.html:39
 msgid ""
 "This gives the order its number and marks it as sent. Then share the PDF with"
 " the supplier from this page."
 msgstr ""
-"इससे ऑर्डर को नंबर मिलता है और वह भेजा गया दर्ज होता है. फिर इसी पेज से "
-"सप्लायर के साथ PDF शेयर करें."
+"इससे ऑर्डर को नंबर मिलता है और वह भेजा गया दर्ज होता है। फिर इसी पेज से "
+"सप्लायर के साथ PDF शेयर करें।"
 
-#: templates/purchasing/order_detail.html:37
+#: templates/purchasing/order_detail.html:40
 msgid "Mark as sent"
 msgstr "भेजा गया दर्ज करें"
 
-#: templates/purchasing/order_detail.html:44
+#: templates/purchasing/order_detail.html:47
 msgid "Download PDF"
 msgstr "PDF डाउनलोड करें"
 
-#: templates/purchasing/order_detail.html:45
+#: templates/purchasing/order_detail.html:48
 msgid "Open PDF to print"
 msgstr "प्रिंट करने के लिए PDF खोलें"
 
-#: templates/purchasing/order_detail.html:52
+#: templates/purchasing/order_detail.html:55
 #: templates/purchasing/order_list.html:54 templates/purchasing/po_pdf.html:89
 msgid "Order date"
 msgstr "ऑर्डर की तारीख"
 
-#: templates/purchasing/order_detail.html:56
+#: templates/purchasing/order_detail.html:59
 msgid "Approved by"
 msgstr "मंज़ूर करने वाले"
 
-#: templates/purchasing/order_detail.html:57
+#: templates/purchasing/order_detail.html:60
 msgid "Sent on"
 msgstr "भेजने की तारीख"
 
-#: templates/purchasing/order_detail.html:70
+#: templates/purchasing/order_detail.html:73
 msgid "Came"
 msgstr "आया"
 
-#: templates/purchasing/order_detail.html:72
+#: templates/purchasing/order_detail.html:75
 #: templates/purchasing/po_pdf.html:122
 msgid "Discount"
 msgstr "छूट"
 
-#: templates/purchasing/order_detail.html:80
+#: templates/purchasing/order_detail.html:83
 #: templates/purchasing/po_pdf.html:118
 msgid "HSN"
 msgstr "HSN"
 
-#: templates/purchasing/order_detail.html:98
+#: templates/purchasing/order_detail.html:101
 #: templates/purchasing/order_line.html:22
 #: templates/purchasing/receive_order.html:31
 #, python-format
 msgid "%(quantity)s %(unit)s came"
 msgstr "%(quantity)s %(unit)s आया"
 
-#: templates/purchasing/order_detail.html:110
+#: templates/purchasing/order_detail.html:113
 #: templates/purchasing/order_totals.html:8
 #: templates/purchasing/po_pdf.html:201
 msgid "Tax shown is an estimate; the supplier's tax invoice is final."
-msgstr "दिखाया गया टैक्स अनुमान है; सप्लायर का टैक्स इनवॉइस अंतिम है."
+msgstr "दिखाया गया टैक्स अनुमान है; सप्लायर का टैक्स इनवॉइस अंतिम है।"
 
-#: templates/purchasing/order_detail.html:122
+#: templates/purchasing/order_detail.html:125
 #: templates/purchasing/payment_detail.html:3
 #: templates/purchasing/payment_undo.html:5
 #: templates/purchasing/supplier_account.html:24
 msgid "Payment"
 msgstr "पेमेंट"
 
-#: templates/purchasing/order_detail.html:125
+#: templates/purchasing/order_detail.html:128
 msgid "Bills of what came"
 msgstr "आए हुए माल के बिल"
 
-#: templates/purchasing/order_detail.html:126
+#: templates/purchasing/order_detail.html:129
 msgid "Paid for this order"
 msgstr "इस ऑर्डर के लिए चुकाया"
 
-#: templates/purchasing/order_detail.html:127
+#: templates/purchasing/order_detail.html:130
 msgid "Still to pay"
 msgstr "चुकाना बाकी"
 
-#: templates/purchasing/order_detail.html:136
+#: templates/purchasing/order_detail.html:139
 msgid "Notes and terms"
 msgstr "नोट और शर्तें"
 
-#: templates/purchasing/order_detail.html:146
+#: templates/purchasing/order_detail.html:149
 msgid "Earlier versions"
 msgstr "पहले के रूप"
 
-#: templates/purchasing/order_detail.html:151
+#: templates/purchasing/order_detail.html:154
 #, python-format
 msgid "Replaced on %(date)s"
 msgstr "%(date)s को बदला गया"
 
-#: templates/purchasing/order_detail.html:160
+#: templates/purchasing/order_detail.html:163
 msgid "End this order"
 msgstr "यह ऑर्डर खत्म करें"
 
-#: templates/purchasing/order_detail.html:165
-#: templates/purchasing/order_detail.html:171
+#: templates/purchasing/order_detail.html:168
+#: templates/purchasing/order_detail.html:174
 msgid "Delete draft"
 msgstr "ड्राफ्ट हटाएँ"
 
-#: templates/purchasing/order_detail.html:167
+#: templates/purchasing/order_detail.html:170
 msgid "Delete this draft?"
 msgstr "यह ड्राफ्ट हटाना है?"
 
-#: templates/purchasing/order_detail.html:168
+#: templates/purchasing/order_detail.html:171
 msgid ""
 "The draft and its lines are deleted. It never went to the supplier, so "
 "nothing else changes."
 msgstr ""
-"ड्राफ्ट और इसकी लाइनें हट जाएँगी. यह कभी सप्लायर को नहीं गया, इसलिए और कुछ "
-"नहीं बदलता."
+"ड्राफ्ट और इसकी लाइनें हट जाएँगी। यह कभी सप्लायर को नहीं गया, इसलिए और कुछ "
+"नहीं बदलता।"
 
 #: templates/purchasing/order_form.html:3
 #: templates/purchasing/order_form.html:6
@@ -6450,6 +6521,7 @@ msgstr "नया खरीद ऑर्डर"
 #: templates/purchasing/order_form.html:12
 #: templates/purchasing/receive_new.html:12
 #: templates/purchasing/receive_order.html:12
+#: templates/purchasing/reorder.html:27
 msgid "Some lines need fixing"
 msgstr "कुछ लाइनें ठीक करनी हैं"
 
@@ -6459,8 +6531,8 @@ msgid ""
 "The supplier already has %(number)s. Saving makes revision %(next_revision)s;"
 " share the new version with them."
 msgstr ""
-"सप्लायर के पास %(number)s पहुँच चुका है. सेव करने से संशोधन %(next_revision)s"
-" बनता है; नया रूप उन्हें भेजें."
+"सप्लायर के पास %(number)s पहुँच चुका है। सेव करने से संशोधन %(next_revision)s"
+" बनता है; नया रूप उन्हें भेजें।"
 
 #: templates/purchasing/order_form.html:30
 msgid "Done:"
@@ -6531,13 +6603,6 @@ msgstr "पिछला भाव %(rate)s"
 msgid "Discount and GST"
 msgstr "छूट और GST"
 
-#: templates/purchasing/order_list.html:10
-#, python-format
-msgid "%(counter)s order is waiting for your approval"
-msgid_plural "%(counter)s orders are waiting for your approval"
-msgstr[0] "%(counter)s ऑर्डर आपकी मंज़ूरी का इंतज़ार कर रहा है"
-msgstr[1] "%(counter)s ऑर्डर आपकी मंज़ूरी का इंतज़ार कर रहे हैं"
-
 #: templates/purchasing/order_list.html:17
 msgid "No purchase orders yet"
 msgstr "अभी कोई खरीद ऑर्डर नहीं"
@@ -6546,11 +6611,11 @@ msgstr "अभी कोई खरीद ऑर्डर नहीं"
 msgid ""
 "Make an order, send it to the supplier, and receive the goods into stock when"
 " they come."
-msgstr "ऑर्डर बनाएँ, सप्लायर को भेजें, और माल आने पर स्टॉक में लें."
+msgstr "ऑर्डर बनाएँ, सप्लायर को भेजें, और माल आने पर स्टॉक में लें।"
 
 #: templates/purchasing/order_list.html:22
 msgid "Orders made by the owner or a manager are listed here."
-msgstr "मालिक या मैनेजर के बनाए ऑर्डर यहाँ दिखते हैं."
+msgstr "मालिक या मैनेजर के बनाए ऑर्डर यहाँ दिखते हैं।"
 
 #: templates/purchasing/order_list.html:33
 msgid "Filter orders"
@@ -6579,7 +6644,7 @@ msgstr "कोई ऑर्डर नहीं मिला"
 
 #: templates/purchasing/order_list.html:100
 msgid "Check the order number or the supplier's name, or show all orders."
-msgstr "ऑर्डर नंबर या सप्लायर का नाम जाँचें, या सभी ऑर्डर दिखाएँ."
+msgstr "ऑर्डर नंबर या सप्लायर का नाम जाँचें, या सभी ऑर्डर दिखाएँ।"
 
 #: templates/purchasing/order_list.html:101
 msgid "Show all orders"
@@ -6598,7 +6663,7 @@ msgstr "%(amount)s का पेमेंट"
 #: templates/purchasing/payment_detail.html:9
 #, python-format
 msgid "Undone on %(date)s: this payment doesn't count."
-msgstr "%(date)s को रद्द हुआ: यह पेमेंट नहीं गिना जाता."
+msgstr "%(date)s को रद्द हुआ: यह पेमेंट नहीं गिना जाता।"
 
 #: templates/purchasing/payment_detail.html:17
 msgid "Recorded by"
@@ -6631,7 +6696,7 @@ msgstr "अभी कोई पेमेंट नहीं"
 msgid ""
 "Write down what you pay suppliers, and the app keeps track of what is still "
 "due."
-msgstr "सप्लायर को जो चुकाएँ वह दर्ज करें, और कितना बाकी है यह ऐप याद रखेगा."
+msgstr "सप्लायर को जो चुकाएँ वह दर्ज करें, और कितना बाकी है यह ऐप याद रखेगा।"
 
 #: templates/purchasing/payment_list.html:24
 #, python-format
@@ -6644,7 +6709,7 @@ msgstr[1] "%(counter)s पेमेंट"
 #: templates/purchasing/receipt_list.html:38
 #: templates/purchasing/receive_home.html:43
 msgid "Nothing matches. Check the number or the supplier's name."
-msgstr "कुछ नहीं मिला. नंबर या सप्लायर का नाम जाँचें."
+msgstr "कुछ नहीं मिला। नंबर या सप्लायर का नाम जाँचें।"
 
 #: templates/purchasing/payment_new.html:5
 #: templates/purchasing/pick_supplier.html:3
@@ -6664,12 +6729,13 @@ msgstr "%(number)s के लिए चुकाना बाकी"
 
 #: templates/purchasing/payment_new.html:15
 msgid "This only writes the payment down. The app doesn't move any money."
-msgstr "यह केवल पेमेंट का हिसाब लिखता है. ऐप कोई पैसा नहीं भेजता."
+msgstr "यह केवल पेमेंट का हिसाब लिखता है। ऐप कोई पैसा नहीं भेजता।"
 
 #: templates/purchasing/payment_new.html:16
 #: templates/purchasing/receipt_bill.html:11
 #: templates/purchasing/receive_new.html:17
 #: templates/purchasing/receive_order.html:17
+#: templates/purchasing/reorder.html:32
 msgid "Saving…"
 msgstr "सेव हो रहा है…"
 
@@ -6703,8 +6769,8 @@ msgid ""
 "It stops counting, so the amount is due again. It stays in the list, marked "
 "“Undone”. No money moves."
 msgstr ""
-"यह नहीं गिना जाएगा, इसलिए रकम फिर से बाकी हो जाएगी. यह सूची में “रद्द किया” "
-"निशान के साथ रहेगा. कोई पैसा नहीं जाता."
+"यह नहीं गिना जाएगा, इसलिए रकम फिर से बाकी हो जाएगी। यह सूची में “रद्द किया” "
+"निशान के साथ रहेगा। कोई पैसा नहीं जाता।"
 
 #: templates/purchasing/pick_supplier.html:3
 #: templates/purchasing/pick_supplier.html:6
@@ -6719,17 +6785,19 @@ msgid "Back to the order"
 msgstr "ऑर्डर पर वापस"
 
 #: templates/purchasing/pick_supplier.html:12
+#: templates/purchasing/reorder.html:18
 msgid "Add a supplier first"
 msgstr "पहले सप्लायर जोड़ें"
 
 #: templates/purchasing/pick_supplier.html:14
 msgid "Add the people and firms you buy from."
-msgstr "आप जिनसे खरीदते हैं उन लोगों और फ़र्मों को जोड़ें."
+msgstr "आप जिनसे खरीदते हैं उन लोगों और फ़र्मों को जोड़ें।"
 
 #: templates/purchasing/pick_supplier.html:14
+#: templates/purchasing/reorder.html:19
 msgid "An order goes to a supplier. Add the people and firms you buy from."
 msgstr ""
-"ऑर्डर सप्लायर को जाता है. आप जिनसे खरीदते हैं उन लोगों और फ़र्मों को जोड़ें."
+"ऑर्डर सप्लायर को जाता है। आप जिनसे खरीदते हैं उन लोगों और फ़र्मों को जोड़ें।"
 
 #: templates/purchasing/pick_supplier.html:15
 #: templates/suppliers/supplier_form.html:3
@@ -6741,35 +6809,35 @@ msgstr "सप्लायर जोड़ें"
 
 #: templates/purchasing/pick_supplier.html:17
 msgid "Ask the owner or a manager to add the supplier."
-msgstr "मालिक या मैनेजर से सप्लायर जोड़ने को कहें."
+msgstr "मालिक या मैनेजर से सप्लायर जोड़ने को कहें।"
 
 #: templates/purchasing/pick_supplier.html:17
 msgid ""
 "An order goes to a supplier. Ask the owner or a manager to add your "
 "suppliers."
 msgstr ""
-"ऑर्डर सप्लायर को जाता है. मालिक या मैनेजर से अपने सप्लायर जोड़ने को कहें."
+"ऑर्डर सप्लायर को जाता है। मालिक या मैनेजर से अपने सप्लायर जोड़ने को कहें।"
 
-#: templates/purchasing/pick_supplier.html:24
+#: templates/purchasing/pick_supplier.html:25
 msgid "Who did the goods come from?"
 msgstr "माल किससे आया?"
 
-#: templates/purchasing/pick_supplier.html:24
+#: templates/purchasing/pick_supplier.html:25
 msgid "Who did you pay?"
 msgstr "आपने किसे चुकाया?"
 
-#: templates/purchasing/pick_supplier.html:24
+#: templates/purchasing/pick_supplier.html:25
 msgid "Who are you buying from?"
 msgstr "आप किससे खरीद रहे हैं?"
 
-#: templates/purchasing/pick_supplier.html:25
+#: templates/purchasing/pick_supplier.html:26
 msgid "Type the supplier's name, or choose from the list."
-msgstr "सप्लायर का नाम लिखें, या सूची से चुनें."
+msgstr "सप्लायर का नाम लिखें, या सूची से चुनें।"
 
-#: templates/purchasing/pick_supplier.html:51
+#: templates/purchasing/pick_supplier.html:52
 #, python-format
 msgid "No supplier matches “%(query)s”. Check the spelling."
-msgstr "“%(query)s” से कोई सप्लायर नहीं मिला. वर्तनी जाँचें."
+msgstr "“%(query)s” से कोई सप्लायर नहीं मिला। वर्तनी जाँचें।"
 
 #: templates/purchasing/po_pdf.html:71
 msgid "DRAFT: not sent to the supplier"
@@ -6806,7 +6874,7 @@ msgstr "टैक्स"
 
 #: templates/purchasing/po_pdf.html:151
 msgid "No GST is added to this order."
-msgstr "इस ऑर्डर में GST नहीं जोड़ा गया है."
+msgstr "इस ऑर्डर में GST नहीं जोड़ा गया है।"
 
 #: templates/purchasing/po_pdf.html:154
 msgid "Tax by rate"
@@ -6859,7 +6927,7 @@ msgstr "बिल की जानकारी"
 
 #: templates/purchasing/receipt_bill.html:13
 msgid "A photo is already added. A new one takes its place."
-msgstr "फ़ोटो पहले से जुड़ी है. नई फ़ोटो उसकी जगह ले लेगी."
+msgstr "फ़ोटो पहले से जुड़ी है। नई फ़ोटो उसकी जगह ले लेगी।"
 
 #: templates/purchasing/receipt_bill.html:16
 msgid "Save bill details"
@@ -6872,12 +6940,12 @@ msgstr "बिल की जानकारी बदलें"
 #: templates/purchasing/receipt_detail.html:10
 #, python-format
 msgid "Undone on %(date)s: these goods are not in stock."
-msgstr "%(date)s को रद्द हुई: यह माल स्टॉक में नहीं है."
+msgstr "%(date)s को रद्द हुई: यह माल स्टॉक में नहीं है।"
 
 #: templates/purchasing/receipt_detail.html:12
 msgid ""
 "The bill amount isn't filled in yet, so it isn't counted in what you owe."
-msgstr "बिल की रकम अभी नहीं भरी है, इसलिए वह आपकी देनदारी में नहीं गिनी जाती."
+msgstr "बिल की रकम अभी नहीं भरी है, इसलिए वह आपकी देनदारी में नहीं गिनी जाती।"
 
 #: templates/purchasing/receipt_detail.html:16
 msgid "What came"
@@ -6914,7 +6982,7 @@ msgstr "क्या यह रसीद गलत है?"
 
 #: templates/purchasing/receipt_detail.html:67
 msgid "Undo it, then receive the goods again with the right numbers."
-msgstr "इसे रद्द करें, फिर सही संख्या के साथ माल दोबारा लें."
+msgstr "इसे रद्द करें, फिर सही संख्या के साथ माल दोबारा लें।"
 
 #: templates/purchasing/receipt_detail.html:68
 #: templates/purchasing/receipt_undo.html:20
@@ -6927,7 +6995,7 @@ msgstr "अभी कुछ नहीं मिला"
 
 #: templates/purchasing/receipt_list.html:12
 msgid "When goods come, receive them here and the stock goes up."
-msgstr "माल आए तो यहाँ लें, इससे स्टॉक बढ़ता है."
+msgstr "माल आए तो यहाँ लें, इससे स्टॉक बढ़ता है।"
 
 #: templates/purchasing/receipt_list.html:24
 #, python-format
@@ -6958,13 +7026,13 @@ msgid ""
 "These goods go out of stock again. The receipt stays in the list, marked "
 "“Undone”."
 msgstr ""
-"यह माल स्टॉक से वापस निकल जाएगा. रसीद सूची में “रद्द किया” निशान के साथ "
-"रहेगी."
+"यह माल स्टॉक से वापस निकल जाएगा। रसीद सूची में “रद्द किया” निशान के साथ "
+"रहेगी।"
 
 #: templates/purchasing/receipt_undo.html:10
 #, python-format
 msgid "%(number)s waits for them again."
-msgstr "%(number)s फिर से इस माल का इंतज़ार करेगा."
+msgstr "%(number)s फिर से इस माल का इंतज़ार करेगा।"
 
 #: templates/purchasing/receive_details.html:6
 msgid "When and where"
@@ -6972,7 +7040,7 @@ msgstr "कब और कहाँ"
 
 #: templates/purchasing/receive_details.html:15
 msgid "If the bill comes later, leave this empty and fill it in then."
-msgstr "बिल बाद में आएगा तो इसे खाली छोड़ें और तब भरें."
+msgstr "बिल बाद में आएगा तो इसे खाली छोड़ें और तब भरें।"
 
 #: templates/purchasing/receive_home.html:9
 msgid "Orders waiting for goods"
@@ -6999,8 +7067,8 @@ msgid ""
 "No order is waiting for goods. Orders show here once they are sent to the "
 "supplier."
 msgstr ""
-"कोई ऑर्डर माल के इंतज़ार में नहीं है. सप्लायर को भेजने के बाद ऑर्डर यहाँ "
-"दिखते हैं."
+"कोई ऑर्डर माल के इंतज़ार में नहीं है। सप्लायर को भेजने के बाद ऑर्डर यहाँ "
+"दिखते हैं।"
 
 #: templates/purchasing/receive_home.html:52
 msgid "Received lately"
@@ -7017,7 +7085,7 @@ msgstr "क्या आया?"
 
 #: templates/purchasing/receive_new.html:26
 msgid "Leave the rate empty if you don't know it."
-msgstr "रेट पता न हो तो खाली छोड़ें."
+msgstr "रेट पता न हो तो खाली छोड़ें।"
 
 #: templates/purchasing/receive_new.html:45
 #: templates/purchasing/receive_order.html:44
@@ -7032,7 +7100,7 @@ msgstr "%(number)s का माल लें"
 
 #: templates/purchasing/receive_order.html:23
 msgid "Count the goods. Change a number if less came; put 0 if nothing came."
-msgstr "माल गिनें. कम आया हो तो संख्या बदलें; कुछ न आया हो तो 0 लिखें."
+msgstr "माल गिनें। कम आया हो तो संख्या बदलें; कुछ न आया हो तो 0 लिखें।"
 
 #: templates/purchasing/receive_order.html:30
 #, python-format
@@ -7044,21 +7112,59 @@ msgstr "ऑर्डर %(quantity)s %(unit)s"
 msgid "%(quantity)s %(unit)s due"
 msgstr "%(quantity)s %(unit)s बाकी"
 
+#: templates/purchasing/reorder.html:12
+msgid ""
+"Set a reorder level on an item, and it shows here when stock falls to it."
+msgstr ""
+"आइटम में दोबारा ऑर्डर का स्तर लिखें, फिर स्टॉक वहाँ तक घटने पर वह यहाँ "
+"दिखेगा।"
+
+#: templates/purchasing/reorder.html:13
+msgid "See all items"
+msgstr "सभी आइटम देखें"
+
+#: templates/purchasing/reorder.html:31
+msgid ""
+"Tick what to order. You get one draft order for each supplier, to check "
+"before you send it."
+msgstr ""
+"जो मँगाना हो उस पर टिक करें। हर सप्लायर के लिए एक ड्राफ्ट ऑर्डर बनेगा, जिसे "
+"भेजने से पहले जाँच सकते हैं।"
+
+#: templates/purchasing/reorder.html:45
+#, python-format
+msgid "Reorder level %(quantity)s %(unit)s"
+msgstr "दोबारा ऑर्डर का स्तर %(quantity)s %(unit)s"
+
+#: templates/purchasing/reorder.html:46
+#, python-format
+msgid "%(quantity)s %(unit)s already on order"
+msgstr "%(quantity)s %(unit)s का ऑर्डर दिया हुआ है"
+
+#: templates/purchasing/reorder.html:56
+#, python-format
+msgid "Showing the %(limit)s items with the least stock."
+msgstr "सबसे कम स्टॉक वाले %(limit)s आइटम दिख रहे हैं।"
+
+#: templates/purchasing/reorder.html:59
+msgid "Make draft orders"
+msgstr "ड्राफ्ट ऑर्डर बनाएँ"
+
 #: templates/purchasing/share.html:9
 msgid "Share with the supplier"
 msgstr "सप्लायर के साथ शेयर करें"
 
 #: templates/purchasing/share.html:11
 msgid "The PDF is ready. Tap Share PDF again."
-msgstr "PDF तैयार है. \"PDF शेयर करें\" फिर से दबाएँ."
+msgstr "PDF तैयार है। \"PDF शेयर करें\" फिर से दबाएँ।"
 
 #: templates/purchasing/share.html:12
 msgid "The PDF couldn't be shared. Download it, or send a link instead."
-msgstr "PDF शेयर नहीं हो सकी. उसे डाउनलोड करें, या उसकी जगह लिंक भेजें."
+msgstr "PDF शेयर नहीं हो सकी। उसे डाउनलोड करें, या उसकी जगह लिंक भेजें।"
 
 #: templates/purchasing/share.html:14
 msgid "Send the PDF itself with WhatsApp, email or another app."
-msgstr "WhatsApp, ईमेल या किसी और ऐप से सीधे PDF भेजें."
+msgstr "WhatsApp, ईमेल या किसी और ऐप से सीधे PDF भेजें।"
 
 #: templates/purchasing/share.html:15
 msgid "Share PDF"
@@ -7070,8 +7176,8 @@ msgid ""
 "Anyone with this link can open the PDF, with its prices, until %(date)s. If "
 "you change the order, the link stops working."
 msgstr ""
-"जिसके पास यह लिंक है, वह %(date)s तक रेट के साथ PDF खोल सकता है. आप ऑर्डर "
-"बदलेंगे तो लिंक बंद हो जाएगी."
+"जिसके पास यह लिंक है, वह %(date)s तक रेट के साथ PDF खोल सकता है। आप ऑर्डर "
+"बदलेंगे तो लिंक बंद हो जाएगी।"
 
 #: templates/purchasing/share.html:21
 msgid "Link to the PDF"
@@ -7087,15 +7193,15 @@ msgid ""
 " to."
 msgstr ""
 "इस सप्लायर का मोबाइल नंबर सेव नहीं है, इसलिए WhatsApp पूछेगा कि किसे भेजना "
-"है."
+"है।"
 
 #: templates/purchasing/share.html:30
 msgid ""
 "Make a link to the PDF and send it in a WhatsApp message. It works for 30 "
 "days without signing in, and you can turn it off."
 msgstr ""
-"PDF की लिंक बनाएँ और WhatsApp मैसेज में भेजें. यह साइन इन के बिना 30 दिन चलती"
-" है, और आप इसे बंद कर सकते हैं."
+"PDF की लिंक बनाएँ और WhatsApp मैसेज में भेजें। यह साइन इन के बिना 30 दिन चलती"
+" है, और आप इसे बंद कर सकते हैं।"
 
 #: templates/purchasing/share.html:31
 msgid "Make a link for WhatsApp"
@@ -7144,12 +7250,12 @@ msgid ""
 "Nothing here yet. Bills of goods received and payments are listed as they "
 "come."
 msgstr ""
-"यहाँ अभी कुछ नहीं है. मिले हुए माल के बिल और पेमेंट आते ही यहाँ दिखेंगे."
+"यहाँ अभी कुछ नहीं है। मिले हुए माल के बिल और पेमेंट आते ही यहाँ दिखेंगे।"
 
 #: templates/purchasing/tax_note.html:1
 msgid ""
 "The supplier is in the same state as the delivery, so CGST and SGST apply."
-msgstr "सप्लायर डिलीवरी वाले राज्य में ही है, इसलिए CGST और SGST लगते हैं."
+msgstr "सप्लायर डिलीवरी वाले राज्य में ही है, इसलिए CGST और SGST लगते हैं।"
 
 #: templates/purchasing/tax_note.html:1
 msgid ""
@@ -7157,23 +7263,23 @@ msgid ""
 "UTGST apply."
 msgstr ""
 "सप्लायर डिलीवरी वाले केंद्र शासित प्रदेश में ही है, इसलिए CGST और UTGST लगते "
-"हैं."
+"हैं।"
 
 #: templates/purchasing/tax_note.html:1
 msgid "The supplier is in another state, so IGST applies."
-msgstr "सप्लायर दूसरे राज्य में है, इसलिए IGST लगता है."
+msgstr "सप्लायर दूसरे राज्य में है, इसलिए IGST लगता है।"
 
 #: templates/purchasing/tax_note.html:1
 msgid "Your business isn't GST registered, so no GST is added."
-msgstr "आपका व्यापार GST में रजिस्टर्ड नहीं है, इसलिए GST नहीं जोड़ा जाता."
+msgstr "आपका व्यापार GST में रजिस्टर्ड नहीं है, इसलिए GST नहीं जोड़ा जाता।"
 
 #: templates/purchasing/tax_note.html:1
 msgid "This supplier doesn't charge GST, so none is added."
-msgstr "यह सप्लायर GST नहीं लेते, इसलिए GST नहीं जोड़ा जाता."
+msgstr "यह सप्लायर GST नहीं लेते, इसलिए GST नहीं जोड़ा जाता।"
 
 #: templates/suppliers/supplier_detail.html:11
 msgid "This supplier isn't in the suppliers list or the forms."
-msgstr "यह सप्लायर सप्लायर की सूची या फ़ॉर्म में नहीं है."
+msgstr "यह सप्लायर सप्लायर की सूची या फ़ॉर्म में नहीं है।"
 
 #: templates/suppliers/supplier_detail.html:15
 msgid "Restore supplier"
@@ -7194,7 +7300,7 @@ msgstr "इस सप्लायर के सभी ऑर्डर देख�
 
 #: templates/suppliers/supplier_detail.html:49
 msgid "No orders to this supplier yet."
-msgstr "इस सप्लायर को अभी कोई ऑर्डर नहीं."
+msgstr "इस सप्लायर को अभी कोई ऑर्डर नहीं।"
 
 #: templates/suppliers/supplier_detail.html:59
 msgid "See all goods received from this supplier"
@@ -7217,8 +7323,8 @@ msgid ""
 "Use this for suppliers you no longer buy from. They leave the list and the "
 "forms; their orders and payments stay, and you can restore them."
 msgstr ""
-"जिनसे अब नहीं खरीदते उन सप्लायर के लिए इसका इस्तेमाल करें. वे सूची और फ़ॉर्म "
-"से हट जाते हैं; उनके ऑर्डर और पेमेंट रहते हैं, और आप उन्हें वापस ला सकते हैं."
+"जिनसे अब नहीं खरीदते उन सप्लायर के लिए इसका इस्तेमाल करें। वे सूची और फ़ॉर्म "
+"से हट जाते हैं; उनके ऑर्डर और पेमेंट रहते हैं, और आप उन्हें वापस ला सकते हैं।"
 
 #: templates/suppliers/supplier_form.html:53
 msgid "Archive supplier"
@@ -7229,12 +7335,12 @@ msgid ""
 "Add the people and firms you buy from. Then you can send them purchase "
 "orders."
 msgstr ""
-"आप जिनसे खरीदते हैं उन लोगों और फ़र्मों को जोड़ें. फिर आप उन्हें खरीद ऑर्डर "
-"भेज सकते हैं."
+"आप जिनसे खरीदते हैं उन लोगों और फ़र्मों को जोड़ें। फिर आप उन्हें खरीद ऑर्डर "
+"भेज सकते हैं।"
 
 #: templates/suppliers/supplier_list.html:19
 msgid "The owner or a manager adds the suppliers. They will be listed here."
-msgstr "मालिक या मैनेजर सप्लायर जोड़ते हैं. वे यहाँ दिखेंगे."
+msgstr "मालिक या मैनेजर सप्लायर जोड़ते हैं। वे यहाँ दिखेंगे।"
 
 #: templates/suppliers/supplier_list.html:29
 msgid "Show archived"
@@ -7265,6 +7371,14 @@ msgstr "कोई सप्लायर नहीं मिला"
 #: templates/suppliers/supplier_list.html:102
 msgid "Import suppliers from Excel"
 msgstr "Excel से सप्लायर लाएँ"
+
+#, python-format
+#~ msgid ""
+#~ "%(PRODUCT_NAME)s is being built. Purchase orders and tasks will appear here "
+#~ "as each part is finished."
+#~ msgstr ""
+#~ "%(PRODUCT_NAME)s बन रहा है। हर हिस्सा तैयार होने पर खरीद ऑर्डर और काम यहाँ "
+#~ "दिखेंगे।"
 
 #~ msgid "Owed when you started using the app."
 #~ msgstr "आपने ऐप इस्तेमाल करना शुरू किया तब बकाया."

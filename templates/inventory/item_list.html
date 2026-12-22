@@ -43,6 +43,9 @@
   {% if chips %}<a href="{% url 'inventory:item_list' %}">{% translate "Clear filters" %}</a>{% endif %}
 </div>
 
+{% if rows and can_reorder %}
+<p class="section-tight"><a class="button" href="{% url 'purchasing:reorder' %}">{% icon "clipboard-list" %}<span>{% translate "Order what is low" %}</span></a></p>
+{% endif %}
 {% if rows %}
 <div class="table-wrap wide-only">
   <table class="table">

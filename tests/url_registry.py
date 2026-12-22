@@ -372,6 +372,7 @@ URLS: dict[str, Spec] = {
     "purchasing:order_items": Tenant(perm="purchasing.po.manage"),
     "purchasing:order_totals": Tenant(perm="purchasing.po.manage", methods=("POST",)),
     "purchasing:order_detail": TenantObject(perm="purchasing.po.view", make=_order),
+    "purchasing:reorder": Tenant(perm="purchasing.po.manage", methods=("GET", "POST")),
     "purchasing:order_pdf": TenantObject(perm="purchasing.po.view", make=_order),
     "purchasing:order_share": TenantObject(
         perm="purchasing.po.view", methods=("POST",), ok_status=302, make=_sent_order

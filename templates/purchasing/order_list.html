@@ -3,7 +3,7 @@
 {% block title %}{% translate "Purchase orders" %}{% endblock %}
 {% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
 {% block heading %}{% translate "Purchase orders" %}{% endblock %}
-{% block primary_action %}{% if can_manage %}<a class="button button--primary" href="{% url 'purchasing:order_create' %}">{% icon "plus" %}<span>{% translate "New order" %}</span></a>{% endif %}{% endblock %}
+{% block primary_action %}{% if can_manage %}<div class="button-row"><a class="button button--primary" href="{% url 'purchasing:order_create' %}">{% icon "plus" %}<span>{% translate "New order" %}</span></a><a class="button" href="{% url 'purchasing:reorder' %}">{% translate "Order what is low" %}</a></div>{% endif %}{% endblock %}
 {% block content %}
 {% if waiting %}
 <ul class="link-list section-tight">

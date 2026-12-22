@@ -30,7 +30,7 @@
     {% endfor %}
   </ul>
   {% endif %}
-  {% if can_adjust or can_count %}
+  {% if can_adjust or can_count or can_order %}
   <div class="stock-actions section-tight">
     {% if can_adjust %}
     <a class="button button--primary" href="{% url 'inventory:stock_in' %}?item={{ item.public_id }}">{% icon "package-plus" %}<span>{% translate "Stock in" %}</span></a>
@@ -38,9 +38,27 @@
     {% endif %}
     {% if can_count %}<a class="button" href="{% url 'inventory:stock_count' %}?item={{ item.public_id }}">{% icon "clipboard-check" %}<span>{% translate "Correct count" %}</span></a>{% endif %}
     {% if can_adjust and levels|length > 1 %}<a class="button" href="{% url 'inventory:stock_transfer' %}?item={{ item.public_id }}">{% icon "arrow-right-left" %}<span>{% translate "Move stock" %}</span></a>{% endif %}
+    {% if can_order %}<a class="button" href="{% url 'purchasing:order_create' %}?item={{ item.public_id }}{% if item.preferred_supplier and not item.preferred_supplier.is_archived %}&amp;supplier={{ item.preferred_supplier.public_id }}{% endif %}">{% icon "clipboard-list" %}<span>{% translate "Create order" %}</span></a>{% endif %}
   </div>
   {% endif %}
 </section>
+
+{% if coming %}
+<section class="section" aria-labelledby="coming-h">
+  <h2 id="coming-h">{% translate "On order" %}</h2>
+  <ul class="list-rows">
+    {% for line in coming %}
+    <li><a class="list-row" href="{% url 'purchasing:order_detail' line.order.public_id %}">
+      <span class="list-row__main">
+        <span class="list-row__title" lang="{{ line.order.supplier.name|lang_of }}">{{ line.order.supplier.name }}</span>
+        <span class="list-row__meta">{% if line.order.number %}<span translate="no">{{ line.order.number }}</span>{% else %}{% translate "Draft order" %}{% endif %}{% if line.order.expected_date %} · {{ line.order.expected_date|date:"d/m/Y" }}{% endif %}</span>
+      </span>
+      <span class="list-row__end"><b>{{ line.pending|qty }} {{ line.unit.short }}</b>{% include "purchasing/status_tag.html" with order=line.order %}</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
 
 <section class="section" aria-labelledby="entries-h">
   <h2 id="entries-h">{% translate "Latest stock entries" %}</h2>

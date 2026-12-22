@@ -281,6 +281,16 @@ def test_the_same_form_is_saved_once(shop, cement):
     assert in_stock(cement) == 4
 
 
+def test_changing_an_items_details_leaves_its_average_cost_alone(shop, cement):
+    """The item page was opened before the goods came, and is saved after."""
+    receive(sent(shop, line(cement, "10", "372")), "10")
+    assert cement.average_cost == 0  # what the open page still thinks
+    items.update_item(item=cement, by=None, name="Cement OPC 53 grade", reorder_level=D(20))
+    cement = fresh(cement)
+    assert (cement.name, cement.average_cost) == ("Cement OPC 53 grade", D("372.00"))
+    assert "grade" in cement.search_text
+
+
 # --- Without an order ------------------------------------------------------------------------
 
 

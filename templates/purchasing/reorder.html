@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load i18n core %}
+{% block title %}{% translate "Order what is low" %}{% endblock %}
+{% block sub_nav %}{% include "purchasing/sub_nav.html" %}{% endblock %}
+{% block breadcrumbs %}<a class="back-link" href="{% url 'purchasing:order_list' %}">{% icon "arrow-left" %}<span>{% translate "Purchase orders" %}</span></a>{% endblock %}
+{% block heading %}{% translate "Order what is low" %}{% endblock %}
+{% block content %}
+{% if not rows %}
+<div class="empty-state">
+  {% icon "circle-check" %}
+  <h2>{% translate "No items are low on stock" %}</h2>
+  <p>{% translate "Set a reorder level on an item, and it shows here when stock falls to it." %}</p>
+  <div class="button-row"><a class="button" href="{% url 'inventory:item_list' %}">{% translate "See all items" %}</a></div>
+</div>
+{% elif not has_suppliers %}
+<div class="empty-state">
+  {% icon "truck" %}
+  <h2>{% translate "Add a supplier first" %}</h2>
+  <p>{% translate "An order goes to a supplier. Add the people and firms you buy from." %}</p>
+  <div class="button-row"><a class="button button--primary" href="{% url 'suppliers:supplier_list' %}">{% translate "Suppliers" %}</a></div>
+</div>
+{% else %}
+<div class="order-form">
+  {% include "components/error_summary.html" with form=form %}
+  {% if line_errors %}
+  <div class="error-summary" role="alert" tabindex="-1" data-error-summary>
+    <h2>{% icon "triangle-alert" %}<span>{% translate "Some lines need fixing" %}</span></h2>
+    <ul>{% for error in line_errors %}<li><a href="#{{ error.anchor }}">{{ error.text }}</a></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  <p>{% translate "Tick what to order. You get one draft order for each supplier, to check before you send it." %}</p>
+  <form method="post" novalidate data-busy="{% translate 'Saving…' %}">
+    {% csrf_token %}
+    {{ form.form_key }}
+    <div class="order-lines">
+      {% for row in rows %}
+      {% with item=row.candidate.item %}
+      <section class="order-line{% if row.form.errors %} order-line--error{% endif %}" id="{{ row.prefix }}" aria-label="{{ item.name }}">
+        <div class="checkbox">
+          {{ row.form.pick }}
+          <label for="{{ row.form.pick.id_for_label }}"><b lang="{{ item.name|lang_of }}">{{ item.name }}</b>{% if item.local_name %} <span class="meta" lang="{{ item.local_name|lang_of }}">{{ item.local_name }}</span>{% endif %}</label>
+        </div>
+        <p class="order-line__facts">
+          {% include "inventory/stock_tag.html" with status=row.candidate.status %}<span class="tag tag--neutral">{% blocktranslate with quantity=item.in_stock|qty unit=item.unit.short %}{{ quantity }} {{ unit }} in stock{% endblocktranslate %}</span>
+          {% if item.reorder_level %}<span class="tag tag--neutral">{% blocktranslate with quantity=item.reorder_level|qty unit=item.unit.short %}Reorder level {{ quantity }} {{ unit }}{% endblocktranslate %}</span>{% endif %}
+          {% if row.candidate.on_order %}<span class="tag tag--warn">{% icon "truck" %}{% blocktranslate with quantity=row.candidate.on_order|qty unit=item.unit.short %}{{ quantity }} {{ unit }} already on order{% endblocktranslate %}</span>{% endif %}
+        </p>
+        <div class="order-line__two">
+          {% include "components/field.html" with field=row.form.quantity %}
+          {% if row.form.supplier %}{% include "components/field.html" with field=row.form.supplier %}{% else %}<p class="field"><span class="field__label">{% translate "Supplier" %}</span><span lang="{{ row.candidate.supplier.name|lang_of }}">{{ row.candidate.supplier.name }}</span></p>{% endif %}
+        </div>
+      </section>
+      {% endwith %}
+      {% endfor %}
+    </div>
+    {% if rows|length == limit %}<p class="meta section-tight">{% blocktranslate %}Showing the {{ limit }} items with the least stock.{% endblocktranslate %}</p>{% endif %}
+    <div class="sticky-bar">
+      <div class="sticky-bar__buttons">
+        <button class="button button--primary" type="submit" data-main>{% translate "Make draft orders" %}</button>
+      </div>
+    </div>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

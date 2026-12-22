@@ -23,6 +23,15 @@
   </form>
 </section>
 {% endif %}
+{% if purchases.approvals or purchases.deliveries %}
+<section class="section" aria-labelledby="purchases-h">
+  <h2 id="purchases-h">{% translate "Purchases" %}</h2>
+  <ul class="link-list">
+    {% if purchases.approvals %}<li><a href="{% url 'purchasing:order_list' %}?show=approval">{% icon "clock" %}<span>{% blocktranslate count counter=purchases.approvals %}{{ counter }} order is waiting for your approval{% plural %}{{ counter }} orders are waiting for your approval{% endblocktranslate %}</span>{% icon "chevron-right" %}</a></li>{% endif %}
+    {% if purchases.deliveries %}<li><a href="{{ purchases.deliveries_url }}">{% icon "truck" %}<span>{% blocktranslate count counter=purchases.deliveries %}{{ counter }} delivery is due today or late{% plural %}{{ counter }} deliveries are due today or late{% endblocktranslate %}</span>{% icon "chevron-right" %}</a></li>{% endif %}
+  </ul>
+</section>
+{% endif %}
 {% if show_stock_part %}
 <section class="section" aria-labelledby="stock-h">
   <h2 id="stock-h">{% translate "Stock" %}</h2>
@@ -39,6 +48,7 @@
   {% if low_count is not None %}
   <ul class="link-list section-tight">
     <li><a href="{% url 'inventory:item_list' %}?stock=low">{% if low_count %}{% icon "triangle-alert" %}{% else %}{% icon "circle-check" %}{% endif %}<span>{% if low_count %}{% blocktranslate count counter=low_count %}{{ counter }} item is low or out of stock{% plural %}{{ counter }} items are low or out of stock{% endblocktranslate %}{% else %}{% translate "No items are low on stock" %}{% endif %}</span>{% icon "chevron-right" %}</a></li>
+    {% if low_count and can_reorder %}<li><a href="{% url 'purchasing:reorder' %}">{% icon "clipboard-list" %}<span>{% translate "Order what is low" %}</span>{% icon "chevron-right" %}</a></li>{% endif %}
   </ul>
   {% endif %}
   {% elif can_add_items %}
@@ -49,5 +59,5 @@
   {% endif %}
 </section>
 {% endif %}
-<p class="meta section">{% blocktranslate %}{{ PRODUCT_NAME }} is being built. Purchase orders and tasks will appear here as each part is finished.{% endblocktranslate %}</p>
+<p class="meta section">{% blocktranslate %}{{ PRODUCT_NAME }} is being built. Tasks and reports will appear here as each part is finished.{% endblocktranslate %}</p>
 {% endblock %}

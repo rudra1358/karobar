@@ -203,7 +203,9 @@ def update_item(*, item: Item, by, **fields) -> Item:
         if not changes:
             return item
         item.updated_by = by
-        item.save()
+        # Only what was changed. A plain save() writes every column as it was when the page
+        # loaded the item, and would put back an old average cost if goods came in since.
+        item.save(update_fields=[*fields, "code", "updated_by", "updated_at"])
         audit.record(business, by, "item.updated", target=item, label=item.name, changes=changes)
     return item
 

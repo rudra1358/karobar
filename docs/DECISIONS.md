@@ -518,3 +518,15 @@ Everything else stays as in the brief.
 - **Receipts without a bill amount** (staff can't see prices) aren't in the due; every page with a due says how many there are.
 - **Pages:** Payments (dues, largest first; advances; latest payments), all payments with a search, record, one payment, undo, and a supplier's account line by line with a running balance. `payments.view` to look, `payments.manage` to record and undo.
 - **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 8).
+
+## D-059 · Reordering, Home and "On order"
+- **"Order what is low"** (from Home, the low-stock list and the Orders page) lists items that are low or out of stock (D-044), the emptiest first, up to 100. Tick items, check the quantities, and get **one draft order per supplier**, all or none. Nothing is sent: the owner opens each draft and sends it.
+- **Suggested quantity:** the item's "Usual order quantity"; without one, enough to reach **twice the reorder level**, counting stock and what is on order (the brief says "a target level"; there is no separate field for it). With no reorder level the box is empty.
+- **Already on order** counts drafts and orders waiting for approval too, so pressing the button twice doesn't order twice. An item is ticked beforehand only if it has a usual supplier and a suggestion, and what is coming doesn't already lift it above its level.
+- **Supplier:** the item's usual supplier; without one (or if archived) a list to choose from. It can still be changed on the draft.
+- **Rate:** the last rate ordered at, else the usual price, else ₹0. A draft or approved order with ₹0 rates says so on its page; sending it isn't blocked, because free samples are real.
+- **Home** gains "N orders are waiting for your approval" (for people who approve), "N deliveries are due today or late" (expected today or before, and not all here), "Order what is low" and "Receive goods". Each opens the list it counts; the Orders list has a "Deliveries due" filter.
+- **An item's page** gains "Create order" (with its usual supplier, or after choosing one) and "On order" with the orders that will bring more.
+- **Fixed on the way:** saving an item's details wrote back every column, so an edit at the same moment as a receipt could restore an old average cost. Only the changed columns are written now.
+- **Hindi text** ends its sentences with "।" everywhere now; the Phase 4 drafts had used ".".
+- **Status:** Accepted (Claude, 2026-12-22, Phase 4 step 9).

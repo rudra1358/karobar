@@ -163,6 +163,7 @@ class FilterForm(forms.Form):
     SHOW = (
         ("", _("Open orders")),
         ("approval", _("Waiting for approval")),
+        ("due", _("Deliveries due")),
         ("draft", _("Drafts")),
         ("finished", _("Finished")),
         ("all", _("All orders")),

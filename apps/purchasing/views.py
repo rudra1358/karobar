@@ -26,6 +26,7 @@ from django.views.decorators.http import require_POST, require_safe
 from apps.accounts.middleware import otp_exempt
 from apps.businesses.decorators import permission_required
 from apps.businesses.idempotency import AlreadySaved, OnceForm
+from apps.businesses.numbering import business_today
 from apps.core.ratelimit import ratelimit
 from apps.inventory import item_list as listing
 from apps.inventory.models import Item, Location
@@ -68,6 +69,31 @@ def _by_id(queryset, public_id):
         return None
 
 
+def deliveries_due(business) -> Q:
+    """Orders whose goods should have come by today, and haven't all."""
+    return Q(status__in=SENT_STATUSES, expected_date__lte=business_today(business))
+
+
+def home_figures(request) -> dict:
+    """Home's purchases part: what needs someone's attention today. Each number opens the
+    list it counts."""
+    found = {}
+    if _can(request, "purchasing.po.approve"):
+        found["approvals"] = _orders(request).filter(status=OrderStatus.PENDING_APPROVAL).count()
+    can_view, can_receive = (
+        _can(request, "purchasing.po.view"),
+        _can(request, "purchasing.receive"),
+    )
+    if can_view or can_receive:
+        found["deliveries"] = _orders(request).filter(deliveries_due(request.business)).count()
+        found["deliveries_url"] = (
+            reverse("purchasing:receive_home")
+            if can_receive
+            else f"{reverse('purchasing:order_list')}?show=due"
+        )
+    return found
+
+
 # --- The list --------------------------------------------------------------------------------
 
 
@@ -82,6 +108,8 @@ def order_list(request: HttpRequest) -> HttpResponse:
         found = found.filter(supplier=supplier)
     if show == "approval":
         found = found.filter(status=OrderStatus.PENDING_APPROVAL)
+    elif show == "due":
+        found = found.filter(deliveries_due(business))
     elif show == "draft":
         found = found.filter(status=OrderStatus.DRAFT)
     elif show == "finished":
@@ -134,6 +162,11 @@ def _pick_supplier(request, order=None, *, purpose: str = "") -> HttpResponse:
         "can_add": _can(request, "suppliers.manage"),
         "receiving": purpose == "receive",
         "paying": purpose == "pay",
+        # "Create order" on an item's page: keep the item while the supplier is chosen.
+        "item": _by_id(
+            Item.objects.for_business(request.business).filter(is_archived=False),
+            "" if purpose else request.GET.get("item"),
+        ),
     }
     if request.headers.get("HX-Request"):
         return render(request, "purchasing/pick_supplier.html#results", context)
@@ -492,6 +525,9 @@ def order_detail(request: HttpRequest, public_id) -> HttpResponse:
         "can_close": can_manage and status == OrderStatus.PARTLY_RECEIVED,
         "can_delete": can_manage and status == OrderStatus.DRAFT and not order.number,
         "limit": order.business.po_approval_limit,
+        "no_rate": sum(1 for line in lines if not line.rate)
+        if status not in (*SENT_STATUSES, *FINISHED_STATUSES)
+        else 0,
         "share": sharing.page_context(request, order),
         "can_receive": _can(request, "purchasing.receive") and status in SENT_STATUSES,
         "received": recent_receipts(request, order=order),

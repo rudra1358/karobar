@@ -91,6 +91,7 @@ def item_list(request: HttpRequest) -> HttpResponse:
             or filters.archived,
             "query": query.urlencode(),
             "has_items": has_items,
+            "can_reorder": bool(filters.stock) and _can(request, "purchasing.po.manage"),
             "total_value": listing.total_value(found) if seen["show_value"] and rows else None,
         },
     )
@@ -248,10 +249,22 @@ def item_detail(request: HttpRequest, public_id) -> HttpResponse:
             "recent": recent[:RECENT],
             "more_history": len(recent) > RECENT,
             "can_adjust": _can(request, "stock.adjust") and not item.is_archived,
+            "can_order": _can(request, "purchasing.po.manage") and not item.is_archived,
+            "coming": _coming(request, item),
             "can_count": _can(request, "stock.count") and not item.is_archived,
             **ledger_context(request),
         },
     )
+
+
+def _coming(request, item) -> list:
+    """Orders that will bring more of this item, for people who may see orders."""
+    if not _can(request, "purchasing.po.view"):
+        return []
+    from apps.purchasing.reorder import pending_lines  # that app imports this one
+
+    lines = pending_lines(request.business).filter(item=item)
+    return list(lines.select_related("order__supplier", "unit").order_by("-order__pk"))
 
 
 # --- Download ---------------------------------------------------------------------------

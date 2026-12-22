@@ -75,6 +75,7 @@ def buyer(live_server):
 def _orders(business, supplier):
     """A draft of two lines and a sent order with a revision, for the order pages."""
     from apps.gst.models import GstRate
+    from apps.inventory import items
     from apps.inventory.tests.factories import make_item
     from apps.purchasing import orders
     from apps.purchasing.tests.factories import line, make_order, seed_gst_rates
@@ -109,6 +110,10 @@ def _orders(business, supplier):
     shared = orders.mark_sent(order=shared, by=None, can_approve=True)
     sharing.make_link(order=shared, by=None)
     partly, receipt, undone = _receipts(business, supplier, cement, pipe)
+    make_item(
+        business, "Wall putty 20 kg", unit_key="bag", local_name="वॉल पुट्टी", reorder_level=D(10)
+    )
+    items.update_item(item=cement, by=None, reorder_level=D(100), preferred_supplier=supplier)
     payment = _payments(business, supplier, partly)
     return {
         "draft": draft.public_id,
@@ -126,12 +131,18 @@ def _receipts(business, supplier, cement, pipe):
     """An order that came in part, with a photo of the bill, and a receipt undone."""
     from django_scopes import scope
 
+    from apps.businesses.numbering import business_today
     from apps.core import uploads
     from apps.inventory.tests.factories import main_location
     from apps.purchasing import orders, receiving
     from apps.purchasing.tests.factories import line, make_order
 
-    order = make_order(business, supplier, [line(cement, "40", "368"), line(pipe, "12", "640")])
+    order = make_order(
+        business,
+        supplier,
+        [line(cement, "40", "368"), line(pipe, "12", "640")],
+        expected_date=business_today(business),
+    )
     order = orders.mark_sent(order=order, by=None, can_approve=True)
     with scope(business=business):
         first = order.lines.order_by("position").first()
@@ -195,6 +206,11 @@ PAGES = {
     "supplier-import-preview": "/suppliers/import/{job}/",
     "purchase-settings": "/settings/#purchase-h",
     "orders": "/orders/?show=all",
+    "orders-due": "/orders/?show=due",
+    "home-purchases": "/",
+    "reorder": "/orders/reorder/",
+    "item-on-order": "/stock/items/{item}/",
+    "items-low": "/stock/?stock=low",
     "order-pick-supplier": "/orders/new/",
     "order-new": "/orders/new/?supplier={supplier}&item={item}",
     "order-draft": "/orders/{draft}/",
@@ -397,3 +413,22 @@ def test_goods_without_an_order_line_by_line(open_page, buyer):
     page.get_by_text("The goods are in stock.").wait_for()
     expect(page.get_by_text("4 bag", exact=True)).to_be_visible()
     expect(page.get_by_text("GI pipe 1 inch")).to_have_count(0)
+
+
+def test_order_what_is_low(open_page, buyer):
+    """From Home: tick, fill in what is missing, get one draft for each supplier."""
+    opened = open_page("/", cookies=buyer["cookies"])
+    page = opened.page
+    page.get_by_role("link", name="Order what is low").click()
+    putty = page.get_by_role("region", name="Wall putty 20 kg")
+    expect(putty.get_by_role("checkbox")).not_to_be_checked()
+    expect(putty.get_by_label("Quantity (bag)")).to_have_value("20")
+    putty.get_by_role("checkbox").check()
+    page.get_by_role("button", name="Make draft orders").click()
+    expect(page.get_by_text("Choose a supplier").first).to_be_visible()
+    check(opened, "reorder-error", "en", "phone")
+    putty.get_by_label("Supplier").select_option(label="Rana Cement Agency")
+    page.get_by_role("button", name="Make draft orders").click()
+    page.get_by_text("draft order is made.").wait_for()
+    expect(page.get_by_text("1 item has a rate of ₹0.")).to_be_visible()
+    check(opened, "reorder-draft", "en", "phone")

@@ -1,12 +1,13 @@
 from django.urls import path
 
-from . import payment_views, receive_views, views
+from . import payment_views, receive_views, reorder_views, views
 
 app_name = "purchasing"
 
 urlpatterns = [
     path("orders/", views.order_list, name="order_list"),
     path("orders/new/", views.order_create, name="order_create"),
+    path("orders/reorder/", reorder_views.reorder_page, name="reorder"),
     path("orders/items/", views.order_items, name="order_items"),
     path("orders/totals/", views.order_totals, name="order_totals"),
     path("orders/<uuid:public_id>/", views.order_detail, name="order_detail"),

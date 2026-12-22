@@ -20,6 +20,7 @@
   {% else %}
   <form method="get" role="search" novalidate>
     {% if order %}<input type="hidden" name="pick" value="1">{% endif %}
+    {% if item %}<input type="hidden" name="item" value="{{ item.public_id }}">{% endif %}
     <div class="field">
       <label class="field__label" for="pick-q">{% if receiving %}{% translate "Who did the goods come from?" %}{% elif paying %}{% translate "Who did you pay?" %}{% else %}{% translate "Who are you buying from?" %}{% endif %}</label>
       <span class="field__hint" id="pick-q-hint">{% translate "Type the supplier's name, or choose from the list." %}</span>
@@ -36,7 +37,7 @@
     <ul class="list-rows">
       {% for supplier in found %}
       <li>
-        <a class="list-row" href="{% if order %}{% url 'purchasing:order_edit' order.public_id %}{% elif receiving %}{% url 'purchasing:receive_new' %}{% elif paying %}{% url 'purchasing:payment_new' %}{% else %}{% url 'purchasing:order_create' %}{% endif %}?supplier={{ supplier.public_id }}">
+        <a class="list-row" href="{% if order %}{% url 'purchasing:order_edit' order.public_id %}{% elif receiving %}{% url 'purchasing:receive_new' %}{% elif paying %}{% url 'purchasing:payment_new' %}{% else %}{% url 'purchasing:order_create' %}{% endif %}?supplier={{ supplier.public_id }}{% if item %}&amp;item={{ item.public_id }}{% endif %}">
           <span class="list-row__main">
             <span class="list-row__title" lang="{{ supplier.name|lang_of }}">{{ supplier.name }}</span>
             <span class="list-row__meta">{% if supplier.city %}{{ supplier.city }}{% endif %}{% if supplier.city and supplier.contact_person %} · {% endif %}{{ supplier.contact_person }}</span>
