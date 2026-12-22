@@ -103,6 +103,11 @@
 </ul>
 {% if total_value is not None %}<p class="narrow-only section-tight">{% if page.has_other_pages %}{% translate "Total value, all pages" %}{% else %}{% translate "Total value" %}{% endif %}: <b>{{ total_value|inr }}</b></p>{% endif %}
 
+<p class="downloads section-tight">{% icon "download" %}<span>{% translate "Download this list:" %}</span>
+  <a href="{% url 'inventory:item_export' 'xlsx' %}{% if query %}?{{ query }}{% endif %}">{% translate "Excel" %}</a>
+  <a href="{% url 'inventory:item_export' 'csv' %}{% if query %}?{{ query }}{% endif %}">{% translate "CSV" %}</a>
+</p>
+
 {% if page.has_other_pages %}
 <nav class="pagination section" aria-label="{% translate 'Pages' %}">
   {% if page.has_previous %}<a class="button" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number }}">{% icon "arrow-left" %}<span>{% translate "Previous" %}</span></a>{% endif %}

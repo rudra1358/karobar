@@ -243,6 +243,7 @@ URLS: dict[str, Spec] = {
         perm="items.manage", methods=("POST",), ok_status=302, make=_archived_item
     ),
     "inventory:item_history": TenantObject(perm="stock.view", make=_item),
+    "inventory:item_export": Tenant(perm="items.view", url_kwargs={"file_type": "csv"}),
     # Stock pages: without ?item= they show the item picker
     "inventory:stock_in": Tenant(perm="stock.adjust", methods=("GET", "POST")),
     "inventory:stock_out": Tenant(perm="stock.adjust", methods=("GET", "POST")),

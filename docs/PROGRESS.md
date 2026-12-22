@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2026-12-22 (Phase 3, step 6 of 10)_
+_Last updated: 2026-12-22 (Phase 3, step 7 of 10)_
 
 ## Current phase
 
@@ -13,7 +13,7 @@ Steps:
 4. ✅ Units, categories and locations pages (`apps/inventory/catalogue.py`, `catalogue_views.py`); "Allow stock below zero" in Settings. Units and categories need `items.manage`; locations and the stock rule need `settings.manage`.
 5. ✅ Items list (`apps/inventory/item_list.py`: search, filters, low stock, sorting, no query per row), add / change / archive / restore with optional opening stock, a first item page (D-044). Browser checks for every stock page so far (`tests/e2e/test_stock_pages.py`).
 6. ✅ The item page's stock buttons and entries, the full history, stock in / out / count / move / undo pages with the item picker (`apps/inventory/stock_views.py`), Home's quick actions and low-stock count (D-045).
-7. Export to CSV / XLSX.
+7. ✅ Download the items list as Excel or CSV, with its filters and the reader's columns (`apps/inventory/export.py`, D-046).
 8. Import items and opening stock.
 9. First-login setup: units and "add items".
 10. Browser tests, learning doc, demo script.
@@ -64,7 +64,7 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
 - After pulling changes that add a package, rebuild: `docker compose up --build`.
 
 ## Next steps
-1. Phase 3 step 7: export items to CSV / XLSX.
+1. Phase 3 step 8: import items and opening stock (defusedxml).
 2. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 
 ## Open questions for Rudra

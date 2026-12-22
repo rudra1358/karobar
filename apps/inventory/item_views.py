@@ -7,10 +7,13 @@ Who sees what (D-038):
 - items.manage: add, change, archive, restore.
 """
 
+from zoneinfo import ZoneInfo
+
 from django.contrib import messages
 from django.core.paginator import Paginator
-from django.http import HttpRequest, HttpResponse
+from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
@@ -18,8 +21,8 @@ from django.views.decorators.http import require_POST
 from apps.businesses.decorators import permission_required
 from apps.businesses.idempotency import AlreadySaved
 
+from . import export, items
 from . import item_list as listing
-from . import items
 from .catalogue_views import _save_or_errors
 from .forms import ItemFilterForm, ItemForm, NewItemForm
 from .models import Item, Location, StockLevel
@@ -245,3 +248,32 @@ def item_detail(request: HttpRequest, public_id) -> HttpResponse:
             **ledger_context(request),
         },
     )
+
+
+# --- Download ---------------------------------------------------------------------------
+
+EXPORTS = {
+    "csv": ("text/csv; charset=utf-8", export.to_csv),
+    "xlsx": ("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", export.to_xlsx),
+}
+
+
+@permission_required("items.view")
+def item_export(request: HttpRequest, file_type: str) -> HttpResponse:
+    """The items list as a file, with the same filters and columns the page would show."""
+    if file_type not in EXPORTS:
+        raise Http404
+    seen = _visibility(request)
+    form = ItemFilterForm(
+        request.GET or None,
+        business=request.business,
+        show_stock=seen["show_stock"],
+        show_value=seen["show_value"],
+    )
+    content_type, make = EXPORTS[file_type]
+    content = make(request.business, form.filters(), seen, get_language() or "en")
+    response = HttpResponse(content, content_type=content_type)
+    today = timezone.localdate(timezone=ZoneInfo(request.business.timezone))
+    name = f"items-{today:%Y-%m-%d}.{file_type}"
+    response["Content-Disposition"] = f'attachment; filename="{name}"'
+    return response

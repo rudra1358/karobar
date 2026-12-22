@@ -9,6 +9,7 @@ app_name = "inventory"
 urlpatterns = [
     path("stock/", item.item_list, name="item_list"),
     path("stock/items/new/", item.item_create, name="item_create"),
+    path("stock/items.<str:file_type>", item.item_export, name="item_export"),
     path("stock/items/<uuid:public_id>/", item.item_detail, name="item_detail"),
     path("stock/items/<uuid:public_id>/edit/", item.item_edit, name="item_edit"),
     path("stock/items/<uuid:public_id>/archive/", item.item_archive, name="item_archive"),

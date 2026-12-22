@@ -385,3 +385,11 @@ Everything else stays as in the brief.
 - After each entry the message says what was recorded and what is in stock now ("Recorded 10 pcs in. In stock now: 24 pcs.").
 - A stock call made inside another transaction (Phase 4's receiving) gets its own savepoint, so a refused entry leaves nothing behind, not even its form key.
 - **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 6). Tell Rudra.
+
+## D-046 · Downloading the items list
+- **Excel (.xlsx) and CSV**, from links under the items list. The file has the list's filters and search, all pages, and the same columns the person may see on the page: no quantities without `stock.view`, no prices or values without `prices.purchase.view`.
+- Column headers are in the reader's language; the import (step 8) recognises headers in all three languages.
+- Numbers are plain numbers (no ₹, no commas) so they can be added up; Excel cells get number formats.
+- **Formula safety:** text starting with `=`, `+`, `-`, `@`, a tab or a line break gets a leading apostrophe in CSV, and is stored as text (never a formula) in Excel.
+- CSV is UTF-8 with a byte-order mark, so Excel shows Gujarati and Hindi correctly.
+- **Status:** Assumed (Claude, 2026-12-22, Phase 3 step 7). Tell Rudra.
