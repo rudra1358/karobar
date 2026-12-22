@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2026-12-22 (Phase 4 in progress: step 5)_
+_Last updated: 2026-12-22 (Phase 4 in progress: step 6)_
 
 ## Current phase
 
@@ -12,7 +12,7 @@ Steps:
 3. ✅ Purchase order models and services (`apps/purchasing/orders.py`, D-053): drafts with GST worked out per line, a number when first placed, approval limit, send back, a snapshot of what was sent, revisions, cancel, close short; tested for rules and for approve and cancel at once.
 4. ✅ Purchase order pages (D-054): the list with filters and an approval count, a phone-first form (supplier first, line blocks, live totals from the server, sticky total, works without JavaScript, Enter adds the next line), the order's page with approve, send back, send, cancel, close short and delete draft; open orders on the supplier list and page; Orders / Suppliers sub-navigation.
 5. ✅ The order PDF (D-055): A4, in the order's language, from the sent snapshot; Draft and Cancelled banners; tax by rate, amount in words, page numbers; fonts only from our own files (no network); Download PDF and Open PDF to print on the order's page. English, Gujarati and Hindi pages looked at as images (conjuncts ક્ષ, શ્રી, क्ष, त्र, श्र shape correctly).
-6. Sharing: Web Share, WhatsApp link with a signed 30-day PDF link, turning links off.
+6. ✅ Sharing (`apps/purchasing/sharing.py`, D-056): "Share PDF" through the phone's share menu, a WhatsApp message with a signed 30-day link to the PDF, one working link per order, turned off by hand or when the order is revised, cancelled or closed short; link tokens are cut out of the logs.
 7. Receiving goods (from an order or walk-in), over-receiving rule, bill photo, Undo receipt, concurrency tests.
 8. Supplier payments and dues.
 9. Reorder from low stock; Home additions; "Create PO" on an item.
@@ -93,7 +93,7 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
 - **Demo data:** put a password (10+ characters) in `DEV_SEED_PASSWORD` in `.env`, then `docker compose run --rm web python manage.py seed_dev_data`.
 
 ## Next steps
-1. **Phase 4 step 6: sharing an order (Web Share, WhatsApp link with a signed 30-day PDF link, turning links off).**
+1. **Phase 4 step 7: receiving goods (from an order or walk-in), the over-receiving rule, bill photo, Undo receipt.**
 2. Optional Phase 3 exercises in `docs/learning/phase-3-stock.md`, on `exercise/*` branches.
 3. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 
@@ -121,6 +121,8 @@ None block Phase 4. Question 3 (GST registration and composition among pilots) m
 14. Any brand colour preference beyond ink blue `#1D4E89`?
 
 ## Known issues
+- "Share PDF" is tested with a stand-in for the phone's share menu. Try it once on a real Android phone (it needs HTTPS or localhost, so after the first deploy).
+- The web server's access log must leave out link tokens (`/p/`, `/invite/`, `/sign-in/new-password/`) when it is set up in Phase 8 (D-056).
 - Gujarati and Hindi UI text is an unreviewed draft (header comment in each `.po` file). Reviewers should check names joined with a suffix, such as "Ramesh Solankiને".
 - The only Owner sees a "Turn off" button on their own page; pressing it is refused with a message. Hiding it is exercise 3.
 - Copying Hindi conjunct text out of a PDF gives garbled characters (the PDF's text layer). The printed page is correct. To check with pilots in Phase 4.

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "This link doesn't open an order any more" %}{% endblock %}
+{% block heading %}{% translate "This link doesn't open an order any more" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p>{% translate "The order may have changed, or the link is too old. If you just received it, check that the whole link was copied." %}</p>
+  <p>{% translate "Ask the business that sent it for a new link." %}</p>
+</div>
+{% endblock %}

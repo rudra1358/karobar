@@ -31,11 +31,11 @@ PUBLIC_PAGES = {
 }
 
 
-def check(opened, name, lang, viewport):
+def check(opened, name, lang, viewport, status=200):
     page = opened.page
     SCREENSHOTS.mkdir(parents=True, exist_ok=True)
     page.screenshot(path=SCREENSHOTS / f"{name}-{lang}-{viewport}.png", full_page=True)
-    assert opened.status == 200
+    assert opened.status == status
     assert page.locator("html").get_attribute("lang") == lang
     assert horizontal_overflow(page) == 0
     small_button_minimum = 40 if viewport == "desktop" else 44

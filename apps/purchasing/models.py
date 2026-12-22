@@ -2,7 +2,8 @@
 
     PurchaseOrder ──< PurchaseOrderLine >── Item
          │
-         └──< PurchaseOrderRevision   (what was sent before each change)
+         ├──< PurchaseOrderRevision   (what was sent before each change)
+         └──< ShareLink               (opens the PDF without signing in, for 30 days)
 
 An order's life (apps/purchasing/orders.py moves it, one function per step):
 
@@ -193,3 +194,23 @@ class PurchaseOrderRevision(TenantModel):
         constraints = [
             models.UniqueConstraint(fields=["order", "revision"], name="revision_once_per_order")
         ]
+
+
+class ShareLink(TenantModel):
+    """Lets anyone who has the link open this order's PDF, until it expires or is turned
+    off (apps/purchasing/sharing.py). The link itself isn't stored: it is worked out from
+    `public_id` and our SECRET_KEY."""
+
+    order = models.ForeignKey(PurchaseOrder, on_delete=models.CASCADE, related_name="share_links")
+    expires_at = models.DateTimeField()
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["order"], condition=Q(revoked_at=None), name="one_share_link_per_order"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.order_id} ({self.expires_at:%Y-%m-%d})"

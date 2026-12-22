@@ -270,7 +270,10 @@ SECURE_CSP = {
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "filters": {"request_id": {"()": "apps.core.request_id.RequestIDFilter"}},
+    "filters": {
+        "request_id": {"()": "apps.core.request_id.RequestIDFilter"},
+        "hide_tokens": {"()": "apps.core.request_id.HideLinkTokensFilter"},
+    },
     "formatters": {
         "line": {
             "format": "{asctime} {levelname} [{request_id}] {name}: {message}",
@@ -280,7 +283,7 @@ LOGGING = {
     "handlers": {
         "console": {
             "class": "logging.StreamHandler",
-            "filters": ["request_id"],
+            "filters": ["request_id", "hide_tokens"],
             "formatter": "line",
         },
     },

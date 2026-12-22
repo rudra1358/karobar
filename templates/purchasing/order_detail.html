@@ -33,10 +33,12 @@
 {% if can_send %}
 <section class="panel section-tight" aria-labelledby="send-h">
   <h2 id="send-h">{% if send_needs_approval %}{% translate "Send for approval" %}{% else %}{% translate "Send to the supplier" %}{% endif %}</h2>
-  <p>{% if send_needs_approval %}{% blocktranslate with limit=limit|inr %}Orders of {{ limit }} or more need approval first. The order gets its number now.{% endblocktranslate %}{% else %}{% translate "Mark the order as sent once the supplier has it. The order gets its number now, if it has none yet." %}{% endif %}</p>
+  <p>{% if send_needs_approval %}{% blocktranslate with limit=limit|inr %}Orders of {{ limit }} or more need approval first. The order gets its number now.{% endblocktranslate %}{% else %}{% translate "This gives the order its number and marks it as sent. Then share the PDF with the supplier from this page." %}{% endif %}</p>
   <form method="post" action="{% url 'purchasing:order_send' order.public_id %}">{% csrf_token %}<button class="button button--primary" type="submit">{% icon "send" %}<span>{% if send_needs_approval %}{% translate "Send for approval" %}{% else %}{% translate "Mark as sent" %}{% endif %}</span></button></form>
 </section>
 {% endif %}
+
+{% if share %}{% include "purchasing/share.html" %}{% endif %}
 
 <div class="button-row section-tight">
   <a class="button" href="{% url 'purchasing:order_pdf' order.public_id %}?download=1" download>{% icon "download" %}<span>{% translate "Download PDF" %}</span></a>

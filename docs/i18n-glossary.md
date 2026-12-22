@@ -42,6 +42,7 @@
 | invite_link | Invite link | આમંત્રણ લિંક | न्योते की लिंक | Hindi alt: इनवाइट लिंक |
 | sign_in | Sign in | સાઇન ઇન કરો | साइन इन करें | Alt: લૉગિન / लॉगिन (very common in speech) |
 | sign_in_link | Sign-in link | સાઇન-ઇન લિંક | साइन-इन लिंक | A one-time link to choose a new password |
+| share_link | Link to the PDF | PDF ની લિંક | PDF की लिंक | Opens a purchase order's PDF without signing in; "Turn off link" = લિંક બંધ કરો / लिंक बंद करें |
 | two_step | Two-step sign-in | બે-પગલાં સાઇન ઇન | दो-चरण साइन इन | Never "2FA" or "OTP" in the UI (D-036). Ask if "બે-સ્ટેપ / टू-स्टेप" reads better |
 | recovery_codes | Recovery codes | રિકવરી કોડ | रिकवरी कोड | |
 | turn_off | Turn off (a person) | બંધ કરો | बंद करें | Not "delete": their history stays |

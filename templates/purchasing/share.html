@@ -1,0 +1,33 @@
+{% load i18n core %}{% comment %}
+"Share with the supplier" on a sent order's page. Two ways:
+- the PDF file itself, through the phone's share menu (static/js/share-file.js shows this
+  part only where the browser can do it);
+- a link to the PDF, sent on WhatsApp or copied. It needs no sign-in, works for 30 days,
+  and can be turned off here (apps/purchasing/sharing.py makes `share`).
+{% endcomment %}
+<section class="panel share section-tight" aria-labelledby="share-h">
+  <h2 id="share-h">{% translate "Share with the supplier" %}</h2>
+  {% if share.can_share %}
+  {% translate "The PDF is ready. Tap Share PDF again." as again %}
+  {% translate "The PDF couldn't be shared. Download it, or send a link instead." as failed %}
+  <div data-share-file="{% url 'purchasing:order_pdf' order.public_id %}" data-name="{{ pdf_name }}" data-title="{{ order.number }}" data-again="{{ again|force_escape }}" data-failed="{{ failed|force_escape }}" hidden>
+    <p>{% translate "Send the PDF itself with WhatsApp, email or another app." %}</p>
+    <div class="button-row section-tight"><button class="button button--primary" type="button">{% icon "send" %}<span>{% translate "Share PDF" %}</span></button></div>
+    <p class="meta" role="status"></p>
+  </div>
+  {% endif %}
+  {% if share.link %}
+  <p class="section-tight">{% blocktranslate with date=share.until|date:"d/m/Y" %}Anyone with this link can open the PDF, with its prices, until {{ date }}. If you change the order, the link stops working.{% endblocktranslate %}</p>
+  <label class="field__label" for="share-link">{% translate "Link to the PDF" %}</label>
+  <input class="input" id="share-link" type="text" value="{{ share.url }}" readonly translate="no">
+  <div class="button-row section-tight">
+    {% if share.can_share %}<a class="button button--primary" href="{{ share.whatsapp }}" target="_blank" rel="noopener noreferrer">{% icon "message-circle" %}<span>{% translate "Share on WhatsApp" %}</span></a>{% endif %}
+    <button class="button" type="button" data-copy="share-link" data-copied-label="{% translate 'Copied' %}" hidden>{% translate "Copy link" %}</button>
+    <form method="post" action="{% url 'purchasing:order_share_off' order.public_id %}">{% csrf_token %}<button class="button" type="submit">{% translate "Turn off link" %}</button></form>
+  </div>
+  {% if share.can_share and not share.has_number %}<p class="meta">{% translate "This supplier has no mobile number saved, so WhatsApp will ask who to send it to." %}</p>{% endif %}
+  {% else %}
+  <p class="section-tight">{% translate "Make a link to the PDF and send it in a WhatsApp message. It works for 30 days without signing in, and you can turn it off." %}</p>
+  <form class="section-tight" method="post" action="{% url 'purchasing:order_share' order.public_id %}">{% csrf_token %}<button class="button" type="submit">{% icon "link" %}<span>{% translate "Make a link for WhatsApp" %}</span></button></form>
+  {% endif %}
+</section>

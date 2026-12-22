@@ -15,6 +15,7 @@ has passed back out through all middleware, and that line needs the code too.
 
 import contextvars
 import logging
+import re
 import secrets
 
 from django.http import HttpRequest, HttpResponse
@@ -82,4 +83,20 @@ class RequestIDFilter(logging.Filter):
 
     def filter(self, record: logging.LogRecord) -> bool:
         record.request_id = _current.get()
+        return True
+
+
+# Pages opened with a secret in the address: PDF links, invites, new-password links.
+_SECRET_PATHS = re.compile(r"(/(?:p|invite|sign-in/new-password/[^/\s]+)/)[^/\s]+")
+
+
+class HideLinkTokensFilter(logging.Filter):
+    """Django logs the path of a page that failed ("Not Found: /p/<token>/"). Whoever reads
+    the log could open the link, so the token is cut out: "Not Found: /p/[hidden]/"."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        text = record.getMessage()
+        hidden = _SECRET_PATHS.sub(r"\1[hidden]", text)
+        if hidden != text:
+            record.msg, record.args = hidden, ()
         return True

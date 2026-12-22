@@ -344,6 +344,14 @@ URLS: dict[str, Spec] = {
     "purchasing:order_totals": Tenant(perm="purchasing.po.manage", methods=("POST",)),
     "purchasing:order_detail": TenantObject(perm="purchasing.po.view", make=_order),
     "purchasing:order_pdf": TenantObject(perm="purchasing.po.view", make=_order),
+    "purchasing:order_share": TenantObject(
+        perm="purchasing.po.view", methods=("POST",), ok_status=302, make=_sent_order
+    ),
+    "purchasing:order_share_off": TenantObject(
+        perm="purchasing.po.view", methods=("POST",), ok_status=302, make=_sent_order
+    ),
+    # A made-up token: "This link doesn't open an order any more" (404).
+    "purchasing:shared_pdf": Public(ok_status=404, url_kwargs={"token": "not-a-real-token"}),
     "purchasing:order_edit": TenantObject(
         perm="purchasing.po.manage", methods=("GET", "POST"), make=_order
     ),

@@ -76,6 +76,8 @@ ACTIONS = {
     "order.approved": _("Approved the order %(target)s"),
     "order.sent_back": _("Sent back the order %(target)s"),
     "order.sent": _("Sent the order %(target)s to the supplier"),
+    "order.link_made": _("Made a link to the PDF of the order %(target)s"),
+    "order.link_off": _("Turned off the link to the PDF of the order %(target)s"),
     "order.cancelled": _("Cancelled the order %(target)s"),
     "order.closed": _("Closed the order %(target)s short"),
 }

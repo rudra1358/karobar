@@ -31,6 +31,7 @@ from apps.gst.models import GstRate, format_rate
 from apps.gst.tax import line_tax, order_totals, tax_mode
 from apps.inventory.models import Item, Location
 
+from . import sharing
 from .models import (
     FINISHED_STATUSES,
     SENT_STATUSES,
@@ -200,7 +201,7 @@ def change_order(
             if order.status == OrderStatus.RECEIVED:
                 order.finished_at = timezone.now()
             order.snapshot = snapshot(order)
-            _revoke_share_links(order)
+            sharing.turn_off_all(order)
             action = "order.revised"
         else:
             if order.status in (OrderStatus.PENDING_APPROVAL, OrderStatus.APPROVED):
@@ -346,7 +347,7 @@ def cancel(*, order: PurchaseOrder, by, reason: str) -> PurchaseOrder:
         order.finished_at = timezone.now()
         order.updated_by = by
         order.save()
-        _revoke_share_links(order)
+        sharing.turn_off_all(order)
         audit.record(
             business,
             by,
@@ -373,6 +374,7 @@ def close_short(*, order: PurchaseOrder, by, reason: str) -> PurchaseOrder:
         order.finished_at = timezone.now()
         order.updated_by = by
         order.save()
+        sharing.turn_off_all(order)
         audit.record(
             business,
             by,
@@ -552,14 +554,6 @@ def _status_from_lines(order: PurchaseOrder) -> str:
     if any(line.received > 0 for line in lines):
         return OrderStatus.PARTLY_RECEIVED
     return OrderStatus.SENT
-
-
-def _revoke_share_links(order: PurchaseOrder) -> None:
-    """Old PDF links stop working when the order changes or ends (D-049). The links
-    themselves arrive in step 6; until then there is nothing to turn off."""
-    revoke = getattr(order, "revoke_share_links", None)
-    if revoke is not None:
-        revoke()
 
 
 def _label(order: PurchaseOrder) -> str:

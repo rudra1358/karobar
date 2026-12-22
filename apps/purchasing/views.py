@@ -17,19 +17,22 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.cache import add_never_cache_headers
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_safe
 
+from apps.accounts.middleware import otp_exempt
 from apps.businesses.decorators import permission_required
 from apps.businesses.idempotency import AlreadySaved, OnceForm
+from apps.core.ratelimit import ratelimit
 from apps.inventory import item_list as listing
 from apps.inventory.models import Item, Location
 from apps.suppliers.models import Supplier
 from apps.suppliers.views import find as find_suppliers
 
-from . import editor, orders, pdf
+from . import editor, orders, pdf, sharing
 from .forms import FilterForm, OrderForm, ReasonForm
 from .models import FINISHED_STATUSES, OPEN_STATUSES, SENT_STATUSES, OrderStatus, PurchaseOrder
 
@@ -482,6 +485,8 @@ def order_detail(request: HttpRequest, public_id) -> HttpResponse:
         "can_close": can_manage and status == OrderStatus.PARTLY_RECEIVED,
         "can_delete": can_manage and status == OrderStatus.DRAFT and not order.number,
         "limit": order.business.po_approval_limit,
+        "share": sharing.page_context(request, order),
+        "pdf_name": pdf.file_name(order),
     }
     return render(request, "purchasing/order_detail.html", context)
 
@@ -491,9 +496,54 @@ def order_pdf(request: HttpRequest, public_id) -> HttpResponse:
     """The order as a PDF, in the order's language. Opens in the browser's PDF viewer
     (where Print is); ?download=1 saves it instead. Never cached: it holds prices."""
     order = _order(request, public_id)
+    return _pdf_response(order, download=request.GET.get("download") == "1")
+
+
+def _pdf_response(order, *, download: bool = False) -> HttpResponse:
     response = HttpResponse(pdf.render(order), content_type="application/pdf")
-    how = "attachment" if request.GET.get("download") == "1" else "inline"
+    how = "attachment" if download else "inline"
     response["Content-Disposition"] = f'{how}; filename="{pdf.file_name(order)}"'
+    add_never_cache_headers(response)
+    return response
+
+
+def _back_to_share(order) -> HttpResponse:
+    return redirect(f"{reverse('purchasing:order_detail', args=[order.public_id])}#share-h")
+
+
+@require_POST
+@permission_required("purchasing.po.view")
+def order_share(request: HttpRequest, public_id) -> HttpResponse:
+    order = _order(request, public_id)
+    try:
+        sharing.make_link(order=order, by=request.user)
+    except ValidationError as error:
+        messages.error(request, " ".join(error.messages))
+    return _back_to_share(order)
+
+
+@require_POST
+@permission_required("purchasing.po.view")
+def order_share_off(request: HttpRequest, public_id) -> HttpResponse:
+    order = _order(request, public_id)
+    if sharing.turn_off(order=order, by=request.user):
+        messages.success(request, _("The link is turned off. It no longer opens the PDF."))
+    return _back_to_share(order)
+
+
+@otp_exempt
+@require_safe
+@ratelimit("shared-pdf", limit=60, window=15 * 60, methods=("GET", "HEAD"))
+def shared_pdf(request: HttpRequest, token: str) -> HttpResponse:
+    """The supplier opened the link in a WhatsApp message: the PDF, with no sign-in. Search
+    engines are told to stay away, and the address isn't passed on to other sites."""
+    link = sharing.find_link(token)
+    if link is None:
+        response = render(request, "purchasing/link_unusable.html", status=404)
+    else:
+        response = _pdf_response(link.order)
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    response["Referrer-Policy"] = "no-referrer"
     add_never_cache_headers(response)
     return response
 

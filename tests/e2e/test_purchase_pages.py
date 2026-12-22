@@ -103,7 +103,17 @@ def _orders(business, supplier):
         can_approve=True,
         reason="Supplier's new rate",
     )
-    return {"draft": draft.public_id, "sent": sent.public_id, "item": cement.public_id}
+    from apps.purchasing import sharing
+
+    shared = make_order(business, supplier, [line(cement, "10", "368")])
+    shared = orders.mark_sent(order=shared, by=None, can_approve=True)
+    sharing.make_link(order=shared, by=None)
+    return {
+        "draft": draft.public_id,
+        "sent": sent.public_id,
+        "shared": shared.public_id,
+        "item": cement.public_id,
+    }
 
 
 PAGES = {
@@ -121,6 +131,7 @@ PAGES = {
     "order-draft": "/orders/{draft}/",
     "order-edit": "/orders/{draft}/edit/",
     "order-sent": "/orders/{sent}/",
+    "order-shared": "/orders/{shared}/",
     "order-revise": "/orders/{sent}/edit/",
     "order-cancel": "/orders/{sent}/cancel/",
 }
@@ -189,3 +200,65 @@ def test_the_order_form_adds_lines_and_keeps_the_total_live(open_page, buyer):
     page.get_by_role("button", name="Save draft").click()
     page.get_by_text("The draft order is saved.").wait_for()
     assert page.get_by_role("heading", name="Draft order").is_visible()
+
+
+# Stands in for a phone's share menu: headless Chromium has none. It notes what it was
+# given; the first time it refuses, as Android does when the PDF took too long.
+FAKE_SHARE = """
+window.shared = [];
+window.refuse = REFUSE;
+navigator.canShare = (data) => data.files.every((file) => file.type === "application/pdf");
+navigator.share = async (data) => {
+  if (window.refuse) { window.refuse = false; throw new DOMException("", "NotAllowedError"); }
+  const start = await data.files[0].slice(0, 4).text();
+  window.shared.push(`${data.title} | ${data.files[0].name} | ${start}`);
+};
+"""
+
+
+@pytest.mark.parametrize("refuse", ["false", "true"])
+def test_share_pdf_hands_the_file_to_the_phones_share_menu(open_page, buyer, refuse):
+    opened = open_page(f"/orders/{buyer['sent']}/", viewport="phone", cookies=buyer["cookies"])
+    page = opened.page
+    button = page.get_by_role("button", name="Share PDF")
+    expect(button).to_be_hidden()  # this browser can't share files
+
+    page.add_init_script(FAKE_SHARE.replace("REFUSE", refuse))
+    page.reload()
+    button.click()
+    if refuse == "true":
+        expect(page.get_by_text("The PDF is ready. Tap Share PDF again.")).to_be_visible()
+        button.click()
+    expect(button).to_be_enabled()
+    expect(page.locator(".share [role=status]")).to_be_empty()
+    number = page.locator("h1").inner_text().strip()
+    assert page.evaluate("() => window.shared") == [
+        f"{number} | {number.replace('/', '-')}.pdf | %PDF"
+    ]
+    check(opened, f"order-share-file-{refuse}", "en", "phone")
+
+
+def test_a_link_is_made_shown_and_turned_off(open_page, buyer):
+    opened = open_page(f"/orders/{buyer['sent']}/", viewport="phone", cookies=buyer["cookies"])
+    page = opened.page
+    page.get_by_role("button", name="Make a link for WhatsApp").click()
+    box = page.get_by_label("Link to the PDF")
+    box.wait_for()
+    url = box.input_value()
+    whatsapp = page.get_by_role("link", name="Share on WhatsApp").get_attribute("href")
+    assert whatsapp.startswith("https://wa.me/919812340011?text=")
+    assert page.request.get(url).headers["content-type"] == "application/pdf"
+
+    page.get_by_role("button", name="Turn off link").click()
+    page.get_by_text("The link is turned off.").wait_for()
+    assert page.request.get(url).status == 404
+
+
+@pytest.mark.parametrize("viewport", VIEWPORTS)
+@pytest.mark.parametrize("lang", LANGUAGES)
+def test_the_dead_link_page(open_page, lang, viewport):
+    opened = open_page("/p/not-a-real-token/", lang=lang, viewport=viewport)
+    assert opened.status == 404
+    # The browser itself notes the 404 in its console; anything else is a problem.
+    opened.problems[:] = [p for p in opened.problems if "404" not in p]
+    check(opened, "order-link-dead", lang, viewport, status=404)
