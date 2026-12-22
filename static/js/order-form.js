@@ -78,6 +78,9 @@ export function initOrderForm(root) {
     const results = form.querySelector("#item-results");
     if (results) results.replaceChildren();
     changed(form);
-    added?.querySelector("input[inputmode]")?.focus();
+    // Someone quick may already be typing in the new line: leave the cursor where it is.
+    if (!added?.contains(document.activeElement)) {
+      added?.querySelector("input[inputmode]")?.focus();
+    }
   });
 }

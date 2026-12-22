@@ -12,6 +12,9 @@ from apps.businesses.setup import checklist
 from apps.inventory import item_list
 from apps.inventory.management.commands.check_stock import find_mismatches
 from apps.inventory.models import Item, StockMovement
+from apps.purchasing import payments
+from apps.purchasing.models import PurchaseOrder
+from apps.suppliers.models import Supplier
 
 pytestmark = pytest.mark.django_db
 
@@ -39,6 +42,17 @@ def test_seeds_a_demo_business_with_consistent_stock(settings, monkeypatch):
         assert Item.objects.for_business(business).count() == 14
         assert StockMovement.objects.for_business(business).count() > 30
         assert item_list.low_stock_count(business) >= 3
+        statuses = PurchaseOrder.objects.for_business(business).values_list("status", flat=True)
+        assert sorted(statuses) == [
+            "draft",
+            "partly_received",
+            "pending_approval",
+            "received",
+            "sent",
+        ]
+        assert not Supplier.objects.for_business(business).exclude(gstin="").exists()
+    # 18,500 at the start + 40 bags at 378 - 8,000 paid, and 20 pipes at 402.
+    assert payments.totals(business)["owed"] == 18500 + 15120 - 8000 + 8040
     assert find_mismatches(business) == []
     owner = User.objects.get(phone="+919812340001")
     assert owner.check_password(PASSWORD)

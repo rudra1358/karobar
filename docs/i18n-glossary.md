@@ -28,6 +28,8 @@
 | goods_receipt | Receipt (of goods) | રસીદ | रसीद | Our record that goods came (GRN). Ask if owners mix it up with a payment receipt |
 | receive_goods | Receive goods | માલ લો | माल लें | |
 | undo_receipt | Undo receipt | રસીદ રદ કરો | रसीद रद्द करें | |
+| on_order | On order (goods coming) | ઓર્ડર આપેલો માલ | ऑर्डर दिया हुआ माल | |
+| order_what_is_low | Order what is low | ઓછા સ્ટોકનો ઓર્ડર કરો | कम स्टॉक का ऑर्डर करें | |
 | rate | Rate | ભાવ | रेट / भाव | |
 | quantity | Quantity | જથ્થો | मात्रा | Many say “Qty” or “નંગ / नग” for pieces |
 | total | Total | કુલ | कुल | |

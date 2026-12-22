@@ -1,10 +1,10 @@
 # Progress
 
-_Last updated: 2026-12-22 (Phase 4 in progress: step 9)_
+_Last updated: 2026-12-23 (Phase 4 built, waiting for Rudra's review)_
 
 ## Current phase
 
-**Phase 4: Suppliers and purchasing. In progress.** Plan approved by Rudra on 2026-12-22 (D-049: bill photo now, line discounts only, 30-day share links, Undo receipt). One review at the end of the phase; each step is pushed with CI green. Exit (brief Section 16): full PO-lifecycle tests pass; PDFs checked visually in all three languages.
+**Phase 4: Suppliers and purchasing. Built; waiting for Rudra's review.** Plan approved by Rudra on 2026-12-22 (D-049: bill photo now, line discounts only, 30-day share links, Undo receipt). One review at the end of the phase; each step is pushed with CI green. Exit (brief Section 16): full PO-lifecycle tests pass; PDFs checked visually in all three languages.
 
 Steps:
 1. ✅ Foundations: GST arithmetic in one module (`apps/gst/tax.py`, D-050), amount in words (`apps/core/amount_words.py`), financial year and number format (`apps/businesses/numbering.py`), purchase order settings on the Settings page (D-051), a location's own state.
@@ -16,7 +16,19 @@ Steps:
 7. ✅ Receiving goods (`apps/purchasing/receiving.py`, D-057): from an order (all or a part) or without one, into stock and the average cost in one transaction; the over-receiving rule; the supplier's bill with a photo (private uploads, `apps/core/uploads.py`), also filled in later; Undo receipt; staff see no prices. Tested with two people at once: the last 5 bags, a double tap, receive against cancel, the same items in opposite order, undo twice.
 8. ✅ Supplier payments and dues (`apps/purchasing/payments.py`, D-058): record and undo a payment, for an order or on account; what is owed to each supplier in one query; an order's payment status; a supplier's account line by line.
 9. ✅ "Order what is low" (`apps/purchasing/reorder.py`, D-059): one draft per supplier with suggested quantities; approvals and deliveries due on Home; "Create order" and "On order" on an item's page. Fixed: saving an item could put back an old average cost.
-10. Browser tests, learning docs, demo data.
+10. ✅ The journey of one order in a real browser (`tests/e2e/test_purchase_journey.py`), `docs/learning/phase-4-purchasing.md` (concepts, a request trace of receiving goods, the sums, the lock order, common errors, exercises), `docs/learning/phase-4-demo.md`, suppliers and orders in `seed_dev_data`, glossary terms. Fixed: on the order form the cursor could jump back to Quantity while someone was already typing in another box of a new line.
+
+## Phase 4 exit check (brief Section 16: "full PO-lifecycle tests pass; PDFs checked visually in all three languages")
+- **The whole life of an order:** the browser journey goes supplier → order by someone who can't approve → approval → sent → a WhatsApp link opened by a stranger → part received by staff in Gujarati, who see no ₹ → the rest received with its bill → paid in two parts → nothing due, and `check_stock` finds no mismatch. Service tests cover every other turn: send back, revise, cancel, close short, over-receiving, undo a receipt, undo a payment.
+- **Two people at once** (real parallel transactions): approve against cancel, two receipts for the last 5 bags, a double tap, receive against cancel, the same items in opposite order, undo twice, two taps on "Make a link".
+- **PDFs looked at** as images in English, Gujarati and Hindi, by Claude (`test-results/screenshots/po-pdf-{en,gu,hi}.png`). **Rudra: please look at them too**, and read the Gujarati and Hindi.
+- **Isolation:** `tests/url_registry.py` lists 121 URLs (7 public, 8 for any signed-in person, 8 operator-only, 43 tenant pages with a permission, 55 tenant object pages), each with the generated tests.
+- **Browser tests:** every Phase 4 page in en/gu/hi at 360 and 1280 px, for sideways scrolling, 44 px targets, axe and console/CSP errors.
+- **Tests and checks:**
+  - 2,066 tests pass in Docker, including 493 browser tests; none skipped;
+  - `makemigrations --check` is clean; `check --deploy` with production settings: "no issues (1 silenced)";
+  - pre-commit is clean; pip-audit: no known vulnerabilities (1 ignored, D-043).
+- **Not checked:** "Share PDF" on a real phone; bill photos in a real storage bucket (both need the first deploy).
 
 ## Phase 3 (done)
 
@@ -89,16 +101,17 @@ Twelve steps, all on `main` at <https://github.com/rudra1358/karobar>:
   ```
 - Install the git hook once, so checks run before each commit: `uv run pre-commit install`.
 - **Operator account:** `docker compose exec web python manage.py createsuperuser --noinput` (from `DJANGO_SUPERUSER_*` in `.env`). Sign in at `/sign-in/`; `/operator/` then asks you to set up two-step sign-in. Keep the recovery codes somewhere safe.
-- After pulling changes that add a package, rebuild: `docker compose up --build`. Step 8 added defusedxml, so rebuild once.
+- After pulling changes that add a package, rebuild: `docker compose up --build`. Phase 4 added poppler-utils to the dev image, so rebuild once.
 - **Demo data:** put a password (10+ characters) in `DEV_SEED_PASSWORD` in `.env`, then `docker compose run --rm web python manage.py seed_dev_data`.
 
 ## Next steps
-1. **Phase 4 step 10: the browser journey of a whole order, learning docs, demo data, exit checks.**
-2. Optional Phase 3 exercises in `docs/learning/phase-3-stock.md`, on `exercise/*` branches.
-3. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
+1. **Rudra reviews Phase 4:** follow `docs/learning/phase-4-demo.md`, look at the PDFs, and confirm decisions D-050 to D-059 (made during the build). Then plan Phase 5 (tasks and schedule) with `/plan`.
+2. Optional Phase 4 exercises in `docs/learning/phase-4-purchasing.md`, on `exercise/*` branches.
+3. Optional Phase 3 exercises in `docs/learning/phase-3-stock.md`, on `exercise/*` branches.
+4. Optional Phase 2 exercises in `docs/learning/phase-2-accounts.md`, on `exercise/*` branches.
 
 ## Open questions for Rudra
-None block Phase 4. Question 3 (GST registration and composition among pilots) matters for testing purchase orders with them. Most matter before pilots or the first deploy. Question 4 (more than one location) no longer blocks: Phase 3 builds locations either way, hidden until a business adds a second one.
+None block Phase 5. Question 3 (GST registration and composition among pilots) matters for trying purchase orders with them. Most matter before pilots or the first deploy. Question 4 (more than one location) no longer blocks: Phase 3 builds locations either way, hidden until a business adds a second one.
 
 **Product and pilots**
 1. Product name, and a domain to buy (`.in`?). The working name "Karobar" sits in the `PRODUCT_NAME` setting.

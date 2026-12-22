@@ -24,7 +24,7 @@ docker compose run --rm migrate                 # compile translations + migrate
 docker compose run --rm web python manage.py makemigrations
 docker compose run --rm web python manage.py makemessages -l gu -l hi   # our override skips .venv/docs/tools and fuzzy guesses (D-035)
 docker compose run --rm web python manage.py export_translation_review   # CSV for native reviewers
-docker compose run --rm web python manage.py seed_dev_data   # a made-up demo business with items and stock (DEBUG only; DEV_SEED_PASSWORD in .env)
+docker compose run --rm web python manage.py seed_dev_data   # a made-up demo business with items, stock, suppliers and orders (DEBUG only; DEV_SEED_PASSWORD in .env)
 docker compose run --rm web python manage.py check_stock     # stock balances vs. the ledger; --fix repairs
 docker compose run --rm web python tools/build_fonts.py                  # rebuild static/fonts/
 docker compose exec web python manage.py createsuperuser --noinput       # the operator account, from DJANGO_SUPERUSER_* in .env; /operator/ asks them to set up two-step sign-in
@@ -54,13 +54,16 @@ apps/core/                layout, navigation, components, formatting, errors, re
 apps/accounts/            User, sign-in, lockout, two-step sign-in, password links, Account page
 apps/businesses/          Business, Role, Membership, Invite, audit; tenancy, permissions, Team, Roles, setup
 apps/gst/                 states with GST codes, GSTIN checks
+apps/inventory/           items, units, categories, locations, the stock service and its ledger, imports
+apps/suppliers/           suppliers and their import
+apps/purchasing/          purchase orders, PDF, share links, receiving goods, payments, reordering
 apps/operator/            Rudra's area: businesses, owner invites, pause, member limit
 templates/ static/ locale/  pages, CSS/JS/fonts/icons, gu + hi translations
 tests/                    URL registry (isolation harness), dependency smoke tests, e2e/
 tools/                    font build, vendored-asset download with hash checks
 ```
 
-Apps still to come (`inventory`, `suppliers`, `purchasing`, `tasks`, `reports`) follow brief Section 6.1 and D-005 (the brief's `platform` is `apps/operator/`).
+Apps still to come (`tasks`, `reports`) follow brief Section 6.1 and D-005 (the brief's `platform` is `apps/operator/`).
 
 ## Conventions
 
@@ -68,6 +71,8 @@ Apps still to come (`inventory`, `suppliers`, `purchasing`, `tasks`, `reports`) 
 - Every tenant model has a non-null `business` FK. Query through `Model.objects.for_business(b)`. A wrong-tenant ID returns **404**. URLs use public IDs.
 - Every new URL must be registered in the tenant-isolation test harness; the harness fails otherwise.
 - Money: `Decimal(14,2)`. Quantity: `Decimal(14,3)`. Tax is computed per line, rounded to 2 decimals, then summed. All GST logic lives in one module.
+- Orders, goods received and payments change only through `apps/purchasing/` services (`orders.py`, `receiving.py`, `payments.py`). A wrong receipt or payment is undone, never edited.
+- Photos and files people add go through `apps/core/uploads.py` (checked, re-saved, private) and are served only by a view that checks who asks.
 - Stock changes only through the stock service: an immutable `StockMovement` plus a `StockLevel` update in one transaction with `select_for_update()`.
 - Wrap every user-facing string for translation. Gujarati and Hindi text is a draft until Rudra confirms native review. Use `docs/i18n-glossary.md`.
 - UI copy is plain and specific. Buttons say what happens. Status uses text + icon + color. Touch targets are 44 px or larger.
