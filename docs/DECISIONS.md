@@ -338,7 +338,7 @@ Everything else stays as in the brief.
 ## D-039 · Average cost: formula, precision, and reversals
 - **Weighted average per item, across all locations.** For stock coming in with a cost: `new = (Q × A + q × c) ÷ (Q + q)`, where Q and A are the quantity and average before, and q and c are what came in. If Q ≤ 0 (nothing in stock, or below zero), `new = c`: the old average describes stock that isn't there.
 - Stock in **without** a cost leaves the average unchanged. Stock **out** records the current average as its unit cost, so wastage and stock value can be reported later.
-- **Undoing an "in"** takes it back out at its own cost (`(Q × A − q × c) ÷ (Q − q)`) when stock stays above zero; otherwise the average stays as it is.
+- **Undoing an "in"** takes it back out at its own cost (`(Q × A − q × c) ÷ (Q − q)`) when stock stays above zero; otherwise the average stays as it is. **Undoing a stock out** puts it back at the cost it left with (the formula above, as an "in"). Undoing a transfer or a count correction leaves the average alone, like the original did.
 - Stored as Decimal(14,2), rounded half-up, like all money (CLAUDE.md).
 - **Status:** Accepted (Rudra, 2026-12-22, Phase 3 plan)
 

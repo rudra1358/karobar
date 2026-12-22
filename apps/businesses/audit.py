@@ -41,6 +41,13 @@ ACTIONS = {
     "item.updated": _("Changed the item %(target)s"),
     "item.archived": _("Archived the item %(target)s"),
     "item.restored": _("Restored the item %(target)s"),
+    "stock.in": _("Recorded stock in: %(target)s"),
+    "stock.opening": _("Recorded opening stock: %(target)s"),
+    "stock.out": _("Recorded stock out: %(target)s"),
+    "stock.count": _("Corrected the count of %(target)s"),
+    "stock.transfer": _("Moved %(target)s to another location"),
+    "stock.undo": _("Undid a stock entry for %(target)s"),
+    "stock.repaired": _("Repaired the stock balance of %(target)s"),
 }
 
 _SECRET_WORDS = ("password", "token", "secret", "otp", "recovery")
@@ -109,6 +116,8 @@ _FIELD_LABELS = {
     "reorder_level": _("Reorder level"),
     "reorder_quantity": _("Usual order quantity"),
     "notes": _("Notes"),
+    "quantity": _("Quantity"),
+    "location": _("Location"),
     "added": _("Now allowed"),
     "removed": _("No longer allowed"),
 }
